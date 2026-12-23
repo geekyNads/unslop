@@ -1,0 +1,10 @@
+.u-field { display: grid; gap: 6px; width: min(26rem, 100%); font: 1rem/1.45 var(--u-font); color: var(--u-ink); }
+.u-field > * { min-width: 0; }
+.u-field label, .u-label { font-weight: 600; }
+.u-input { box-sizing: border-box; width: 100%; min-height: 46px; padding: 3px 12px 0; font: inherit; font-weight: 400; color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: var(--u-r-control); box-shadow: inset 0 3px var(--u-panel); }
+/* Safari can draw empty boxes for the dots when a web font arrives late */
+.u-input[type="password"] { font-family: system-ui, sans-serif; }
+.u-input::placeholder { color: var(--u-muted); opacity: 1; }
+.u-hint { margin: 0; color: var(--u-muted); }
+.u-hint.bad { color: var(--u-danger); }
+select.u-input { padding-right: 38px; appearance: none; background: var(--u-ground) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317191c' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 11px center / 20px no-repeat; cursor: pointer; }

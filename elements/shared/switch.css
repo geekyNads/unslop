@@ -1,0 +1,4 @@
+.u-switch { appearance: none; flex: none; position: relative; width: 54px; height: 32px; margin: 0; background: var(--u-panel); border: 1px solid var(--u-edge); border-radius: 8px; box-shadow: inset 0 3px var(--u-line); cursor: pointer; transition: background-color .15s; }
+.u-switch::before { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; box-sizing: border-box; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: 5px; box-shadow: inset 0 -3px var(--u-line); transition: translate .15s; }
+.u-switch:checked { background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: inset 0 3px var(--u-accent-press); }
+.u-switch:checked::before { translate: 22px 0; border-color: var(--u-accent-press); }

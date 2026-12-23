@@ -1,0 +1,3 @@
+.u-talk { display: grid; gap: 14px; width: min(34rem, 100%); font: 1.0625rem/1.5 var(--u-font); color: var(--u-ink); }
+.u-talk > * { min-width: 0; margin: 0; }
+.u-talk .me { justify-self: end; max-width: 84%; padding: 8px 15px 10px; font-weight: 600; color: var(--u-on-accent); background: var(--u-accent); border-radius: var(--u-r-panel) var(--u-r-panel) 2px; }

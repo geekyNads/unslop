@@ -1,0 +1,8 @@
+.u-chart { position: relative; width: min(var(--wide, 30rem), 100%); margin: 0; font: 1rem/1.35 var(--u-font); color: var(--u-ink); }
+.u-chart figcaption { margin-bottom: 18px; font-size: 1.5rem; line-height: 1.08; font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }
+.u-chart figcaption span { display: block; margin-top: 6px; font-size: 1rem; line-height: 1.35; font-weight: 400; letter-spacing: 0; }
+.u-chart svg { display: block; width: 100%; overflow: visible; outline-offset: 8px; }
+.u-chart text { font: 500 .9375rem var(--u-font); fill: var(--u-ink); }
+.u-chart .grid { fill: none; stroke: var(--u-ink); stroke-opacity: .2; }
+.u-tip { position: absolute; z-index: 1; width: max-content; max-width: 15rem; translate: -50% calc(-100% - 8px); padding: 6px 10px; font-weight: 600; color: #fff; background: #17191c; border-radius: var(--u-r-control); pointer-events: none; }
+.u-tip:empty { display: none; }

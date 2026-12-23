@@ -1,0 +1,7 @@
+.u-tick { appearance: none; flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: 4px; box-shadow: inset 0 2px var(--u-panel); cursor: pointer; }
+.u-tick[type="radio"] { border-radius: 50%; }
+.u-tick::before { content: ""; width: 14px; height: 14px; background: var(--u-on-accent); clip-path: polygon(12% 48%, 0 62%, 38% 98%, 100% 20%, 86% 6%, 37% 70%); scale: 0; transition: scale .12s; }
+.u-tick[type="radio"]::before { width: 10px; height: 10px; clip-path: circle(); }
+.u-tick:is(:checked, :indeterminate[type="checkbox"]) { background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: inset 0 2px var(--u-accent-press); }
+.u-tick:is(:checked, :indeterminate[type="checkbox"])::before { scale: 1; }
+.u-tick[type="checkbox"]:indeterminate::before { height: 3px; clip-path: inset(0); }

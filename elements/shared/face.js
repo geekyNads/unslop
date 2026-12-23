@@ -1,0 +1,9 @@
+// Stand-in portraits drawn from a number. Replace face(3) with the address of a real photo.
+const face = n => {
+  const pick = (k, ...list) => list[(n * k + (n >> 1)) % list.length];
+  const skin = pick(3, '#f2c9a5', '#c98a5b', '#7d4a2a', '#e3ad82', '#a5683e'), hair = pick(5, '#221d1e', '#5b3420', '#a4551f', '#d6ae58', '#8f9197', '#33241c');
+  const shirt = pick(7, '#f2542d', '#2f55e0', '#16794a', '#f8b62b', '#7b1832', '#17191c'), back = pick(4, '#8ecbf5', '#f8d47a', '#c8dc4b', '#f7b3ca', '#cfd4da', '#9fd3b6', '#f5a083');
+  const cut = pick(1, 'M27 46c-3-22 8-32 23-32s26 10 23 32c-3-8-6-12-10-14-10 3-22 2-28-1-4 3-6 8-8 15z', 'M23 74c-5-42 3-62 27-62s32 20 27 62c-5-2-7-5-8-9 3-12 2-24-3-32-11 3-22 3-32 0-5 8-6 20-3 32-1 4-3 7-8 9z', 'M27 45c-2-19 8-28 23-28s25 9 23 28c-5-9-12-13-23-13s-18 4-23 13zM50 3a10 10 0 1 1 0 20 10 10 0 0 1 0-20z', 'M24 50c-7-8-4-17 2-20 0-11 12-18 24-16 12-3 25 5 25 16 6 4 8 13 1 20-1-9-5-15-9-17-11 3-23 3-34 0-4 3-8 8-9 17z', 'M28 40c1-16 9-24 22-24s21 8 22 24c-3-5-5-8-8-9H36c-3 1-5 4-8 9z');
+  const extra = pick(2, '', `<path fill="${hair}" d="M31 52c2 18 9 24 19 24s17-6 19-24c-4 8-8 10-13 10-3-2-9-2-12 0-5 0-9-2-13-10z"/>`, '<g fill="none" stroke="#17191c" stroke-width="2"><circle cx="41" cy="48" r="7"/><circle cx="59" cy="48" r="7"/><path d="M48 47q2-2 4 0"/></g>', '', '');
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="${back}" d="M0 0h100v100H0z"/><path fill="${shirt}" d="M12 100c1-18 14-25 38-25s37 7 38 25z"/><path fill="${skin}" d="M42 62h16v15q-8 9-16 0z"/><path d="M42 68q8 7 16 0v4q-8 8-16 0z" opacity=".18"/><rect x="30" y="24" width="40" height="47" rx="19" fill="${skin}"/><g fill="#17191c"><circle cx="41" cy="48" r="2.2"/><circle cx="59" cy="48" r="2.2"/></g>${extra}<path fill="none" stroke="#17191c" stroke-width="2" stroke-linecap="round" d="M44 60q6 ${pick(3, 5, 3, 6)} 12 0"/><path fill="${hair}" d="${cut}"/></svg>`)}`;
+};

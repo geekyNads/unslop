@@ -1,0 +1,20 @@
+<style>
+.s-card { padding: 24px; border-radius: 24px; background: #fff; box-shadow: 0 10px 40px rgba(0, 0, 0, .08); font-family: Inter, system-ui, sans-serif; overflow-x: auto; }
+.s-card h3 { margin: 0 0 16px; }
+.s-card table { width: 100%; border-collapse: collapse; }
+.s-card th { padding: 12px; text-align: left; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; color: #9ca3af; background: #f9fafb; }
+.s-card td { padding: 14px 12px; border-bottom: 1px solid #f3f4f6; font-size: 14px; }
+.s-card tr:nth-child(even) { background: #faf5ff; }
+.s-card b { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 8px; border-radius: 9999px; color: #fff; font-size: 11px; background: linear-gradient(135deg, #6366f1, #ec4899); }
+.s-pill { padding: 4px 12px; border-radius: 9999px; font-size: 12px; white-space: nowrap; }
+</style>
+<div class="s-card">
+  <h3>📦 Recent Orders</h3>
+  <table>
+    <tr><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+    <tr><td><b>JD</b>John Doe</td><td>2026-03-09</td><td>$9,800</td><td><span class="s-pill" style="background:#fee2e2;color:#dc2626">● Overdue</span></td></tr>
+    <tr><td><b>JS</b>Jane Smith</td><td>2026-03-12</td><td>$640</td><td><span class="s-pill" style="background:#dcfce7;color:#16a34a">● Active</span></td></tr>
+    <tr><td><b>BJ</b>Bob Johnson</td><td>2026-03-16</td><td>$12,400</td><td><span class="s-pill" style="background:#fef9c3;color:#ca8a04">● Pending</span></td></tr>
+    <tr><td><b>AW</b>Alice Williams</td><td>2026-03-21</td><td>$2,150</td><td><span class="s-pill" style="background:#ede9fe;color:#7c3aed">● Processing</span></td></tr>
+  </table>
+</div>

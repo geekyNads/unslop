@@ -1,0 +1,47 @@
+<style>
+/*btn*/
+/*sr*/
+.u-pricing { width: 100%; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-pricing > label { display: block; margin-bottom: 26px; font-size: clamp(2.5rem, 7.4vw, 5.5rem); line-height: .98; font-weight: 850; letter-spacing: -.065em; }
+.u-pricing input { box-sizing: border-box; width: 2.15em; height: 1.22em; margin-top: .1em; padding: 0 .12em; font: inherit; letter-spacing: inherit; text-align: center; color: inherit; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); box-shadow: inset 0 5px var(--u-panel); appearance: textfield; }
+.u-pricing input::-webkit-inner-spin-button { display: none; }
+.u-pricing ul { margin: 0; padding: 0; list-style: none; border-top: 4px solid; }
+.u-pricing li { display: grid; grid-template-columns: 7rem 1fr 9rem 9.5rem; align-items: center; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid; }
+.u-pricing h3 { margin: 0; font-size: 2rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; }
+.u-pricing li p { margin: 0; }
+.u-pricing .total { text-align: right; }
+.u-pricing .total b { display: block; font-size: 2.75rem; line-height: .95; font-weight: 850; letter-spacing: -.06em; }
+.u-pricing .full b { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; letter-spacing: 0; }
+.u-pricing .full .u-btn { visibility: hidden; }
+@media (max-width: 760px) {
+  .u-pricing li { grid-template-columns: 1fr auto; align-items: end; }
+  .u-pricing li p { grid-column: 1 / -1; grid-row: 2; margin: 4px 0 8px; }
+  .u-pricing .u-btn { grid-column: 1 / -1; }
+  .u-pricing .full .u-btn { display: none; }
+}
+</style>
+<section class="u-pricing">
+  <label>We plan shifts for <input type="number" inputmode="numeric" min="1" max="500" value="12"> people</label>
+  <ul>
+    <li data-price="0" data-max="5"><h3>Free</h3><p>One small team, up to 5 people. Publish the week and share a link.</p><div class="total"><b></b><span></span></div><a class="u-btn" href="/start/free">Start free</a></li>
+    <li data-price="4"><h3>Team</h3><p>One place, any number of people. Adds shift swaps that staff arrange themselves.</p><div class="total"><b></b><span></span></div><a class="u-btn main" href="/start/team">Try Team</a></li>
+    <li data-price="6"><h3>Sites</h3><p>Two places or more. Adds borrowing staff between them.</p><div class="total"><b></b><span></span></div><a class="u-btn" href="/start/sites">Try Sites</a></li>
+  </ul>
+  <p class="u-sr" role="status"></p>
+</section>
+<script>
+const root = document.querySelector('.u-pricing'), field = root.querySelector('input'), status = root.querySelector('[role=status]');
+let timer;
+const show = () => {
+  const people = Math.floor(field.value);
+  if (!(people >= 1)) return; // keep the last totals while the number is being changed
+  const rows = [...root.querySelectorAll('li')].map(row => {
+    const { price, max } = row.dataset, full = people > max, total = `£${(people * price).toLocaleString('en-GB')}`;
+    row.classList.toggle('full', full); row.querySelector('b').textContent = full ? `Up to ${max} people` : total; row.querySelector('span').textContent = full ? '' : 'a month';
+    return full ? '' : `${row.querySelector('h3').textContent} ${total} a month`;
+  });
+  clearTimeout(timer); timer = setTimeout(() => { status.textContent = rows.filter(Boolean).join(', '); }, 700);
+};
+field.addEventListener('input', show);
+show();
+</script>

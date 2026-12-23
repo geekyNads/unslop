@@ -1,0 +1,10 @@
+.u-range { position: relative; height: 44px; }
+.u-range::before, .u-range::after { content: ""; position: absolute; left: 0; top: 16px; height: 12px; box-sizing: border-box; border-radius: 4px; }
+.u-range::before { right: 0; background: var(--u-ground); border: 1px solid var(--u-edge); box-shadow: inset 0 3px var(--u-panel); }
+.u-range::after { width: calc(14px + var(--at, 0) * (100% - 28px)); background: var(--u-accent); }
+.u-range input { appearance: none; position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; background: none; cursor: pointer; }
+.u-range input::-webkit-slider-thumb { appearance: none; width: 28px; height: 32px; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-control); box-shadow: inset 0 -4px var(--u-line); }
+.u-range input::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 32px; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-control); box-shadow: inset 0 -4px var(--u-line); }
+.u-range input:focus-visible { outline-color: transparent; }
+.u-range input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--u-accent); outline-offset: 2px; }
+.u-range input:focus-visible::-moz-range-thumb { outline: 3px solid var(--u-accent); outline-offset: 2px; }

@@ -1,0 +1,7 @@
+.u-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding: 0 var(--pad, 16px) 3px; font: 600 1rem/1.2 var(--u-font); color: var(--u-ink); text-decoration: none; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: var(--u-r-control); box-shadow: inset 0 -3px var(--u-line); cursor: pointer; }
+.u-btn:hover { background: var(--u-panel); }
+.u-btn:active { padding: 3px var(--pad, 16px) 0; box-shadow: inset 0 3px var(--u-line); }
+.u-btn.main { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: inset 0 -3px var(--u-accent-press); }
+.u-btn.main:hover { background: color-mix(in srgb, var(--u-accent), var(--u-accent-press)); }
+.u-btn.main:active { background: var(--u-accent-press); }
+.u-btn svg, .u-icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

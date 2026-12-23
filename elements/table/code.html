@@ -1,0 +1,47 @@
+<style>
+/*table*/
+.u-table { min-width: 42rem; }
+.u-table caption { padding: 16px 16px 6px; font-size: 1.5rem; font-weight: 750; letter-spacing: -.03em; text-align: left; }
+.u-table :is(th, td) { white-space: nowrap; }
+.u-table thead th { padding-block: 0; }
+.u-table th:first-child { position: sticky; left: 0; }
+.u-table .n { padding-right: 40px; }
+.u-table button { min-height: 44px; padding: 0; font: 650 1rem/1 var(--u-font); color: inherit; background: none; border: 0; cursor: pointer; }
+.u-table button:hover { text-decoration: underline; text-underline-offset: 5px; }
+/* The triangle's space is always there, so headings hold still when sorting. */
+.u-table button::after { content: ""; display: inline-block; width: 10px; height: 7px; margin-left: 7px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); visibility: hidden; }
+.u-table [aria-sort] button::after { visibility: visible; }
+.u-table [aria-sort="descending"] button::after { rotate: 180deg; }
+.u-table .late { font-weight: 700; color: var(--u-danger); }
+/* On a phone the edge cuts through a column, which shows there's more to the side. */
+@media (max-width: 480px) { .u-table { min-width: 0; } }
+</style>
+
+<div class="u-scroll" tabindex="0" role="region" aria-labelledby="orders-title" style="width: 100%">
+  <table class="u-table" id="orders">
+    <caption id="orders-title">Open orders</caption>
+    <thead><tr><th scope="col"><button type="button">Customer</button></th><th scope="col"><button type="button">Order</button></th><th scope="col" aria-sort="ascending"><button type="button">Due</button></th><th scope="col" class="n"><button type="button">Amount</button></th><th scope="col"><button type="button">State</button></th></tr></thead>
+    <!-- data-v holds the value to sort by when the text would sort wrongly. -->
+    <tbody>
+      <tr><th scope="row">Harbour Café</th><td>1187</td><td data-v="20260309">9 March</td><td class="n" data-v="9800">£9,800</td><td class="late" data-v="-4">4 days late</td></tr>
+      <tr><th scope="row">Oduya Interiors</th><td>1192</td><td data-v="20260312">12 March</td><td class="n" data-v="640">£640</td><td class="late" data-v="-1">1 day late</td></tr>
+      <tr><th scope="row">Fern &amp; Pike</th><td>1204</td><td data-v="20260316">16 March</td><td class="n" data-v="12400">£12,400</td><td data-v="3">Packed</td></tr>
+      <tr><th scope="row">Lindqvist Dental</th><td>1198</td><td data-v="20260321">21 March</td><td class="n" data-v="2150">£2,150</td><td data-v="8">Being made</td></tr>
+      <tr><th scope="row">Rao Brothers</th><td>1210</td><td data-v="20260402">2 April</td><td class="n" data-v="5075">£5,075</td><td data-v="20">Being made</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const table = document.getElementById('orders'), body = table.tBodies[0], heads = [...table.tHead.rows[0].cells];
+const compare = new Intl.Collator('en', { numeric: true }).compare;
+const value = (row, column) => { const { dataset, textContent } = row.cells[column]; return dataset.v === undefined ? textContent : Number(dataset.v); };
+table.tHead.addEventListener('click', event => {
+  const head = event.target.closest('button')?.parentElement;
+  if (!head) return;
+  const column = heads.indexOf(head), down = head.ariaSort === 'ascending';
+  for (const cell of heads) cell.ariaSort = null;
+  head.ariaSort = down ? 'descending' : 'ascending';
+  body.append(...[...body.rows].sort((a, b) => { const x = value(a, column), y = value(b, column), order = typeof x === 'number' ? x - y : compare(x, y); return down ? -order : order; }));
+});
+</script>

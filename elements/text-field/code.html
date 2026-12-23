@@ -1,0 +1,38 @@
+<style>
+/*btn*/
+/*field*/
+.u-invite p { min-height: 2.9em; }
+.u-invite [aria-invalid="true"] { border: 2px solid var(--u-danger); }
+.u-invite .u-btn { justify-self: start; }
+</style>
+<form class="u-field u-invite" novalidate>
+  <label for="invite">Teammate’s email</label>
+  <input class="u-input" id="invite" type="email" autocomplete="off" aria-describedby="invite-note">
+  <p class="u-hint" id="invite-note" aria-live="polite">They’ll get a link that works for 7 days.</p>
+  <button class="u-btn main">Send invite</button>
+</form>
+<script>
+const form = document.querySelector('.u-invite'), input = document.getElementById('invite'), note = document.getElementById('invite-note'), hint = note.textContent;
+const problem = value => {
+  const email = value.trim();
+  if (!email) return 'Enter an email address to send the invite to.';
+  if (!email.includes('@')) return 'Add an @ and a domain, like maya@studio.com.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Finish the address, like maya@studio.com.';
+  return '';
+};
+const check = () => {
+  const message = problem(input.value);
+  input.setAttribute('aria-invalid', !!message);
+  note.classList.toggle('bad', !!message);
+  note.textContent = message || hint;
+  return !message;
+};
+input.addEventListener('blur', () => { if (input.value) check(); }); // leaving an empty field is not a mistake
+input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') check(); });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!check()) return input.focus();
+  note.textContent = `Invite sent to ${input.value.trim()}.`; // send it here
+  input.value = '';
+});
+</script>

@@ -1,0 +1,38 @@
+<style>
+/*btn*/
+.u-save { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-save .main { display: inline-grid; }
+.u-save .main span { grid-area: 1 / 1; visibility: hidden; }
+.u-save .main span.on { visibility: visible; }
+.u-save .main[data-state="saving"] { background: var(--u-accent-press); cursor: progress; }
+.u-save .main[data-state="failed"] { background: var(--u-danger); border-color: var(--u-danger-press); box-shadow: inset 0 -3px var(--u-danger-press); }
+.u-save p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+<div class="u-save">
+  <button type="button" class="u-btn main" data-state="ready">
+    <span data-for="ready" class="on">Save changes</span><span data-for="saving">Saving…</span><span data-for="saved">Saved</span><span data-for="failed">Try again</span>
+  </button>
+  <button type="button" class="u-btn">Discard</button>
+  <p role="status"></p>
+</div>
+<script>
+const save = document.querySelector('.u-save .main'), status = document.querySelector('.u-save p');
+let tries = 0, timer;
+const show = state => {
+  save.dataset.state = state;
+  for (const label of save.children) label.classList.toggle('on', label.dataset.for === state);
+  if (state === 'saving') save.setAttribute('aria-disabled', 'true'); else save.removeAttribute('aria-disabled');
+  if (state !== 'ready') status.textContent = save.querySelector('.on').textContent;
+};
+save.addEventListener('click', () => {
+  if (save.dataset.state === 'saving') return;
+  clearTimeout(timer);
+  show('saving');
+  // Replace this timer with your request. Every third try fails so you can see that state.
+  timer = setTimeout(() => {
+    const failed = ++tries % 3 === 0;
+    show(failed ? 'failed' : 'saved');
+    if (!failed) timer = setTimeout(show, 2000, 'ready');
+  }, 900);
+});
+</script>

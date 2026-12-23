@@ -1,0 +1,24 @@
+<style>
+/*btn*/
+.u-empty { width: min(32rem, 100%); font: 1rem/1.5 var(--u-font); color: var(--u-ink); }
+.u-empty h2 { margin: 0 0 12px; font-size: 2rem; line-height: 1.1; letter-spacing: -.04em; }
+.u-empty table { width: 100%; border-collapse: collapse; }
+.u-empty :is(th, td) { padding: 12px 12px 12px 0; text-align: left; }
+.u-empty thead th { padding-top: 0; font-weight: 600; border-bottom: 2px solid var(--u-ink); }
+.u-empty :is(th, td):last-child { padding-right: 0; text-align: right; }
+.u-example td { color: var(--u-muted); border-bottom: 1px dashed var(--u-edge); }
+.u-example mark { margin-right: 8px; padding: 3px 7px; font-weight: 600; color: var(--u-on-accent); background: var(--u-accent); border-radius: 4px; }
+.u-empty p { margin: 18px 0; }
+.u-empty div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.u-empty a { padding: 10px 0; color: var(--u-accent); text-underline-offset: 4px; }
+</style>
+
+<section class="u-empty" aria-labelledby="invoices-title">
+  <h2 id="invoices-title">Invoices</h2>
+  <table>
+    <thead><tr><th scope="col">Client</th><th scope="col">Due</th><th scope="col">Amount</th></tr></thead>
+    <tbody><tr class="u-example"><td><mark>Example</mark>Harbour Café</td><td>In 14 days</td><td>£1,200</td></tr></tbody>
+  </table>
+  <p>Invoices you send will be listed here, with the ones due soonest at the top.</p>
+  <div><button type="button" class="u-btn main">Create an invoice</button><a href="#import">Import from a spreadsheet</a></div>
+</section>

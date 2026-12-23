@@ -1,0 +1,7 @@
+.u-scroll { box-sizing: border-box; max-width: 100%; overflow: auto; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-table { width: 100%; border-collapse: separate; border-spacing: 0; font: 1rem/1.35 var(--u-font); color: var(--u-ink); }
+.u-table :is(th, td) { padding: 11px 16px; font-weight: 400; text-align: left; background: var(--u-ground); border-bottom: 1px solid var(--u-line); }
+.u-table thead th { font-weight: 650; border-color: var(--u-ink); }
+.u-table tbody th { font-weight: 600; }
+.u-table tbody tr:last-child > * { border-bottom: 0; }
+.u-table .n { text-align: right; }

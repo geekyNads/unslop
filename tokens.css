@@ -1,0 +1,28 @@
+/* Paste this once. Every snippet reads its colours, corners and typeface from here. */
+:root {
+  --u-ground: #ffffff;
+  --u-panel: #f0f1f3;        /* Sunken tracks and quiet fills */
+  --u-line: #d9dce0;         /* Dividers */
+  --u-edge: #7c828a;         /* Control borders, 3:1 on ground */
+  --u-ink: #17191c;
+  --u-muted: #54595f;
+  --u-accent: #1b4079;
+  --u-accent-press: #122d57;
+  --u-on-accent: #ffffff;
+  --u-tint: #e6edf8;         /* Selected rows, soft fills of the accent */
+  --u-mark: #6394da;         /* Highlights */
+  --u-good: #146534;
+  --u-warn: #8a5300;
+  --u-danger: #a8231b;
+  --u-danger-press: #82170f;
+  --u-r-control: 6px;
+  --u-r-panel: 10px;
+  --u-font: "Schibsted Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; }
+/* No word left alone on the last line. */
+:where(:is(h1, h2, h3, h4, legend, label, summary, button, th):not([contenteditable] *)) { text-wrap-style: balance; }
+:where(:is(p, li, dd, td, figcaption):not([contenteditable] *)) { text-wrap-style: pretty; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

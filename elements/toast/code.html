@@ -1,0 +1,41 @@
+<style>
+/*btn*/
+.u-list { width: min(30rem, 100%); margin: 0; padding: 0; list-style: none; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 10px 9px 16px; }
+.u-list li + li { border-top: 1px solid var(--u-line); }
+.u-toast { position: fixed; left: 16px; bottom: 16px; z-index: 10; display: flex; align-items: center; gap: 12px; box-sizing: border-box; max-width: calc(100% - 32px); padding: 6px 6px 6px 18px; font: 1rem/1.35 var(--u-font); color: #fff; background: #17191c; border-radius: var(--u-r-panel); }
+.u-toast:empty { display: none; }
+.u-toast button { min-height: 44px; padding: 0 14px; font: 700 1rem/1 var(--u-font); color: #17191c; background: #fff; border: 0; border-radius: var(--u-r-control); cursor: pointer; outline-color: #fff; }
+.u-toast button:hover { background: var(--u-mark); }
+</style>
+
+<ul class="u-list" id="messages">
+  <li><span>Invoice 2041 from Kaveri Print</span><button type="button" class="u-btn">Archive</button></li>
+  <li><span>Site visit moved to Friday</span><button type="button" class="u-btn">Archive</button></li>
+  <li><span>Paint samples have shipped</span><button type="button" class="u-btn">Archive</button></li>
+</ul>
+<div class="u-toast" id="toast" role="status"></div>
+
+<script>
+const list = document.getElementById('messages'), toast = document.getElementById('toast'), stay = 6000;
+let timer;
+for (const button of list.querySelectorAll('button')) button.ariaLabel = `Archive ${button.previousElementSibling.textContent}`;
+
+const hide = () => { clearTimeout(timer); toast.replaceChildren(); };
+const wait = () => { clearTimeout(timer); if (!toast.matches(':hover, :focus-within')) timer = setTimeout(hide, stay); };
+for (const type of ['pointerenter', 'focusin']) toast.addEventListener(type, () => clearTimeout(timer));
+toast.addEventListener('pointerleave', wait);
+toast.addEventListener('focusout', () => setTimeout(() => { if (toast.firstChild) wait(); }));
+
+list.addEventListener('click', event => {
+  const row = event.target.closest('button')?.closest('li');
+  if (!row) return;
+  const near = row.nextElementSibling ?? row.previousElementSibling, place = document.createComment('archived'); // marks the spot, so undo restores it exactly
+  row.replaceWith(place);
+  toast.innerHTML = '<span></span><button type="button">Undo</button>';
+  toast.firstChild.textContent = `Archived “${row.firstElementChild.textContent}”`;
+  toast.lastChild.addEventListener('click', () => { place.replaceWith(row); hide(); row.querySelector('button').focus(); });
+  (near?.querySelector('button') ?? toast.lastChild).focus();
+  wait();
+});
+</script>

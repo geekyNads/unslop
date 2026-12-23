@@ -1,0 +1,33 @@
+<style>
+/*btn*/
+.u-dialog { box-sizing: border-box; width: min(27rem, calc(100vw - 32px)); padding: 24px; font: 1rem/1.5 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-dialog::backdrop { background: #17191c99; }
+.u-dialog h2 { margin: 0 0 8px; font-size: 1.625rem; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.u-dialog p { margin: 0 0 22px; }
+.u-dialog form { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.u-btn.bad { color: #fff; background: var(--u-danger); border-color: var(--u-danger-press); box-shadow: inset 0 -3px var(--u-danger-press); }
+.u-btn.bad:hover { background: color-mix(in srgb, var(--u-danger), var(--u-danger-press)); }
+@media (max-width: 480px) { .u-dialog form { flex-direction: column-reverse; } }
+</style>
+
+<button class="u-btn" type="button" id="open-delete">Delete survey</button>
+
+<dialog class="u-dialog" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-text">
+  <h2 id="delete-title">Delete “Monsoon commute survey”?</h2>
+  <p id="delete-text">Its 142 responses and 3 exports will be deleted too. You can’t undo this.</p>
+  <form method="dialog">
+    <button class="u-btn" value="keep" autofocus>Keep survey</button>
+    <button class="u-btn bad" value="delete">Delete survey</button>
+  </form>
+</dialog>
+
+<script>
+const box = document.getElementById('delete-dialog');
+document.getElementById('open-delete').addEventListener('click', () => { box.returnValue = ''; box.showModal(); });
+// A press on the backdrop lands on the dialog element itself, outside its box.
+box.addEventListener('pointerdown', event => {
+  const { left, right, top, bottom } = box.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) box.close('keep');
+});
+box.addEventListener('close', () => { if (box.returnValue === 'delete') { /* Delete the survey here. */ } });
+</script>
