@@ -11,8 +11,8 @@
   "scripts": {
     "build": "next build",
     "check": "node scripts/check.mjs",
-    "dev": "next dev",
-    "start": "next start"
+    "deploy": "next build && npx wrangler pages deploy out --project-name unslop-ui",
+    "dev": "next dev"
   },
   "dependencies": {
     "next": "^16.5.3",

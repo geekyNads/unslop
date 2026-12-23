@@ -2,6 +2,8 @@
 
 Over 400 interface elements that don't look AI-generated. Each one has a live demo, code with no dependencies, and a separate prompt for Claude Code, Codex, Copilot, Cursor and Gemini.
 
+Try them at [unslop-ui.pages.dev](https://unslop-ui.pages.dev).
+
 To decide what to include, we went through 1,473 UI libraries, listed what they offer and merged the repeats. The designs, code and artwork here are our own. The site's Libraries page lists every library with its licence.
 
 ```sh
@@ -10,6 +12,8 @@ npm run dev
 ```
 
 Open the address it prints. Press `/` to search. Other names work too, so "snackbar" finds the toast.
+
+`npm run build` writes the site to `out/` as plain files. `npm run deploy` builds it and puts it on Cloudflare Pages.
 
 | Section | Some of what's in it |
 | --- | --- |

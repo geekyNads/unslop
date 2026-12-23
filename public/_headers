@@ -1,0 +1,7 @@
+# Every demo is a small page of its own. Let browsers keep the font, or they fetch it again for each one.
+/schibsted-grotesk.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+# These file names change whenever their contents do.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
