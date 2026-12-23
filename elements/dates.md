@@ -3,8 +3,7 @@ title: Dates and time
 order: 5
 intro: Calendars, clocks and schedules. Every one can be typed into or driven from the keyboard, and says the day of the week, because that's how people check a date.
 ink: green
-cover: calendar
-tile: 4x2
+cover: event-calendar 760
 ---
 
 ## Calendar

@@ -14,7 +14,7 @@ const inks = {
 /** The colours of a section, as variables for a style attribute. */
 export const paint = ink => Object.fromEntries(Object.entries(inks[ink]).map(([name, value]) => [`--${name}`, value]));
 
-// On a home page tile a demo sits straight on the section's colour. If that colour is dark, the demo turns light on dark.
+// On the home page a demo sits straight on the section's colour. If that colour is dark, the demo turns light on dark.
 const onDark = ({ field, tint, deep }) => `:root{color-scheme:dark;--u-ink:#fff;--u-muted:${tint};--u-ground:color-mix(in srgb,${field},#000 30%);--u-panel:color-mix(in srgb,${field},#000 15%);--u-line:color-mix(in srgb,${field},#fff 30%);--u-edge:color-mix(in srgb,${field},#fff 60%);--u-accent:#fff;--u-accent-press:${tint};--u-on-accent:${deep};--u-mark:${tint};--u-tint:color-mix(in srgb,${field},#fff 22%)}`;
 
 /**

@@ -3,8 +3,7 @@ title: Navigation
 order: 6
 intro: Getting from here to there and knowing where you are. The current place is always marked with a shape as well as a colour, and every link says where it goes.
 ink: sky
-cover: stepper
-tile: 4x2
+cover: sidebar 480
 ---
 
 ## Site header
@@ -615,7 +614,7 @@ Stage: wide 400
 <style>
 .u-foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px 40px; box-sizing: border-box; width: 100%; padding: 36px; font: 1.0625rem/1.5 var(--u-font); color: #fff; background: var(--u-ink); border-radius: var(--u-r-panel); }
 .u-foot address { font-style: normal; }
-.u-foot strong { display: block; margin-bottom: 14px; font-size: clamp(2rem, 6vw, 3.25rem); line-height: .95; font-weight: 850; letter-spacing: -.05em; }
+.u-foot strong { display: block; margin-bottom: 14px; font-size: clamp(2rem, 6vw, 3.25rem); line-height: .95; font-weight: 850; letter-spacing: -.05em; word-spacing: .08em; }
 .u-foot h3 { margin: 0 0 8px; font-size: 1.0625rem; color: var(--u-mark); }
 .u-foot a { color: inherit; text-underline-offset: 4px; }
 .u-foot ul { margin: 0; padding: 0; list-style: none; }

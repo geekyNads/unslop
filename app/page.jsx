@@ -1,31 +1,51 @@
 import Link from 'next/link';
-import { ViewTransition } from 'react';
-import { loadPages, read } from '../scripts/lib.mjs';
+import { loadLibraries, loadPages, read } from '../scripts/lib.mjs';
+import Contents from './contents';
+import { Handoff } from './drawer';
 import { paint } from './frame';
+import Opening from './opening';
 import Preview from './preview';
 import Search from './search';
 
+// What stands on the shelf, and how much room each needs.
+const shelf = [['event-card', 330], ['seat-picker', 400], ['gauge', 320], ['lock-screen', 340], ['weather-card', 420]];
+
 export default function Home() {
-  const pages = loadPages(), tokens = read('tokens.css').trim();
-  const index = pages.flatMap(({ slug, title, entries }) => entries.map(entry => [entry.title, `/${slug}#${entry.id}`, title, entry.also ?? '']));
+  const pages = loadPages(), tokens = read('tokens.css').trim(), look = { tokens, ink: 'marigold', field: true };
+  const all = pages.flatMap(({ slug, title, rules, entries }) => entries.map(entry => ({ ...entry, page: title, rules, href: `/${slug}#${entry.id}` })));
+  const find = id => all.find(entry => entry.id === id), elements = pages.filter(({ kind }) => kind === 'elements'), example = find('delete-dialog');
+  const count = elements.reduce((sum, { entries }) => sum + entries.length, 0);
   return (
-    <main className="wall">
-      <div className="tile lead">
-        <h1>{index.length} interface elements that don’t look AI&#8209;generated</h1>
-        <p>Try each one here. Then copy its code, or a prompt written for Claude Code, Codex, Copilot, Cursor or Gemini.</p>
-        <Search index={index} className="find">Find an element</Search>
-      </div>
-      {pages.map(({ slug, title, ink, tile, cover, kind, bleed, entries }) => {
-        const [w, h] = tile.split('x'), demo = entries.find(({ id }) => id === cover) ?? entries[0];
-        return (
-          <ViewTransition key={slug} name={`page-${slug}`} share="grow" default="none">
-            <section className="tile" style={{ ...paint(ink), '--w': w, '--h': h }}>
-              <h2><Link href={`/${slug}`}>{title}</Link><span>{entries.length}</span></h2>
-              <Preview title={`${demo.title} demo`} code={demo.code} show={demo.show} height={0} tokens={tokens} ink={ink} field flow={kind === 'techniques'} bleed={bleed} />
-            </section>
-          </ViewTransition>
-        );
-      })}
+    <main>
+      <Opening>
+        <div className="lead">
+          <h1>{count} interface elements that don’t look AI&#8209;generated</h1>
+          <p>Try each one here. Then copy its code, or a prompt written for Claude Code, Codex, Copilot, Cursor or Gemini.</p>
+          <Search index={all.map(({ title, href, page, also }) => [title, href, page, also ?? ''])} className="find">Find an element</Search>
+        </div>
+        <ul className="shelf" style={paint('marigold')}>
+          {shelf.map(([id, width]) => {
+            const { title, code, href } = find(id);
+            return <li key={id} style={{ '--w': `${width}px` }}><Preview title={`${title} demo`} code={code} height={560} {...look} /><Link href={href}>{title}</Link></li>;
+          })}
+        </ul>
+      </Opening>
+      <section className="take" style={paint('cobalt')}>
+        <div>
+          <h2>Take the prompt, or take the code</h2>
+          <p>A prompt says what to build, how it behaves, what to avoid and when it’s done. Paste it into your agent and it works with the components and colours you already have.</p>
+          <Preview title={`${example.title} demo`} code={example.code} show={example.show} height={340} tokens={tokens} ink="cobalt" />
+        </div>
+        <Handoff entry={{ code: example.code, brief: example.brief, extra: example.extra }} rules={example.rules} />
+      </section>
+      <section className="every">
+        <h2>{elements.length} sections of elements and {pages.length - elements.length} of techniques</h2>
+        <p>We went through <Link href="/libraries">{loadLibraries().total.toLocaleString('en')} UI libraries</Link> to decide what belongs here, then designed and wrote our own version of each.</p>
+        <Contents tokens={tokens} pages={pages.map(({ slug, title, ink, kind, bleed, cover, room, entries }) => {
+          const { title: name, code, show } = entries.find(({ id }) => id === cover);
+          return { slug, title, ink, room, flow: kind === 'techniques', bleed, count: entries.length, names: entries.map(entry => entry.title).join(', '), cover: { title: name, code, show } };
+        })} />
+      </section>
     </main>
   );
 }

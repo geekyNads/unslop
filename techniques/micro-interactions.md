@@ -4,8 +4,7 @@ order: 1
 intro: Eleven small responses to a pointer, a key press or a tap. Pick one or two for a page, not all of them.
 credit: Ideas from a reel by @thedzianis
 ink: pink
-cover: lift-and-tilt
-tile: 4x2
+cover: lift-and-tilt 330
 stage: 240
 ---
 

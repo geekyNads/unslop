@@ -3,8 +3,7 @@ title: Pickers
 order: 4
 intro: For values you find by feel, such as a colour, an angle or a price range. Each one shows its result while you move, and takes a typed number too.
 ink: pink
-cover: knob
-tile: 3x2
+cover: colour-picker 400
 ---
 
 ## Slider

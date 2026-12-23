@@ -3,8 +3,7 @@ title: Media
 order: 16
 intro: Things that play, record or show. Keep the controls outside the picture, give them words, and never start anything by yourself.
 ink: ink
-cover: audio-player
-tile: 4x3
+cover: audio-player 460
 ---
 
 ## Audio player
@@ -32,7 +31,7 @@ Stage: half 500
 @keyframes u-reel { to { rotate: -360deg; } }
 </style>
 <section class="u-tape" aria-label="The Night Ferry, side B">
-  <svg viewBox="0 0 400 252" aria-hidden="true"><rect width="400" height="252" rx="16" fill="#17191c"/><rect x="22" y="20" width="356" height="150" rx="8" fill="#f8b62b"/><path fill="#f2542d" d="M22 128h356v18H22z"/><path fill="#2745bd" d="M22 146h356v16q0 8-8 8H30q-8 0-8-8z"/><text x="38" y="62" font-family="var(--u-font)" font-weight="850" font-size="34" letter-spacing="-2" fill="#17191c">The Night Ferry</text><text x="360" y="60" text-anchor="end" font-family="var(--u-font)" font-weight="700" font-size="20" fill="#17191c">side B</text><clipPath id="tape-window"><rect x="96" y="82" width="208" height="68" rx="34"/></clipPath><rect x="96" y="82" width="208" height="68" rx="34" fill="#17191c"/><g clip-path="url(#tape-window)"><circle class="pack" cx="134" cy="116" fill="#7a4a2c"/><circle class="pack" cx="266" cy="116" fill="#7a4a2c"/></g><g class="reel"><circle cx="134" cy="116" r="22" fill="#fff"/><path d="M134 98v8m0 20v8m-18-18h8m20 0h8" stroke="#17191c" stroke-width="6"/></g><g class="reel"><circle cx="266" cy="116" r="22" fill="#fff"/><path d="M266 98v8m0 20v8m-18-18h8m20 0h8" stroke="#17191c" stroke-width="6"/></g><path fill="#3a3e45" d="m82 252 12-50h212l12 50z"/><g fill="#17191c"><circle cx="128" cy="232" r="7"/><circle cx="272" cy="232" r="7"/><path d="M186 224h28v28h-28z"/></g></svg>
+  <svg viewBox="0 0 400 252" aria-hidden="true"><rect width="400" height="252" rx="16" fill="#17191c"/><rect x="22" y="20" width="356" height="150" rx="8" fill="#f8b62b"/><path fill="#f2542d" d="M22 128h356v18H22z"/><path fill="#2745bd" d="M22 146h356v16q0 8-8 8H30q-8 0-8-8z"/><text x="38" y="62" font-family="var(--u-font)" font-weight="850" font-size="34" letter-spacing="-2" word-spacing="3" fill="#17191c">The Night Ferry</text><text x="360" y="60" text-anchor="end" font-family="var(--u-font)" font-weight="700" font-size="20" fill="#17191c">side B</text><clipPath id="tape-window"><rect x="96" y="82" width="208" height="68" rx="34"/></clipPath><rect x="96" y="82" width="208" height="68" rx="34" fill="#17191c"/><g clip-path="url(#tape-window)"><circle class="pack" cx="134" cy="116" fill="#7a4a2c"/><circle class="pack" cx="266" cy="116" fill="#7a4a2c"/></g><g class="reel"><circle cx="134" cy="116" r="22" fill="#fff"/><path d="M134 98v8m0 20v8m-18-18h8m20 0h8" stroke="#17191c" stroke-width="6"/></g><g class="reel"><circle cx="266" cy="116" r="22" fill="#fff"/><path d="M266 98v8m0 20v8m-18-18h8m20 0h8" stroke="#17191c" stroke-width="6"/></g><path fill="#3a3e45" d="m82 252 12-50h212l12 50z"/><g fill="#17191c"><circle cx="128" cy="232" r="7"/><circle cx="272" cy="232" r="7"/><path d="M186 224h28v28h-28z"/></g></svg>
   <div class="u-range"><input type="range" min="0" max="1000" value="0" aria-label="Position"></div>
   <footer><button type="button" class="u-btn main">Play</button><button type="button" class="u-btn">Back 10 s</button><button type="button" class="u-btn" aria-label="Speed">1×</button><span></span></footer>
 </section>

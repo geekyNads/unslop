@@ -3,8 +3,7 @@ title: Choosing
 order: 3
 intro: One of many, some of many, yes or no. Show the choices when there is room, and only hide them behind a click when there isn't.
 ink: marigold
-cover: switch
-tile: 3x2
+cover: choice-cards 540
 ---
 
 ## Checkbox

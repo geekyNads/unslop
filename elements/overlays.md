@@ -3,8 +3,7 @@ title: Overlays
 order: 8
 intro: Things that open on top of the page. Each one says why it opened, closes with Escape, and gives you back the spot you were in.
 ink: maroon
-cover: tour
-tile: 4x3
+cover: floating-window 640
 ---
 
 ## Dialog

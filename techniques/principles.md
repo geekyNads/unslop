@@ -4,8 +4,7 @@ order: 4
 intro: Twenty principles, each shown in one working control. The first twelve come from classic animation and the rest from how people use screens.
 credit: Ideas from a reel by @charles.unemployed
 ink: cobalt
-cover: follow-through
-tile: 3x2
+cover: follow-through 260
 stage: half 260
 ---
 

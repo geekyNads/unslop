@@ -3,8 +3,7 @@ title: Shop
 order: 15
 intro: From looking to paying to waiting for the van. The price is always in view, and nothing is added that wasn't asked for.
 ink: marigold
-cover: product-gallery
-tile: 3x3
+cover: product-gallery 600
 ---
 
 ## Product card

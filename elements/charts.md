@@ -3,8 +3,7 @@ title: Charts
 order: 12
 intro: Each one starts with a sentence that says what you're looking at. The colours were tested for colour-blind readers, and every value can be reached with the arrow keys.
 ink: cobalt
-cover: heat-map
-tile: 4x3
+cover: heat-map 520
 ---
 
 ## Bar chart

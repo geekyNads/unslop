@@ -3,8 +3,7 @@ title: Page sections
 order: 14
 intro: Whole pieces of a page. Each one does a single job, and most of them let the visitor do something instead of reading about it.
 ink: green
-cover: hero
-tile: 5x3
+cover: hero 760
 ---
 
 ## Features section
@@ -67,7 +66,7 @@ Stage: wide 460
 .u-said { display: grid; grid-template-columns: minmax(0, 21rem) 1fr; align-items: end; gap: 24px clamp(24px, 4vw, 52px); width: 100%; font: 1.125rem/1.4 var(--u-font); color: var(--u-ink); }
 .u-said > img { width: 100%; aspect-ratio: 1; border-radius: var(--u-r-panel); }
 .u-said blockquote { display: grid; align-content: space-between; gap: 24px; height: 100%; margin: 0; }
-.u-said blockquote p { margin: 0; font-size: clamp(1.875rem, 4.6vw, 3.5rem); line-height: 1; font-weight: 800; letter-spacing: -.055em; text-wrap: balance; }
+.u-said blockquote p { margin: 0; font-size: clamp(1.875rem, 4.6vw, 3.5rem); line-height: 1; font-weight: 800; letter-spacing: -.055em; word-spacing: .08em; text-wrap: balance; }
 .u-said footer b { display: block; font-size: 1.375rem; letter-spacing: -.03em; }
 .u-said [role="radiogroup"] { display: flex; gap: 8px; margin-top: 18px; }
 .u-said label { position: relative; width: 64px; }
@@ -106,7 +105,7 @@ Also: logo cloud, customers
 Stage: wide 380
 ```html
 <style>
-.u-users { width: 100%; margin: 0; font: 750 clamp(1.75rem, 4.7vw, 3.75rem)/1.16 var(--u-font); letter-spacing: -.05em; color: var(--u-ink); text-wrap: pretty; }
+.u-users { width: 100%; margin: 0; font: 750 clamp(1.75rem, 4.7vw, 3.75rem)/1.16 var(--u-font); letter-spacing: -.05em; word-spacing: .08em; color: var(--u-ink); text-wrap: pretty; }
 .u-users a { color: inherit; text-decoration-thickness: .07em; text-underline-offset: .14em; white-space: nowrap; }
 .u-users a:hover { color: var(--u-on-accent); background: var(--u-accent); text-decoration: none; }
 .u-users svg { width: 1em; height: .92em; margin: 0 .14em 0 0; vertical-align: -.1em; fill: currentColor; }
@@ -458,7 +457,7 @@ Stage: wide 480
   <svg viewBox="0 0 380 320" role="img" aria-label="Your stall so far">
     <path d="M0 306h380" stroke="#17191c" stroke-width="4"/>
     <g data-s="1"><path fill="#17191c" d="M44 90h10v216H44zm282 0h10v216h-10z"/><path fill="#f8b62b" d="M28 210h324v18H28z"/></g>
-    <g data-s="0"><path fill="#fff" d="M70 228h240v62H70z"/><text x="190" y="270" text-anchor="middle" font-family="var(--u-font)" font-weight="850" font-size="36" letter-spacing="-2" fill="#17191c">Nettle &amp; Pip</text></g>
+    <g data-s="0"><path fill="#fff" d="M70 228h240v62H70z"/><text x="190" y="270" text-anchor="middle" font-family="var(--u-font)" font-weight="850" font-size="36" letter-spacing="-2" word-spacing="3" fill="#17191c">Nettle &amp; Pip</text></g>
     <g data-s="2"><circle cx="86" cy="196" r="15" fill="#f2542d"/><circle cx="116" cy="196" r="15" fill="#f2542d"/><circle cx="101" cy="172" r="15" fill="#f2542d"/><path fill="#7b1832" d="M152 210v-34h10v-16h16v16h10v34zm48 0v-34h10v-16h16v16h10v34z"/></g>
     <g data-s="3"><path fill="#2f55e0" d="M268 162h46v48h-46z"/><path fill="#fff" d="M275 169h32v14h-32z"/></g>
     <g data-s="4"><path fill="#f2542d" d="M34 44h52v44a26 26 0 0 1-52 0zm104 0h52v44a26 26 0 0 1-52 0zm104 0h52v44a26 26 0 0 1-52 0z"/><path fill="#fff" d="M86 44h52v44a26 26 0 0 1-52 0zm104 0h52v44a26 26 0 0 1-52 0zm104 0h52v44a26 26 0 0 1-52 0z"/></g>
@@ -586,7 +585,7 @@ Stage: wide 460
 .u-join .card svg { position: absolute; inset: auto 0 0; width: 100%; }
 .u-join .card > :not(svg) { position: relative; }
 .u-join .card p { margin: 0; font-weight: 600; }
-.u-join .card b { display: block; margin: 14px 0 0; font-size: clamp(2rem, 6vw, 3.25rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; overflow-wrap: anywhere; }
+.u-join .card b { display: block; margin: 14px 0 0; font-size: clamp(2rem, 6vw, 3.25rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; word-spacing: .08em; overflow-wrap: anywhere; }
 @media (max-width: 760px) { .u-join { grid-template-columns: 100%; } .u-join .card { order: -1; padding: 18px 20px; } }
 </style>
 <section class="u-join">
@@ -828,7 +827,7 @@ Stage: 500
 /*btn*/
 .u-event { width: min(20rem, 100%); overflow: hidden; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
 .u-event time { position: relative; display: block; padding: 18px 22px 16px; font-weight: 600; color: #17191c; background: #f8b62b; border-bottom: 1px solid; }
-.u-event time b { display: block; margin: 2px 0 0 -.05em; font-size: 5.25rem; line-height: .84; font-weight: 850; letter-spacing: -.075em; }
+.u-event time b { display: block; margin: 2px 0 0 -.05em; font-size: 5.25rem; line-height: .84; font-weight: 850; letter-spacing: -.075em; word-spacing: .08em; }
 .u-event time svg { display: block; width: 100%; height: 26px; margin-bottom: 12px; }
 .u-event > div { padding: 18px 22px 22px; }
 .u-event h3 { margin: 0 0 6px; font-size: 1.875rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; }

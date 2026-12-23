@@ -3,8 +3,7 @@ title: Feedback
 order: 9
 intro: Telling people what happened, what's happening and what to do next. Plain words first, then a shape, then colour, and never a colour on its own.
 ink: vermilion
-cover: error-page
-tile: 4x3
+cover: error-page 760
 ---
 
 ## Alert

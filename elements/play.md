@@ -3,8 +3,7 @@ title: Play
 order: 19
 intro: Parts for games and toys, and for anything that should feel like a thing you hold. They answer at once, and losing is never the software's fault.
 ink: vermilion
-cover: joystick
-tile: 5x3
+cover: joystick 640
 ---
 
 ## Retro window

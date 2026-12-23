@@ -3,8 +3,7 @@ title: Layout
 order: 13
 intro: How things sit next to each other. Start with one column and an even gap, then add a second when there's something worth putting beside the first.
 ink: lime
-cover: before-and-after-slider
-tile: 3x2
+cover: bento-grid 800
 ---
 
 ## Bento grid
@@ -447,7 +446,7 @@ Stage: wide 300
 /*btn*/
 .u-strip { display: flex; align-items: center; width: 100%; overflow: hidden; color: var(--u-mark); background: var(--u-ink); border-radius: var(--u-r-panel); }
 .u-strip > div { flex: 1; min-width: 0; overflow: hidden; }
-.u-strip ul { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; font: 850 clamp(2.25rem, 6vw, 3.75rem)/1 var(--u-font); letter-spacing: -.055em; white-space: nowrap; animation: u-pass var(--time, 30s) linear infinite; }
+.u-strip ul { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; font: 850 clamp(2.25rem, 6vw, 3.75rem)/1 var(--u-font); letter-spacing: -.055em; word-spacing: .08em; white-space: nowrap; animation: u-pass var(--time, 30s) linear infinite; }
 .u-strip li { padding: 26px 26px 30px 0; }
 .u-strip li span { color: #fff; }
 .u-strip:is(:hover, .held) ul, .u-strip:focus-within ul { animation-play-state: paused; }
@@ -520,7 +519,7 @@ Stage: 440
 /*btn*/
 .u-pile { width: min(17rem, 100%); font: 1rem/1.35 var(--u-font); color: var(--u-ink); text-align: center; }
 .u-pile > div { position: relative; height: 220px; margin-bottom: 26px; }
-.u-pile p { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; font-size: 2.75rem; line-height: .92; font-weight: 850; letter-spacing: -.06em; color: var(--on); background: var(--k); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); touch-action: pan-y; cursor: grab; user-select: none; transition: translate .22s, rotate .22s; }
+.u-pile p { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; font-size: 2.75rem; line-height: .92; font-weight: 850; letter-spacing: -.06em; word-spacing: .08em; color: var(--on); background: var(--k); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); touch-action: pan-y; cursor: grab; user-select: none; transition: translate .22s, rotate .22s; }
 .u-pile p:nth-last-child(2) { translate: 0 9px; scale: .96 1; } .u-pile p:nth-last-child(n + 3) { translate: 0 18px; scale: .92 1; }
 .u-pile p.held { transition: none; }
 .u-pile p.done { cursor: default; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.03em; }
@@ -694,7 +693,7 @@ Stage: half 500
 .u-frame.browser > header { padding: 7px; border-bottom: 2px solid; }
 .u-frame.browser > header::before { display: none; } .u-frame.browser > header span { display: block; }
 .u-frame main { padding: 8px 16px; }
-.u-frame b { display: block; font-size: 3.375rem; line-height: .95; white-space: nowrap; font-weight: 850; letter-spacing: -.07em; }
+.u-frame b { display: block; font-size: 3.375rem; line-height: .95; white-space: nowrap; font-weight: 850; letter-spacing: -.07em; word-spacing: .08em; }
 .u-frame .next { margin: 0 -16px 8px; padding: 14px 16px 18px; background: var(--u-mark); }
 .u-frame p { margin: 0; }
 .u-frame li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--u-line); }

@@ -4,8 +4,7 @@ order: 6
 intro: Ten changes that turn a generated hero into one that looks commissioned. The landscape is drawn in code and stands in for your own photo.
 credit: Ideas from the reel "How to sell websites worth $30K with AI", with points covered elsewhere left out
 ink: sky
-cover: the-logo-is-the-word
-tile: 3x3
+cover: text-behind-the-subject 760
 stage: wide 460
 bleed: yes
 ---

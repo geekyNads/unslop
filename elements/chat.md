@@ -3,8 +3,7 @@ title: Chat
 order: 17
 intro: For talking to people, and to assistants. Show who said it, what it's based on and what it's about to do. Leave out the sparkles.
 ink: sky
-cover: voice-mode
-tile: 3x3
+cover: voice-mode 540
 ---
 
 ## Chat thread
@@ -668,7 +667,7 @@ Stage: half 420
 /*btn*/
 /*talk*/
 .u-names { text-align: left; }
-.u-names .name { min-height: 1.75em; padding: 4px 0 6px; font-size: clamp(3rem, 12vw, 5.25rem); line-height: .86; font-weight: 850; letter-spacing: -.07em; text-wrap: balance; overflow-wrap: anywhere; }
+.u-names .name { min-height: 1.75em; padding: 4px 0 6px; font-size: clamp(3rem, 12vw, 5.25rem); line-height: .86; font-weight: 850; letter-spacing: -.07em; word-spacing: .08em; text-wrap: balance; overflow-wrap: anywhere; }
 .u-names footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .u-names footer span { min-width: 5.5rem; font-weight: 600; text-align: center; }
 .u-names footer .u-btn:nth-child(-n + 3) { --pad: 11px; }

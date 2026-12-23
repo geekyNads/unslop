@@ -3,8 +3,7 @@ title: Menus
 order: 7
 intro: Lists of things to do or places to go that stay out of the way until asked for. All of them work with arrow keys, close with Escape and put focus back where it was.
 ink: lime
-cover: radial-menu
-tile: 4x2
+cover: radial-menu 400
 ---
 
 ## Dropdown menu
@@ -425,7 +424,7 @@ Show: #whole
 #whole:popover-open { display: grid; grid-template-rows: auto 1fr auto; }
 #whole header { display: flex; justify-content: space-between; align-items: center; font-weight: 750; }
 #whole nav { align-self: center; display: grid; justify-items: start; }
-#whole nav a { font-size: clamp(2.75rem, 13vw, 4.25rem); line-height: 1.08; font-weight: 850; letter-spacing: -.055em; color: inherit; text-decoration: none; }
+#whole nav a { font-size: clamp(2.75rem, 13vw, 4.25rem); line-height: 1.08; font-weight: 850; letter-spacing: -.055em; word-spacing: .08em; color: inherit; text-decoration: none; }
 #whole nav a:hover { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .1em; }
 #whole footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-top: 14px; border-top: 2px solid; }
 #whole footer a { font-weight: 700; color: inherit; }

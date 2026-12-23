@@ -41,12 +41,12 @@ if (files.length) {
   if (!failed) console.log('No obvious tells found.');
 } else {
   const pages = loadPages(), { groups, found } = JSON.parse(read('libraries.json')), titles = new Set();
-  for (const { slug, kind, cover, tile, rules, entries } of pages) {
+  for (const { slug, kind, cover, room, rules, entries } of pages) {
     const ids = new Set(entries.map(({ id }) => id));
     const fail = message => { failed = true; console.log(`${kind}/${slug}.md  ${message}`); };
     if (ids.size !== entries.length) fail('two entries share a title');
     if (!ids.has(cover)) fail(`its cover, "${cover}", is not one of its entries`);
-    if (!/^\d+x\d+$/.test(tile)) fail(`its tile should look like 4x2, not "${tile}"`);
+    if (!(room > 0)) fail('its cover needs a width in pixels after its name, such as "calendar 380"');
     for (const { title, brief, extra, code, slop, needs = '', show } of entries) {
       if (kind === 'elements') titles.add(title);
       // Every agent must get the whole brief and the shared rules.

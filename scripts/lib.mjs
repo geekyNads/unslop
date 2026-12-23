@@ -50,19 +50,19 @@ function loadFolders(shared) {
   });
 }
 
-/** Reads every page of the library: elements/*.md, then techniques/*.md. README.md describes the format. */
+/** Reads every page of the library: elements/*.md, then techniques/*.md. CONTRIBUTING.md describes the format. */
 export function loadPages() {
   const shared = Object.fromEntries(readdirSync(join(root, 'elements/shared')).map(name => [name.replace('.css', '').replace(/\.js$/, '-js'), read('elements/shared', name).trim()]));
   const folders = loadFolders(shared), full = read('rules.md').trim();
   const load = (folder, kind) => list(folder, '.md').map(name => {
     const file = `${folder}/${name}`, slug = name.slice(0, -3), { meta, body } = parse(file);
-    need(file, meta, ['title', 'order', 'intro', 'ink', 'cover', 'tile', ...(kind === 'elements' ? [] : ['credit'])]);
+    need(file, meta, ['title', 'order', 'intro', 'ink', 'cover', ...(kind === 'elements' ? [] : ['credit'])]);
     const [top, ...entries] = body.split(/^## /m);
     const blocks = text => Object.fromEntries([...text.matchAll(/^```\w+(?: (\w+))?\n([\s\S]*?)\n```$/gm)].map(([, key = 'code', code]) => [key, code]));
-    const { base = '', ...own } = blocks(top), known = { ...shared, ...own };
+    const { base = '', ...own } = blocks(top), known = { ...shared, ...own }, [cover, room] = meta.cover.split(' ');
     const complete = code => code && include(`${base}\n${code}`, known);
     return {
-      slug, kind, title: curly(meta.title), order: Number(meta.order), intro: curly(meta.intro), credit: curly(meta.credit), ink: meta.ink, cover: meta.cover, tile: meta.tile, bleed: meta.bleed === 'yes',
+      slug, kind, title: curly(meta.title), order: Number(meta.order), intro: curly(meta.intro), credit: curly(meta.credit), ink: meta.ink, cover, room: Number(room), bleed: meta.bleed === 'yes',
       rules: meta.rules === 'full' || kind === 'elements' ? full : effectRules,
       entries: [...folders.filter(entry => entry.page === slug), ...entries.map(entry => {
         const lines = entry.split('```', 1)[0].trim().split('\n'), [title, summary] = lines;

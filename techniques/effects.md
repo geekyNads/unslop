@@ -4,8 +4,7 @@ order: 2
 intro: Ten showpiece effects. Each one can carry a page by itself, so use one and keep everything around it plain.
 credit: Ideas from a reel by @arshan.adili
 ink: ink
-cover: pond-ripple
-tile: 5x2
+cover: pond-ripple 760
 stage: half 380
 bleed: yes
 ---

@@ -3,8 +3,7 @@ title: Tables and lists
 order: 10
 intro: Rows of real things that people sort, compare, move and act on. Lines and alignment do the work, and only what needs attention gets any emphasis.
 ink: sky
-cover: kanban-board
-tile: 5x3
+cover: spreadsheet 580
 ---
 
 ## Spreadsheet

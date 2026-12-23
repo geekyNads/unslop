@@ -3,8 +3,7 @@ title: Display
 order: 11
 intro: Cards, numbers, faces and words. The content is the design here, so most of these are good type, enough space and one picture that's worth having.
 ink: pink
-cover: weather-card
-tile: 4x3
+cover: weather-card 500
 ---
 
 ## Card

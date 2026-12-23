@@ -4,8 +4,7 @@ order: 3
 intro: Twenty-two ways to give a page some depth, all drawn with code, so there are no image files to load. Choose one that has something to do with the product.
 credit: Ideas from a reel by @charles.unemployed
 ink: lime
-cover: felt-texture
-tile: 5x2
+cover: impressionist-paintings 760
 stage: half 320
 bleed: yes
 ---

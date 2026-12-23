@@ -23,6 +23,8 @@
 /* No word left alone on the last line. */
 :where(:is(h1, h2, h3, h4, legend, label, summary, button, th):not([contenteditable] *)) { text-wrap-style: balance; }
 :where(:is(p, li, dd, td, figcaption):not([contenteditable] *)) { text-wrap-style: pretty; }
+/* Headings are set tight, so their words need a little more room. */
+:where(h1, h2, h3, h4) { word-spacing: .08em; }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

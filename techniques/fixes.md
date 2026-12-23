@@ -4,8 +4,7 @@ order: 5
 intro: Thirty-four signs that a page was generated, each with a fix. Tick "Show the generic version" under any of them to see what it replaces.
 credit: Ideas from reels by @charles.unemployed and @jonahwest.ai, with repeats merged
 ink: vermilion
-cover: show-the-actual-product
-tile: 4x2
+cover: show-the-actual-product 620
 stage: half 300
 rules: full
 ---

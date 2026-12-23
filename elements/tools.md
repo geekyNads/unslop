@@ -3,8 +3,7 @@ title: Tools
 order: 18
 intro: Editors, builders and panels for people who sit in front of them all day. Keys do everything, undo always works, and nothing hides.
 ink: maroon
-cover: keyframe-timeline
-tile: 4x3
+cover: keyframe-timeline 760
 ---
 
 ## Rich text editor
@@ -467,8 +466,8 @@ Stage: wide 520
 .u-mind .map { position: relative; width: max(100%, 860px); height: 380px; }
 .u-mind svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
 .u-mind .map button { position: absolute; left: calc(50% + var(--x) * 1px); top: calc(var(--y) * 1px); min-height: 34px; padding: 4px 11px 6px; font: 600 1.0625rem/1.15 var(--u-font); letter-spacing: -.02em; color: inherit; white-space: nowrap; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-control); translate: var(--shift) -50%; cursor: pointer; }
-.u-mind .map .main { padding: 6px 14px 9px; font-size: 1.375rem; font-weight: 800; letter-spacing: -.045em; color: var(--on); background: var(--k); }
-.u-mind .map .root { padding: 14px 20px 18px; font-size: 2rem; line-height: .95; font-weight: 850; letter-spacing: -.06em; color: #fff; background: #17191c; }
+.u-mind .map .main { padding: 6px 14px 9px; font-size: 1.375rem; font-weight: 800; letter-spacing: -.045em; word-spacing: .08em; color: var(--on); background: var(--k); }
+.u-mind .map .root { padding: 14px 20px 18px; font-size: 2rem; line-height: .95; font-weight: 850; letter-spacing: -.06em; word-spacing: .08em; color: #fff; background: #17191c; }
 .u-mind .map [aria-pressed="true"] { outline: 4px solid var(--u-ink); outline-offset: 2px; }
 @media (max-width: 640px) { .u-mind > div { overflow: visible; } .u-mind .map { display: grid; justify-items: start; gap: 7px; width: 100%; height: auto; } .u-mind .map svg { display: none; } .u-mind .map button { position: static; margin-left: calc((var(--depth) - 1) * 26px); translate: none; } .u-mind .map button:not(.root, .main) { color: #17191c; background: color-mix(in srgb, var(--k), #fff 72%); } .u-mind .map .root { margin-left: 0; } }
 .u-mind form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
@@ -518,7 +517,7 @@ Stage: wide 480
 /*field*/
 .u-props { display: grid; grid-template-columns: 1fr 17.5rem; box-sizing: border-box; width: min(56rem, 100%); overflow: hidden; font: 1rem/1.3 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
 .u-props .view { display: grid; place-items: center; min-height: 390px; overflow: hidden; background: #8ecbf5; border-right: 1px solid; }
-.u-props .sign { position: relative; display: grid; place-items: center; box-sizing: border-box; width: calc(var(--w) * 6px); height: calc(var(--h) * 6px); font-size: calc(var(--size) * 6px); line-height: .9; font-weight: 850; letter-spacing: -.055em; text-align: center; text-wrap: balance; color: var(--on); background: var(--k); border-radius: calc(var(--round) * 6px); rotate: calc(var(--turn) * 1deg); transform-origin: 50% -50px; }
+.u-props .sign { position: relative; display: grid; place-items: center; box-sizing: border-box; width: calc(var(--w) * 6px); height: calc(var(--h) * 6px); font-size: calc(var(--size) * 6px); line-height: .9; font-weight: 850; letter-spacing: -.055em; word-spacing: .08em; text-align: center; text-wrap: balance; color: var(--on); background: var(--k); border-radius: calc(var(--round) * 6px); rotate: calc(var(--turn) * 1deg); transform-origin: 50% -50px; }
 .u-props .sign::before { content: ""; position: absolute; left: 18%; right: 18%; bottom: 100%; height: 56px; background: #17191c; clip-path: polygon(50% 0, 100% 100%, calc(100% - 3px) 100%, 50% 4px, 3px 100%, 0 100%); }
 .u-props form { display: grid; align-content: start; gap: 8px; padding: 16px; }
 .u-props .row { display: grid; grid-template-columns: 1fr 5rem 2.25rem; align-items: center; gap: 8px; }

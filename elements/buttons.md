@@ -3,8 +3,7 @@ title: Buttons
 order: 1
 intro: Things you press to make something happen. A raised edge means press here, and the label says what you will get.
 ink: vermilion
-cover: hold-to-confirm
-tile: 3x2
+cover: slide-to-confirm 400
 ---
 
 ## Icon button

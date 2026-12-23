@@ -3,8 +3,7 @@ title: Text inputs
 order: 2
 intro: Places to type, attach and sign. A sunken edge means fill this in. Labels stay visible, and errors say what to do next.
 ink: cobalt
-cover: signature-pad
-tile: 3x2
+cover: signature-pad 520
 ---
 
 ## Text area
