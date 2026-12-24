@@ -1,6 +1,7 @@
 ---
 title: Dates and time
 order: 5
+group: The basics
 intro: Calendars, clocks and schedules. Every one can be typed into or driven from the keyboard, and says the day of the week, because that's how people check a date.
 ink: green
 cover: event-calendar 760
@@ -768,5 +769,83 @@ document.querySelector('.u-hours h3').textContent = hour < from ? wait < 60 ? `O
 const groups = [];
 for (const [i, row] of [1, 2, 3, 4, 5, 6, 0].map(i => [i, week[i]])) { const last = groups.at(-1); if (last && last.from === row[1] && last.to === row[2]) { last.end = row[0]; last.days.push(i); } else groups.push({ start: row[0], from: row[1], to: row[2], days: [i] }); }
 document.querySelector('.u-hours dl').innerHTML = groups.map(group => { const now = group.days.includes(day) ? 'now' : ''; return `<dt class="${now}">${group.start}${group.end ? ` to ${group.end}` : ''}</dt><dd class="${now}">${clock(group.from)} to ${clock(group.to)}</dd>`; }).join('');
+</script>
+```
+
+## Year overview
+All twelve months at once, so you can see the gaps.
+> Build the wall planner for a village hall, for whoever answers the phone about weddings.
+- The whole year's in view. Nobody turns a page.
+- Three colours, each with its name and how many there are.
+- Press a month and the heading answers the usual question: how many Saturdays are free.
+- Under it are the dates, to read out over the phone.
+Avoid: twelve full-size calendars one under another, a colour for every club, dots nobody can see.
+Done: there's one in May, and it's gone by the end of the call.
+Also: annual calendar, year view, wall planner, twelve months
+Stage: wide 560
+```html
+<style>
+/*kit*/
+.u-wall { --w: 60rem; } .u-wall h3 { font-size: 2rem; } .u-wall > p { margin-top: 6px; min-height: 1.4em; } .u-wall .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0; font-weight: 700; } .u-wall .key li { display: flex; align-items: center; gap: 8px; } .u-wall .key i { width: 18px; height: 18px; background: var(--k); border: 2px solid #17191c; } .u-wall .year { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .u-wall button { padding: 8px 9px 10px; font: 750 1rem/1.2 var(--u-font); text-align: left; color: inherit; background: none; border: 2px solid transparent; border-radius: 10px; cursor: pointer; } .u-wall button svg { margin-top: 6px; } .u-wall button:hover { border-color: var(--u-line); } .u-wall button[aria-pressed="true"] { color: #17191c; background: #fffaf0; border-color: #17191c; } .u-wall button:focus-visible { outline: 3px solid var(--u-accent); } @media (max-width: 40rem) { .u-wall .year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; } .u-wall button { padding: 5px 6px 8px; } .u-wall h3 { min-height: 2.2em; font-size: 1.75rem; } .u-wall > p { min-height: 4.2em; } }
+</style>
+<section class="u-box u-wall"><h3 role="status"></h3><p></p><ul class="key"></ul><div class="year"></div></section>
+<script>
+const year = new Date().getFullYear() + 1, names = Array.from({ length: 12 }, (_, m) => new Date(year, m).toLocaleDateString('en-GB', { month: 'long' })), root = document.querySelector('.u-wall'), grid = root.querySelector('.year'), kinds = { Weddings: '#f2542d', Choir: '#8ecbf5', 'Jumble sales': '#f8b62b' }, weddings = [0, 1, 1, 2, 3, 3, 3, 4, 3, 2, 0, 1], total = { Weddings: 0, Choir: 0, 'Jumble sales': 0 }, th = n => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`, words = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
+const months = names.map((name, m) => { const days = new Date(year, m + 1, 0).getDate(), on = {}, sats = []; for (let d = 1; d <= days; d++) { const w = new Date(year, m, d).getDay(); if (w === 6) sats.push(d); if (w === 2 && m !== 7) on[d] = 'Choir'; if (w === 0 && d < 8 && m % 3 === 2) on[d] = 'Jumble sales'; } sats.forEach((d, i) => { if ((i * 3 + m) % sats.length < weddings[m]) on[d] = 'Weddings'; }); for (const d in on) total[on[d]]++; return { name, days, on, free: sats.filter(d => !on[d]), lead: (new Date(year, m, 1).getDay() + 6) % 7 }; });
+root.querySelector('.key').innerHTML = Object.entries(kinds).map(([name, k]) => `<li><i style="--k: ${k}"></i>${name}, ${total[name]}</li>`).join(''); grid.innerHTML = months.map(({ name, days, on, lead }) => `<button type="button" aria-label="${name}">${name.slice(0, 3)}<svg viewBox="0 0 104 89" aria-hidden="true">${Array.from({ length: days }, (_, i) => { const at = i + lead, k = kinds[on[i + 1]]; return `<rect x="${at % 7 * 15 + 1}" y="${Math.floor(at / 7) * 15 + 1}" width="12" height="12" fill="${k ?? (at % 7 > 4 ? '#fff' : 'none')}" stroke="${k || at % 7 > 4 ? '#17191c' : 'currentColor'}" stroke-width="1.5" ${k || at % 7 > 4 ? '' : 'opacity=".45"'}/>`; }).join('')}</svg></button>`).join('');
+const show = m => { const { name, free } = months[m], list = free.map(d => `the ${th(d)}`), said = list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : list[0]; [...grid.children].forEach((b, i) => { b.ariaPressed = i === m; }); root.querySelector('h3').textContent = `${words[free.length]} free Saturday${free.length === 1 ? '' : 's'} in ${name}`; root.querySelector('p').textContent = free.length ? `${said[0].toUpperCase()}${said.slice(1)}. ${weddings[m] ? 'Weddings have got the rest.' : 'Nobody’s getting married.'}` : 'Weddings have got the lot. Try a Friday.'; }; grid.addEventListener('click', event => { const b = event.target.closest('button'); if (b) show([...grid.children].indexOf(b)); }); show(4);
+</script>
+```
+
+## Multiple dates
+Any days you like, next to each other or not.
+> Build the "which days can you do?" page for people who help with the lambing.
+- Press the days one at a time, or draw a finger along a few.
+- Days in a row join up into one shape.
+- The letter at the top takes the whole column, for people who can only do Tuesdays.
+- It reads them back in words, the way you'd say them to somebody.
+Avoid: holding down Ctrl, a pile of little labels with crosses on, one long range because that's all it does.
+Done: Ola's doing every Tuesday and the weekend it snowed.
+Also: multi-date picker, several dates, availability, date multi-select
+Stage: 600
+```html
+<style>
+/*kit*/
+.u-days-on h3 { font-size: 1.875rem; } .u-days-on h3 + p { min-height: 4.2em; margin: 8px 0 10px; text-wrap: pretty; } .u-days-on h4 { font-size: 1.125rem; font-weight: 800; } .u-days-on .days { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; margin-top: 6px; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .u-days-on button { height: 44px; padding: 0; font: 650 1.0625rem/1 var(--u-font); color: inherit; background: none; border: 0; border-radius: 10px; cursor: pointer; } .u-days-on .head { height: 36px; font-weight: 800; border-bottom: 2px solid; border-radius: 0; } .u-days-on button[aria-pressed="true"] { color: #fff; background: #16794a; } .u-days-on .l { border-top-left-radius: 0; border-bottom-left-radius: 0; } .u-days-on .r { border-top-right-radius: 0; border-bottom-right-radius: 0; } .u-days-on button:focus-visible { position: relative; z-index: 1; outline: 3px solid var(--u-accent); outline-offset: 2px; }
+</style>
+<section class="u-box u-days-on"><h3 role="status"></h3><p></p><h4></h4><div class="days"></div></section>
+<script>
+const now = new Date(), first = new Date(now.getFullYear(), now.getMonth() + 1, 1), days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), lead = (first.getDay() + 6) % 7, week = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], root = document.querySelector('.u-days-on'), grid = root.querySelector('.days'), on = new Set([9 - lead, 18 - lead, 19 - lead, 20 - lead]), th = n => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`, name = d => `${week[(d - 1 + lead) % 7]} ${th(d)}`; let focus = 9 - lead, paint = null;
+root.querySelector('h4').textContent = first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); grid.innerHTML = week.map((w, i) => `<button type="button" class="head" value="${i}" aria-label="Every ${w}">${w[0]}</button>`).join('') + '<i></i>'.repeat(lead) + Array.from({ length: days }, (_, i) => `<button type="button" data-day="${i + 1}" aria-label="${name(i + 1)}">${i + 1}</button>`).join('');
+const cells = [...grid.querySelectorAll('[data-day]')], show = () => { const list = [...on].sort((a, b) => a - b), runs = []; for (const d of list) if (runs.at(-1)?.at(-1) === d - 1) runs.at(-1).push(d); else runs.push([d]); cells.forEach((b, i) => { const d = i + 1, col = (i + lead) % 7; b.ariaPressed = on.has(d); b.tabIndex = d === focus ? 0 : -1; b.className = on.has(d) ? `${col && on.has(d - 1) ? 'l ' : ''}${col < 6 && on.has(d + 1) ? 'r' : ''}` : ''; }); root.querySelector('h3').textContent = list.length ? `You can do ${list.length} day${list.length > 1 ? 's' : ''}` : 'Which days can you do?'; const same = list.length > 2 && runs.length === list.length && list.every(d => (d - list[0]) % 7 === 0) && list.length === cells.filter((_, i) => (i + 1 - list[0]) % 7 === 0).length, said = runs.map(r => r.length > 1 ? `${name(r[0])} to ${name(r.at(-1))}` : name(r[0])); root.querySelector('p').textContent = same ? `Every ${week[(list[0] - 1 + lead) % 7]}.` : said.length > 4 ? `${said.slice(0, 3).join(', ')} and ${list.length - runs.slice(0, 3).flat().length} more.` : said.length ? `${said.length > 1 ? `${said.slice(0, -1).join(', ')}${runs.length < list.length ? ',' : ''} and ${said.at(-1)}` : said[0]}.` : 'Any will do. The sheep don’t mind.'; }, set = (d, yes) => { yes ? on.add(d) : on.delete(d); focus = d; show(); };
+grid.addEventListener('pointerdown', event => { const d = +event.target.dataset.day; if (!d || event.button) return; paint = !on.has(d); set(d, paint); }); grid.addEventListener('pointermove', event => { if (paint === null) return; const d = +document.elementFromPoint(event.clientX, event.clientY)?.dataset?.day; if (d && on.has(d) !== paint) set(d, paint); }); for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { paint = null; });
+grid.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; if (b.className === 'head') { const all = cells.map((_, i) => i + 1).filter(d => (d - 1 + lead) % 7 === +b.value), yes = !all.every(d => on.has(d)); for (const d of all) yes ? on.add(d) : on.delete(d); show(); } else if (!event.detail) set(+b.dataset.day, !on.has(+b.dataset.day)); }); grid.addEventListener('keydown', event => { const by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key]; if (by && event.target.dataset.day) { event.preventDefault(); focus = Math.min(days, Math.max(1, focus + by)); show(); cells[focus - 1].focus(); } }); show();
+</script>
+```
+
+## Working days
+Ten of them is a date, so say the date.
+> Build the "when will I hear?" page for a council that says everything takes ten working days.
+- The heading's the day you'll hear, not how many days it takes.
+- Underneath is the count, week by week, so nobody has to do it on their fingers.
+- Weekends and bank holidays are crossed out, and it names the ones it skipped.
+- Change the day you sent it, or how long they take, and it counts again.
+Avoid: "5 to 10 working days", counting today, forgetting Easter.
+Done: Ruth's stopped ringing on day six.
+Also: business days, lead time, due date, delivery estimate, bank holidays, SLA
+Stage: half 600
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-ten { --w: 30rem; } .u-ten h3 { min-height: 2.2em; font-size: 1.875rem; } .u-ten .ask { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; } .u-ten .ask > div { display: grid; gap: 6px; font-weight: 650; } .u-ten .many { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; } .u-ten .many .u-btn { --pad: 0; } .u-ten .many output { font-size: 1.375rem; font-weight: 850; } .u-ten li { display: grid; grid-template-columns: 74px repeat(7, 1fr); gap: 4px; align-items: center; margin-top: 4px; } .u-ten li span { font-weight: 650; } .u-ten li i { display: grid; place-items: center; height: 40px; font-style: normal; font-weight: 800; color: #17191c; background: #fffaf0; border: 1.5px solid #17191c; border-radius: 6px; } .u-ten li .n { background: #c8dc4b; } .u-ten li .end { background: #f8b62b; border-width: 3px; } .u-ten li .off { background: none; border-color: transparent; color: inherit; } .u-ten li .none { background: none; border-color: transparent; } .u-ten li .sent { background: #fff; } .u-ten li .sent svg { width: 22px; fill: none; stroke-width: 2; stroke-linejoin: round; } .u-ten li svg { width: 14px; stroke: currentColor; stroke-width: 3; stroke-linecap: round; } .u-ten > p { min-height: 2.8em; margin-top: 12px; } @media (max-width: 26rem) { .u-ten li { grid-template-columns: 58px repeat(7, 1fr); gap: 3px; } .u-ten li i { height: 30px; } .u-ten .ask { gap: 10px; } .u-ten > p { min-height: 5.6em; } }
+</style>
+<section class="u-box u-ten"><h3 role="status"></h3><div class="ask"><div><label for="u-ten">You sent it on</label><input class="u-input" id="u-ten" type="date" value="2026-12-21"></div><div><span>Working days</span><div class="many"><button type="button" class="u-btn" value="-1" aria-label="One day fewer">−</button><output>10</output><button type="button" class="u-btn" value="1" aria-label="One day more">+</button></div></div></div><ul></ul><p></p></section>
+<script>
+// ponytail: England's bank holidays, typed in. Fetch them from gov.uk before these run out.
+const closed = { '2026-12-25': 'Christmas Day', '2026-12-28': 'the Boxing Day holiday', '2027-01-01': 'New Year’s Day', '2027-03-26': 'Good Friday', '2027-03-29': 'Easter Monday', '2027-05-03': 'the May holiday', '2027-05-31': 'the spring holiday', '2027-08-30': 'the August holiday', '2027-12-27': 'the Christmas holiday', '2027-12-28': 'the Boxing Day holiday' }, root = document.querySelector('.u-ten'), field = root.querySelector('input'), out = root.querySelector('output'), key = d => d.toLocaleDateString('sv'), plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n), long = d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), words = ['no', 'one', 'two', 'three', 'four', 'five'];
+const show = () => { if (!field.value) return; const [y, m, d] = field.value.split('-').map(Number), start = new Date(y, m - 1, d), many = +out.value, state = {}, skipped = []; let day = start, n = 0, weekends = 0; while (n < many) { day = plus(day, 1); const w = day.getDay(); if (w % 6 === 0) { if (w === 6) weekends++; } else if (closed[key(day)]) skipped.push(closed[key(day)]); else state[key(day)] = ++n; } if (weekends) skipped.unshift(`${words[weekends] ?? weekends} weekend${weekends > 1 ? 's' : ''}`); root.querySelector('h3').textContent = `You’ll hear by ${long(day)}`; let rows = ''; for (let mon = plus(start, -((start.getDay() + 6) % 7)); mon <= day; mon = plus(mon, 7)) rows += `<li><span>${mon.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>${Array.from({ length: 7 }, (_, i) => { const at = plus(mon, i), count = state[key(at)]; return count ? `<i class="${count === many ? 'end' : 'n'}">${count}</i>` : at > start && at < day ? '<i class="off"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></i>' : +at === +start ? '<i class="sent"><svg viewBox="0 0 22 16" role="img" aria-label="You sent it"><path d="M1 1h20v14H1zM1 1l10 8 10-8"/></svg></i>' : '<i class="none"></i>'; }).join('')}</li>`; root.querySelector('ul').innerHTML = rows; root.querySelector(':scope > p').textContent = skipped.length ? `It skips ${skipped.length > 1 ? `${skipped.slice(0, -1).join(', ')} and ${skipped.at(-1)}` : skipped[0]}.` : 'There’s nothing in the way.'; root.querySelectorAll('.many button').forEach(b => { b.disabled = many + +b.value < 1 || many + +b.value > 20; }); };
+field.addEventListener('input', show); root.querySelector('.many').addEventListener('click', event => { const b = event.target.closest('button'); if (b) { out.value = +out.value + +b.value; show(); } }); show();
 </script>
 ```

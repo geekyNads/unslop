@@ -1,4 +1,4 @@
-# unslop
+# unslop.
 
 Interface elements that don't look AI-generated. Each one has a live demo, code with no dependencies, and a prompt for Claude Code, Codex, Copilot, Cursor and Gemini.
 
@@ -8,36 +8,69 @@ Interface elements that don't look AI-generated. Each one has a live demo, code 
 
 ## What's in it
 
-More than 340 elements, from a plain button to a Gantt chart, a radial menu and a step sequencer. There are also over 100 techniques: smaller ideas for motion, texture and layout, collected from Instagram reels.
+Nearly 1,000 elements, from a plain button to a boarding pass, a chess board and a kettle that boils while people wait. There are also over 100 techniques: smaller ideas for motion, texture and layout, collected from Instagram reels.
 
-[![Twelve elements on bright backgrounds: colour picker, audio player, event calendar, product gallery, heat map, voice mode, joystick, bento grid, error page, radial menu, keyframe timeline and weather card.](docs/elements.webp)](https://unslop-ui.pages.dev)
+[![Twelve elements on bright backgrounds: colour picker, boarding pass, vending machine, bump chart, kettle loader, audio player, chess board, watch face, character select, bookshelf, event calendar and metronome.](docs/elements.webp)](https://unslop-ui.pages.dev)
 
-To decide what belongs here, we went through 1,473 UI libraries, listed what they offer and merged the repeats. Then we designed and wrote our own version of each. The [Libraries page](https://unslop-ui.pages.dev/libraries) links to every one, with its licence.
+The first 342 came from going through 1,473 UI libraries, listing what they offer and merging the repeats. The rest came from the component lists of 58 apps with public code, such as Home Assistant and Lichess, and from our own ideas. We designed and wrote every one ourselves. The [Libraries page](https://unslop-ui.pages.dev/libraries) links to everything we went through.
 
 <details>
 <summary>Every section, with examples</summary>
 
-| Elements | Such as |
-| --- | --- |
-| [Buttons](https://unslop-ui.pages.dev/buttons) | Hold to confirm, split button, copy button |
-| [Text inputs](https://unslop-ui.pages.dev/inputs) | One-time code, tags, signature pad |
-| [Choosing](https://unslop-ui.pages.dev/choices) | Switch, combobox, permission matrix |
-| [Pickers](https://unslop-ui.pages.dev/pickers) | Knob, colour picker, seat picker |
-| [Dates and time](https://unslop-ui.pages.dev/dates) | Date range picker, Gantt chart, opening hours |
-| [Navigation](https://unslop-ui.pages.dev/navigation) | Tabs, stepper, tree view |
-| [Menus](https://unslop-ui.pages.dev/menus) | Command palette, mega menu, radial menu |
-| [Overlays](https://unslop-ui.pages.dev/overlays) | Dialog, drawer, tour |
-| [Feedback](https://unslop-ui.pages.dev/feedback) | Toast, skeleton, error page |
-| [Tables and lists](https://unslop-ui.pages.dev/tables) | Data table, spreadsheet, kanban board |
-| [Display](https://unslop-ui.pages.dev/display) | Accordion, QR code, diff viewer |
-| [Charts](https://unslop-ui.pages.dev/charts) | Line chart, Sankey diagram, region map |
-| [Layout](https://unslop-ui.pages.dev/layout) | Bento grid, split pane, carousel |
-| [Page sections](https://unslop-ui.pages.dev/sections) | Hero, pricing, sign in form |
-| [Shop](https://unslop-ui.pages.dev/shop) | Cart, checkout form, order tracking |
-| [Media](https://unslop-ui.pages.dev/media) | Audio player, PDF viewer, step sequencer |
-| [Chat](https://unslop-ui.pages.dev/chat) | Streaming reply, tool call, voice mode |
-| [Tools](https://unslop-ui.pages.dev/tools) | Rich text editor, node editor, file manager |
-| [Play](https://unslop-ui.pages.dev/play) | Joystick, scoreboard, globe |
+| | Elements | Such as |
+| --- | --- | --- |
+| **The basics** | [Buttons](https://unslop-ui.pages.dev/buttons) | Hold to confirm, split button, copy button |
+|  | [Text inputs](https://unslop-ui.pages.dev/inputs) | One-time code, tags input, signature pad |
+|  | [Choosing](https://unslop-ui.pages.dev/choices) | Switch, combobox, permission matrix |
+|  | [Pickers](https://unslop-ui.pages.dev/pickers) | Knob, colour picker, seat picker |
+|  | [Dates and time](https://unslop-ui.pages.dev/dates) | Date range picker, Gantt chart, opening hours |
+|  | [Navigation](https://unslop-ui.pages.dev/navigation) | Tabs, stepper, tree view |
+|  | [Menus](https://unslop-ui.pages.dev/menus) | Command palette, mega menu, radial menu |
+|  | [Overlays](https://unslop-ui.pages.dev/overlays) | Dialog, drawer, tour |
+|  | [Feedback](https://unslop-ui.pages.dev/feedback) | Toast, skeleton, error page |
+|  | [Loaders](https://unslop-ui.pages.dev/loaders) | Kettle loader, queue position, time remaining |
+|  | [Tables and lists](https://unslop-ui.pages.dev/tables) | Data table, spreadsheet, kanban board |
+|  | [Display](https://unslop-ui.pages.dev/display) | Accordion, QR code, diff viewer |
+|  | [Layout](https://unslop-ui.pages.dev/layout) | Bento grid, split pane, carousel |
+|  | [Page sections](https://unslop-ui.pages.dev/sections) | Hero, pricing, sign in form |
+| **Accounts and forms** | [Settings](https://unslop-ui.pages.dev/settings) | Notification matrix, text size, speed test |
+|  | [Staying safe](https://unslop-ui.pages.dev/safety) | Passphrase maker, recovery codes, sign-in alert |
+|  | [Official forms](https://unslop-ui.pages.dev/official) | Address history, check your answers, ballot paper |
+| **Data** | [Charts](https://unslop-ui.pages.dev/charts) | Line chart, Sankey diagram, region map |
+|  | [Comparing things](https://unslop-ui.pages.dev/spread) | Violin plot, beeswarm, population pyramid |
+|  | [Change over time](https://unslop-ui.pages.dev/trends) | Bump chart, forecast fan, cohort table |
+|  | [Shares and links](https://unslop-ui.pages.dev/parts) | Waffle chart, Venn diagram, flow map |
+| **Everyday life** | [Shop](https://unslop-ui.pages.dev/shop) | Cart, checkout form, order tracking |
+|  | [Money](https://unslop-ui.pages.dev/money) | Budget jars, bill split, payslip |
+|  | [Food](https://unslop-ui.pages.dev/food) | Recipe, table plan, pizza builder |
+|  | [Travel](https://unslop-ui.pages.dev/travel) | Boarding pass, line diagram, packing list |
+|  | [Places](https://unslop-ui.pages.dev/places) | Route options, store finder, floor switcher |
+|  | [Weather](https://unslop-ui.pages.dev/weather) | Rain next hour, tide curve, what to wear |
+|  | [Health](https://unslop-ui.pages.dev/health) | Pill organiser, body map, medical ID |
+|  | [Sport](https://unslop-ui.pages.dev/sport) | League table, line-up, elevation profile |
+|  | [Out and about](https://unslop-ui.pages.dev/events) | Ticket types, seat view, bookshelf |
+| **People** | [Chat](https://unslop-ui.pages.dev/chat) | Streaming reply, tool call, voice mode |
+|  | [Mail and calls](https://unslop-ui.pages.dev/mail) | Email composer, incoming call, raised hands |
+|  | [Community](https://unslop-ui.pages.dev/community) | Post, moderation queue, family tree |
+|  | [Questions](https://unslop-ui.pages.dev/questions) | Tap to rank, tier list, draw your guess |
+| **Reading and media** | [Reading](https://unslop-ui.pages.dev/reading) | Footnote, live blog, scroll story |
+|  | [Learning](https://unslop-ui.pages.dev/learning) | Flashcard, letter tracing, periodic table |
+|  | [Science](https://unslop-ui.pages.dev/science) | Function plotter, logic gates, light mixer |
+|  | [Paper](https://unslop-ui.pages.dev/paper) | Till receipt, tear-off calendar, scratch card |
+|  | [Media](https://unslop-ui.pages.dev/media) | Audio player, PDF viewer, step sequencer |
+|  | [Sound](https://unslop-ui.pages.dev/sound) | Metronome, tuner, patch bay |
+|  | [Pictures](https://unslop-ui.pages.dev/pictures) | Filter strip, focal point, video trimmer |
+| **Home and devices** | [Home](https://unslop-ui.pages.dev/home) | Thermostat, house plan, chores rota |
+|  | [Small screens](https://unslop-ui.pages.dev/small-screens) | Watch face, home-screen widget, TV rows |
+|  | [Machines](https://unslop-ui.pages.dev/machines) | Vending machine, lift panel, typewriter |
+| **Games** | [Play](https://unslop-ui.pages.dev/play) | Joystick, scoreboard, globe |
+|  | [Game screens](https://unslop-ui.pages.dev/game-screens) | Character select, skill tree, pause menu |
+|  | [Puzzles](https://unslop-ui.pages.dev/puzzles) | Chess board, crossword, jigsaw |
+| **At work** | [Work](https://unslop-ui.pages.dev/work) | Shift rota, meeting cost, estimate cards |
+|  | [Back office](https://unslop-ui.pages.dev/back-office) | Till, stock count, import mapping |
+|  | [Documents](https://unslop-ui.pages.dev/documents) | Track changes, signature request, print preview |
+|  | [Code](https://unslop-ui.pages.dev/code) | Commit graph, stack trace, debugger |
+|  | [Tools](https://unslop-ui.pages.dev/tools) | Rich text editor, node editor, file manager |
 
 | Techniques | What they're for |
 | --- | --- |
@@ -50,6 +83,21 @@ To decide what belongs here, we went through 1,473 UI libraries, listed what the
 
 </details>
 
+## Start from an idea
+
+Don't know which of them you need? Tell your agent what you're making. The `unslop-ideas` skill works out who it's for and what they'll come to do, and asks if something important is missing. Then it picks the elements that suit your idea best, with a reason and a link for each.
+
+> I want to make an app for our allotment, so people know whose turn it is to water.
+
+| Job | Element | Why it suits | Instead of |
+| --- | --- | --- | --- |
+| Whose turn is it? | [Chores rota](https://unslop-ui.pages.dev/home#chores-rota) | The wheel moves on a place each week, and two people can swap | A shared calendar |
+| Does it need doing today? | [Rain next hour](https://unslop-ui.pages.dev/weather#rain-next-hour) | It says when rain is coming, so nobody waters just before it pours | A weather icon |
+| What's ready to pick? | [In season](https://unslop-ui.pages.dev/weather#in-season) | Each crop is an arc round the year, and this month is one slice across them all | A table of months |
+| There's no signal by the shed | [Connection notice](https://unslop-ui.pages.dev/feedback#connection-notice) | It says what still works, and how many changes are waiting to send | "You are offline" |
+
+It also says what to leave out and which one to build first. The skill comes with the library, so [clone it for your agent](#use-it) and ask.
+
 ## Use it
 
 **Paste a prompt.** Press "Prompt" under an element, pick your agent and copy. The prompt says what to build, how it behaves, what to avoid and when it's done. Swap in your own product and words.
@@ -58,7 +106,7 @@ To decide what belongs here, we went through 1,473 UI libraries, listed what the
 
 **Paste the code.** Press "Code" for the finished HTML, CSS and JavaScript. Add the [colour tokens](https://unslop-ui.pages.dev/tokens) to your page once, then change their values to match your brand.
 
-**Let your agent look things up.** This repository is also an agent skill. In your project's folder, clone it to where your agent looks for skills:
+**Give it to your agent.** This repository holds two skills: `unslop` builds elements, and `unslop-ideas` picks them. In your project's folder, clone it to where your agent looks for skills:
 
 ```sh
 # Claude Code
@@ -68,11 +116,15 @@ git clone https://github.com/geekyNads/unslop .claude/skills/unslop
 git clone https://github.com/geekyNads/unslop .agents/skills/unslop
 ```
 
-Then ask for what you want, such as "add a date range picker to the bookings page".
+Then ask for what you want, such as "add a date range picker to the bookings page" or "what would suit an app for our allotment?". To call `unslop-ideas` by name, copy its folder out of `unslop/skills` so that it sits beside `unslop`.
 
 **Use it from the terminal.** Two scripts work on their own, with nothing to install:
 
 ```sh
+# List the sections, then what's in one of them
+node scripts/find.mjs
+node scripts/find.mjs money
+
 # Print an element's brief, the rules and its code
 node scripts/find.mjs date range picker
 

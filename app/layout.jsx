@@ -1,31 +1,28 @@
 import Link from 'next/link';
-import { loadPages } from '../scripts/lib.mjs';
-import { paint } from './frame';
+import { grouped, loadPages } from '../scripts/lib.mjs';
 import Search from './search';
+import Sections from './sections';
 import '../tokens.css';
 import './globals.css';
 
 export const metadata = {
-  title: 'unslop',
+  title: { default: 'unslop.', template: '%s, unslop.' },
   description: 'Interface elements that don’t look AI-generated, each with a live demo, its code and a prompt for your coding agent.',
 };
 
 export default function RootLayout({ children }) {
-  const pages = loadPages();
-  const index = pages.flatMap(({ slug, title, entries }) => entries.map(entry => [entry.title, `/${slug}#${entry.id}`, title, entry.also ?? '']));
+  const groups = grouped(loadPages()).map(([group, pages]) => [group, pages.map(({ slug, title, ink }) => ({ slug, title, ink }))]);
   return (
     <html lang="en">
       <head><link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossOrigin="" /></head>
       <body>
         <header className="bar">
-          <Link href="/" className="mark">unslop</Link>
+          <Link href="/" className="mark">unslop.</Link>
           <nav aria-label="Site">
             <button type="button" className="u-btn" popoverTarget="sections">Sections</button>
-            <Search index={index}>Search</Search>
+            <Search>Search</Search>
           </nav>
-          <div popover="auto" id="sections" className="sections">
-            {pages.map(({ slug, title, ink }) => <Link key={slug} href={`/${slug}`} style={paint(ink)}>{title}</Link>)}
-          </div>
+          <Sections groups={groups} />
         </header>
         {children}
         <footer className="foot">

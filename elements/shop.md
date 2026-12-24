@@ -1,6 +1,7 @@
 ---
 title: Shop
-order: 15
+order: 22
+group: Everyday life
 intro: From looking to paying to waiting for the van. The price is always in view, and nothing is added that wasn't asked for.
 ink: marigold
 cover: product-gallery 600
@@ -211,7 +212,7 @@ A till receipt that answers questions later.
 - It prints on one page, without the buttons.
 Avoid: "Thank you for your purchase!" as the biggest thing, hiding the tax, asking for a review before it has arrived.
 Done: it's all you need to send something back.
-Also: receipt, invoice, checkout summary
+Also: receipt, checkout summary
 Stage: 520
 ```html
 <style>
@@ -553,7 +554,7 @@ What people who bought it say, sorted by what you want to know.
 - The most useful comes first, by how many people it helped.
 Avoid: five gold stars on everything, "Verified buyer" badges, hiding the ones and twos.
 Done: you know which size to order.
-Also: ratings, customer reviews
+Also: star ratings, customer reviews
 Stage: wide 480
 ```html
 <style>
@@ -628,5 +629,89 @@ form.addEventListener('submit', event => {
   const rest = ['It did not have a plan for the ducks until Tuesday, when Mrs Adeyemi of Mill Lane brought eleven of them to the public meeting in a dog crate.', 'They will be moved to the boating lake on a Sunday, by volunteers, with bread that is not from the bin.'].map(text => Object.assign(document.createElement('p'), { textContent: text, tabIndex: -1 }));
   form.replaceWith(...rest); rest[0].style.outlineColor = 'transparent'; rest[0].focus();
 });
+</script>
+```
+
+## Size guide
+One measurement, and it says which one and how it'll feel.
+> Build the size help for a jumper, for somebody holding a tape measure and wearing another jumper.
+- You give it one number. It gives you a size, and how much room you'd have in it.
+- The other sizes say what they'd be like too: too tight, close, easy, roomy.
+- The dashed line's you. Pick a size and the jumper changes, and you don't.
+- If you're between two, it says so and lets you choose.
+- It's on the page, next to the sizes.
+Avoid: a window with a table of eleven columns, inches only, "fits true to size".
+Done: one jumper's gone out and none have come back.
+Also: size chart, fit finder, measurements, sizing help, what size am I
+Stage: 640
+```html
+<style>
+/*kit*/
+/*btn*/
+/*range*/
+.u-fits h3 { font-size: 2rem; } .u-fits .say { min-height: 2.8em; } @media (max-width: 26rem) { .u-fits h3 { font-size: 1.75rem; } } .u-fits svg { overflow: visible; margin: 8px 0 4px; } .u-fits svg path, .u-fits svg rect { transition: .25s; } .u-fits text { font: 850 18px var(--u-font); fill: #17191c; text-anchor: middle; } .u-fits label, .u-fits .u-range { display: block; } .u-fits label { font-weight: 700; } .u-fits .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .u-fits .sizes .u-btn { --pad: 2px; flex-direction: column; gap: 0; min-height: 58px; } .u-fits .sizes b { font-size: 1.25rem; line-height: 1.1; font-weight: 850; } .u-fits .sizes span { font-size: .9375rem; font-weight: 500; letter-spacing: -.02em; } @media (prefers-reduced-motion: reduce) { .u-fits svg * { transition: none !important; } }
+</style>
+<section class="u-box u-fits"><h3 role="status"></h3><p class="say"></p><svg viewBox="0 0 300 200" role="img"><path fill="#8ecbf5" stroke="#17191c" stroke-width="3" stroke-linejoin="round"/><rect class="you" y="52" height="138" rx="22" fill="none" stroke="#17191c" stroke-width="2.5" stroke-dasharray="6 6"/><rect class="tape" y="84" height="26" fill="#f8b62b" stroke="#17191c" stroke-width="2.5"/><text x="150" y="103"></text></svg><label>Round your chest<span class="u-range"><input type="range" min="84" max="118" value="97"></span></label><div class="sizes" role="group" aria-label="Sizes"></div></section>
+<script>
+const sizes = [['S', 'small', 96], ['M', 'medium', 104], ['L', 'large', 112], ['XL', 'extra large', 120]], root = document.querySelector('.u-fits'), slide = root.querySelector('input'), box = root.querySelector('.sizes'), [knit, you, tape] = root.querySelectorAll('svg path, svg rect'); let pick = 1;
+const feel = room => room < 0 ? 'Too tight' : room < 6 ? 'Close' : room < 14 ? 'Easy' : 'Roomy', off = s => { const room = s[2] - slide.value; return room < 0 ? 99 : Math.abs(room - 8); }, wide = cm => 60 + (cm - 96) * 1.25;
+box.innerHTML = sizes.map(([s, name]) => `<button type="button" class="u-btn" aria-label="${name}"><b>${s}</b><span></span></button>`).join('');
+const show = () => { const cm = +slide.value, room = sizes[pick][2] - cm, [a, b] = sizes.toSorted((p, q) => off(p) - off(q)), between = off(b) - off(a) < 2, h = wide(sizes[pick][2]), w = wide(cm); root.querySelector('h3').textContent = between ? 'You’re between two' : `You’re ${/^[ae]/.test(a[1]) ? 'an' : 'a'} ${a[1]}`; root.querySelector('.say').textContent = room < 0 ? 'You’d get it on. You wouldn’t get it off.' : room < 6 ? `${room} cm to spare. It’ll be close, and it won’t go over a shirt.` : room < 14 ? `${room} cm to spare. It’ll go over a shirt.` : `${room} cm to spare. It’ll go over another jumper.`;
+  knit.setAttribute('d', `M128 22Q150 42 172 22L${150 + h} 44 ${150 + h + 42} 148 ${150 + h + 16} 158 ${150 + h} 106V192H${150 - h}V106L${150 - h - 16} 158 ${150 - h - 42} 148 ${150 - h} 44z`); for (const r of [you, tape]) { r.setAttribute('x', 150 - w); r.setAttribute('width', w * 2); } root.querySelector('text').textContent = `${cm} cm`; root.querySelector('svg').setAttribute('aria-label', `A ${sizes[pick][1]} jumper on a ${cm} centimetre chest`); slide.parentNode.style.setProperty('--at', (cm - 84) / 34); [...box.children].forEach((b, i) => { b.ariaPressed = i === pick; b.lastChild.textContent = feel(sizes[i][2] - cm); }); };
+slide.addEventListener('input', () => { pick = sizes.indexOf(sizes.toSorted((p, q) => off(p) - off(q))[0]); show(); }); box.addEventListener('click', event => { const i = [...box.children].indexOf(event.target.closest('button')); if (i >= 0) { pick = i; show(); } }); show();
+</script>
+```
+
+## Quantity pricing
+Buy more and each one's less, drawn as stairs.
+> Build the price of jam jars, for somebody who makes more jam than they meant to.
+- The stairs are the price of one jar. The step you're on is yellow.
+- Type how many, or press a step to go to where it starts.
+- The heading's the whole price, and under it is the price of one.
+- When buying more would cost less, it says so. It's got a button that does it.
+Avoid: "contact us for bulk pricing", a table of percentages, keeping quiet about the cheaper way.
+Done: they've gone from fifty to sixty, and saved a fiver.
+Also: bulk pricing, tiered pricing, volume discount, price breaks, wholesale
+Stage: half 600
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-stairs { --w: 32rem; } .u-stairs h3 { font-size: 3rem; line-height: 1; letter-spacing: -.055em; } .u-stairs .each { font-size: 1.125rem; } .u-stairs .steps { display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; margin: 6px 0 14px; } .u-stairs .steps button { display: grid; align-content: start; height: calc(var(--p) * 1.75px); padding: 9px 4px 0; font: inherit; color: #17191c; background: #fffaf0; border: 2px solid #17191c; border-radius: 0; cursor: pointer; } .u-stairs .steps button + button { margin-left: -2px; } .u-stairs .steps [aria-pressed="true"] { background: #f8b62b; } .u-stairs .steps b { font-size: 1.5rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; } .u-stairs .many { display: grid; grid-template-columns: 1fr 52px 84px 52px; align-items: center; gap: 6px; font-weight: 700; } .u-stairs .many .u-btn { --pad: 0; font-size: 1.5rem; } .u-stairs .many input { font-size: 1.25rem; font-weight: 800; text-align: center; } .u-stairs .tip { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; margin-top: 14px; padding: 10px 12px; color: #17191c; background: #c8dc4b; border: 2px solid; border-radius: 8px; } .u-stairs .tip .u-btn { flex: none; } @media (max-width: 26rem) { .u-stairs .steps button { padding-inline: 0; font-size: .9375rem; letter-spacing: -.02em; } .u-stairs .tip { flex-direction: column; align-items: stretch; min-height: 128px; } }
+</style>
+<section class="u-box u-stairs"><h3 role="status"></h3><p class="each"></p><div class="steps" role="group" aria-label="Price of one jar"></div><div class="many"><label for="u-many">Jars</label><button type="button" class="u-btn" aria-label="One fewer">−</button><input class="u-input" id="u-many" inputmode="numeric" value="50" maxlength="4"><button type="button" class="u-btn" aria-label="One more">+</button></div><p class="tip"><span></span><button type="button" class="u-btn"></button></p></section>
+<script>
+const steps = [[1, 90, '1 to 11'], [12, 70, '12 to 59'], [60, 50, '60 to 239'], [240, 40, '240 up']], root = document.querySelector('.u-stairs'), field = root.querySelector('input'), row = root.querySelector('.steps'), tip = root.querySelector('.tip'), money = p => p < 100 ? `${p}p` : `£${(p / 100).toFixed(2).replace('.00', '')}`, on = n => steps.findLastIndex(s => n >= s[0]);
+row.innerHTML = steps.map(([, p, name]) => `<button type="button" style="--p: ${p}"><b>${p}p</b>${name}</button>`).join('');
+const show = () => { const n = Math.max(1, +field.value.replace(/\D/g, '') || 1), i = on(n), next = steps[i + 1], now = n * steps[i][1], then = next && next[0] * next[1]; root.querySelector('h3').textContent = `${money(now)} for ${n}`; root.querySelector('.each').textContent = `That’s ${steps[i][1]}p a jar.`; [...row.children].forEach((b, j) => { b.ariaPressed = i === j; }); const less = next && then <= now, near = next && next[0] - n; tip.firstChild.textContent = less ? `${next[0]} would be ${money(then)}. That’s ${near} more ${near === 1 ? 'jar' : 'jars'} for ${money(now - then)} less.` : next ? `They’re ${next[1]}p each if you have ${next[0]}.` : 'That’s as cheap as they get.'; tip.lastChild.hidden = !next; tip.lastChild.textContent = next ? `Make it ${next[0]}` : ''; }, set = n => { field.value = Math.min(9999, Math.max(1, n)); show(); }, value = () => +field.value.replace(/\D/g, '') || 1;
+field.addEventListener('input', show); field.addEventListener('change', () => set(value())); const [fewer, more] = root.querySelectorAll('.many button'); fewer.addEventListener('click', () => set(value() - 1)); more.addEventListener('click', () => set(value() + 1)); row.addEventListener('click', event => { const i = [...row.children].indexOf(event.target.closest('button')); if (i >= 0) set(steps[i][0]); }); tip.lastChild.addEventListener('click', () => set(steps[on(value()) + 1][0])); show();
+</script>
+```
+
+## Personalise
+Your words on the mug, before you've paid for it.
+> Build the way to put a few words on an enamel mug, for a firm that paints them by hand.
+- What you type turns up on the mug as you type it, in the letters they'll use.
+- It gets smaller to fit, and it says how many letters you've got left.
+- The price goes up by the letter. Spaces and dots are free.
+- If they can't paint something, it says which and leaves it off.
+- It reads the words back before you pay, because nobody else will want it.
+Avoid: a proof by email in two days, finding out at the till that it's too long.
+Done: Bill's mug says "Not Ruth's".
+Also: engraving, custom text, monogram, made to order, product customiser, name on it
+Stage: 640
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-mug h3 { font-size: 2rem; } .u-mug svg { margin: 8px 0; } .u-mug text { font: 850 46px var(--u-font); letter-spacing: -.03em; fill: #2745bd; text-anchor: middle; } .u-mug.typed text { font: 700 40px ui-monospace, Menlo, monospace; } .u-mug .how { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; } .u-mug .left { min-height: 1.4em; margin-top: 6px; } .u-mug .check { min-height: 2.8em; margin: 4px 0 8px; } .u-mug .check b { font-weight: 850; } .u-mug .main { width: 100%; } @media (max-width: 26rem) { .u-mug h3 { min-height: 2.2em; } }
+</style>
+<section class="u-box u-mug"><h3 role="status"></h3><svg viewBox="0 0 300 176" role="img"><path fill="none" stroke="#17191c" stroke-width="20" d="M206 50h20q32 0 32 34t-32 34h-20"/><path fill="none" stroke="#fffaf0" stroke-width="14" d="M206 50h20q32 0 32 34t-32 34h-20"/><path fill="#fffaf0" stroke="#17191c" stroke-width="3" stroke-linejoin="round" d="M44 12h164v132q0 26-26 26H70q-26 0-26-26z"/><path fill="#2f55e0" stroke="#17191c" stroke-width="3" stroke-linejoin="round" d="M44 12h164v16H44z"/><text x="126"></text></svg><input class="u-input" maxlength="14" value="Not Ruth’s" aria-label="What it says" aria-describedby="u-left"><p class="left" id="u-left" role="status"></p><div class="how" role="group" aria-label="Letters"><button type="button" class="u-btn">Painted</button><button type="button" class="u-btn">Typed</button></div><p class="check"></p><button type="button" class="u-btn main"></button></section>
+<script>
+const root = document.querySelector('.u-mug'), field = root.querySelector('input'), text = root.querySelector('text'), left = root.querySelector('.left'), how = [...root.querySelectorAll('.how button')], buy = root.querySelector('.main'); let made = false;
+const show = bad => { const words = field.value.trim(), n = (words.match(/[\p{L}\d]/gu) || []).length, price = 9 + n * .5; root.querySelector('h3').textContent = `£${price.toFixed(2).replace('.00', '')}${n ? `, with ${n} letter${n === 1 ? '' : 's'}` : ' with nothing on it'}`; text.textContent = words; text.style.fontSize = ''; const size = parseFloat(getComputedStyle(text).fontSize), fit = Math.min(size, size * 140 / (text.getComputedTextLength() || 1)); text.style.fontSize = `${fit}px`; text.setAttribute('y', 100 + fit * .35); root.querySelector('svg').setAttribute('aria-label', words ? `A mug that says ${words}` : 'A plain mug'); const room = 14 - field.value.length; left.textContent = bad ? `We can’t paint “${bad}”.` : room ? `Room for ${room} more.` : 'That’s all that’ll fit.'; root.querySelector('.check').innerHTML = words ? 'It’ll say <b></b>. Check it, because we can’t sell it to anybody else.' : 'It’ll be plain. We could sell that to anybody.'; if (words) root.querySelector('.check b').textContent = words; how.forEach((b, i) => { b.ariaPressed = i === +root.classList.contains('typed'); }); buy.textContent = made ? 'We’re painting it' : words ? 'That’s right, make it' : 'Have a plain one'; };
+field.addEventListener('input', () => { made = false; const bad = field.value.match(/[^\p{L}\d\s.,’'?&-]/u)?.[0]; if (bad) field.value = field.value.replaceAll(bad, ''); show(bad); }); root.addEventListener('click', event => { const i = how.indexOf(event.target); if (i >= 0) { root.classList.toggle('typed', i === 1); show(); } if (event.target === buy) { made = !made; show(); } }); show(); document.fonts?.ready.then(() => show());
 </script>
 ```

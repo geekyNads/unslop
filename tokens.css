@@ -22,7 +22,7 @@
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; }
 /* No word left alone on the last line. */
 :where(:is(h1, h2, h3, h4, legend, label, summary, button, th):not([contenteditable] *)) { text-wrap-style: balance; }
-:where(:is(p, li, dd, td, figcaption):not([contenteditable] *)) { text-wrap-style: pretty; }
+:where(:is(p, li, dd, td, figcaption):not([contenteditable] *)) { text-wrap-style: balance; text-wrap-style: pretty; } /* Firefox has no pretty yet */
 /* Headings are set tight, so their words need a little more room. */
 :where(h1, h2, h3, h4) { word-spacing: .08em; }
 @media (prefers-reduced-motion: reduce) {

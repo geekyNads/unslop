@@ -1,4 +1,4 @@
-# Adding to unslop
+# Adding to unslop.
 
 Elements live in `elements/*.md` and techniques in `techniques/*.md`. Each file is one page of the site, and a new file is a new page. Look for an existing entry first, because libraries and reels repeat each other.
 
@@ -32,13 +32,15 @@ These are optional:
 ---
 title: Buttons
 order: 1
+group: The basics
 intro: Things you press to make something happen.
 ink: vermilion
 cover: slide-to-confirm 400
 ---
 ```
 
-- `ink` is one of the colours in `app/frame.js`.
+- `group` is the heading it goes under in the Sections menu and on the home page. Techniques don't need one.
+- `ink` is one of the colours in `app/frame.js`. Pick a different one from the sections before and after.
 - `cover` is the entry the home page shows for this section, then the width in pixels to lay it out at. The home page enlarges it to fill the space, so a smaller number makes a bigger demo.
 - Techniques also need `credit`, which says where the ideas came from.
 - `bleed: yes` removes the padding around the demos.

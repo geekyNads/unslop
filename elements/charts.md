@@ -1,6 +1,7 @@
 ---
 title: Charts
-order: 12
+order: 18
+group: Data
 intro: Each one starts with a sentence that says what you're looking at. The colours were tested for colour-blind readers, and every value can be reached with the arrow keys.
 ink: cobalt
 cover: heat-map 520
@@ -342,7 +343,7 @@ One reading on a dial, with the safe part marked.
 - It moves the way a real needle does, once, and stops.
 Avoid: a rainbow from green to red, a dial for something with no limits, numbers round the edge that nobody can read.
 Done: someone standing at the boiler knows whether to touch it.
-Also: dial, radial bar, speedometer
+Also: dial, radial gauge, speedometer
 Stage: 440
 ```html
 <style>
@@ -741,7 +742,7 @@ A map where every place is the same size.
 - Pointing at a tile gives its full name.
 Avoid: a real map where the emptiest place looks the most important, a globe, colours without numbers.
 Done: people find their own region without a list.
-Also: choropleth, world map
+Also: tile map, cartogram, equal area map, hexagon map
 Stage: half 500
 ```html
 <style>

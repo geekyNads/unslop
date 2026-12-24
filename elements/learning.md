@@ -1,0 +1,508 @@
+---
+title: Learning
+order: 36
+group: Reading and media
+intro: Getting it wrong is the useful part. Say why, let them try again, and leave out the confetti.
+ink: sky
+cover: label-the-diagram 600
+---
+
+## Flashcard
+Question on the front, answer on the back.
+> Build the card for a phrasebook of words that don't translate.
+- It turns over like a card, and the back is worth reading.
+- You say if you knew it. That decides when it comes back.
+- It tells you when: tomorrow, or in nine days.
+- Space turns it, and the arrows answer.
+Avoid: a streak, a percentage, swiping as the only way.
+Done: they remember "cwtch" a month later.
+Also: spaced repetition, study card, vocabulary, flip card quiz
+Stage: 480
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-flash .card { display: grid; align-content: center; gap: 10px; width: 100%; height: 270px; padding: 24px; font: inherit; text-align: center; color: #17191c; background: #fffaf0; border: 1px solid #17191c; border-radius: var(--u-r-panel); box-shadow: 4px 4px 0 #17191c; cursor: pointer; } .u-flash .card b { font-size: 3.25rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; } .u-flash .card.over { background: #f8b62b; } .u-flash .card.over b { font-size: 1.75rem; line-height: 1.1; letter-spacing: -.04em; } .u-flash .acts { display: flex; gap: 8px; margin: 18px 0 8px; } .u-flash .acts button { flex: 1; } .u-flash p { min-height: 1.4em; text-align: center; }
+</style>
+<section class="u-box u-flash"><button type="button" class="card" aria-live="polite"></button><div class="acts"><button type="button" class="u-btn">Not yet</button><button type="button" class="u-btn main">Knew it</button></div><p role="status">Press the card to turn it over</p></section>
+<script>
+const cards = [['Cwtch', 'Welsh', 'A hug, and the cupboard under the stairs'], ['Tsundoku', 'Japanese', 'Buying books and never reading them'], ['Sobremesa', 'Spanish', 'Staying at the table, talking, long after lunch'], ['Kummerspeck', 'German', 'The weight you put on by being sad']], root = document.querySelector('.u-flash'), card = root.querySelector('.card'), [no, yes] = root.querySelectorAll('.acts button'), said = root.querySelector('p'), still = matchMedia('(prefers-reduced-motion: reduce)'); let at = 0, over = false;
+const show = () => { const [word, from, means] = cards[at]; card.classList.toggle('over', over); card.innerHTML = over ? `<b>${means}</b>` : `<b>${word}</b><span>${from}</span>`; }, swing = (a, b) => still.matches ? null : card.animate({ transform: [a, b].map(d => `perspective(900px) rotateY(${d}deg)`) }, 150).finished;
+const turn = async () => { await swing(0, 90); over = !over; show(); swing(-90, 0); }, answer = knew => { said.textContent = knew ? 'Good. You’ll see that again in nine days.' : 'It’ll come back tomorrow.'; at = (at + 1) % cards.length; over = false; show(); };
+card.addEventListener('click', turn); no.addEventListener('click', () => answer(false)); yes.addEventListener('click', () => answer(true)); root.addEventListener('keydown', event => { if (event.key === 'ArrowRight') answer(true); if (event.key === 'ArrowLeft') answer(false); }); show();
+</script>
+```
+
+## Multiple choice
+Every wrong answer has a reason.
+> Build the question block for a science museum's website.
+- One question, four answers, one press.
+- A wrong answer explains that particular mistake, and lets you try again.
+- The right one says why it's right, in a sentence.
+- Letters A to D work from the keyboard.
+Avoid: "Incorrect!", a timer, four answers where one is a joke.
+Done: they come away knowing something, whichever they pressed.
+Also: quiz, question, test, mcq
+Stage: 520
+```html
+<style>
+/*kit*/
+.u-ask h3 { margin-bottom: 14px; font-size: 1.875rem; } .u-ask button { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; width: 100%; min-height: 54px; margin-bottom: 8px; padding: 8px 12px 8px 8px; font: 600 1rem/1.25 var(--u-font); text-align: left; color: #17191c; background: #fff; border: 1px solid #17191c; border-radius: var(--u-r-control); cursor: pointer; } .u-ask button:hover { background: #fff4d6; } .u-ask button b { display: grid; place-items: center; height: 34px; color: #fff; background: #17191c; border-radius: 4px; } .u-ask .no { color: #555b63; text-decoration: line-through; background: #dfe3ea; } .u-ask .yes { color: #fff; background: #16794a; } .u-ask .yes b { color: #17191c; background: #fff; } .u-ask p { min-height: 4.2em; padding-top: 6px; font-size: 1.0625rem; }
+</style>
+<section class="u-box u-ask"><h3>Why does the moon change shape?</h3><div></div><p role="status"></p></section>
+<script>
+const answers = [['The Earth’s shadow falls on it', 'That does happen, but only in an eclipse. It’s a couple of times a year, not every month.'], ['We see more or less of its lit side', 'Yes. Half of it is always lit. As it goes round us, we see that half from the side, then face on.', true], ['Clouds get in the way', 'Clouds hide it, but they’d hide the stars next to it as well.'], ['It’s closer some nights', 'It is, a bit. That makes it look bigger, not a different shape.']], root = document.querySelector('.u-ask'), box = root.querySelector('div');
+box.innerHTML = answers.map(([text], i) => `<button type="button"><b>${'ABCD'[i]}</b>${text}</button>`).join('');
+const press = i => { const b = box.children[i]; if (!b || box.querySelector('.yes')) return; b.className = answers[i][2] ? 'yes' : 'no'; root.querySelector('p').textContent = answers[i][1] + (answers[i][2] ? '' : ' Try another.'); };
+box.addEventListener('click', event => press([...box.children].indexOf(event.target.closest('button')))); root.addEventListener('keydown', event => press('abcd'.indexOf(event.key.toLowerCase())));
+</script>
+```
+
+## Fill the gaps
+Words on the table, holes in the sentence.
+> Build the gap exercise for an evening class learning English.
+- The words are laid out, and pressing one puts it in the next gap.
+- Pressing a filled gap takes the word back.
+- Checking marks each gap, and leaves the right ones in.
+- It reads as a real story, not five sentences about Peter.
+Avoid: typing on a phone, red all over, one mark for the whole thing.
+Done: they finish it and laugh at the end.
+Also: cloze, gap fill, missing words, language exercise
+Stage: half 460
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-gaps { --w: 34rem; } .u-gaps p { font-size: 1.375rem; line-height: 2.05; } .u-gaps p span { white-space: nowrap; } .u-gaps p button { min-width: 5.5rem; height: 40px; padding: 0 10px; font: 700 1.25rem/1 var(--u-font); color: #17191c; vertical-align: middle; background: #fff; border: 0; border-bottom: 3px solid #17191c; border-radius: 4px 4px 0 0; cursor: pointer; } .u-gaps p .right { background: #b9e3c8; } .u-gaps p .wrong { background: #ffbfa8; text-decoration: line-through; } .u-gaps div { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; } .u-gaps .foot { display: flex; align-items: center; gap: 14px; margin: 0; }
+</style>
+<section class="u-box u-gaps"><p></p><div class="bank" role="group" aria-label="Words"></div><div class="foot"><button type="button" class="u-btn main">Check it</button><span role="status"></span></div></section>
+<script>
+const text = 'My neighbour has a parrot that _ like a telephone. Last week I _ out of the bath to answer it. When I got there, wet and _, the bird was _ at me.'.split('_'), right = ['rings', 'ran', 'cold', 'laughing'], bank = ['ran', 'laughing', 'rings', 'runs', 'cold'], put = [null, null, null, null], root = document.querySelector('.u-gaps'), story = root.querySelector('p'), words = root.querySelector('.bank'), said = root.querySelector('[role="status"]'); let marked = false;
+const show = () => { story.innerHTML = text.map((t, i) => (i ? t.replace(/^[,.]/, '') : t) + (i < 4 ? `<span><button type="button" data-i="${i}" class="${marked && put[i] ? put[i] === right[i] ? 'right' : 'wrong' : ''}" aria-label="${put[i] ? `Gap ${i + 1}, ${put[i]}. Take it back` : `Gap ${i + 1}, empty`}">${put[i] ?? ''}</button>${/^[,.]/.exec(text[i + 1]) ?? ''}</span>` : '')).join(''); words.innerHTML = bank.filter(w => !put.includes(w)).map(w => `<button type="button" class="u-btn">${w}</button>`).join(''); };
+words.addEventListener('click', event => { const i = put.indexOf(null); if (event.target.matches('button') && i >= 0) { put[i] = event.target.textContent; marked = false; show(); } });
+story.addEventListener('click', event => { const { i } = event.target.dataset; if (i) { put[i] = null; show(); story.querySelector(`[data-i="${i}"]`).focus(); } });
+root.querySelector('.main').addEventListener('click', () => { marked = true; const n = put.filter((w, i) => w === right[i]).length; show(); said.textContent = put.includes(null) ? 'There’s still a gap.' : n === 4 ? 'All four. Poor neighbour.' : `${n} right. Press the crossed ones to take them back.`; }); show();
+</script>
+```
+
+## Match pairs
+Draw a line from one to the other.
+> Build the matching game for a class learning animal words.
+- You press one on the left and one on the right, and a line joins them.
+- Lines can cross, and any of them can be undone.
+- A wrong pair stays there with a break in it until you fix it.
+- It works with the keyboard, in the same order.
+Avoid: dragging only, pairs that vanish, a buzzer.
+Done: they can say who lives in a drey.
+Also: matching exercise, connect, pair up, draw a line
+Stage: half 460
+```html
+<style>
+/*kit*/
+.u-pairs { --w: 33rem; } .u-pairs h3 { margin-bottom: 14px; } .u-pairs > div { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px clamp(56px, 18vw, 120px); } .u-pairs button { min-height: 52px; padding: 6px 12px; font: 650 1.0625rem/1.2 var(--u-font); color: #17191c; background: #fff; border: 1px solid #17191c; border-radius: var(--u-r-control); cursor: pointer; } .u-pairs button:hover { background: #fff4d6; } .u-pairs [aria-pressed="true"] { background: #f8b62b; } .u-pairs svg { position: absolute; inset: 0; height: 100%; pointer-events: none; fill: none; stroke-width: 4; stroke-linecap: round; } .u-pairs p { min-height: 1.4em; margin-top: 14px; }
+</style>
+<section class="u-box u-pairs"><h3>Who lives where?</h3><div></div><p role="status">Press an animal, then its home</p></section>
+<script>
+const left = ['Squirrel', 'Otter', 'Badger', 'Eagle'], places = ['Eyrie', 'Sett', 'Drey', 'Holt'], right = { Squirrel: 'Drey', Otter: 'Holt', Badger: 'Sett', Eagle: 'Eyrie' }, joined = {}, root = document.querySelector('.u-pairs'), box = root.querySelector('div'), said = root.querySelector('p'); let held;
+box.innerHTML = left.map((a, i) => `<button type="button" data-side="0">${a}</button><button type="button" data-side="1">${places[i]}</button>`).join('') + '<svg aria-hidden="true"></svg>'; const svg = box.querySelector('svg'), find = word => [...box.querySelectorAll('button')].find(b => b.textContent === word);
+const show = () => { svg.setAttribute('viewBox', `0 0 ${box.clientWidth} ${box.clientHeight}`); svg.innerHTML = Object.entries(joined).map(([a, b]) => { const p = find(a), q = find(b), good = right[a] === b; return `<path stroke="${good ? '#16794a' : '#b0300c'}" ${good ? '' : 'stroke-dasharray="2 10"'} d="M${p.offsetLeft + p.offsetWidth} ${p.offsetTop + p.offsetHeight / 2}L${q.offsetLeft} ${q.offsetTop + q.offsetHeight / 2}"/>`; }).join(''); for (const b of box.querySelectorAll('button')) b.ariaPressed = b === held; };
+box.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; if (!held || held.dataset.side === b.dataset.side) held = held === b ? null : b; else { const [a, c] = b.dataset.side === '1' ? [held, b] : [b, held], place = c.textContent; for (const k in joined) if (joined[k] === place) delete joined[k]; joined[a.textContent] = place; held = null; const good = Object.entries(joined).filter(([k, v]) => right[k] === v).length; said.textContent = right[a.textContent] !== place ? `Not the ${place.toLowerCase()}. Try that one again.` : good === 4 ? 'All four. You can go home now.' : `Yes. ${good} of 4.`; } show(); });
+new ResizeObserver(show).observe(root); show();
+</script>
+```
+
+## Put in order
+Which came first?
+> Build the history question where you put inventions in order.
+- You press them from first to last, and each gets a number as you go.
+- Pressing one again takes it out, and the rest close up.
+- The answer shows the years, and which one surprises everybody.
+- Nothing needs dragging.
+Avoid: a sortable list with handles, dates in the question, a bare tick or cross.
+Done: they tell someone that the fax is older than the telephone.
+Also: sequence, sequencing, ordering question, timeline quiz
+Stage: 520
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-first button.it { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; width: 100%; min-height: 56px; margin-bottom: 8px; padding: 7px 14px 7px 8px; font: 700 1.125rem/1.2 var(--u-font); text-align: left; color: #17191c; background: #fff; border: 1px solid #17191c; border-radius: var(--u-r-control); cursor: pointer; } .u-first .it i { display: grid; place-items: center; height: 40px; font: 850 1.5rem/1 var(--u-font); border: 2px dashed #17191c80; border-radius: 4px; } .u-first .it.on i { background: #f8b62b; border: 2px solid; } .u-first .it.bad i { background: #ffbfa8; } .u-first .it.good i { color: #fff; background: #16794a; } .u-first h3 { margin-bottom: 14px; } .u-first p { min-height: 2.8em; margin: 4px 0 10px; }
+</style>
+<section class="u-box u-first"><h3>Oldest first</h3><div></div><p role="status">Press them in order</p><button type="button" class="u-btn main" disabled>Check</button></section>
+<script>
+const things = [['Telephone', 1876], ['Fax machine', 1843], ['Tin opener', 1855], ['Tin can', 1810]], root = document.querySelector('.u-first'), box = root.querySelector('div'), check = root.querySelector('.main'); let order = [1], seen = false;
+const answer = things.map((_, i) => i).sort((a, b) => things[a][1] - things[b][1]);
+const show = () => { box.innerHTML = things.map(([name, year], i) => { const n = order.indexOf(i); return `<button type="button" class="it ${n < 0 ? '' : 'on'} ${seen ? answer[n] === i ? 'good' : 'bad' : ''}"><i>${n < 0 ? '' : n + 1}</i>${name}<span>${seen ? year : ''}</span></button>`; }).join(''); check.disabled = order.length < things.length; check.textContent = seen ? 'Again' : 'Check'; };
+box.addEventListener('click', event => { const i = [...box.children].indexOf(event.target.closest('button')); if (i < 0 || seen) return; order = order.includes(i) ? order.filter(n => n !== i) : [...order, i]; show(); box.children[i].focus(); });
+check.addEventListener('click', () => { if (seen) { order = []; seen = false; } else seen = true; show(); root.querySelector('p').textContent = !seen ? 'Press them in order' : order.every((n, i) => n === answer[i]) ? 'Right. Yes, tins came 45 years before tin openers.' : 'Not quite. For 45 years people opened tins with a chisel.'; }); show();
+</script>
+```
+
+## Sort into groups
+Left or right?
+> Build the "will it float?" game for a primary school's tablet.
+- One thing at a time, drawn big, and two places to put it.
+- It falls in the water and does what it really does.
+- The two groups fill up underneath, so you can see the pattern.
+- The left and right arrow keys work.
+Avoid: ten things on screen, dragging small pictures, stars.
+Done: someone goes to try it with an orange in the sink.
+Also: categorise, classify, sorting exercise, bucket
+Stage: half 520
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-float { --w: 32rem; } .u-float svg { margin: 12px 0; border: 1px solid #17191c; border-radius: var(--u-r-panel); } .u-float .thing { transition: transform .6s cubic-bezier(.4, 0, .5, 1.3); } .u-float div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .u-float .u-btn { min-height: 56px; font-size: 1.125rem; } .u-float p { min-height: 2.8em; margin-bottom: 10px; } .u-float span { display: flex; flex-wrap: wrap; justify-content: center; min-height: 44px; } .u-float span svg { width: 44px; margin: 0; border: 0; }
+</style>
+<section class="u-box u-float"><h3></h3><svg viewBox="0 0 440 220" aria-hidden="true"></svg><p role="status">What will it do?</p><div><button type="button" class="u-btn">Float</button><button type="button" class="u-btn">Sink</button><span aria-hidden="true"></span><span aria-hidden="true"></span></div></section>
+<script>
+const things = [['An orange', 1, 'There’s air in the peel.', '<circle r="30" fill="#f2924a"/><path d="M-4-30q6-9 14-8" fill="none"/>'], ['The same orange, peeled', 0, 'No peel, no air. Down it goes.', '<circle r="25" fill="#f7b266"/><path d="M0-25V25M-22-12 22 12M22-12-22 12" fill="none"/>'], ['A house brick', 0, 'You knew that one.', '<path fill="#c25a3c" d="M-38-17h76v34h-76z"/><path d="M-38 0h76M-12-17V0M14 0v17" fill="none"/>'], ['A candle', 1, 'Wax is a bit lighter than water.', '<path fill="#fffaf0" d="M-10-30h20v60h-20z"/><path d="M0-30v-9" fill="none"/>'], ['A grape', 0, 'All that sugar makes it heavy.', '<circle r="17" fill="#8fb64a"/>']], root = document.querySelector('.u-float'), svg = root.querySelector('svg'), said = root.querySelector('p'), [up, down] = root.querySelectorAll('button'), groups = root.querySelectorAll('span'); let at = 0, busy;
+svg.innerHTML = '<path fill="#cde9fc" d="M0 0h440v220H0z"/><path fill="#2f55e0" fill-opacity=".75" d="M0 92h440v128H0z"/><path stroke="#17191c" stroke-width="3" d="M0 92h440"/><g class="thing" stroke="#17191c" stroke-width="3" stroke-linejoin="round"></g>'; const thing = svg.querySelector('.thing');
+const next = () => { thing.style.transition = 'none'; thing.innerHTML = things[at][3]; thing.style.transform = 'translate(220px, 44px)'; thing.getBoundingClientRect(); thing.style.transition = ''; root.querySelector('h3').textContent = things[at][0]; up.disabled = down.disabled = busy = false; };
+const guess = floats => { if (busy) return; busy = up.disabled = down.disabled = true; const [, does, why] = things[at]; thing.style.transform = `translate(220px, ${does ? 88 : 184}px)`; said.textContent = `${floats === Boolean(does) ? 'Yes' : 'No'}, it ${does ? 'floats' : 'sinks'}. ${why}`; groups[does ? 0 : 1].insertAdjacentHTML('beforeend', `<svg viewBox="-44 -44 88 88" stroke="#17191c" stroke-width="4">${things[at][3]}</svg>`); setTimeout(() => { at = (at + 1) % things.length; if (!at) for (const g of groups) g.innerHTML = ''; next(); }, 2200); };
+up.addEventListener('click', () => guess(true)); down.addEventListener('click', () => guess(false)); root.addEventListener('keydown', event => { if (event.key === 'ArrowLeft') guess(true); if (event.key === 'ArrowRight') guess(false); }); next();
+</script>
+```
+
+## Label the diagram
+Which bit is that?
+> Build the labelling exercise for a geography lesson on volcanoes.
+- One part lights up and you choose its name from the words below.
+- A right name is written on the picture and stays there.
+- A wrong one says what that word really means.
+- You can jump to any part by pressing it.
+Avoid: dragging tiny words, lines that cross, a photo with arrows.
+Done: they can draw it from memory in the test.
+Also: diagram quiz, name the parts, hotspot labels
+Stage: half 520
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-parts { --w: 34rem; } .u-parts svg { margin-bottom: 12px; border: 1px solid #17191c; border-radius: var(--u-r-panel); } .u-parts svg text { font: 700 19px var(--u-font); fill: #17191c; } .u-parts g[role] { cursor: pointer; } .u-parts g:focus-visible { outline: 3px solid transparent; } .u-parts g:focus-visible circle { stroke-width: 6; } .u-parts div { display: flex; flex-wrap: wrap; gap: 8px; } .u-parts p { min-height: 1.4em; margin-bottom: 10px; }
+</style>
+<section class="u-box u-parts"><svg viewBox="0 0 440 280" role="group" aria-label="A volcano, cut in half"></svg><p role="status">What’s the yellow one?</p><div></div></section>
+<script>
+const parts = [['Crater', 220, 84, 'the dip at the top'], ['Magma', 220, 246, 'melted rock that’s still underground'], ['Vent', 220, 160, 'the pipe it comes up'], ['Lava', 326, 172, 'melted rock once it’s out'], ['Ash cloud', 246, 34, 'rock blown into dust']], done = new Set(), root = document.querySelector('.u-parts'), svg = root.querySelector('svg'), bank = root.querySelector('div'), said = root.querySelector('p'); let on = 0;
+bank.innerHTML = ['Vent', 'Lava', 'Crater', 'Ash cloud', 'Magma'].map(w => `<button type="button" class="u-btn">${w}</button>`).join('');
+const show = () => { svg.innerHTML = `<path fill="#8ecbf5" d="M0 0h440v280H0z"/><path fill="#c98a52" d="M0 206h440v74H0z"/><path fill="#cfd4da" stroke="#17191c" stroke-width="2.5" d="M196 74q-46-4-34-30 4-24 34-18 14-26 48-16 34-8 40 16 26 2 22 24-4 24-44 22-24 14-66 2z"/><path fill="#7a5640" stroke="#17191c" stroke-width="3" stroke-linejoin="round" d="M22 208Q140 180 186 88q34 18 68 0 46 92 164 120z"/><path fill="none" stroke="#17191c" stroke-opacity=".4" stroke-width="2" d="M84 200q82-28 112-92M360 200q-84-28-114-92"/><path fill="#f2542d" stroke="#17191c" stroke-width="3" d="M208 92h24v122q58 4 62 32t-74 26-74-26 62-32z"/><path fill="none" stroke="#17191c" stroke-width="16" stroke-linecap="round" d="M248 94q24 54 76 78 34 14 56 26"/><path fill="none" stroke="#f2542d" stroke-width="10" stroke-linecap="round" d="M248 94q24 54 76 78 34 14 56 26"/>${parts.map(([name, x, y], i) => done.has(i) ? `<g role="button" tabindex="0" data-i="${i}" aria-label="${name}"><rect x="${x - name.length * 5 - 9}" y="${y - 15}" width="${name.length * 10 + 18}" height="29" rx="4" fill="#fff" stroke="#17191c" stroke-width="2"/><text x="${x}" y="${y + 6}" text-anchor="middle">${name}</text></g>` : `<g role="button" tabindex="0" data-i="${i}" aria-label="Part ${i + 1}, not named yet"><circle cx="${x}" cy="${y}" r="18" fill="${i === on ? '#f8b62b' : '#fff'}" stroke="#17191c" stroke-width="3"/><text x="${x}" y="${y + 6}" text-anchor="middle">${i === on ? '?' : ''}</text></g>`).join('')}`; for (const b of bank.children) b.disabled = [...done].some(i => parts[i][0] === b.textContent); };
+bank.addEventListener('click', event => { const word = event.target.textContent, i = parts.findIndex(p => p[0] === word); if (i < 0 || on < 0) return; if (i === on) { done.add(i); on = parts.findIndex((_, k) => !done.has(k)); said.textContent = on < 0 ? 'That’s all five. Stand well back.' : `Yes: ${parts[i][3]}.`; } else said.textContent = `${word} is ${parts[i][3]}.`; show(); });
+const jump = g => { if (g && !done.has(+g.dataset.i)) { on = +g.dataset.i; show(); svg.querySelector(`[data-i="${on}"]`).focus(); } }; svg.addEventListener('click', event => jump(event.target.closest('g[role]'))); svg.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); jump(event.target.closest('g[role]')); } }); show();
+</script>
+```
+
+## Spelling tiles
+Hear it, then build it.
+> Build the spelling practice for children who find writing hard.
+- It says the word out loud, as often as you ask.
+- The letters are tiles, and pressing one puts it on the shelf.
+- It marks letter by letter, so "neccessary" is nearly all right.
+- There's a trick for remembering it, after you've tried.
+Avoid: a text field with a red underline, showing the word first, a clock.
+Done: they never forget "one collar, two sleeves".
+Also: spelling test, letter tiles, dictation, word builder
+Stage: half 420
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-spell { --w: 33rem; } .u-spell .shelf { display: flex; gap: 4px; min-height: 58px; margin: 16px 0; padding-bottom: 6px; border-bottom: 6px solid #17191c; } .u-spell .tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 56px; } .u-spell .tile { flex: 0 1 48px; min-width: 0; height: 52px; padding: 0; font: 850 1.5rem/1 var(--u-font); color: #17191c; background: #ffe7a1; border: 1px solid #17191c; border-radius: 5px; box-shadow: inset 0 -4px #e0b64c; cursor: pointer; } .u-spell .tile.right { background: #b9e3c8; box-shadow: inset 0 -4px #6fb58a; } .u-spell .tile.wrong { background: #ffbfa8; box-shadow: inset 0 -4px #e08767; } .u-spell p { min-height: 2.8em; margin: 14px 0 0; } .u-spell header .u-btn { flex: none; } .u-spell header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+</style>
+<section class="u-box u-spell"><header><h3>Spell what you hear</h3><button type="button" class="u-btn">Say it</button></header><div class="shelf" role="group" aria-label="Your word"></div><div class="tray" role="group" aria-label="Letters"></div><p role="status">Nine letters. “Is it … to feed the cat twice?”</p></section>
+<script>
+const word = 'necessary', tray = [...'ascnreyse'], shelf = [], root = document.querySelector('.u-spell'), [top_, bottom] = root.querySelectorAll('.shelf, .tray'), said = root.querySelector('p');
+const show = () => { top_.innerHTML = shelf.map((i, n) => `<button type="button" class="tile ${shelf.length === word.length ? tray[i] === word[n] ? 'right' : 'wrong' : ''}" data-n="${n}" aria-label="${tray[i]}, take back">${tray[i]}</button>`).join(''); bottom.innerHTML = tray.map((l, i) => shelf.includes(i) ? '' : `<button type="button" class="tile" data-i="${i}">${l}</button>`).join(''); if (shelf.length === word.length) { const bad = shelf.filter((i, n) => tray[i] !== word[n]).length; said.textContent = bad ? `${bad} in the wrong place. A shirt has one collar and two sleeves: one c, two s.` : 'That’s it. One collar, two sleeves.'; } };
+bottom.addEventListener('click', event => { if (event.target.dataset.i) { shelf.push(+event.target.dataset.i); show(); (bottom.querySelector('button') ?? top_.firstChild).focus(); } }); top_.addEventListener('click', event => { if (event.target.dataset.n) { shelf.splice(event.target.dataset.n, 1); show(); } });
+root.querySelector('header button').addEventListener('click', () => { speechSynthesis.cancel(); const say = new SpeechSynthesisUtterance(word); say.lang = 'en-GB'; say.rate = .75; speechSynthesis.speak(say); }); show();
+</script>
+```
+
+## Letter tracing
+Start at the dot and follow the road.
+> Build the handwriting practice for four-year-olds on a tablet.
+- The letter is a road, wide enough for a small finger.
+- There's a dot to start at, and it goes the way you'd write it.
+- Going off the road doesn't fail. The ink just waits for you.
+- "Show me" draws it slowly.
+Avoid: dotted lines a millimetre wide, a buzzer, a grown-up's patience.
+Done: they write an "a" on paper the same way round.
+Also: handwriting, letter formation, draw along, tracing
+Stage: 520
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-trace { text-align: center; } .u-trace svg { margin-bottom: 12px; background: #fffaf0; border: 1px solid #17191c; border-radius: var(--u-r-panel); touch-action: none; cursor: crosshair; fill: none; stroke-linecap: round; stroke-linejoin: round; } .u-trace div { display: flex; justify-content: center; gap: 8px; } .u-trace p { min-height: 1.4em; margin-bottom: 10px; font-size: 1.125rem; font-weight: 700; }
+</style>
+<section class="u-box u-trace"><svg viewBox="0 0 300 270" aria-hidden="true"><path stroke="#8ecbf5" stroke-width="2" stroke-dasharray="6 8" d="M0 66h300"/><path stroke="#17191c" stroke-opacity=".5" stroke-width="2" d="M0 232h300"/><path class="road" stroke="#17191c" stroke-width="50"/><path class="road" stroke="#fff" stroke-width="45"/><path class="road" stroke="#cfd4da" stroke-width="3" stroke-dasharray="2 12"/><path class="ink" stroke="#f2542d" stroke-width="28"/><circle r="11" fill="#17191c"/></svg><p role="status">Start at the dot</p><div><button type="button" class="u-btn">Show me</button><button type="button" class="u-btn">Another letter</button></div></section>
+<script>
+/*drag-js*/
+const letters = { a: 'M206 92Q186 64 148 66 84 72 84 150T148 234Q206 230 206 156V74V206Q208 232 232 228', c: 'M212 96Q190 64 150 66 84 72 84 150T150 234Q190 236 214 204', s: 'M206 92Q184 62 144 68 100 76 104 108T152 148 204 190 154 234 92 206' }, root = document.querySelector('.u-trace'), svg = root.querySelector('svg'), roads = svg.querySelectorAll('.road'), ink = svg.querySelector('.ink'), dot = svg.querySelector('circle'), said = root.querySelector('p'); let name = 'a', long, got = 0, timer;
+const show = () => { ink.setAttribute('stroke-dasharray', `${Math.max(.01, got)} 9999`); const p = ink.getPointAtLength(got); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); if (got >= long - 4) said.textContent = `That’s a lovely ${name}`; };
+const start = to => { clearInterval(timer); name = to; got = 0; for (const p of [...roads, ink]) p.setAttribute('d', letters[name]); long = ink.getTotalLength(); said.textContent = 'Start at the dot'; show(); };
+drag(svg, event => { const b = svg.getBoundingClientRect(), x = (event.clientX - b.x) / b.width * 300, y = (event.clientY - b.y) / b.height * 270; let best = got; for (let d = got; d < Math.min(long, got + 46); d += 3) { const p = ink.getPointAtLength(d); if (Math.hypot(p.x - x, p.y - y) < 27) best = d; } if (best > got) { got = Math.min(long, best + 3); show(); } });
+const [me, another] = root.querySelectorAll('button'); me.addEventListener('click', () => { start(name); timer = setInterval(() => { got += 4; if (got >= long) { got = long; clearInterval(timer); } show(); }, 24); }); another.addEventListener('click', () => { const all = Object.keys(letters); start(all[(all.indexOf(name) + 1) % all.length]); }); start('a');
+</script>
+```
+
+## Times table
+Seven eights is a rectangle.
+> Build the times table for a classroom whiteboard.
+- Pointing at a number fills the rectangle it stands for.
+- The sum is written large above it, both ways round.
+- Square numbers are marked, because they make a diagonal you can see.
+- Arrow keys walk around it.
+Avoid: a chart to memorise, a hundred small borders, a race against the clock.
+Done: they can see why 7 × 8 and 8 × 7 are the same.
+Also: multiplication, multiplication grid, maths table
+Stage: half 540
+```html
+<style>
+/*kit*/
+.u-times { --w: 30rem; } .u-times h3 { margin-bottom: 12px; font-size: 2.75rem; line-height: 1; } .u-times h3 span { font-size: 1.125rem; font-weight: 500; letter-spacing: 0; } .u-times .grid { display: grid; grid-template-columns: repeat(10, 1fr); background: #17191c; border: 2px solid #17191c; gap: 1px; } .u-times button { min-width: 0; aspect-ratio: 1.1; padding: 0; font: 500 clamp(.875rem, 3.4vw, 1.0625rem)/1 var(--u-font); color: #17191c; background: #fff; border: 0; cursor: pointer; } .u-times .square { font-weight: 850; } .u-times .in { background: #f8b62b; } .u-times .on { color: #fff; background: #17191c; font-weight: 850; } .u-times button:focus-visible { outline: 3px solid #2f55e0; outline-offset: -3px; }
+</style>
+<section class="u-box u-times"><h3 role="status"></h3><div class="grid" role="group" aria-label="Times table"></div></section>
+<script>
+const times = document.querySelector('.u-times'), grid = times.querySelector('.grid');
+grid.innerHTML = Array.from({ length: 100 }, (_, i) => { const a = Math.floor(i / 10) + 1, b = i % 10 + 1; return `<button type="button" tabindex="-1" class="${a === b ? 'square' : ''}" aria-label="${a} times ${b}">${a * b}</button>`; }).join(''); const cells = [...grid.children];
+const show = i => { const r = Math.floor(i / 10), c = i % 10; cells.forEach((b, k) => { b.classList.toggle('in', Math.floor(k / 10) <= r && k % 10 <= c); b.classList.toggle('on', k === i); b.tabIndex = k === i ? 0 : -1; }); times.querySelector('h3').innerHTML = `${r + 1} × ${c + 1} = ${(r + 1) * (c + 1)} <span>${r === c ? 'a square' : `and so is ${c + 1} × ${r + 1}`}</span>`; };
+for (const type of ['pointerover', 'click']) grid.addEventListener(type, event => { const i = cells.indexOf(event.target); if (i >= 0) show(i); }); grid.addEventListener('keydown', event => { const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 10, ArrowUp: -10 }[event.key], i = cells.indexOf(document.activeElement) + step; if (step && cells[i]) { event.preventDefault(); show(i); cells[i].focus(); } }); show(67 - 1);
+</script>
+```
+
+## Number line
+Adding is just walking.
+> Build the number line for a class meeting minus numbers for the first time.
+- You choose where to stand and how far to walk, and it hops there.
+- Each hop is one, so you can count them.
+- Going past nought looks no different from any other step.
+- The sum is written out above, as they'd write it.
+Avoid: a rule about two minuses, a calculator, red for negatives.
+Done: "minus three add seven" stops being frightening.
+Also: negative numbers, addition, subtraction, counting on
+Stage: half 420
+```html
+<style>
+/*kit*/
+/*range*/
+.u-walkline { --w: 34rem; } .u-walkline h3 { font-size: 2.75rem; } .u-walkline svg { overflow: visible; margin: 6px 0 8px; } .u-walkline text { font: 600 15px var(--u-font); text-anchor: middle; } .u-walkline label { display: flex; justify-content: space-between; font-weight: 700; }
+</style>
+<section class="u-box u-walkline"><h3 role="status"></h3><svg height="112" aria-hidden="true"></svg><label for="from"><span>Stand at</span><output></output></label><div class="u-range"><input id="from" type="range" min="-8" max="8" value="-3"></div><label for="by"><span>Walk</span><output></output></label><div class="u-range"><input id="by" type="range" min="-8" max="8" value="7"></div></section>
+<script>
+const root = document.querySelector('.u-walkline'), svg = root.querySelector('svg'), [from, by] = root.querySelectorAll('input'), [a, b] = root.querySelectorAll('output'), neg = n => String(n).replace('-', '−');
+const show = () => {
+  const s = +from.value, d = +by.value, end = s + d, w = svg.clientWidth, low = Math.min(-8, end), high = Math.max(8, end), x = n => 14 + (n - low) / (high - low) * (w - 28), way = Math.sign(d), gap = Math.abs(x(1) - x(0)), every = gap < 19 ? 2 : 1; svg.setAttribute('viewBox', `0 0 ${w} 112`);
+  svg.innerHTML = `<path stroke="#17191c" stroke-width="3" stroke-linecap="round" d="M${x(low)} 76H${x(high)}"/>${Array.from({ length: high - low + 1 }, (_, i) => low + i).map(n => `<path stroke="#17191c" stroke-width="${n ? 2 : 4}" d="M${x(n)} ${n ? 70 : 64}V${n ? 82 : 88}"/>${every > 1 && n !== s && n !== end && (n % 2 || Math.min(Math.abs(n - s), Math.abs(n - end)) < 2) ? '' : `<text x="${x(n)}" y="106" style="font-weight: ${n === end || n === s ? 850 : 500}">${neg(n)}</text>`}`).join('')}${Array.from({ length: Math.abs(d) }, (_, i) => `<path fill="none" stroke="#2f55e0" stroke-width="4" stroke-linecap="round" d="M${x(s + i * way)} 72Q${x(s + (i + .5) * way)} ${72 - gap * 1.5} ${x(s + (i + 1) * way)} 72"/>`).join('')}<circle cx="${x(s)}" cy="76" r="9" fill="#fff" stroke="#17191c" stroke-width="3"/><circle cx="${x(end)}" cy="76" r="11" fill="#f2542d" stroke="#17191c" stroke-width="3"/>`;
+  root.querySelector('h3').textContent = `${neg(s)} ${d < 0 ? '−' : '+'} ${Math.abs(d)} = ${neg(end)}`; a.textContent = neg(s); b.textContent = d ? `${Math.abs(d)} ${way > 0 ? 'to the right' : 'to the left'}` : 'nowhere'; for (const i of [from, by]) i.parentNode.style.setProperty('--at', (+i.value + 8) / 16);
+};
+for (const i of [from, by]) i.addEventListener('input', show); new ResizeObserver(show).observe(svg);
+</script>
+```
+
+## Fraction bars
+Two quarters is a half. Look.
+> Build the fraction wall for a school's maths page.
+- Every row is the same length, cut into more pieces each time.
+- Pressing a piece fills the row up to there, and a line drops down the wall.
+- Rows that meet the line exactly light up as well.
+- The sentence lists them: "a half is 2 quarters, 3 sixths and 4 eighths".
+Avoid: a cut-up pizza, a rule to learn, decimals.
+Done: a child says "so they're all just a half".
+Also: equivalent fractions, fraction wall, maths
+Stage: half 460
+```html
+<style>
+/*kit*/
+.u-wall { --w: 33rem; } .u-wall h3 { min-height: 2.2em; margin-bottom: 12px; } .u-wall .rows { position: relative; display: grid; gap: 4px; } .u-wall .rows > div { display: flex; border: 2px solid #17191c; border-radius: 4px; overflow: hidden; background: #fff; } .u-wall button { flex: 1; min-width: 0; height: 42px; padding: 0; font: 700 1rem/1 var(--u-font); color: #17191c; background: none; border: 0; border-left: 2px solid #17191c; cursor: pointer; } .u-wall button:first-child { border-left: 0; } .u-wall .in { background: #cfd4da; } .u-wall .same .in { background: #f8b62b; } .u-wall .rows::after { content: ""; position: absolute; top: -6px; bottom: -6px; left: calc(var(--at) * 100%); margin-left: -2px; border-left: 4px dashed #b0300c; pointer-events: none; transition: left .25s; } .u-wall button:focus-visible { outline: 3px solid #2f55e0; outline-offset: -4px; }
+</style>
+<section class="u-box u-wall"><h3 role="status"></h3><div class="rows"></div></section>
+<script>
+const cuts = [1, 2, 3, 4, 6, 8], names = { 1: ['whole', 'wholes'], 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['quarter', 'quarters'], 6: ['sixth', 'sixths'], 8: ['eighth', 'eighths'] }, wall = document.querySelector('.u-wall'), rows = wall.querySelector('.rows'), say = (n, d) => `${n} ${names[d][n > 1 ? 1 : 0]}`;
+rows.innerHTML = cuts.map(d => `<div>${Array.from({ length: d }, (_, i) => `<button type="button" data-n="${i + 1}" data-d="${d}" aria-label="${say(i + 1, d)}">${d > 1 ? `¹⁄${'₀₁₂₃₄₅₆₇₈'[d]}` : '1'}</button>`).join('')}</div>`).join('');
+const show = (n, d) => { const at = n / d, same = cuts.filter(c => Number.isInteger(at * c) && c !== d); rows.style.setProperty('--at', at); for (const b of rows.querySelectorAll('button')) { const exact = Number.isInteger(at * b.dataset.d); b.parentNode.classList.toggle('same', exact); b.classList.toggle('in', exact && b.dataset.n / b.dataset.d <= at + 1e-9); } wall.querySelector('h3').textContent = same.length ? `${say(n, d)} is the same as ${new Intl.ListFormat('en-GB').format(same.map(c => say(at * c, c)))}` : `Nothing else on the wall makes ${say(n, d)}`; };
+rows.addEventListener('click', event => { const { n, d } = event.target.dataset; if (n) show(+n, +d); }); show(2, 4);
+</script>
+```
+
+## Set the clock
+Make it twenty to four.
+> Build the telling-the-time exercise for seven-year-olds.
+- You turn the big hand and the little one follows, as on a real clock.
+- The time to make is in words, the way people say it.
+- Getting it wrong tells you what time you made.
+- Quarter past and half past are marked on the edge.
+Avoid: a digital answer box, both hands the same colour, three goes and out.
+Done: they stop saying "the little one's on the three-ish".
+Also: tell the time, analogue clock, clock face, drag hands
+Stage: 540
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-hands { text-align: center; } .u-hands svg { width: min(280px, 100%); margin: 12px auto; touch-action: none; cursor: grab; } .u-hands svg:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 4px; border-radius: 50%; } .u-hands text { font: 800 22px var(--u-font); text-anchor: middle; } .u-hands h3 { font-size: 2rem; } .u-hands p { min-height: 1.4em; margin-bottom: 10px; }
+</style>
+<section class="u-box u-hands"><h3></h3><svg viewBox="-140 -140 280 280" tabindex="0" role="slider" aria-label="Clock" aria-valuemin="0" aria-valuemax="719"></svg><p role="status">Turn the big red hand</p><button type="button" class="u-btn main">That’s it</button></section>
+<script>
+/*drag-js*/
+const root = document.querySelector('.u-hands'), svg = root.querySelector('svg'), said = root.querySelector('p'), button = root.querySelector('button'), hours = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'], bits = { 0: '', 5: 'five past', 10: 'ten past', 15: 'quarter past', 20: 'twenty past', 25: 'twenty-five past', 30: 'half past', 35: 'twenty-five to', 40: 'twenty to', 45: 'quarter to', 50: 'ten to', 55: 'five to' }, asks = [220, 435, 90, 705]; let at = 0, time = 65;
+const say = t => { const m = t % 60, h = hours[(Math.floor(t / 60) + (m > 30 ? 1 : 0)) % 12]; return m ? `${bits[m]} ${h}` : `${h} o’clock`; }, hand = (deg, long, wide, k) => `<g transform="rotate(${deg})"><path stroke="#17191c" stroke-width="${wide + 5}" stroke-linecap="round" d="M0 12V${-long}"/><path stroke="${k}" stroke-width="${wide}" stroke-linecap="round" d="M0 12V${-long}"/></g>`;
+const show = () => { svg.innerHTML = `<circle r="136" fill="#fffaf0" stroke="#17191c" stroke-width="5"/>${Array.from({ length: 60 }, (_, i) => `<path stroke="#17191c" stroke-width="${i % 5 ? 1.5 : 4}" d="M0-131V-${i % 5 ? 126 : 121}" transform="rotate(${i * 6})"/>`).join('')}${hours.map((_, i) => { const a = i * Math.PI / 6; return `<text x="${Math.sin(a) * 103}" y="${-Math.cos(a) * 103 + 8}">${i || 12}</text>`; }).join('')}${hand(time / 2, 56, 11, '#2f55e0')}${hand(time * 6, 90, 9, '#f2542d')}<circle r="8" fill="#17191c"/>`; root.querySelector('h3').textContent = `Make it ${say(asks[at])}`; svg.ariaValueNow = time; svg.setAttribute('aria-valuetext', say(time)); };
+const turn = by => { time = (time + by + 720) % 720; show(); };
+drag(svg, event => { const b = svg.getBoundingClientRect(), deg = (Math.atan2(event.clientX - b.x - b.width / 2, b.y + b.height / 2 - event.clientY) * 180 / Math.PI + 360) % 360, to = Math.round(deg / 30) * 5 % 60; let by = to - time % 60; if (by > 30) by -= 60; if (by < -30) by += 60; if (by) turn(by); });
+svg.addEventListener('keydown', event => { const by = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[event.key]; if (by) { event.preventDefault(); turn(by); } });
+button.addEventListener('click', () => { if (time === asks[at]) { at = (at + 1) % asks.length; said.textContent = 'Yes. Here’s another.'; } else said.textContent = `You’ve made ${say(time)}.`; show(); }); show();
+</script>
+```
+
+## Dictionary entry
+What it means, how it sounds, how to use it.
+> Build the entry for a dictionary of Scots words.
+- The word is the biggest thing, and how to say it is next to it in plain letters.
+- The meaning comes before the grammar.
+- There's one sentence somebody would really say.
+- Words that nearly mean the same are links, with what's different.
+Avoid: phonetic symbols on their own, "adj.", eight meanings in a numbered list.
+Done: a visitor uses it properly the same afternoon.
+Also: definition, word of the day, meaning, thesaurus
+Stage: half 460
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-word { --w: 32rem; } .u-word header { display: flex; flex-wrap: wrap; align-items: end; gap: 6px 16px; padding-bottom: 14px; border-bottom: 4px solid; } .u-word h3 { font-size: clamp(4rem, 20vw, 5.5rem); line-height: .8; letter-spacing: -.07em; } .u-word header .u-btn { margin-left: auto; } .u-word .means { margin: 16px 0 10px; font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; } .u-word blockquote { margin: 0 0 16px; padding-left: 14px; border-left: 4px solid #f2542d; font-size: 1.125rem; } .u-word dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; } .u-word dt { font-weight: 700; } .u-word a { color: inherit; text-underline-offset: 3px; }
+</style>
+<article class="u-box u-word"><header><h3>Dreich</h3><span>say “dreekh”, with the ch in loch</span><button type="button" class="u-btn">Hear it</button></header><p class="means">Long, wet, grey and dull. Said of weather, and of speeches.</p><blockquote>“It’s awfy dreich the day. I’ll no bother with the washing.”</blockquote><dl><dt>Kind of word</dt><dd>Describing</dd><dt>First seen</dt><dd>1420, about a slow job</dd><dt>Nearly</dt><dd><a href="#smirr">Smirr</a>, which is fine rain, and <a href="#haar">haar</a>, which is sea fog</dd></dl></article>
+<script>
+document.querySelector('.u-word button').addEventListener('click', () => { speechSynthesis.cancel(); const say = new SpeechSynthesisUtterance('dreich'); say.lang = 'en-GB'; say.rate = .7; speechSynthesis.speak(say); });
+</script>
+```
+
+## Lesson path
+Where you are, and what's round the bend.
+> Build the course map for a site that teaches people to sew.
+- The lessons are stops on a path, and you can see the whole way.
+- Done, next and later look different without a key.
+- The next one says what you'll have made by the end of it.
+- Nothing's locked. Later ones just say what they need first.
+Avoid: padlocks, a percentage, a level number.
+Done: people come back because the next stop is a cushion.
+Also: course map, learning journey, progress path, curriculum
+Stage: 560
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-path svg { overflow: visible; } .u-path svg text { font: 700 17px var(--u-font); } .u-path g[role] { cursor: pointer; } .u-path g:focus-visible { outline: 3px solid transparent; } .u-path g:focus-visible .stop { stroke: #2f55e0; stroke-width: 7; } .u-path footer { min-height: 6.4em; margin-top: 6px; padding-top: 12px; border-top: 3px solid; }
+</style>
+<section class="u-box u-path"><svg viewBox="0 0 352 330" role="group" aria-label="Lessons"></svg><footer role="status"><h3></h3><p></p></footer></section>
+<script>
+const stops = [['Thread the needle', 60, 30, 'You can do this in the dark now.'], ['A straight seam', 236, 62, 'You made a bookmark.'], ['Corners', 96, 134, 'Turn a corner without a lump. You’ll make a cushion.'], ['Buttons', 262, 186, 'You’ll need a straight seam first. You’ll make a pencil case.'], ['A zip', 88, 244, 'You’ll need corners first. It’s less hard than they say.'], ['A whole shirt', 250, 300, 'Give yourself two weekends.']], next = 2, path = document.querySelector('.u-path'), svg = path.querySelector('svg'); let on = next;
+const road = `M${stops.map(([, x, y], i) => i ? `C${stops[i - 1][1] + (i % 2 ? 90 : -90)} ${stops[i - 1][2]} ${x + (i % 2 ? 90 : -90)} ${y} ${x} ${y}` : `${x} ${y}`).join('')}`;
+const show = () => { svg.innerHTML = `<path fill="none" stroke="#17191c" stroke-width="15" stroke-linecap="round" d="${road}"/><path fill="none" stroke="#fffaf0" stroke-width="10" stroke-linecap="round" d="${road}"/><path fill="none" stroke="#17191c" stroke-width="2" stroke-dasharray="7 7" d="${road}"/>${stops.map(([name, x, y], i) => `<g role="button" tabindex="0" data-i="${i}" aria-label="${name}, ${i < next ? 'done' : i === next ? 'next' : 'later'}"><circle class="stop" cx="${x}" cy="${y}" r="${i === next ? 22 : 16}" fill="${i < next ? '#16794a' : i === next ? '#f8b62b' : '#fff'}" stroke="#17191c" stroke-width="${i === on ? 5 : 3}"/>${i < next ? `<path fill="none" stroke="#fff" stroke-width="4" d="m${x - 7} ${y} 5 6 9-11"/>` : ''}<text x="${x + (i % 2 ? -24 : 28)}" y="${y + (i === next ? 6 : 6)}" text-anchor="${i % 2 ? 'end' : 'start'}" style="paint-order: stroke; stroke: var(--u-tint); stroke-width: 7px">${name}</text></g>`).join('')}`; path.querySelector('h3').textContent = `${on < next ? 'Done: ' : on === next ? 'Next: ' : 'Later: '}${stops[on][0].toLowerCase()}`; path.querySelector('p').textContent = stops[on][3]; };
+const pick = g => { if (!g) return; on = +g.dataset.i; show(); svg.querySelector(`[data-i="${on}"]`).focus(); }; svg.addEventListener('click', event => pick(event.target.closest('g[role]'))); svg.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); pick(event.target.closest('g[role]')); } }); show();
+</script>
+```
+
+## Attendance register
+Everyone's here until you say they're not.
+> Build the morning register for a class of thirty, taken while they take their coats off.
+- Everyone starts as here, so you only press the few who aren't.
+- One press is late, two is away, three is back again.
+- The top line says what the office wants to know.
+- Someone whose parents have already rung is marked for you.
+Avoid: a row of radio buttons for each child, alphabetical codes, saving by hand.
+Done: it takes less time than finding a pen.
+Also: roll call, class register, absence, check-in list
+Stage: 540
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-roll h3 { min-height: 2.2em; } .u-roll div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 12px 0; } .u-roll div button { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 48px; padding: 4px 12px; font: 650 1.0625rem/1.1 var(--u-font); text-align: left; color: #17191c; background: #fff; border: 1px solid #17191c; border-radius: var(--u-r-control); cursor: pointer; } .u-roll div span { font-weight: 500; } .u-roll .late { background: #ffe08a !important; } .u-roll .away { background: #cfd4da !important; } .u-roll .away b { text-decoration: line-through; }
+</style>
+<section class="u-box u-roll"><h3 role="status"></h3><div></div><button type="button" class="u-btn main">Send to the office</button></section>
+<script>
+const kids = ['Aoife', 'Bilal', 'Chidi', 'Dilys', 'Ezra', 'Freya', 'Gwil', 'Hana', 'Iona', 'Jacek'].map(name => ({ name, is: name === 'Dilys' ? 2 : name === 'Gwil' ? 1 : 0, rung: name === 'Dilys' })), words = ['here', 'late', 'away'], roll = document.querySelector('.u-roll'), box = roll.querySelector('div');
+const show = () => { box.innerHTML = kids.map(k => `<button type="button" class="${words[k.is]}" aria-label="${k.name}, ${words[k.is]}"><b>${k.name}</b><span>${k.is ? words[k.is] : ''}</span></button>`).join(''); const away = kids.filter(k => k.is === 2), silent = away.filter(k => !k.rung); roll.querySelector('h3').textContent = `${kids.length - away.length} of ${kids.length} here. ${silent.length ? `Nobody’s rung about ${new Intl.ListFormat('en-GB').format(silent.map(k => k.name))}` : away.length ? `${new Intl.ListFormat('en-GB').format(away.map(k => k.name))}’s mum has rung` : 'Full house'}`; };
+box.addEventListener('click', event => { const i = [...box.children].indexOf(event.target.closest('button')); if (i < 0) return; kids[i].is = (kids[i].is + 1) % 3; show(); box.children[i].focus(); }); roll.querySelector('.main').addEventListener('click', event => { event.target.textContent = 'Sent at 08:52'; event.target.disabled = true; }); show();
+</script>
+```
+
+## Timetable
+What have I got now, and where?
+> Build the week's timetable for a secondary school pupil.
+- The week is one grid, and now is marked on it.
+- The next lesson is written out above, with the room and what to bring.
+- Double lessons are one tall block, not two.
+- Subjects keep their colour all year.
+Avoid: a list for each day, teacher codes, a scroll to reach Friday.
+Done: nobody stands in the corridor looking lost.
+Also: school schedule, class schedule, week grid
+Stage: half 500
+```html
+<style>
+/*kit*/
+.u-term { --w: 34rem; } .u-term h3 { margin-bottom: 2px; } .u-term .grid { display: grid; grid-template: auto repeat(5, minmax(50px, auto)) / repeat(5, 1fr); gap: 3px; margin-top: 14px; } .u-term .grid b { padding: 4px 0; text-align: center; } .u-term button { min-width: 0; padding: 4px 2px; font: 650 clamp(.875rem, 3.6vw, 1rem)/1.1 var(--u-font); color: #17191c; background: var(--k); border: 1px solid #17191c; border-radius: 4px; cursor: pointer; } .u-term [aria-pressed="true"] { box-shadow: inset 0 0 0 3px #17191c; } .u-term .now::after { content: "now"; display: block; width: max-content; margin: 4px auto 0; padding: 1px 6px 2px; color: #fff; background: #17191c; border-radius: 3px; }
+</style>
+<section class="u-box u-term"><div role="status"><h3></h3><p></p></div><div class="grid"></div></section>
+<script>
+const inks = { Maths: '#8fa8f5', Art: '#f78fb3', French: '#f8b62b', PE: '#c8dc4b', History: '#e2b48c', Science: '#7fc9a0', English: '#ffbfa8', Music: '#d6bdf0' }, rooms = { Maths: 'Room 12. Bring a protractor', Art: 'The hut. Wear something old', French: 'Room 4. There’s a test', PE: 'The field. Yes, even if it rains', History: 'Room 9', Science: 'Lab 2. Tie your hair back', English: 'Library', Music: 'Hall. Bring your cello' }, week = [['Maths', 'Maths', 'Art', 'French', 'PE'], ['English', 'Science', 'Science', 'Music', 'Maths'], ['French', 'History', 'Maths', 'English', 'English'], ['PE', 'PE', 'Science', 'Art', 'French'], ['History', 'English', 'Music', 'Maths', 'Science']], days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], root = document.querySelector('.u-term'), grid = root.querySelector('.grid'), now = '1-1'; let on = '1-1';
+grid.innerHTML = days.map(d => `<b>${d}</b>`).join('') + week.map((day, d) => day.map((s, i) => day[i - 1] === s ? '' : `<button type="button" data-k="${d}-${i}" class="${now === `${d}-${i}` ? 'now' : ''}" style="--k: ${inks[s]}; grid-area: ${i + 2} / ${d + 1} / span ${day[i + 1] === s ? 2 : 1}">${s}</button>`).join('')).join('');
+const show = () => { const [d, i] = on.split('-').map(Number), s = week[d][i], double = week[d][i + 1] === s; root.querySelector('h3').textContent = `${on === now ? 'Now: ' : `${days[d]}: `}${double ? 'double ' : ''}${s}`; root.querySelector('p').textContent = `${rooms[s]}. ${['09:00', '09:55', '11:10', '12:05', '14:00'][i]} to ${['09:50', '10:45', '12:00', '12:55', '14:50'][i + double]}`; for (const b of grid.querySelectorAll('button')) b.ariaPressed = b.dataset.k === on; };
+grid.addEventListener('click', event => { if (event.target.dataset.k) { on = event.target.dataset.k; show(); } }); show();
+</script>
+```
+
+## Marking rubric
+Four levels, one press each, and the comment writes itself.
+> Build the marking sheet for a teacher with sixty essays and one evening.
+- Each thing you mark is a row of four, in words a pupil can read.
+- Pressing one marks it and adds its sentence to the comment.
+- The comment is yours to change before it goes.
+- The mark adds up on its own.
+Avoid: numbers with no meaning, twelve criteria, "Needs improvement".
+Done: the pupil knows what to do differently next time.
+Also: grading, assessment criteria, feedback form, scoring
+Stage: half 560
+```html
+<style>
+/*kit*/
+/*field*/
+.u-marks { --w: 34rem; } .u-marks header { display: flex; justify-content: space-between; align-items: end; margin-bottom: 8px; } .u-marks header b { font-size: 2.5rem; line-height: .9; letter-spacing: -.05em; } .u-marks fieldset { margin-top: 16px; } .u-marks legend { padding: 0; margin-bottom: 6px; font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; } .u-marks .four { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #17191c; border-radius: var(--u-r-control); overflow: hidden; } .u-marks .four button { min-width: 0; min-height: 50px; padding: 4px; font: 600 1rem/1.1 var(--u-font); color: #17191c; background: #fff; border: 0; border-left: 1px solid #17191c; cursor: pointer; } .u-marks .four button:first-child { border: 0; } .u-marks .four .on { background: #f8b62b; } .u-marks textarea { height: 7rem; margin-top: 6px; padding-top: 10px; resize: vertical; } .u-marks label { display: block; margin-top: 16px; font-weight: 700; }
+</style>
+<section class="u-box u-marks"><header><h3>Ezra, “The Lighthouse”</h3><b role="status"></b></header><div></div><label>What Ezra will read<textarea class="u-input"></textarea></label></section>
+<script>
+const rows = [['Makes a point', ['Not yet', 'Half of one', 'Yes', 'A sharp one'], ['Decide what you think before you start.', 'You nearly say something here. Say it.', 'I can tell what you think.', 'I hadn’t thought of that, and now I do.']], ['Backs it up', ['No', 'Once', 'Often', 'Every time'], ['Show me the line in the book.', 'Good quote. I want two more like it.', 'Your quotes do the work.', 'Every claim has its proof.']], ['Easy to read', ['Hard going', 'In places', 'Mostly', 'A pleasure'], ['Read it out loud and cut what trips you.', 'Shorter sentences in the middle.', 'It reads well.', 'It reads like someone talking.']]], got = [2, 1, 2], root = document.querySelector('.u-marks'), box = root.querySelector('div');
+box.innerHTML = rows.map(([name, levels], r) => `<fieldset><legend>${name}</legend><div class="four">${levels.map((l, i) => `<button type="button" data-r="${r}" data-i="${i}">${l}</button>`).join('')}</div></fieldset>`).join('');
+const show = () => { for (const b of box.querySelectorAll('button')) { const on = got[b.dataset.r] === +b.dataset.i; b.classList.toggle('on', on); b.ariaPressed = on; } root.querySelector('header b').textContent = `${got.reduce((a, b) => a + b, 0) + 3}/12`; root.querySelector('textarea').value = got.map((i, r) => rows[r][2][i]).join(' '); };
+box.addEventListener('click', event => { const { r, i } = event.target.dataset; if (r) { got[r] = +i; show(); } }); show();
+</script>
+```
+
+## Periodic table
+A hundred and eighteen things everything's made of.
+> Build the periodic table for a museum of science.
+- It keeps the shape people know, so you can find your way round.
+- Families are coloured, and pressing one brings up what it's for.
+- On a phone it slides sideways. The squares never shrink.
+- Arrow keys go from one to the next.
+Avoid: atomic weights to four places, electron shells spinning, a key with ten colours.
+Done: people look up what's in their phone.
+Also: elements, chemistry, chemical elements
+Stage: wide 620
+```html
+<style>
+/*kit*/
+.u-atoms { --w: 60rem; } .u-atoms header { display: flex; align-items: center; gap: 16px; min-height: 76px; margin-bottom: 12px; } .u-atoms header b { display: grid; place-items: center; flex: none; width: 76px; height: 76px; font-size: 2.5rem; font-weight: 850; letter-spacing: -.05em; color: #17191c; background: var(--k); border: 2px solid #17191c; border-radius: 6px; } .u-atoms .slide { overflow-x: auto; padding: 4px; } .u-atoms .grid { min-width: 810px; display: grid; grid-template-columns: repeat(18, minmax(42px, 1fr)); gap: 3px; } .u-atoms button { height: 44px; padding: 0; font: 700 1.0625rem/1 var(--u-font); color: #17191c; background: var(--k); border: 1px solid #17191c; border-radius: 4px; cursor: pointer; } .u-atoms .on { color: #fff; background: #17191c; }
+</style>
+<section class="u-box u-atoms"><header role="status"></header><div class="slide" tabindex="-1"><div class="grid" role="group" aria-label="Periodic table"></div></div></section>
+<script>
+const all = 'H Hydrogen,He Helium,Li Lithium,Be Beryllium,B Boron,C Carbon,N Nitrogen,O Oxygen,F Fluorine,Ne Neon,Na Sodium,Mg Magnesium,Al Aluminium,Si Silicon,P Phosphorus,S Sulphur,Cl Chlorine,Ar Argon,K Potassium,Ca Calcium,Sc Scandium,Ti Titanium,V Vanadium,Cr Chromium,Mn Manganese,Fe Iron,Co Cobalt,Ni Nickel,Cu Copper,Zn Zinc,Ga Gallium,Ge Germanium,As Arsenic,Se Selenium,Br Bromine,Kr Krypton,Rb Rubidium,Sr Strontium,Y Yttrium,Zr Zirconium,Nb Niobium,Mo Molybdenum,Tc Technetium,Ru Ruthenium,Rh Rhodium,Pd Palladium,Ag Silver,Cd Cadmium,In Indium,Sn Tin,Sb Antimony,Te Tellurium,I Iodine,Xe Xenon,Cs Caesium,Ba Barium,La Lanthanum,Ce Cerium,Pr Praseodymium,Nd Neodymium,Pm Promethium,Sm Samarium,Eu Europium,Gd Gadolinium,Tb Terbium,Dy Dysprosium,Ho Holmium,Er Erbium,Tm Thulium,Yb Ytterbium,Lu Lutetium,Hf Hafnium,Ta Tantalum,W Tungsten,Re Rhenium,Os Osmium,Ir Iridium,Pt Platinum,Au Gold,Hg Mercury,Tl Thallium,Pb Lead,Bi Bismuth,Po Polonium,At Astatine,Rn Radon,Fr Francium,Ra Radium,Ac Actinium,Th Thorium,Pa Protactinium,U Uranium,Np Neptunium,Pu Plutonium,Am Americium,Cm Curium,Bk Berkelium,Cf Californium,Es Einsteinium,Fm Fermium,Md Mendelevium,No Nobelium,Lr Lawrencium,Rf Rutherfordium,Db Dubnium,Sg Seaborgium,Bh Bohrium,Hs Hassium,Mt Meitnerium,Ds Darmstadtium,Rg Roentgenium,Cn Copernicium,Nh Nihonium,Fl Flerovium,Mc Moscovium,Lv Livermorium,Ts Tennessine,Og Oganesson'.split(',').map(s => s.split(' ')), uses = { H: 'Most of the universe', He: 'Balloons, and cooling hospital scanners', Li: 'The battery you’re reading this on', C: 'You, mostly, and pencils', N: 'Most of the air', O: 'The bit of the air you need', Ne: 'Signs over bars', Al: 'Foil, cans and window frames', Si: 'Sand, glass and every chip', Fe: 'Blood, bridges and frying pans', Cu: 'Wires, pipes and the Statue of Liberty', In: 'What makes a touchscreen feel your finger', Nd: 'The tiny magnet in your phone’s speaker', Au: 'Rings, and the contacts on a SIM card', Hg: 'The only metal that’s runny at room temperature', Am: 'Smoke alarms' }, ends = [2, 10, 18, 36, 54, 86, 118], root = document.querySelector('.u-atoms'), grid = root.querySelector('.grid'); let on = 59;
+const place = z => { const row = ends.findIndex(e => z <= e), first = row ? ends[row - 1] + 1 : 1, n = z - first, left = ends[row] - z; if (row > 4 && n > 1 && n < 17) return [row + 3, n + 1, 'rare']; const col = n < (row ? 2 : 1) ? n + 1 : 18 - left; return [row + 1, col, z === 1 ? 'air' : col === 18 ? 'noble' : col === 17 ? 'salty' : col < 3 ? 'fizzy' : col < 13 ? 'metal' : [6, 7, 8, 15, 16, 34].includes(z) ? 'air' : 'soft']; }, kinds = { fizzy: ['#f7917a', 'Goes off in water'], metal: ['#f8b62b', 'A hard, shiny metal'], rare: ['#d6bdf0', 'Rare, or only made in a lab'], soft: ['#cfd4da', 'A soft metal, or nearly one'], air: ['#c8dc4b', 'Living things are full of it'], salty: ['#7fc9a0', 'Makes salts'], noble: ['#8ecbf5', 'A gas that keeps itself to itself'] };
+grid.innerHTML = all.map(([s, name], i) => { const [r, c, kind] = place(i + 1); return `<button type="button" tabindex="-1" aria-label="${name}" style="grid-area: ${r} / ${c}; --k: ${kinds[kind][0]}${r === 8 ? '; margin-top: 12px; height: 44px' : ''}">${s}</button>`; }).join('');
+const show = focus => { const [s, name] = all[on], [k, what] = kinds[place(on + 1)[2]]; root.querySelector('header').innerHTML = `<b style="--k: ${k}">${s}</b><div><h3>${name}</h3><p>Number ${on + 1}. ${uses[s] ?? what}.</p></div>`; [...grid.children].forEach((b, i) => { b.classList.toggle('on', i === on); b.tabIndex = i === on ? 0 : -1; }); if (focus) grid.children[on].focus(); };
+grid.addEventListener('click', event => { const i = [...grid.children].indexOf(event.target); if (i >= 0) { on = i; show(true); } });
+grid.addEventListener('keydown', event => { const move = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[event.key]; if (!move) return; event.preventDefault(); let [r, c] = place(on + 1); for (let k = 0; k < 18; k++) { r += move[0]; c += move[1]; const i = all.findIndex((_, n) => { const p = place(n + 1); return p[0] === r && p[1] === c; }); if (i >= 0) { on = i; show(true); return; } } }); show();
+</script>
+```

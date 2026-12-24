@@ -1,0 +1,2 @@
+.u-map { display: block; width: 100%; background: #f6efdb; border: 1px solid #17191c; border-radius: var(--u-r-panel); touch-action: manipulation; }
+.u-map text { font: 700 17px var(--u-font); fill: #17191c; }

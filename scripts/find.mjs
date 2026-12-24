@@ -1,25 +1,35 @@
-// node scripts/find.mjs date picker   prints an element's brief, rules and finished code
-// node scripts/find.mjs chart         lists them when several match
-import { loadPages } from './lib.mjs';
+// node scripts/find.mjs                        lists the sections
+// node scripts/find.mjs money                  lists the elements in one
+// node scripts/find.mjs date picker            prints an element's brief, rules and finished code, or a list when several match equally well
+// node scripts/find.mjs --brief date picker    leaves out the rules and code
+import { grouped, loadPages } from './lib.mjs';
 
-const plain = text => text.toLowerCase().replaceAll('’', "'"), query = plain(process.argv.slice(2).join(' ')).trim();
-const all = loadPages().flatMap(({ title: page, rules, entries }) => entries.map(entry => ({ ...entry, page, rules, names: [entry.title, ...(entry.also?.split(', ') ?? [])].map(plain) })));
+const plain = text => text.toLowerCase().replaceAll('’', "'").replace(/[^a-z0-9']+/g, ' ').trim(); // "check-in" is found by "check in"
+const given = process.argv.slice(2), query = plain(given.filter(word => word !== '--brief').join(' '));
+const pages = loadPages(), all = pages.flatMap(({ slug, title: page, rules, entries }) => entries.map(entry => ({ ...entry, slug, page, rules, link: `https://unslop-ui.pages.dev/${slug}#${entry.id}`, names: [entry.title, ...(entry.also?.split(', ') ?? [])].map(plain) })));
+const list = entries => { for (const { title, link, summary } of entries) console.log(`${title} (${link}): ${summary}`); };
 
-// The closest kind of match wins: its name, then another name for it, then part of either, then the words in any order.
+// The closest kind of match wins: its name, its section, another name for it, words in either or in its summary, words in its brief, then any part of a name.
+const words = (...texts) => query.split(' ').every(word => ` ${plain(texts.join(' '))}`.includes(` ${word}`));
 const tests = [
   ({ names }) => names[0] === query,
+  ({ page, slug }) => [plain(page), plain(slug)].includes(query),
   ({ names }) => names.includes(query),
+  ({ names }) => names.some(name => ` ${name}`.includes(` ${query}`)),
+  ({ names, page, summary }) => words(...names, page, summary),
+  ({ brief, summary }) => words(brief, summary),
   ({ names }) => names.some(name => name.includes(query)),
-  ({ names, page, summary }) => query.split(/\s+/).every(word => plain(`${names} ${page} ${summary}`).includes(word)),
 ];
-const hits = query ? tests.map(test => all.filter(test)).find(found => found.length) ?? [] : all;
+const hits = query ? tests.map(test => all.filter(test)).find(found => found.length) ?? [] : [];
 
-if (hits.length === 1) {
-  const [{ title, brief, rules, code }] = hits;
-  console.log(`# ${title}\n\n${brief}\n\n${rules}\n\n<code>\n${code}\n</code>`);
+if (!query) {
+  for (const [group, sections] of grouped(pages)) console.log(`${group}\n${sections.map(({ slug, title, intro, entries }) => `- ${slug}: ${title}, ${entries.length}. ${intro}`).join('\n')}\n`);
+} else if (hits.length === 1) {
+  const [{ title, link, brief, rules, code }] = hits, others = [...new Set([hits[0], ...tests.slice(2, 5).flatMap(test => all.filter(test))])].slice(1, 13).map(({ title }) => title).join(', ');
+  console.log(`# ${title}\n${link}\n${others && `Also matches: ${others}\n`}\n${brief}${given.includes('--brief') ? '' : `\n\n${rules}\n\n<code>\n${code}\n</code>`}`);
 } else if (hits.length) {
-  for (const { title, page, summary } of hits) console.log(`${title} (${page}): ${summary}`);
+  list(hits);
 } else {
-  console.log(`Nothing is called "${query}". Try a plainer word, such as list, date or menu.`);
+  console.log(`Nothing matches "${query}". Try a plainer word, such as list, date or menu.`);
   process.exitCode = 1;
 }

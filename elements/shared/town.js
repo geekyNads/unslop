@@ -1,0 +1,3 @@
+// An invented town, 400 by 300, standing in for real map tiles.
+const roads = 'M-10 96H232L270 130H410M64-10V310M168-10V310M-10 268H410M300 130V310M-10 30H236M352 92V-10';
+const town = `<path fill="#f6efdb" d="M0 0h400v300H0z"/><path fill="#bfdc8c" d="M236 24h90l24 68-66 30-52-26z"/><path fill="#e6dabb" d="M12 44h38v38H12zM80 44h72v38H80zM184 44h40v36h-40zM12 112h38v56H12zM80 112h72v52H80zM184 112h56v64h-56zM318 146h70v20h-70zM80 242h72v12H80zM184 250h100v6H184z"/><path fill="none" stroke="#8ecbf5" stroke-width="32" d="M-20 214Q70 176 130 212T270 230 420 186"/><path fill="none" stroke="#17191c" stroke-opacity=".34" stroke-width="13" d="${roads}"/><path fill="none" stroke="#fff" stroke-width="10.5" d="${roads}"/>`;

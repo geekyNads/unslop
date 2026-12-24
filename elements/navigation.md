@@ -1,6 +1,7 @@
 ---
 title: Navigation
 order: 6
+group: The basics
 intro: Getting from here to there and knowing where you are. The current place is always marked with a shape as well as a colour, and every link says where it goes.
 ink: sky
 cover: sidebar 480
@@ -796,5 +797,89 @@ const show = () => {
 };
 root.addEventListener('scroll', show, { passive: true });
 root.scrollTop = 120; show();
+</script>
+```
+
+## Previous and next
+What came before, and what's coming, by name.
+> Build the foot of a chapter in a story that's told one page at a time.
+- Each one says what it's called. "Next" on its own isn't worth pressing.
+- The next one's bigger and has a picture, because that's where nearly everybody's going.
+- The left and right arrow keys turn the page.
+- At the end it doesn't just stop. It offers the beginning.
+Avoid: two small arrows the same size, a title cut off halfway, turning the page by accident.
+Done: eight chapters, and now it's one in the morning.
+Also: pager, sequential navigation, article navigation, chapter, page turn
+Stage: half 460
+```html
+<style>
+/*kit*/
+.u-turn { --w: 33rem; } .u-turn .page { min-height: 86px; } .u-turn .page p { margin-top: 8px; } .u-turn h3 { font-size: 2rem; } .u-turn nav { display: grid; grid-template-columns: 2fr 3fr; gap: 10px; } .u-turn a { display: grid; align-content: end; min-height: 132px; padding: 12px 14px; color: #17191c; text-decoration: none; background: #fffaf0; border: 2px solid #17191c; border-radius: 12px; overflow: hidden; } .u-turn a:last-child { position: relative; background: #f8b62b; } .u-turn a img { position: absolute; right: 0; top: 0; width: 44%; height: 100%; object-fit: cover; border-left: 2px solid #17191c; } .u-turn a:last-child span, .u-turn a:last-child b { width: 54%; } .u-turn a b { font-size: 1.125rem; line-height: 1.12; font-weight: 850; letter-spacing: -.03em; } .u-turn a:last-child b { font-size: 1.375rem; } .u-turn a:hover b { text-decoration: underline; text-decoration-thickness: 2px; } .u-turn a:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; } @media (max-width: 26rem) { .u-turn nav { grid-template-columns: 1fr; } .u-turn a { min-height: 0; } .u-turn a:last-child { order: -1; min-height: 124px; } .u-turn .page { min-height: 150px; } }
+</style>
+<section class="u-box u-turn"><div class="page" aria-live="polite"><h3></h3><p></p></div><nav aria-label="Chapters"></nav></section>
+<script>
+/*art-js*/
+const story = [['The goat arrives', 'It came on the Tuesday bus. Nobody had bought it a ticket, and nobody liked to ask.', 1], ['Bill buys a gate', 'It was a good gate. It had a latch, and the latch had a reputation.', 9], ['The gate doesn’t help', 'By Friday it was in the bakery. It had been very neat about it.', 6], ['Ruth has an idea', 'It was the same idea she’d had about the geese, and look how that went.', 11], ['Snow', 'Forty centimetres of it. The goat stood on the wall and looked pleased.', 12]], root = document.querySelector('.u-turn'), nav = root.querySelector('nav'); let at = 1;
+const link = (i, label) => `<a href="#${i + 1}" data-to="${i}"><span>${label}</span><b>${story[i][0]}</b></a>`, show = () => { const [title, text] = story[at], end = at === story.length - 1, to = end ? 0 : at + 1; root.querySelector('h3').textContent = `${at + 1}. ${title}`; root.querySelector('p').textContent = text; nav.innerHTML = (at ? link(at - 1, 'Before') : '<span></span>') + link(to, end ? 'That’s the lot. Start again' : 'Next').replace('</a>', `<img src="${art(story[to][2], 240, 180)}" alt=""></a>`); }, go = to => { at = Math.max(0, Math.min(story.length - 1, to)); show(); };
+nav.addEventListener('click', event => { const a = event.target.closest('a'); if (!a) return; event.preventDefault(); const last = a === nav.lastElementChild; go(+a.dataset.to); (last ? nav.lastElementChild : nav.querySelector('a')).focus({ preventScroll: true }); }); addEventListener('keydown', event => { if (event.target.closest('input, textarea')) return; if (event.key === 'ArrowRight') go(at + 1); if (event.key === 'ArrowLeft') go(at - 1); }); show();
+</script>
+```
+
+## Closable tabs
+The things you've got open, and a way to shut them.
+> Build the tabs along the top of a recipe editor, for a cook with six things on the go.
+- Every one has a cross you can see. The Delete key does the same.
+- Shut one and the next slides under your finger, so you can shut the lot without moving.
+- One that isn't saved has a dot, and says so when you point at it.
+- The last one you shut comes back, with everything you'd typed.
+Avoid: a cross that only shows when you're on it, "Are you sure" every time, tabs squashed till you can't read them.
+Done: the soup came back, with the note about the salt.
+Also: browser tabs, editor tabs, document tabs, tab strip, dynamic tabs, open files
+Stage: half 460
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-shut { --w: 34rem; } .u-shut .row { display: flex; align-items: end; } .u-shut .tabs { display: flex; flex: 0 1 auto; min-width: 0; padding-right: 2px; overflow-x: auto; scrollbar-width: none; } .u-shut .tab { display: flex; flex: none; width: 162px; align-items: center; margin-right: -2px; border: 2px solid #17191c; border-radius: 10px 10px 0 0; color: #17191c; background: #8ecbf5; } .u-shut .tab.on { position: relative; background: #fffaf0; border-bottom-color: #fffaf0; } .u-shut .tab button { height: 44px; padding: 0; font: 700 1rem/1 var(--u-font); color: inherit; background: none; border: 0; cursor: pointer; } .u-shut .tab [role="tab"] { flex: 1; min-width: 0; padding-left: 12px; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; } .u-shut .tab .x { display: grid; flex: none; place-items: center; width: 38px; } .u-shut .tab svg { width: 14px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; } .u-shut .tab i { flex: none; margin-left: 6px; width: 10px; height: 10px; background: #f2542d; border-radius: 50%; } .u-shut button:focus-visible { outline: 3px solid var(--u-accent); outline-offset: -4px; } .u-shut .new { flex: none; width: 44px; height: 44px; font: 800 1.5rem/1 var(--u-font); color: inherit; background: none; border: 0; cursor: pointer; } .u-shut textarea { display: block; width: 100%; height: 180px; margin-top: -2px; padding: 16px; font: 1.0625rem/1.5 var(--u-font); color: #17191c; background: #fffaf0; border: 2px solid #17191c; border-radius: 0 0 10px 10px; resize: none; } .u-shut textarea:focus-visible { outline: 3px solid var(--u-accent); } .u-shut .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding-top: 10px; }
+</style>
+<section class="u-box u-shut"><div class="row"><div class="tabs" role="tablist" aria-label="Open recipes"></div><button type="button" class="new" aria-label="New recipe">+</button></div><textarea role="tabpanel" aria-label="The recipe"></textarea><div class="foot"><span role="status"></span><button type="button" class="u-btn"></button></div></section>
+<script>
+const open = [['Pies', '400 g flour, 200 g cold butter, one egg. Don’t handle it more than you’ve got to.', false], ['Soup for 40', 'Six kilos of leeks. Go easy on the salt, the ham’s salty already.', true], ['Chutney', 'Leave it eight weeks. Hide it from Bill.', false]], shut = [], root = document.querySelector('.u-shut'), tabs = root.querySelector('.tabs'), text = root.querySelector('textarea'), [say, back] = root.querySelector('.foot').children; let at = 1;
+const show = (note = '') => { tabs.innerHTML = open.map(([name, , loose], i) => `<span class="tab ${i === at ? 'on' : ''}" role="presentation"><button type="button" role="tab" aria-selected="${i === at}" tabindex="${i === at ? 0 : -1}" ${loose ? 'title="Not saved yet"' : ''}>${name}</button>${loose ? '<i></i>' : ''}<button type="button" class="x" tabindex="-1" aria-label="Shut ${name}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>`).join(''); const now = open[at]; text.value = now?.[1] ?? ''; text.disabled = !now; text.placeholder = now ? 'What goes in it?' : 'Nothing’s open. Have a sit down.'; const last = shut.at(-1); say.textContent = note || (now?.[2] ? 'Not saved yet' : now ? 'Saved' : ''); back.textContent = last && note ? 'Open it again' : 'Save it'; back.hidden = !(last && note) && !now?.[2]; tabs.scrollLeft = (tabs.children[at]?.offsetLeft ?? 0) - tabs.offsetLeft - 70; };
+const close = i => { const [gone] = open.splice(i, 1); shut.push([gone, i]); if (i < at || at === open.length) at = Math.max(0, at - 1); show(`You’ve shut ${gone[0]}.`); };
+tabs.addEventListener('click', event => { const tab = event.target.closest('.tab'); if (!tab) return; const i = [...tabs.children].indexOf(tab); if (event.target.closest('.x')) close(i); else { at = i; show(); tabs.children[at].firstChild.focus({ preventScroll: true }); } }); tabs.addEventListener('keydown', event => { const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key]; if (by) at = (at + by + open.length) % open.length; else if (event.key === 'Delete' || event.key === 'Backspace') close(at); else return; event.preventDefault(); if (by) show(); tabs.children[at]?.firstChild.focus({ preventScroll: true }); });
+text.addEventListener('input', () => { open[at][1] = text.value; if (!open[at][2]) { open[at][2] = true; show(); } }); back.addEventListener('click', () => { if (back.textContent === 'Save it') open[at][2] = false; else { const [it, i] = shut.pop(); at = Math.min(i, open.length); open.splice(at, 0, it); } show(); }); root.querySelector('.new').addEventListener('click', () => { open.push([`Recipe ${open.length + shut.length + 1}`, '', false]); at = open.length - 1; show(); text.focus({ preventScroll: true }); }); show();
+</script>
+```
+
+## Crumb menus
+The way back up, and what's next door.
+> Build the path across the top of a village archive, for somebody looking for one carnival out of nine.
+- Each step goes back to that level. The chevron after it opens what else is there.
+- So going sideways is one press. You don't go up and come down again.
+- The one you're in is marked in its menu.
+- Typing a letter in the menu goes to it.
+Avoid: menus that open when you pass over them, a path you can't press, hiding half of it behind dots.
+Done: from 1974 to 1983 in one go.
+Also: breadcrumb dropdown, path bar, address bar, sibling menu, location bar
+Stage: half 460
+Show: #beside
+```html
+<style>
+/*kit*/
+/*btn*/
+/*menu*/
+.u-path { --w: 32rem; } .u-path ol { display: flex; flex-wrap: wrap; gap: 6px 4px; padding-bottom: 14px; border-bottom: 1px solid; } .u-path ol li { display: flex; } .u-path ol button { min-height: 44px; padding: 0 10px; font: 700 1rem/1 var(--u-font); color: inherit; background: none; border: 0; border-radius: 6px; cursor: pointer; } .u-path ol .go:hover { text-decoration: underline; } .u-path ol li:last-child .go { font-weight: 850; } .u-path ol .more { display: grid; place-items: center; width: 34px; padding: 0; border: 1px solid var(--u-ink); background: var(--u-ground); } .u-path ol .more svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .u-path ol button:focus-visible { outline: 3px solid var(--u-accent); } .u-path .in { min-height: 262px; padding-top: 16px; } .u-path .in img { display: block; width: 100%; height: 176px; object-fit: cover; border: 2px solid #17191c; border-radius: 10px; } .u-path .in h3 { margin-bottom: 12px; } .u-path .in .u-btn { margin: 0 6px 6px 0; }
+</style>
+<section class="u-box u-path"><nav aria-label="Where you are"><ol></ol></nav><div class="in"></div><div class="u-menu" id="beside" popover role="menu"></div></section>
+<script>
+/*menukeys-js*/
+/*art-js*/
+const archive = { Photos: { '1960s': { 'The flood': 41, 'The new bus': 8 }, '1970s': { 'Carnival, 1974': 63, 'The hot summer': 27, 'School trip': 19 }, '1980s': { 'Carnival, 1983': 88, 'Snowed in': 34 } }, Maps: { 'Before the road': { 'Tithe map': 1, 'Bill’s grandad’s map': 1 }, 'After the road': { 'Road plans': 12 } }, Letters: { 'About the goat': { 'From the council': 6, 'To the council': 31 } } }, root = document.querySelector('.u-path'), line = root.querySelector('ol'), inside = root.querySelector('.in'), menu = root.querySelector('.u-menu'); let path = ['Photos', '1970s', 'Carnival, 1974'], level = 0;
+const under = n => path.slice(0, n).reduce((a, k) => a[k], archive), first = (list, n) => { while (typeof list === 'object' && n--) { const k = Object.keys(list)[0]; path.push(k); list = list[k]; } }; menuKeys(menu);
+const show = () => { line.innerHTML = path.map((name, i) => `<li><button type="button" class="go" value="${i}" ${i === path.length - 1 ? 'aria-current="page"' : ''}>${name}</button><button type="button" class="more" value="${i}" popovertarget="beside" aria-haspopup="menu" aria-label="What’s beside ${name}"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></li>`).join(''); const now = under(path.length), name = path.at(-1); inside.innerHTML = typeof now === 'number' ? `<h3>${name}</h3><img src="${art(name.length % 12 + 2, 520, 176)}" alt=""><p style="padding-top: 8px">${now > 1 ? `${now} of them, in a shoebox.` : 'Only the one. Mind the corners.'}</p>` : `<h3>${name}</h3>${Object.keys(now).map(k => `<button type="button" class="u-btn" value="${k}">${k}</button>`).join('')}`; };
+const fill = n => { level = n; menu.innerHTML = Object.keys(under(level)).map(k => `<button type="button" role="menuitemradio" aria-checked="${k === path[level]}" value="${k}">${k}${k === path[level] ? '<small>You’re here</small>' : ''}</button>`).join(''); };
+line.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; if (b.className === 'go') { path.length = +b.value + 1; show(); } else fill(+b.value); });
+menu.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; const deep = path.length; path.length = level; path.push(b.value); first(under(path.length), deep - level - 1); menu.hidePopover(); show(); line.querySelectorAll('.more')[level].focus({ preventScroll: true }); }); inside.addEventListener('click', event => { const b = event.target.closest('button'); if (b) { path.push(b.value); show(); } }); show(); fill(0);
 </script>
 ```

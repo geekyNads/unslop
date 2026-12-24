@@ -19,7 +19,7 @@ export default function Filter({ total }) {
     <div className="sift">
       <label htmlFor="sift">Find a library</label>
       <input id="sift" type="search" autoComplete="off" placeholder="A name, a platform or a licence" onChange={filter} />
-      <p role="status">{count ? `${count.toLocaleString('en')} ${count === 1 ? 'library' : 'libraries'}` : 'None match. Try a shorter word.'}</p>
+      <p role="status">{count ? `${count.toLocaleString('en')} ${count === 1 ? 'library' : 'libraries'}` : 'None. Try a shorter word.'}</p>
     </div>
   );
 }

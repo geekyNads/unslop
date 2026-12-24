@@ -1,6 +1,7 @@
 ---
 title: Menus
 order: 7
+group: The basics
 intro: Lists of things to do or places to go that stay out of the way until asked for. All of them work with arrow keys, close with Escape and put focus back where it was.
 ink: lime
 cover: radial-menu 400
@@ -604,5 +605,63 @@ document.querySelector('.u-btn').addEventListener('click', () => sheet.showModal
 sheet.addEventListener('click', event => { if (event.target === sheet) sheet.close(); });
 let from;
 drag(grip, event => { sheet.style.translate = `0 ${Math.max(0, event.clientY - from)}px`; }, down => { from = down.clientY; }, event => { sheet.style.translate = ''; if (event.clientY - from > 90) sheet.close(); });
+</script>
+```
+
+## Sort menu
+What order it's in, said the way you'd say it.
+> Build the "in what order?" button above a list of second-hand boats.
+- The button says the order it's in now. "Cheapest first."
+- Every choice has its own words, so nobody has to work out which way "Price" goes.
+- Pick the one you're on and it turns round. The menu says what you'd get.
+- The number beside each boat is the one it's sorted by.
+- The boats slide to their new places, so you can see who went up.
+Avoid: "Price: ascending", an arrow that might mean either, going back to the top of the page.
+Done: the cheapest one's at the top, and it says why.
+Also: sort by, order by, ordering, sort control
+Stage: 520
+Show: #by
+```html
+<style>
+/*kit*/
+/*btn*/
+/*menu*/
+.u-order .u-btn { margin-bottom: 14px; } .u-order li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; min-height: 66px; padding: 10px 0; align-content: center; border-top: 1px solid; } .u-order li b { font-size: 1.1875rem; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; } .u-order li span { grid-column: 1 / -1; }
+</style>
+<section class="u-box u-order"><button type="button" class="u-btn" popovertarget="by" aria-haspopup="menu"><span></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="u-menu" id="by" popover role="menu"></div><ol></ol></section>
+<script>
+/*menukeys-js*/
+const boats = [['Mild Panic', 5, 2900, 5.4, 3, 'New sails. Old everything else'], ['Sprat', 2, 400, 3.1, 12, 'Leaks, but only on one side'], ['Soup', 0, 850, 4.2, 40, 'Smells of it'], ['Ruth’s Regret', 21, 6200, 7.8, 1, 'Sleeps three, if they’re friends']], ways = [['When it went up', 'Newest first', 'Oldest first', n => n ? `${n} days ago` : 'Today'], ['Price', 'Cheapest first', 'Dearest first', n => `£${n.toLocaleString('en-GB')}`], ['Length', 'Shortest first', 'Longest first', n => `${n} m`], ['Distance', 'Nearest first', 'Furthest first', n => `${n} mile${n > 1 ? 's' : ''}`]], root = document.querySelector('.u-order'), menu = root.querySelector('.u-menu'), list = root.querySelector('ol'); let by = 1, back = false; menuKeys(menu);
+const show = () => { const was = Object.fromEntries([...list.children].map(li => [li.dataset.boat, li.getBoundingClientRect().top])), sorted = [...boats].sort((a, b) => (a[by + 1] - b[by + 1]) * (back ? -1 : 1)); root.querySelector('.u-btn span').textContent = ways[by][back ? 2 : 1]; menu.innerHTML = ways.map(([name, one, two], i) => `<button type="button" role="menuitemradio" aria-checked="${i === by}">${name}<small>${i === by && !back ? two : one}</small></button>`).join(''); list.innerHTML = sorted.map(b => `<li data-boat="${b[0]}"><b>${b[0]}</b><b>${ways[by][3](b[by + 1])}</b><span>${b[5]}</span></li>`).join(''); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (const li of list.children) { const by = was[li.dataset.boat] - li.getBoundingClientRect().top; if (by) li.animate([{ translate: `0 ${by}px` }, { translate: '0 0' }], { duration: 280, easing: 'cubic-bezier(.3, 1, .4, 1)' }); } };
+menu.addEventListener('click', event => { const i = [...menu.children].indexOf(event.target.closest('button')); if (i < 0) return; back = i === by && !back; by = i; menu.hidePopover(); show(); }); show();
+</script>
+```
+
+## Assignee picker
+Who's doing it, and who's got room to.
+> Build the "whose job is it?" button on a job card for four gardeners.
+- The button's the face of whoever's got it.
+- The one with the most room is at the top. Everybody's day is drawn as eight little hours.
+- Somebody who's away is at the bottom, with when they're back. You can still pick them.
+- Typing a letter goes to that name, and "Nobody yet" is a proper answer.
+Avoid: two hundred names from A to Z, a percentage, finding out they're in Spain on Thursday.
+Done: Priya does the hedge, and Ines doesn't say anything she'd regret.
+Also: assign to, owner, people picker, user select, delegate, responsible
+Stage: 600
+Show: #who
+```html
+<style>
+/*kit*/
+/*btn*/
+/*menu*/
+.u-whose { padding: 18px; color: #17191c; background: #fffaf0; border: 2px solid #17191c; border-radius: 12px; } .u-whose h3 + p { margin: 6px 0 14px; } .u-whose .u-btn { --pad: 10px; width: 100%; min-height: 52px; justify-content: flex-start; } .u-whose .u-btn > svg { margin-left: auto; } .u-whose img, .u-whose .none { flex: none; width: 36px; height: 36px; border: 1.5px solid #17191c; border-radius: 50%; } .u-whose .none { border-style: dashed; } .u-whose .say { min-height: 1.4em; margin-top: 10px; } .u-whose .u-menu { width: 18rem; max-height: none; } .u-whose [role="menuitemradio"] { min-height: 54px; } .u-whose [role="menuitemradio"] > span { line-height: 1.2; } .u-whose [role="menuitemradio"] b { display: block; font-weight: 750; } .u-whose .day { display: grid; grid-template-columns: repeat(4, 11px); gap: 3px; margin-left: auto; } .u-whose .day i { height: 11px; border: 1.5px solid currentColor; } .u-whose .day .full { background: currentColor; }
+</style>
+<section class="u-box u-whose"><h3>Cut the hedge at the school</h3><p>Thursday at two. It takes two hours, and there’s a wasp.</p><button type="button" class="u-btn" popovertarget="who" aria-haspopup="menu"></button><p class="say" role="status"></p><div class="u-menu" id="who" popover role="menu"></div></section>
+<script>
+/*face-js*/
+/*menukeys-js*/
+const people = [['Ines', 5, 8], ['Ola', 2, 5], ['Priya', 7, 2], ['Tom', 6, 0, 'Back on Monday']].sort((a, b) => !!a[3] - !!b[3] || a[2] - b[2]), root = document.querySelector('.u-whose'), menu = root.querySelector('.u-menu'), button = root.querySelector('.u-btn'); menuKeys(menu);
+const face_of = p => p ? `<img src="${face(p[1])}" alt="">` : '<i class="none"></i>', show = who => { button.innerHTML = `${face_of(who)}<span>${who ? who[0] : 'Nobody yet'}</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`; button.ariaLabel = who ? `${who[0]}’s doing it. Change` : 'Nobody’s doing it. Choose'; root.querySelector('.say').textContent = !who ? 'It isn’t going to cut itself.' : who[3] ? `${who[0]}’s away on Thursday.` : who[2] > 6 ? `That’s ${who[2] + 2} hours for ${who[0]}. Bring cake.` : `That’s ${who[2] + 2} hours on Thursday.`; menu.innerHTML = [...people, null].map((p, i) => `<button type="button" role="menuitemradio" aria-checked="${p === who}">${face_of(p)}<span><b>${p ? p[0] : 'Nobody yet'}</b>${!p ? '' : p[3] ?? (p[2] >= 8 ? 'Full up' : `${8 - p[2]} hours spare`)}</span>${p && !p[3] ? `<span class="day" aria-hidden="true">${Array.from({ length: 8 }, (_, h) => `<i class="${h < p[2] ? 'full' : ''}"></i>`).join('')}</span>` : ''}</button>`).join(''); };
+menu.addEventListener('click', event => { const i = [...menu.children].indexOf(event.target.closest('button')); if (i < 0) return; menu.hidePopover(); show(people[i]); }); show(people[1]);
 </script>
 ```

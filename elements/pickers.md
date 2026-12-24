@@ -1,6 +1,7 @@
 ---
 title: Pickers
 order: 4
+group: The basics
 intro: For values you find by feel, such as a colour, an angle or a price range. Each one shows its result while you move, and takes a typed number too.
 ink: pink
 cover: colour-picker 400
@@ -703,5 +704,92 @@ map.addEventListener('click', event => {
 map.addEventListener('keydown', event => { const next = seats[seats.indexOf(document.activeElement) + ({ ArrowRight: 1, ArrowLeft: -1, ArrowDown: 8, ArrowUp: -8 }[event.key] ?? NaN)]; if (next) { event.preventDefault(); next.focus(); } });
 seats[0].tabIndex = 0;
 show();
+</script>
+```
+
+## Avatar builder
+A face you can put together in a minute.
+> Build the "make your face" step for a choir's group chat, where half of them won't send a photo.
+- It starts as somebody, never as a grey outline.
+- Each part has a before and a next, and says what it is in words.
+- The heading describes who you've made.
+- You see it small as well, next to a message, because that's where it's going.
+Avoid: forty sliders, an empty head, hats that cost money.
+Done: Bill's got curls now, and he's happy.
+Also: character creator, make a face, profile picture maker, avatar maker
+Stage: half 600
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-made { --w: 32rem; } .u-made h3 { min-height: 2.2em; font-size: 1.75rem; } .u-made .all { display: grid; grid-template-columns: 220px 1fr; gap: 20px; margin-top: 14px; } .u-made .face { display: block; background: #8ecbf5; border: 2px solid #17191c; stroke: #17191c; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; } .u-made .big { height: 220px; border-radius: 14px; } .u-made .step { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin-bottom: 8px; font-weight: 750; text-align: center; } .u-made .step .u-btn { --pad: 0; } .u-made .dots { display: flex; justify-content: space-between; margin-bottom: 8px; } .u-made .dots input { appearance: none; width: 44px; height: 44px; margin: 0; background: var(--k); border: 2px solid #17191c; border-radius: 50%; cursor: pointer; } .u-made .dots input:checked { box-shadow: inset 0 0 0 4px #fffaf0; } .u-made .dots input:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; } .u-made .say { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid; } .u-made .say .face { border-radius: 50%; } .u-made .all .u-btn:last-child:not(.step *) { width: 100%; } @media (max-width: 26rem) { .u-made .all { grid-template-columns: 1fr; } .u-made .big { width: 190px; height: 190px; margin: 0 auto; } }
+</style>
+<section class="u-box u-made"><h3 role="status"></h3><div class="all"><svg class="face big" viewBox="0 0 200 200" role="img" aria-label="Your face"></svg><div class="parts"></div></div><p class="say"><svg class="face" viewBox="0 0 200 200" aria-hidden="true"></svg><span>I’ll be ten minutes late. Start without me.</span></p></section>
+<script>
+const curl = [[60, 66], [72, 46], [91, 36], [112, 37], [131, 47], [142, 67]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17"/>`).join(''), sets = {
+  Hair: [['no hair', () => ''], ['a bob', k => `<path fill="${k}" d="M46 138V88q0-56 54-56t54 56v50h-20V90q-34-2-46-22-6 18-22 24v46z"/>`], ['curls', k => `<g fill="${k}">${curl}</g><g fill="${k}" stroke="none">${curl}</g>`], ['a bun', k => `<circle cx="100" cy="28" r="17" fill="${k}"/><path fill="${k}" d="M57 88q-6-50 43-50t43 50q-18-26-43-26T57 88z"/>`], ['a flat cap', () => '<path fill="#2f55e0" d="M52 66q2-36 48-36t50 32l16 6q4 9-6 10-54-10-104 2-7-4-4-14z"/>']],
+  Face: [['a smile', '<path d="M84 110q16 15 32 0" fill="none"/>'], ['some doubts', '<path d="M85 116h20l10-5M106 76l14-6" fill="none"/>'], ['a song on', '<ellipse cx="100" cy="115" rx="9" ry="11" fill="#7b1832"/>']],
+  Extras: [['', () => ''], ['round glasses', () => '<path d="M97 90h6" fill="none"/><circle cx="82" cy="90" r="15" fill="#fff" fill-opacity=".5"/><circle cx="118" cy="90" r="15" fill="#fff" fill-opacity=".5"/>'], ['a beard', k => `<path fill="${k}" d="M58 92q-2 54 42 54t42-54q-6 14-22 12-20-6-40 0-16 2-22-12z"/><path stroke="none" fill="#fffaf0" d="M82 107q18-6 36 0 0 20-18 20t-18-20z"/>`], ['a moustache', k => `<path fill="${k}" d="M100 101q-10-7-22 2-4 5 1 6 14-1 21-4 7 3 21 4 5-1 1-6-12-9-22-2z"/>`]] };
+const skins = ['#f6cfae', '#d99a6c', '#a8683f', '#6b3f26'], jumpers = ['#f2542d', '#f8b62b', '#16794a', '#7b1832'], hairs = ['#e0a35c', '#17191c', '#5b3a21', '#c9ced3'], at = { Hair: 3, Face: 0, Extras: 1, Skin: 1, Jumper: 1 }, root = document.querySelector('.u-made'), parts = root.querySelector('.parts'), chevron = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+parts.innerHTML = Object.keys(sets).map(k => `<div class="step"><button type="button" class="u-btn" data-set="${k}" value="-1" aria-label="${k} before">${chevron('m15 5-7 7 7 7')}</button><span></span><button type="button" class="u-btn" data-set="${k}" value="1" aria-label="Next ${k.toLowerCase()}">${chevron('m9 5 7 7-7 7')}</button></div>`).join('') + [['Skin', skins], ['Jumper', jumpers]].map(([k, all]) => `<div class="dots" role="radiogroup" aria-label="${k}">${all.map((c, i) => `<input type="radio" name="${k}" value="${i}" style="--k: ${c}" aria-label="${k} ${i + 1}">`).join('')}</div>`).join('') + '<button type="button" class="u-btn">Surprise me</button>';
+const show = () => { const pick = k => sets[k][at[k]], [hair, onTop] = pick('Hair'), [face, mouth] = pick('Face'), [extra, over] = pick('Extras'), k = hairs[at.Skin], skin = skins[at.Skin]; for (const svg of root.querySelectorAll('.face')) svg.innerHTML = `<path fill="${jumpers[at.Jumper]}" d="M24 204q0-48 52-54h48q52 6 52 54z"/><path fill="${skin}" d="M84 124h32v28q-16 16-32 0z"/><circle cx="57" cy="92" r="9" fill="${skin}"/><circle cx="143" cy="92" r="9" fill="${skin}"/><path fill="${skin}" d="M57 82q0-44 43-44t43 44v14q0 44-43 44T57 96z"/>${onTop(k)}${over(k)}<g stroke="none"><circle cx="82" cy="90" r="4.5"/><circle cx="118" cy="90" r="4.5"/></g>${mouth}`; const words = `${hair}${extra ? `, ${extra}` : ''} and ${face}`; root.querySelector('h3').textContent = words[0].toUpperCase() + words.slice(1); parts.querySelectorAll('.step span').forEach((s, i) => { const t = pick(Object.keys(sets)[i])[0] || 'nothing extra'; s.textContent = t[0].toUpperCase() + t.slice(1); }); for (const k of ['Skin', 'Jumper']) parts.querySelector(`[name="${k}"][value="${at[k]}"]`).checked = true; };
+parts.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; const set = b.dataset.set; if (set) at[set] = (at[set] + +b.value + sets[set].length) % sets[set].length; else for (const k in at) { const n = sets[k]?.length ?? 4; at[k] = (at[k] + 1 + Math.floor(Math.random() * (n - 1))) % n; } show(); }); parts.addEventListener('change', event => { at[event.target.name] = +event.target.value; show(); }); show();
+</script>
+```
+
+## Trade-off triangle
+Three things you want, and one ring tied to all of them.
+> Build the "how would you like it?" step for a removals firm.
+- There's a ring on three ropes. Nearer to one is further from the others, so you can't have the lot.
+- A thicker rope means you're getting more of it.
+- The heading says what you've picked, and what you've given up.
+- What you'd get and what it costs change as it moves.
+- Drag it, press a corner, or use the arrow keys.
+Avoid: three sliders that can all be turned up, percentages, saying the price at the end.
+Done: they gave up cheap. There's a piano.
+Also: ternary, triangle slider, three-way slider, balance, priorities
+Stage: 620
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-pull h3 { min-height: 2.2em; font-size: 1.75rem; } .u-pull .top, .u-pull .low { display: flex; justify-content: center; } .u-pull .low { justify-content: space-between; } .u-pull .top { margin-top: 12px; } .u-pull .u-btn { color: #17191c; background: var(--k); } .u-pull > svg { margin: 4px 0; touch-action: none; cursor: grab; } .u-pull circle:focus-visible { outline: 3px solid transparent; stroke: var(--u-accent); stroke-width: 9; } .u-pull ul { margin-top: 14px; } .u-pull li { padding: 8px 0; border-top: 1px solid; } .u-pull li:first-child { font-size: 1.5rem; font-weight: 850; letter-spacing: -.04em; }
+</style>
+<section class="u-box u-pull"><h3 role="status"></h3><div class="top"><button type="button" class="u-btn" style="--k: #f2542d" value="0">Quick</button></div><svg viewBox="0 0 320 216"><path d="M160 6L6 208h308z" fill="#fffaf0" stroke="#17191c" stroke-width="3" stroke-linejoin="round"/><g></g><circle r="17" fill="#fff" stroke="#17191c" stroke-width="5" tabindex="0" role="slider" aria-label="Your mix" aria-valuemin="0" aria-valuemax="100"/></svg><div class="low"><button type="button" class="u-btn" style="--k: #c8dc4b" value="1">Cheap</button><button type="button" class="u-btn" style="--k: #8ecbf5" value="2">Careful</button></div><ul></ul></section>
+<script>
+/*drag-js*/
+const ends = [[160, 18], [26, 196], [294, 196]], names = ['quick', 'cheap', 'careful'], colours = ['#f2542d', '#c8dc4b', '#8ecbf5'], root = document.querySelector('.u-pull'), svg = root.querySelector('svg'), ring = svg.querySelector('circle'); let mix = [.44, .1, .46];
+// How much of each corner is in a point. The three always add up to one.
+const weigh = (x, y) => { const [[ax, ay], [bx, by], [cx, cy]] = ends, all = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy), a = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / all, b = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / all, kept = [a, b, 1 - a - b].map(n => Math.max(0, n)), sum = kept[0] + kept[1] + kept[2]; return kept.map(n => n / sum); }, spot = () => [0, 1].map(k => ends.reduce((s, e, i) => s + e[k] * mix[i], 0));
+const show = () => { const [x, y] = spot(), order = [0, 1, 2].sort((a, b) => mix[b] - mix[a]), [q, , k] = mix, cap = t => t[0].toUpperCase() + t.slice(1); svg.querySelector('g').innerHTML = ends.map(([ex, ey], i) => `<path d="M${x} ${y}L${ex} ${ey}" stroke="#17191c" stroke-width="${5 + mix[i] * 34}" stroke-linecap="round"/><path d="M${x} ${y}L${ex} ${ey}" stroke="${colours[i]}" stroke-width="${1 + mix[i] * 34}" stroke-linecap="round"/>`).join(''); ring.setAttribute('cx', x); ring.setAttribute('cy', y); const text = mix[order[0]] > .62 ? `As ${names[order[0]]} as it gets` : mix[order[2]] < .2 ? `${cap(names[order[0]])} and ${names[order[1]]}, but not ${names[order[2]]}` : 'A bit of everything'; root.querySelector('h3').textContent = text; ring.ariaValueText = text; ring.ariaValueNow = Math.round(q * 100); root.querySelector('ul').innerHTML = [`£${Math.round((280 + 620 * q + 440 * k) / 10) * 10}`, `${['Two', 'Three', 'Four', 'Five'][Math.round(q * 3)]} people. ${q > .6 ? 'Done by lunch.' : q > .3 ? 'Done by teatime.' : 'It takes two days.'}`, k > .6 ? 'Every cup gets its own paper.' : k > .3 ? 'We wrap the cups. You do the books.' : 'You do the packing.'].map(t => `<li>${t}</li>`).join(''); };
+const move = event => { const box = svg.getBoundingClientRect(); mix = weigh((event.clientX - box.x) / box.width * 320, (event.clientY - box.y) / box.height * 216); show(); }; drag(svg, move, down => { move(down); }); ring.addEventListener('keydown', event => { const by = { ArrowLeft: [-9, 0], ArrowRight: [9, 0], ArrowUp: [0, -9], ArrowDown: [0, 9] }[event.key]; if (by) { event.preventDefault(); const [x, y] = spot(); mix = weigh(x + by[0], y + by[1]); show(); } }); root.addEventListener('click', event => { const b = event.target.closest('button'); if (b) { mix = mix.map((_, i) => i === +b.value ? .8 : .1); show(); } }); show();
+</script>
+```
+
+## Pen picker
+A pencil case, with the one you're holding sticking up.
+> Build the pens for an app where children draw on photos of the notice on the gate.
+- They look like what they are, and the one you've got stands up out of the row.
+- Its tip's the colour it'll draw in.
+- The notice shows what that pen would do to it, before anybody draws a thing.
+- The heading names what you're holding. "A fat green brush."
+Avoid: twelve grey icons in a toolbar, opacity as a percentage, a tooltip that says "Tool".
+Done: the rubber's taken out one word, and it's the wrong one.
+Also: brush picker, stroke width, marker, highlighter, eraser, drawing tools, pencil
+Stage: half 600
+```html
+<style>
+/*kit*/
+.u-case { --w: 31rem; } .u-case h3 { font-size: 1.75rem; } .u-case .sign { margin: 14px 0 0; border: 2px solid #17191c; border-radius: 10px; background: #fffaf0; } .u-case .sign text { font: 850 44px var(--u-font); letter-spacing: -.045em; word-spacing: .1em; fill: #17191c; } .u-case .pens { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 176px; padding-top: 44px; overflow: hidden; border-bottom: 14px solid #17191c; } .u-case label { position: relative; display: block; cursor: pointer; } .u-case .pens svg { width: 60px; height: 170px; margin: 0 auto; stroke: #17191c; stroke-width: 3; stroke-linejoin: round; transition: translate .2s cubic-bezier(.3, 1.5, .6, 1); } .u-case .pens input { position: absolute; inset: 0; width: 100%; height: 130px; margin: 0; opacity: 0; cursor: pointer; } .u-case .pens :checked + svg { translate: 0 -34px; } .u-case .pens :focus-visible + svg { stroke: var(--u-accent); stroke-width: 5; } .u-case .rest { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 14px; } .u-case .rest div { display: flex; gap: 6px; } .u-case .rest input { appearance: none; width: 44px; height: 44px; margin: 0; background: var(--k, #fffaf0); border: 2px solid #17191c; border-radius: 50%; cursor: pointer; } .u-case .rest .wide input { border-radius: 10px; background: var(--k) no-repeat; display: grid; place-items: center; } .u-case .rest .wide input::before { content: ""; width: 26px; height: var(--t); background: #17191c; border-radius: 9px; } .u-case .rest .wide { --k: #fff; } .u-case .rest input:checked { box-shadow: inset 0 0 0 4px #fffaf0; } .u-case .rest .wide input:checked { background: #f8b62b; box-shadow: none; } .u-case .rest input:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .u-case .pens svg { transition: none; } }
+</style>
+<section class="u-box u-case"><h3 role="status"></h3><svg class="sign" viewBox="0 0 480 122" role="img" aria-label="Do not feed the goat"></svg><div class="pens" role="radiogroup" aria-label="Pen"></div><div class="rest"><div class="ink" role="radiogroup" aria-label="Colour"></div><div class="wide" role="radiogroup" aria-label="How thick"></div></div></section>
+<script>
+const pens = [['pencil', '<path fill="#f8b62b" d="M13 62h34v120H13zM25 62v110M35 62v110"/><path fill="#f3d9b1" d="M13 62L30 18l17 44z"/><path class="tip" d="M24.5 32L30 18l5.5 14z"/>'], ['felt tip', '<path class="tip" d="M23 50l3-22h8l3 22z"/><path fill="#fffaf0" d="M12 70h36v112H12z"/><path fill="#17191c" d="M18 50h24v20H18z"/>'], ['highlighter', '<path class="tip" d="M19 56V36l22-12v32z"/><path class="tip" d="M7 76h46v106H7z"/><path fill="#17191c" d="M13 56h34v20H13z"/>'], ['brush', '<path class="tip" d="M20 56q-4-18 10-40 14 22 10 40z"/><path fill="#c9ced3" d="M20 56h20v24H20z"/><path fill="#b9783a" d="M20 80h20l3 102H17z"/>'], ['rubber', '<path fill="#f78fb3" d="M9 58q0-14 14-14h14q14 0 14 14v124H9z"/><path fill="#2f55e0" d="M9 92h42v90H9z"/>']], inks = [['black', '#17191c'], ['red', '#f2542d'], ['blue', '#2f55e0'], ['green', '#16794a'], ['yellow', '#f8b62b']], at = { pen: 3, ink: 3, wide: 2 }, root = document.querySelector('.u-case');
+root.querySelector('.pens').innerHTML = pens.map(([name, d], i) => `<label><input type="radio" name="pen" value="${i}" aria-label="${name}" ${i === at.pen ? 'checked' : ''}><svg viewBox="0 0 60 170" aria-hidden="true">${d}</svg></label>`).join(''); root.querySelector('.ink').innerHTML = inks.map(([name, k], i) => `<input type="radio" name="ink" value="${i}" aria-label="${name}" style="--k: ${k}" ${i === at.ink ? 'checked' : ''}>`).join(''); root.querySelector('.wide').innerHTML = [3, 7, 14].map((t, i) => `<input type="radio" name="wide" value="${i}" aria-label="${['Thin', 'Medium', 'Fat'][i]}" style="--t: ${t}px" ${i === at.wide ? 'checked' : ''}>`).join('');
+const show = () => { const [pen] = pens[at.pen], [ink, k] = inks[at.ink], w = [5, 9, 16][at.wide], line = 'M24 100q56-15 108 0t108 0 108 0 108-1', words = 'Do <tspan class="not">not</tspan> feed the goat'; let marks = '';
+  if (pen === 'pencil') marks = [0, 2, 4].map(y => `<path d="${line}" transform="translate(${y} ${y - 2})" fill="none" stroke="${k}" stroke-width="${w * .22}" stroke-dasharray="${9 + y * 3} ${1 + y / 2}" opacity=".8"/>`).join(''); if (pen === 'felt tip') marks = `<path d="${line}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round"/>`; if (pen === 'highlighter') marks = `<path d="M18 ${58}H462" stroke="${k}" stroke-width="${w * 3.4 + 8}" opacity=".5"/>`;
+  if (pen === 'brush') { const over = [], under = []; for (let i = 0; i <= 60; i++) { const x = 24 + i * 7.2, t = i / 60, y = 100 + Math.sin(i / 5) * 6, r = w * (.35 + .5 * Math.sin(Math.PI * Math.min(1, t * 1.15))) * (1 - t * .55); over.push(`${x} ${y - r}`); under.unshift(`${x} ${y + r}`); } marks = `<path d="M${over.join('L')}L${under.join('L')}z" fill="${k}"/>`; }
+  root.querySelector('.sign').innerHTML = `${marks}<text x="22" y="72" ${pen === 'rubber' ? `style="--rub: ${[.45, .22, 0][at.wide]}"` : ''}>${words}</text>`; root.querySelector('.not').style.fillOpacity = pen === 'rubber' ? [.4, .2, 0][at.wide] : 1; root.querySelectorAll('.tip').forEach(t => t.setAttribute('fill', k)); const size = ['thin ', '', 'fat '][at.wide]; root.querySelector('h3').textContent = `A ${size}${pen === 'rubber' ? '' : `${ink} `}${pen}`; };
+root.addEventListener('change', event => { at[event.target.name] = +event.target.value; show(); }); show();
 </script>
 ```

@@ -1,6 +1,7 @@
 ---
 title: Display
-order: 11
+order: 12
+group: The basics
 intro: Cards, numbers, faces and words. The content is the design here, so most of these are good type, enough space and one picture that's worth having.
 ink: pink
 cover: weather-card 500
@@ -648,7 +649,7 @@ What it will be like, in a sentence and a sky.
 - With reduced motion the sky changes in one step.
 Avoid: a row of tiny identical icons, "feels like" with no reason, six numbers in a grid.
 Done: you know whether to take a coat, and when.
-Also: forecast, temperature, thermostat
+Also: forecast, temperature
 Stage: half 500
 ```html
 <style>
@@ -837,5 +838,87 @@ jump.addEventListener('click', () => { list.scrollTop = list.scrollHeight; list.
 only.addEventListener('input', () => { list.replaceChildren(...lines.map(row)); list.scrollTop = list.scrollHeight; });
 for (let n = 0; n < 12; n++) add();
 setInterval(add, 2500);
+</script>
+```
+
+## Film credits
+Everybody who helped, going up slowly.
+> Build the thank-yous at the end of a film that a village made about itself.
+- It rolls at reading speed. Put your finger on it and it stops.
+- You can go back up to find your mum.
+- What they did is on the left and who they are is on the right. They meet in the middle.
+- Everybody's the same size, including whoever held the umbrella.
+- If somebody's asked for less movement it stays still, and they scroll it.
+Avoid: a speed nobody can read, no way to stop it, the caterers in tiny letters.
+Done: the goat gets the last line.
+Also: end credits, credits roll, rolling credits, acknowledgements, contributors, thanks
+Stage: 560
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-roll { --w: 21rem; } .u-roll .screen { height: 400px; overflow-y: auto; scrollbar-width: none; color: #fffaf0; background: #17191c; border-radius: 8px; } .u-roll .screen::-webkit-scrollbar { display: none; } .u-roll .screen:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 3px; } .u-roll .reel { padding: 130px 14px 170px; } .u-roll h3 { margin-bottom: 44px; font-size: 2.25rem; text-align: center; } .u-roll dl { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; line-height: 1.25; } .u-roll dt { text-align: right; opacity: .8; } .u-roll dd { font-weight: 800; } .u-roll .gap { grid-column: 1 / -1; height: 34px; } .u-roll .end { margin-top: 90px; font-size: 1.375rem; line-height: 1.15; font-weight: 850; letter-spacing: -.03em; text-align: center; text-wrap: balance; } .u-roll .u-btn { width: 100%; margin-top: 10px; }
+</style>
+<section class="u-box u-roll"><div class="screen" tabindex="0" role="region" aria-label="Credits"><div class="reel"></div></div><button type="button" class="u-btn"></button></section>
+<script>
+const parts = [[['Ruth', 'Ruth'], ['Bill', 'Bill'], ['A stranger', 'Tom'], ['The goat', 'Itself']], [['Written by', 'Marnie'], ['Rewritten by', 'Bill'], ['Put back by', 'Marnie']], [['Camera', 'Priya'], ['Second camera', 'Priya’s phone'], ['Umbrella', 'Joss'], ['Other umbrella', 'Mei']], [['Tea', 'Ines'], ['More tea', 'Ines'], ['Goat catching', 'Ola, Joss, Mei'], ['Bus', 'The 14:10']]], root = document.querySelector('.u-roll'), screen = root.querySelector('.screen'), button = root.querySelector('button'), calm = matchMedia('(prefers-reduced-motion: reduce)'); let on = !calm.matches, held = false, at = 40, last;
+root.querySelector('.reel').innerHTML = `<h3>A Quiet Week in Dent</h3><dl>${parts.map(p => p.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')).join('<div class="gap"></div>')}</dl><p class="end">No goats were harmed. One gate was.</p>`;
+const show = () => { button.textContent = on ? 'Hold it there' : 'Roll it'; }, step = now => { const by = Math.min(50, now - (last ?? now)) * .032; last = now; if (on && !held) { at += by; if (at >= screen.scrollHeight - screen.clientHeight) { on = false; show(); } screen.scrollTop = at; } else at = screen.scrollTop; requestAnimationFrame(step); };
+button.addEventListener('click', () => { if (!on && screen.scrollTop >= screen.scrollHeight - screen.clientHeight - 2) at = screen.scrollTop = 0; on = !on; show(); }); for (const [type, yes] of [['pointerdown', true], ['pointerenter', true], ['pointerleave', false], ['pointerup', false], ['pointercancel', false], ['focus', true], ['blur', false]]) screen.addEventListener(type, event => { if (type !== 'pointerup' || event.pointerType !== 'mouse') held = yes; }); screen.addEventListener('wheel', () => { at = screen.scrollTop; }, { passive: true }); screen.scrollTop = at; show(); requestAnimationFrame(step);
+</script>
+```
+
+## Curved text
+Words that go round something.
+> Build the badge for a cheese club, where the name goes round the outside.
+- Type anything and the letters spread out to fit. Something short goes round more than once.
+- It's real text on a real curve, so it can be read out, found and copied.
+- You can have it all the way round, or just over the top.
+- Nothing's upside down unless it goes the whole way.
+Avoid: a picture of some words, letters stretched to fill the space, spinning it for no reason.
+Done: it says "Dent Cheese Club, Tuesdays", and it fits.
+Also: text on a path, circular text, round badge, arched text, seal, emblem, logo text
+Stage: 560
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-badge { --w: 19rem; } .u-badge svg { display: block; margin-bottom: 14px; overflow: visible; } .u-badge text { font: 850 33px var(--u-font); fill: #17191c; white-space: pre; } .u-badge .how { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; } .u-badge .how .u-btn { --pad: 4px; }
+</style>
+<section class="u-box u-badge"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="147" fill="#f8b62b" stroke="#17191c" stroke-width="4"/><circle cx="150" cy="150" r="97" fill="#fffaf0" stroke="#17191c" stroke-width="4"/><g stroke="#17191c" stroke-width="4" stroke-linejoin="round"><path fill="#ffd97a" d="M88 158l108-46q20 12 20 40v14l-128 14z"/><path fill="#f8b62b" d="M88 158l128-14v36l-128 14z"/><circle cx="122" cy="174" r="7" fill="#fffaf0"/><circle cx="168" cy="164" r="9" fill="#fffaf0"/><circle cx="194" cy="172" r="4" fill="#fffaf0"/></g><path id="u-ring" fill="none"/><text><textPath href="#u-ring"></textPath></text></svg><input class="u-input" value="Dent Cheese Club, Tuesdays" maxlength="34" aria-label="What it says"><div class="how"><button type="button" class="u-btn">All the way</button><button type="button" class="u-btn">Over the top</button></div></section>
+<script>
+const root = document.querySelector('.u-badge'), text = root.querySelector('text'), inside = root.querySelector('textPath'), field = root.querySelector('input'), how = root.querySelector('.how'), ring = root.querySelector('#u-ring'), r = 110; let whole = true;
+// Measure the words with no gaps, then share out whatever's left between the letters.
+const show = () => { let words = field.value.trim() || ' '; const full = 2 * Math.PI * r, room = whole ? full : full * .56, tilt = whole ? 0 : 100, measure = () => { inside.textContent = words; return text.getComputedTextLength(); }; text.style.letterSpacing = '0'; text.style.fontSize = '33px'; ring.setAttribute('d', whole ? `M150 ${150 + r}a${r} ${r} 0 1 1 .01 0` : (() => { const at = a => [150 + r * Math.sin(a * Math.PI / 180), 150 - r * Math.cos(a * Math.PI / 180)].map(n => n.toFixed(2)); return `M${at(-tilt)}A${r} ${r} 0 1 1 ${at(tilt)}`; })()); let long = measure(); if (whole) { words = ` ${words} `.repeat(Math.max(1, Math.floor(room / long / 1.15))); long = measure(); } if (long > room * .97) { text.style.fontSize = `${33 * room * .97 / long}px`; long = room * .97; } text.style.letterSpacing = `${((room - long) / (words.length - (whole ? 0 : 1) || 1)).toFixed(2)}px`; [...how.children].forEach((b, i) => { b.ariaPressed = whole === !i; }); };
+field.addEventListener('input', show); how.addEventListener('click', event => { const i = [...how.children].indexOf(event.target); if (i >= 0) { whole = !i; show(); } }); show(); document.fonts?.ready.then(show);
+</script>
+```
+
+## Middle truncation
+Long names lose their middle, because the end's the bit you need.
+> Build the list of files on a surveyor's laptop, where every one starts with "Mill_Road_survey".
+- The start and the end always show. Whatever doesn't fit goes from the middle.
+- It cuts no more than it has to. Give it more room and more comes back.
+- Copy any part of one and you get the whole name. It's read out whole too.
+- The bit that's different is at the end, in heavier letters.
+Avoid: nine rows of "Mill_Road_survey_20…", losing the ".pdf", having to point at each one to find out.
+Done: she sent the final one, not the final final one.
+Also: ellipsis, truncate, long file names, text overflow, shorten, clip text
+Stage: half 460
+```html
+<style>
+/*kit*/
+/*range*/
+/*sr*/
+.u-mid { --w: 32rem; } .u-mid h3 { font-size: 1.75rem; } .u-mid ul { width: var(--room, 60%); margin: 14px 0; } .u-mid li { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 52px; border-top: 1px solid; } .u-mid li:last-child { border-bottom: 1px solid; } .u-mid li svg { stroke: #17191c; stroke-width: 2; stroke-linejoin: round; } .u-mid .name { display: flex; font-size: 1.0625rem; white-space: pre; } .u-mid .name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .u-mid .name b { flex: none; font-weight: 800; } .u-mid label { display: grid; font-weight: 650; }
+</style>
+<section class="u-box u-mid"><h3>Four files, and only one’s right</h3><ul></ul><label>Room for the names<span class="u-range"><input type="range" min="40" max="100"></span></label></section>
+<script>
+const files = [['Mill_Road_survey_2026_with_the_wall_', 'draft.pdf', '#fff'], ['Mill_Road_survey_2026_with_the_wall_', 'final.pdf', '#c8dc4b'], ['Mill_Road_survey_2026_with_the_wall_', 'final_final.pdf', '#fff'], ['Mill_Road_photos_before_the_goat_', 'IMG_0412.jpg', '#fff']], root = document.querySelector('.u-mid'), list = root.querySelector('ul'), slide = root.querySelector('input');
+// Two pieces side by side: the first may shrink, and the second never does. No measuring.
+list.innerHTML = files.map(([start, end, k]) => `<li title="${start}${end}"><svg viewBox="0 0 26 32" aria-hidden="true"><path fill="${k}" d="M2 2h14l8 8v20H2zM16 2v8h8"/></svg><span class="u-sr">${start}${end}</span><span class="name" aria-hidden="true"><span>${start}</span><b>${end}</b></span></li>`).join('');
+list.addEventListener('copy', event => { const chosen = getSelection(); event.clipboardData.setData('text/plain', [...list.children].filter(li => chosen.containsNode(li, true)).map(li => li.title).join('\n')); event.preventDefault(); });
+const show = () => { slide.parentNode.style.setProperty('--at', (slide.value - 40) / 60); list.style.setProperty('--room', `${slide.value}%`); }; slide.value = innerWidth < 420 ? 100 : 62; slide.addEventListener('input', show); show();
 </script>
 ```

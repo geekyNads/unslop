@@ -1,6 +1,7 @@
 ---
 title: Overlays
 order: 8
+group: The basics
 intro: Things that open on top of the page. Each one says why it opened, closes with Escape, and gives you back the spot you were in.
 ink: maroon
 cover: floating-window 640
@@ -494,5 +495,93 @@ box.addEventListener('click', event => {
   // Store the answer here, and load the counter only for "yes".
   box.innerHTML = `<p role="status" style="margin: 0">${value === 'yes' ? 'Thank you.' : 'Nothing is being counted.'} You can change this at the bottom of any page.</p>`;
 });
+</script>
+```
+
+## Leave page warning
+What you'd lose, before you lose it.
+> Build the box that stops somebody leaving halfway through a complaint to a bus company.
+- It says how much you'd lose, and shows you the last thing you wrote.
+- Staying's the big button. Keeping it for later is the next one.
+- It only turns up if there's something to lose.
+- Keep it for later and the page says it's kept, and gives it back whole.
+Avoid: "Changes you made may not be saved", OK and Cancel, asking when they've not typed a word.
+Done: eleven minutes of fury, not wasted.
+Also: unsaved changes, discard changes, beforeunload, exit prompt, before you go
+Stage: half 560
+Show: #going
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-moan { --w: 30rem; } .u-moan h3 { margin: 12px 0; } .u-moan textarea { height: 190px; padding-top: 10px; resize: none; } .u-moan .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; } .u-going { box-sizing: border-box; width: min(25rem, calc(100vw - 32px)); padding: 20px; font: 1rem/1.4 var(--u-font); color: #17191c; background: #fffaf0; border: 2px solid #17191c; border-radius: 14px; } .u-going::backdrop { background: #17191c99; } .u-going h2 { margin: 0; font-size: 1.75rem; line-height: 1.08; font-weight: 850; letter-spacing: -.045em; } .u-going q { display: block; text-wrap: balance; margin: 14px 0; padding: 12px 14px; font-weight: 600; background: #fff; border: 1.5px dashed #17191c; quotes: none; } .u-going .u-btn { width: 100%; margin-top: 8px; }
+</style>
+<section class="u-box u-moan"><button type="button" class="u-btn"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Bus times</button><h3>What happened?</h3><textarea class="u-input" aria-label="What happened">The 14:10 went past me on Thursday. It didn’t slow down. I’d got one arm out, and a cake in the other one. The driver waved. I don’t think he was being unkind. I think he thought I was waving. My aunt turned seventy that day, and she’s had no cake.</textarea><div class="foot"><span role="status"></span><button type="button" class="u-btn main">Send it</button></div></section>
+<dialog class="u-going" id="going" aria-labelledby="u-going"><h2 id="u-going"></h2><q></q><form method="dialog"><button class="u-btn main" value="stay">Stay and finish it</button><button class="u-btn" value="keep">Keep it for later</button><button class="u-btn" value="bin">Throw it away</button></form></dialog>
+<script>
+const root = document.querySelector('.u-moan'), box = document.querySelector('.u-going'), text = root.querySelector('textarea'), say = root.querySelector('.foot span'), [leave, send] = root.querySelectorAll('.u-btn'); let kept = '';
+const count = () => text.value.trim().split(/\s+/).filter(Boolean).length, show = note => { const n = count(); say.textContent = note ?? `${n} word${n === 1 ? '' : 's'}`; box.querySelector('h2').textContent = `You’d lose ${n} word${n === 1 ? '' : 's'}`; box.querySelector('q').textContent = `… ${text.value.trim().split(/(?<=[.!?])\s+/).at(-1)}`; send.textContent = kept ? 'Get it back' : 'Send it'; send.disabled = !kept && !n; };
+// On a real page, listen for beforeunload as well, for people who shut the whole tab.
+leave.addEventListener('click', () => { if (count()) { show(); box.returnValue = ''; box.showModal(); } else say.textContent = 'You’d be on the bus times by now.'; }); box.addEventListener('close', () => { if (box.returnValue === 'keep') { kept = text.value; text.value = ''; show('We’ve kept it for you.'); } else if (box.returnValue === 'bin') { text.value = ''; show('It’s gone. Have some cake.'); } });
+send.addEventListener('click', () => { if (kept) { text.value = kept; kept = ''; show(); text.focus({ preventScroll: true }); } else { text.value = ''; show('Sent. They’ll be mortified.'); } }); text.addEventListener('input', () => show()); show();
+</script>
+```
+
+## Stacked sheets
+Each step on top of the last, with the last one still showing.
+> Build the booking for a harbour boat trip on a phone, in three short steps.
+- Each sheet comes up over the one before and leaves its edge showing.
+- The edge says what you picked. Press it and you're back there.
+- Going back doesn't lose what you'd put in after it.
+- Escape goes back one, not all the way out.
+- Three's the most. If it needs a fourth, it's a page.
+Avoid: sheets that all look the same, a cross that shuts the lot, steps you can't see behind you.
+Done: four of you turned into five, and it was still the two o'clock.
+Also: nested sheets, sheet stack, layered modals, nested drawer, multi-step sheet
+Stage: 620
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-pile { --w: 20rem; position: relative; height: 520px; overflow: hidden; color: #17191c; background: #8ecbf5; border: 3px solid #17191c; border-radius: 26px; } .u-pile > img { display: block; width: 100%; height: 236px; object-fit: cover; } .u-pile > .u-btn { position: absolute; left: 16px; right: 16px; bottom: 16px; min-height: 52px; } .u-pile .sheet { position: absolute; left: 0; right: 0; bottom: 0; top: calc(188px + var(--i) * 58px); background: var(--k); border: 3px solid #17191c; border-width: 3px 0 0; border-radius: 22px 22px 0 0; translate: 0 104%; visibility: hidden; transition: translate .35s cubic-bezier(.2, .9, .3, 1), visibility 0s .35s; } .u-pile .sheet.up { translate: 0 0; visibility: visible; transition-delay: 0s; } .u-pile .edge { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 58px; padding: 0 18px; font: 850 1.375rem/1 var(--u-font); letter-spacing: -.04em; text-align: left; color: inherit; background: none; border: 0; border-radius: 22px 22px 0 0; cursor: pointer; } .u-pile .edge span { font-size: 1rem; font-weight: 650; letter-spacing: 0; text-decoration: underline; text-underline-offset: 3px; } .u-pile .edge:focus-visible { outline: 3px solid #17191c; outline-offset: -7px; } .u-pile .in { padding: 4px 16px 16px; } .u-pile .in .u-btn { width: 100%; } .u-pile .many { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; margin-bottom: 14px; text-align: center; } .u-pile .times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .u-pile .times .u-btn { min-height: 60px; } .u-pile .in p { margin-bottom: 14px; } @media (prefers-reduced-motion: reduce) { .u-pile .sheet { transition: none; } }
+</style>
+<section class="u-box u-pile"><img alt="The harbour"><button type="button" class="u-btn main">Go round the harbour</button><div class="sheet" style="--i: 0; --k: #f8b62b"><button type="button" class="edge"></button><div class="in"><div class="many"><button type="button" class="u-btn" value="-1" aria-label="One fewer">−</button><output class="u-big"></output><button type="button" class="u-btn" value="1" aria-label="One more">+</button></div><button type="button" class="u-btn main next">Which boat?</button></div></div><div class="sheet" style="--i: 1; --k: #fffaf0"><button type="button" class="edge"></button><div class="in"><div class="times"></div></div></div><div class="sheet" style="--i: 2; --k: #c8dc4b"><button type="button" class="edge"></button><div class="in"><p></p><button type="button" class="u-btn main book">Book it</button></div></div></section>
+<script>
+/*art-js*/
+const root = document.querySelector('.u-pile'), sheets = [...root.querySelectorAll('.sheet')], start = root.querySelector(':scope > .u-btn'), times = ['eleven o’clock', 'half past twelve', 'two o’clock', 'four o’clock'], words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'], cap = t => t[0].toUpperCase() + t.slice(1); let deep = 2, many = 4, time = -1;
+root.querySelector('img').src = art(18, 320, 236); root.querySelector('.times').innerHTML = times.map((t, i) => `<button type="button" class="u-btn" value="${i}">${cap(t)}</button>`).join('');
+const show = () => { const edge = [['How many of you?', `${words[many]} of you`], ['Which boat?', time < 0 ? '' : `The ${times[time]}`], ['That’s everything', '']]; sheets.forEach((s, i) => { const top = i === deep - 1; s.classList.toggle('up', i < deep); s.querySelector('.in').inert = !top; const b = s.querySelector('.edge'); b.innerHTML = top ? edge[i][0] : `${edge[i][1]}<span>Change</span>`; b.disabled = top; }); root.querySelector('output').textContent = many; root.querySelectorAll('.times button').forEach((b, i) => { b.ariaPressed = i === time; }); root.querySelectorAll('.many button').forEach(b => { b.disabled = many + +b.value < 1 || many + +b.value > 8; }); root.querySelector('.in p').textContent = `£${many * 12}. It takes an hour, and there’s a seal if you’re lucky.`; start.inert = deep > 0; };
+root.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; if (b === start) { deep = 1; start.textContent = 'Go round the harbour'; } else if (b.className === 'edge') deep = sheets.indexOf(b.parentNode) + 1; else if (b.classList.contains('next')) deep = 2; else if (b.closest('.many')) many += +b.value; else if (b.closest('.times')) { time = +b.value; deep = 3; } else { deep = 0; start.textContent = 'Booked. Bring a coat'; } show(); }); root.addEventListener('keydown', event => { if (event.key === 'Escape' && deep) { deep--; show(); (deep ? sheets[deep - 1].querySelector('.in button') : start).focus({ preventScroll: true }); } }); show();
+</script>
+```
+
+## Peek preview
+Hold it to read it, without opening it.
+> Build the messages for people with an aunt who can see when they've been read.
+- Hold one and it lifts off the list, so you can read the lot. It isn't opened.
+- Let go and it stays up. Press anywhere else and it goes back.
+- There are three things you can do from there without opening it.
+- With a keyboard, Space holds it and Escape puts it back.
+- The rest of the list goes quiet, but stays where it was.
+Avoid: lifting when they only meant to scroll, a preview that's cut off as well, telling the aunt.
+Done: Marnie doesn't know you've seen it.
+Also: long press, quick look, context preview, press and hold, hold to preview
+Stage: 600
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-peek { position: relative; } .u-peek h3 { margin-bottom: 12px; } .u-peek li { border-top: 1px solid; } .u-peek ul { transition: opacity .2s; } .u-peek .held { opacity: .28; } .u-peek .one { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 8px 0; font: inherit; text-align: left; color: inherit; background: none; border: 0; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .u-peek img { width: 46px; height: 46px; border: 1.5px solid #17191c; border-radius: 50%; } .u-peek b { display: block; font-size: 1.125rem; line-height: 1.25; font-weight: 800; } .u-peek .seen b { font-weight: 500; } .u-peek .one span span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .u-peek .one:focus-visible { outline: 3px solid var(--u-accent); } .u-peek .lift { position: absolute; left: -8px; right: -8px; z-index: 1; padding: 14px; color: #17191c; background: #fffaf0; border: 2px solid #17191c; border-radius: 14px; box-shadow: 0 8px #17191c; } .u-peek .lift header { display: flex; align-items: center; gap: 12px; } .u-peek .lift p { margin: 10px 0 14px; } .u-peek .lift div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .u-peek .lift .u-btn { --pad: 4px; } .u-peek .say { min-height: 2.8em; padding-top: 12px; border-top: 1px solid; }
+</style>
+<section class="u-box u-peek"><h3></h3><ul></ul><p class="say" role="status"></p><div class="lift" role="dialog" aria-label="A look at it" hidden></div></section>
+<script>
+/*face-js*/
+let all = [['Marnie', 4, 'Don’t say anything to Bill, but the goat’s been in his car. I’ve wiped the seat. I couldn’t do anything about the steering wheel.'], ['Aunt Ines', 5, 'I can see you’ve read my last one. I’m not cross. I’d only like to know if it’s a yes or a no to the trifle.'], ['Tom', 6, 'It isn’t the battery. It was never the battery. I’m so sorry about the battery.'], ['Priya', 7, 'Can you bring the long ladder? And somebody to hold it?']].map(m => [...m, false]);
+const root = document.querySelector('.u-peek'), list = root.querySelector('ul'), lift = root.querySelector('.lift'), say = root.querySelector('.say'), words = ['None', 'One', 'Two', 'Three', 'Four']; let up = null, timer, held = false;
+const show = () => { const n = all.filter(m => !m[3]).length; root.querySelector('h3').textContent = `${words[n]} you haven’t opened`; list.innerHTML = all.map(([name, n, text, seen]) => `<li class="${seen ? 'seen' : ''}"><button type="button" class="one"><img src="${face(n)}" alt=""><span><b>${name}</b><span>${text}</span></span></button></li>`).join(''); }, rows = () => [...list.querySelectorAll('.one')];
+const raise = (i, keys) => { up = i; const [name, n, text] = all[i]; lift.innerHTML = `<header><img src="${face(n)}" alt=""><b>${name}</b></header><p>${text}</p><div><button type="button" class="u-btn main" value="0">Open it</button><button type="button" class="u-btn" value="1">Tonight</button><button type="button" class="u-btn" value="2">Bin it</button></div>`; lift.hidden = false; lift.style.top = `${Math.min(rows()[i].offsetTop - 8, list.offsetTop + 90)}px`; list.classList.add('held'); list.inert = true; say.textContent = `${name.split(' ').at(-1)} doesn’t know you’re looking.`; if (keys) lift.querySelector('button').focus({ preventScroll: true }); }, drop = (note = 'Hold one to have a look at it.') => { const back = up; up = null; lift.hidden = true; list.inert = false; list.classList.remove('held'); say.textContent = note; if (lift.contains(document.activeElement)) rows()[back]?.focus({ preventScroll: true }); }, read = i => { all[i][3] = true; const [name] = all[i]; show(); drop(`It’s open, and ${name.split(' ').at(-1)} can tell.`); };
+list.addEventListener('pointerdown', event => { const i = rows().indexOf(event.target.closest('.one')); if (i < 0) return; held = false; timer = setTimeout(() => { held = true; raise(i); }, 380); }); for (const type of ['pointerup', 'pointercancel', 'pointerleave']) list.addEventListener(type, () => clearTimeout(timer)); list.addEventListener('click', event => { const i = rows().indexOf(event.target.closest('.one')); if (i >= 0 && !held) read(i); }); list.addEventListener('contextmenu', event => event.preventDefault());
+root.addEventListener('keydown', event => { const i = rows().indexOf(event.target); if (event.key === ' ' && i >= 0) { event.preventDefault(); raise(i, true); } if (event.key === 'Escape' && up !== null) drop(); }); document.addEventListener('pointerdown', event => { if (up !== null && !lift.contains(event.target)) drop(); }); lift.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; const i = up; if (b.value === '0') read(i); else if (b.value === '1') drop('It’ll be back at eight, looking new.'); else { all.splice(i, 1); show(); drop('It’s in the bin. Nobody saw.'); } }); show(); raise(0);
 </script>
 ```

@@ -56,13 +56,13 @@ export function loadPages() {
   const folders = loadFolders(shared), full = read('rules.md').trim();
   const load = (folder, kind) => list(folder, '.md').map(name => {
     const file = `${folder}/${name}`, slug = name.slice(0, -3), { meta, body } = parse(file);
-    need(file, meta, ['title', 'order', 'intro', 'ink', 'cover', ...(kind === 'elements' ? [] : ['credit'])]);
+    need(file, meta, ['title', 'order', 'intro', 'ink', 'cover', kind === 'elements' ? 'group' : 'credit']);
     const [top, ...entries] = body.split(/^## /m);
     const blocks = text => Object.fromEntries([...text.matchAll(/^```\w+(?: (\w+))?\n([\s\S]*?)\n```$/gm)].map(([, key = 'code', code]) => [key, code]));
     const { base = '', ...own } = blocks(top), known = { ...shared, ...own }, [cover, room] = meta.cover.split(' ');
     const complete = code => code && include(`${base}\n${code}`, known);
     return {
-      slug, kind, title: curly(meta.title), order: Number(meta.order), intro: curly(meta.intro), credit: curly(meta.credit), ink: meta.ink, cover, room: Number(room), bleed: meta.bleed === 'yes',
+      slug, kind, group: meta.group ?? 'Techniques', title: curly(meta.title), order: Number(meta.order), intro: curly(meta.intro), credit: curly(meta.credit), ink: meta.ink, cover, room: Number(room), bleed: meta.bleed === 'yes',
       rules: meta.rules === 'full' || kind === 'elements' ? full : effectRules,
       entries: [...folders.filter(entry => entry.page === slug), ...entries.map(entry => {
         const lines = entry.split('```', 1)[0].trim().split('\n'), [title, summary] = lines;
@@ -81,11 +81,14 @@ export function loadPages() {
   return [...load('elements', 'elements'), ...load('techniques', 'techniques')];
 }
 
-/** Every library we studied. `found` says how many of them have an element, and names a few to compare. */
+/** The pages under the names of their groups, in the order they come. */
+export const grouped = pages => [...new Set(pages.map(({ group }) => group))].map(group => [group, pages.filter(page => page.group === group)]);
+
+/** Every library we studied, and the apps we read for what libraries leave out. `found` says how many of them have an element, and names a few to compare. */
 export function loadLibraries() {
-  const { groups, found } = JSON.parse(read('libraries.json')), all = Object.values(groups).flat(), links = Object.fromEntries(all.toReversed()); // two libraries can share a name; the first is meant
+  const { groups, apps, found } = JSON.parse(read('libraries.json')), all = Object.values(groups).flat(), links = Object.fromEntries(all.toReversed()); // two libraries can share a name; the first is meant
   return {
-    groups, total: all.length,
+    groups, apps, total: all.length,
     found: Object.fromEntries(Object.entries(found).map(([title, [count, ...names]]) => [title, { count, by: names.map(name => [name.replace(/ \(.*\)$/, ''), links[name]]) }])),
   };
 }

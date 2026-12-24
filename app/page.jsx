@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { loadLibraries, loadPages, read } from '../scripts/lib.mjs';
+import { grouped, loadLibraries, loadPages, read } from '../scripts/lib.mjs';
 import Contents from './contents';
 import { Handoff } from './drawer';
 import { paint } from './frame';
@@ -11,7 +11,7 @@ import Search from './search';
 const shelf = [['event-card', 330], ['seat-picker', 400], ['gauge', 320], ['lock-screen', 340], ['weather-card', 420]];
 
 export default function Home() {
-  const pages = loadPages(), tokens = read('tokens.css').trim(), look = { tokens, ink: 'marigold', field: true };
+  const pages = loadPages(), { apps, total } = loadLibraries(), tokens = read('tokens.css').trim(), look = { tokens, ink: 'marigold', field: true };
   const all = pages.flatMap(({ slug, title, rules, entries }) => entries.map(entry => ({ ...entry, page: title, rules, href: `/${slug}#${entry.id}` })));
   const find = id => all.find(entry => entry.id === id), elements = pages.filter(({ kind }) => kind === 'elements'), example = find('delete-dialog');
   const count = elements.reduce((sum, { entries }) => sum + entries.length, 0);
@@ -21,7 +21,7 @@ export default function Home() {
         <div className="lead">
           <h1>{count} interface elements that don’t look AI&#8209;generated</h1>
           <p>Try each one here. Then copy its code, or a prompt written for Claude Code, Codex, Copilot, Cursor or Gemini.</p>
-          <Search index={all.map(({ title, href, page, also }) => [title, href, page, also ?? ''])} className="find">Find an element</Search>
+          <Search className="find">Find an element</Search>
         </div>
         <ul className="shelf" style={paint('marigold')}>
           {shelf.map(([id, width]) => {
@@ -40,11 +40,11 @@ export default function Home() {
       </section>
       <section className="every">
         <h2>{elements.length} sections of elements and {pages.length - elements.length} of techniques</h2>
-        <p>We went through <Link href="/libraries">{loadLibraries().total.toLocaleString('en')} UI libraries</Link> to decide what belongs here, then designed and wrote our own version of each.</p>
-        <Contents tokens={tokens} pages={pages.map(({ slug, title, ink, kind, bleed, cover, room, entries }) => {
+        <p>The first 342 came from going through <Link href="/libraries">{total.toLocaleString('en')} UI libraries</Link>. The rest came from the component lists of {apps.length} apps with public code, such as Home Assistant and Lichess, and from our own ideas. We designed and wrote every one ourselves.</p>
+        <Contents tokens={tokens} groups={grouped(pages).map(([group, pages]) => [group, pages.map(({ slug, title, ink, kind, bleed, cover, room, entries }) => {
           const { title: name, code, show } = entries.find(({ id }) => id === cover);
-          return { slug, title, ink, room, flow: kind === 'techniques', bleed, count: entries.length, names: entries.map(entry => entry.title).join(', '), cover: { title: name, code, show } };
-        })} />
+          return { slug, title, ink, room, flow: kind === 'techniques', bleed, count: entries.length, names: entries.slice(0, 9).map(entry => entry.title).join(', '), cover: { title: name, code, show } };
+        })])} />
       </section>
     </main>
   );

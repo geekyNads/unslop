@@ -1,6 +1,7 @@
 ---
 title: Page sections
 order: 14
+group: The basics
 intro: Whole pieces of a page. Each one does a single job, and most of them let the visitor do something instead of reading about it.
 ink: green
 cover: hero 760
@@ -59,7 +60,7 @@ Somebody who has used it, saying something only they would say.
 - The arrow keys go from one person to the next.
 Avoid: five stars, "game changer", a wall of cards, a job title in place of a reason to believe them.
 Done: you could guess the product from any one of the three.
-Also: customer quotes, reviews
+Also: customer quotes, customer stories
 Stage: wide 460
 ```html
 <style>
@@ -845,5 +846,83 @@ save.addEventListener('click', () => {
   const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'text/calendar' })), download: 'barn-dance.ics' });
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000); save.textContent = 'Saved as barn-dance.ics';
 });
+</script>
+```
+
+## How it works
+What happens after you ring, shown happening to one chair.
+> Build the part of a chair mender's page that says what'll happen once you've rung up.
+- One chair goes through the whole thing, so you can see what's done to it.
+- It's told in days, because that's what people ask.
+- All four are written out underneath. Nobody has to press anything to find out.
+- Press a day and the chair goes there.
+- On a phone the picture follows the chair.
+Avoid: three icons in circles, "sit back and relax", leaving out the bit where you have to be in.
+Done: she knows to be in on Monday.
+Also: process steps, how we work, three steps, what happens next, step by step
+Stage: wide 500
+```html
+<style>
+/*kit*/
+.u-way { --w: 50rem; color: #17191c; } .u-way h3 { font-size: 2.25rem; } .u-way .view { container-type: inline-size; overflow: hidden; margin-top: 8px; border-bottom: 4px solid; } .u-way svg { stroke: #17191c; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; } .u-way .chair { fill: none; stroke-width: 7; translate: calc(var(--x) * 1px) 200px; } .u-way .chair, .u-way svg { transition: translate .9s cubic-bezier(.5, 0, .2, 1); } .u-way .chair g { transition: rotate .3s .6s; } .u-way[data-at="0"] .leg, .u-way[data-at="1"] .leg { rotate: -42deg; } .u-way[data-at="0"] .lean, .u-way[data-at="1"] .lean { rotate: 7deg; } .u-way .clamp { stroke: #f2542d; opacity: 0; } .u-way[data-at="2"] .clamp { opacity: 1; transition: opacity .2s .9s; } .u-way ol { display: grid; grid-template-columns: repeat(4, 1fr); } .u-way button { display: grid; align-content: start; gap: 2px; width: 100%; height: 100%; padding: 14px 14px 18px; font: inherit; text-align: left; color: inherit; background: none; border: 0; border-radius: 0 0 10px 10px; cursor: pointer; } .u-way button b { font-size: 1.375rem; line-height: 1.1; font-weight: 850; letter-spacing: -.04em; } .u-way [aria-current] { background: #f8b62b; } .u-way button:focus-visible { outline: 3px solid var(--u-accent); outline-offset: -3px; } @media (max-width: 50rem) { .u-way svg { width: 800px; translate: clamp(100cqi - 800px, 50cqi - var(--x) * 1px, 0px); } .u-way ol { grid-template-columns: 1fr; } .u-way button { padding: 11px 12px; border-radius: 0; } .u-way li + li { border-top: 1px solid; } .u-way h3 { font-size: 1.875rem; } } @media (prefers-reduced-motion: reduce) { .u-way * { transition: none !important; } }
+</style>
+<section class="u-box u-way"><h3>Gone on Monday, back on Friday</h3><div class="view"><svg viewBox="0 0 800 200" role="img" aria-label="A chair going from a house to a workshop and home again"><path fill="#fffaf0" d="M22 202v-98l48-42 48 42v98z"/><path fill="#f2542d" d="M78 202v-54h26v54z"/><path fill="#8ecbf5" d="M36 122h26v28H36z"/><path fill="#ffe08a" stroke="none" d="M280 66 232 202h136L320 66z"/><path d="M300 0v38"/><path fill="#c8dc4b" d="M272 66l14-28h28l14 28z"/><path fill="#fffaf0" d="M418 18h164v74H418z"/><path fill="#f8b62b" d="M436 34h44v11h-44z"/><path d="M458 45v34"/><path fill="#8ecbf5" d="M506 38h60l-8 14-52 8z"/><path fill="#f8b62b" d="M494 32h14v32h-14z"/><path fill="#fffaf0" d="M682 202v-98l48-42 48 42v98z"/><path fill="#f2542d" d="M696 202v-54h26v54z"/><path fill="#8ecbf5" d="M738 122h26v28h-26z"/><g class="chair"><g class="lean"><path d="M-22 0v-88M-22-42h46M-22-80h12"/><g transform="translate(24 -42)"><path class="leg" d="M0 0v42"/></g><path class="clamp" d="M-32-16h66M-32-28v24M34-28v24"/></g></g></svg></div><ol><li><button type="button"><b>Monday</b>We fetch it. You don’t have to wrap it. You do have to be in.</button></li><li><button type="button"><b>Tuesday</b>We look at it and ring you. It’s £40, usually. If it’s more, you can say no.</button></li><li><button type="button"><b>Thursday</b>We mend it, with the glue they should have used in the first place.</button></li><li><button type="button"><b>Friday</b>It’s home. Sit on it before we go.</button></li></ol></section>
+<script>
+const root = document.querySelector('.u-way'), days = [...root.querySelectorAll('button')], go = i => { root.dataset.at = i; root.style.setProperty('--x', [158, 300, 500, 642][i]); days.forEach((b, n) => { b.ariaCurrent = n === i ? 'step' : null; }); };
+root.addEventListener('click', event => { const i = days.indexOf(event.target.closest('button')); if (i >= 0) go(i); }); go(0);
+</script>
+```
+
+## Savings calculator
+Two things you know in, and one honest number out.
+> Build the part of a loft insulation firm's page that says whether it's worth it.
+- It asks two things, and you know both: what you pay, and how old the house is.
+- The answer's in pounds a year. Underneath is how it was worked out, with every number in it.
+- The bar's ten years. White is paying for it, and yellow is yours.
+- If it isn't worth it, it says so.
+Avoid: asking for an email before the answer, "up to 40%", an answer that's always yes.
+Done: somebody in a new house has bought a jumper.
+Also: ROI calculator, payback, return on investment, value calculator, worth it
+Stage: half 560
+```html
+<style>
+/*kit*/
+/*btn*/
+/*range*/
+.u-worth { --w: 33rem; } .u-worth h3 { font-size: 3.25rem; line-height: 1; letter-spacing: -.055em; } .u-worth .say { min-height: 4.2em; margin-top: 4px; text-wrap: pretty; } .u-worth .bar { position: relative; height: 52px; margin: 10px 0 4px; overflow: hidden; color: #17191c; background: #f8b62b; border: 2px solid; border-radius: 8px; } .u-worth .bar span { position: absolute; inset: 0 auto 0 0; width: var(--off); background: #fff; border-right: 2px solid; transition: width .25s; } .u-worth .bar svg { position: absolute; inset: 0; height: 100%; stroke: #17191c; stroke-width: 1; } .u-worth .ends { display: flex; justify-content: space-between; font-weight: 650; } .u-worth .ask { display: block; margin-top: 16px; font-weight: 700; } .u-worth .ask b { float: right; } .u-worth .u-range { display: block; clear: both; } .u-worth .old { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; } .u-worth .old .u-btn { --pad: 4px; } @media (max-width: 26rem) { .u-worth h3 { font-size: 2.75rem; } .u-worth .say { min-height: 5.6em; } } @media (prefers-reduced-motion: reduce) { .u-worth .bar span { transition: none; } }
+</style>
+<section class="u-box u-worth"><h3 role="status"></h3><p class="say"></p><div class="bar"><span></span><svg viewBox="0 0 10 1" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M1 .8V1M2 .8V1M3 .8V1M4 .8V1M5 .8V1M6 .8V1M7 .8V1M8 .8V1M9 .8V1"/></svg></div><div class="ends"><span>Now</span><span>Ten years</span></div><label class="ask">A year’s heating <b></b><span class="u-range"><input type="range" min="400" max="3000" step="50" value="1200"></span></label><div role="group" aria-labelledby="u-old"><span class="ask" id="u-old">How old’s the house?</span><div class="old"><button type="button" class="u-btn">Before 1930</button><button type="button" class="u-btn">In between</button><button type="button" class="u-btn">After 1990</button></div></div></section>
+<script>
+const root = document.querySelector('.u-worth'), pay = root.querySelector('input'), ages = [...root.querySelectorAll('button')], cost = 640, saves = [.22, .14, .05], pounds = n => `£${Math.round(n).toLocaleString('en-GB')}`, some = (n, word) => n ? `${n}\u00a0${word}${n === 1 ? '' : 's'}` : ''; let age = 0;
+const show = () => { const bill = +pay.value, a = bill * saves[age], months = Math.ceil(cost / a * 12), time = [some(Math.floor(months / 12), 'year'), some(months % 12, 'month')].filter(Boolean).join(' and '), worth = months < 120; pay.parentNode.style.setProperty('--at', (bill - 400) / 2600); pay.closest('label').querySelector('b').textContent = pounds(bill); ages.forEach((b, i) => { b.ariaPressed = i === age; });
+  root.querySelector('h3').textContent = worth ? `${pounds(a)} a year` : 'Don’t bother'; root.querySelector('.say').textContent = worth ? `That’s ${saves[age] * 100}% of ${pounds(bill)}. It costs ${pounds(cost)}, so it’s paid for itself in ${time}. After ten years you’re ${pounds(a * 10 - cost)} up.` : `You’d save ${pounds(a)} a year, and it costs ${pounds(cost)}. That’d take ${time}. Buy a jumper.`; root.querySelector('.bar').style.setProperty('--off', `${Math.min(100, months / 1.2)}%`); };
+pay.addEventListener('input', show); root.addEventListener('click', event => { const i = ages.indexOf(event.target); if (i >= 0) { age = i; show(); } }); show();
+</script>
+```
+
+## Services list
+What it costs, how long it takes, and when you'd be out.
+> Build the price list for a barber's with one chair.
+- Every line's got a price and how long it takes. Nothing's "from".
+- Tick what you want, and it adds up the money and the minutes.
+- It says when you could come in and when you'd be out.
+- If it won't fit in the first gap, it finds one that will and says why.
+Avoid: "from £12", asking who you are first, ticking the dear one for them.
+Done: a cut, a beard, and ten minutes about football.
+Also: price list, treatment menu, service menu, salon, tariff
+Stage: half 580
+```html
+<style>
+/*kit*/
+/*btn*/
+/*tick*/
+.u-barber { --w: 32rem; } .u-barber h3 { font-size: 2.25rem; } .u-barber .when { min-height: 2.8em; margin: 6px 0 12px; } .u-barber label { display: flex; align-items: center; gap: 12px; min-height: 52px; cursor: pointer; } .u-barber li:first-child { border-top: 1px solid; } .u-barber li { border-bottom: 1px solid; } .u-barber li b { font-size: 1.125rem; font-weight: 800; letter-spacing: -.02em; } .u-barber li i { flex: 1; align-self: center; height: 0; margin-top: 10px; border-bottom: 2px dotted; opacity: .5; } .u-barber li strong { min-width: 3rem; font-size: 1.125rem; font-weight: 850; text-align: right; } .u-barber .u-btn { width: 100%; margin-top: 14px; } @media (max-width: 26rem) { .u-barber h3 { min-height: 2.2em; font-size: 2rem; } .u-barber .when { min-height: 4.2em; } }
+</style>
+<section class="u-box u-barber"><h3 role="status"></h3><p class="when"></p><ul></ul><button type="button" class="u-btn main"></button></section>
+<script>
+const jobs = [['Cut', 30, 16, 1], ['Beard', 15, 8, 1], ['Wash', 10, 4], ['Eyebrows', 5, 3], ['Football', 10, 0]], root = document.querySelector('.u-barber'), list = root.querySelector('ul'), button = root.querySelector('button'), at = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; let booked = false;
+list.innerHTML = jobs.map(([name, time, price, on]) => `<li><label><input type="checkbox" class="u-tick" ${on ? 'checked' : ''}><b>${name}</b>${time} min<i></i><strong>${price ? `£${price}` : 'Free'}</strong></label></li>`).join('');
+const show = () => { const on = jobs.filter((_, i) => list.querySelectorAll('input')[i].checked), time = on.reduce((s, j) => s + j[1], 0), price = on.reduce((s, j) => s + j[2], 0), start = time > 45 ? 250 : 160, out = `Joss could start at ${at(start)} and have you out by ${at(start + time)}.`; root.querySelector('h3').textContent = time ? `${price ? `£${price}` : 'Nothing'}, and ${time} minutes` : 'What are you after?'; root.querySelector('.when').textContent = !time ? 'Tick something. You can’t just sit there.' : time > 45 ? `That won’t fit in at 2:40, because Bill’s at 3:25. ${out}` : out; button.disabled = !time; button.textContent = booked && time ? `See you at ${at(start)}` : time ? `Take the ${at(start)}` : 'Nothing yet'; };
+list.addEventListener('change', () => { booked = false; show(); }); button.addEventListener('click', () => { booked = !booked; show(); }); show();
 </script>
 ```

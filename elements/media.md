@@ -1,6 +1,7 @@
 ---
 title: Media
-order: 16
+order: 39
+group: Reading and media
 intro: Things that play, record or show. Keep the controls outside the picture, give them words, and never start anything by yourself.
 ink: ink
 cover: audio-player 460
@@ -47,7 +48,7 @@ const show = () => {
   root.classList.toggle('on', !player.paused); play.textContent = player.paused ? 'Play' : 'Pause';
   try { sessionStorage.setItem('tape', player.currentTime); } catch {}
 };
-play.addEventListener('click', () => player.paused ? player.play() : player.pause());
+play.addEventListener('click', () => player.paused ? player.play().catch(() => {}) : player.pause());
 back.addEventListener('click', () => { player.currentTime = Math.max(0, player.currentTime - 10); });
 speed.addEventListener('click', () => { const all = [1, 1.25, 1.5, 2]; player.playbackRate = all[(all.indexOf(player.playbackRate) + 1) % all.length]; speed.textContent = `${player.playbackRate}×`; });
 bar.addEventListener('input', () => { player.currentTime = bar.value / 1000 * tape.seconds; });
@@ -177,7 +178,7 @@ const read = i => { const [s, who, text] = notes[i]; root.querySelector('footer 
 const show = () => { const at = player.currentTime; shape.style.setProperty('--at', at / take.seconds); shape.ariaValueMax = take.seconds; shape.ariaValueNow = Math.round(at); shape.setAttribute('aria-valuetext', clock(at)); play.textContent = player.paused ? 'Play' : 'Pause'; };
 const follow = () => { show(); if (!player.paused) requestAnimationFrame(follow); };
 const go = s => { player.currentTime = Math.max(0, Math.min(take.seconds, s)); };
-play.addEventListener('click', () => player.paused ? player.play() : player.pause());
+play.addEventListener('click', () => player.paused ? player.play().catch(() => {}) : player.pause());
 shape.addEventListener('click', event => { const box = shape.getBoundingClientRect(); go((event.clientX - box.x) / box.width * take.seconds); });
 shape.addEventListener('keydown', event => { const by = { ArrowRight: 1, ArrowLeft: -1 }[event.key]; if (by) { event.preventDefault(); go(player.currentTime + by); } });
 pins.addEventListener('click', event => { const i = [...pins.children].indexOf(event.target.closest('button')); if (i >= 0) { read(i); go(notes[i][0]); } });
@@ -229,7 +230,7 @@ const start = async () => {
   step();
 };
 go.addEventListener('click', () => recorder?.state === 'recording' ? recorder.stop() : start());
-listen.addEventListener('click', () => { if (sound.paused) { sound.play(); listen.textContent = 'Stop'; } else { sound.pause(); sound.currentTime = 0; listen.textContent = 'Listen'; } });
+listen.addEventListener('click', () => { if (sound.paused) { sound.play().catch(() => {}); listen.textContent = 'Stop'; } else { sound.pause(); sound.currentTime = 0; listen.textContent = 'Listen'; } });
 again.addEventListener('click', () => { sound?.pause(); after.hidden = true; levels = []; time.textContent = '0:00'; say.textContent = 'Press and tell us what you saw. Up to a minute.'; draw(); go.focus(); });
 send.addEventListener('click', () => { after.hidden = true; say.textContent = 'Thank you. Someone will play it this afternoon.'; });
 draw();
@@ -502,7 +503,7 @@ const show = (levels, now = 0) => levels.forEach((level, m) => {
   const top = Math.ceil(peaks[m][0] * steps) - 1; meters[m].ariaValueNow = Math.round(level * 100); [...meters[m].children].forEach((bar, i) => bar.classList.toggle('on', i < level * steps || i === top));
 });
 const run = now => { const i = Math.floor(player.currentTime * 20); show([loud[i] ?? 0, (loud[(i + 90) % loud.length] ?? 0) * .74], now); if (!player.paused) requestAnimationFrame(run); };
-button.addEventListener('click', () => player.paused ? player.play() : player.pause());
+button.addEventListener('click', () => player.paused ? player.play().catch(() => {}) : player.pause());
 for (const type of ['play', 'pause']) player.addEventListener(type, () => { button.textContent = player.paused ? 'Play the test' : 'Stop'; if (!player.paused) requestAnimationFrame(run); });
 show([.88, .52]);
 </script>

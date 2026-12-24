@@ -1,6 +1,7 @@
 ---
 title: Tables and lists
-order: 10
+order: 11
+group: The basics
 intro: Rows of real things that people sort, compare, move and act on. Lines and alignment do the work, and only what needs attention gets any emphasis.
 ink: sky
 cover: spreadsheet 580
@@ -794,5 +795,86 @@ const root = document.querySelector('.u-org');
 const person = ([name, does, n, under]) => `<li><button type="button" aria-pressed="${name === 'Tilda'}"><img alt="" src="${face(n)}"><b>${name}</b><span>${does}</span></button>${under ? `<ul>${under.map(person).join('')}</ul>` : ''}</li>`;
 root.innerHTML = `<ul>${person(team)}</ul>`;
 root.addEventListener('click', event => { const button = event.target.closest('button'); if (button) for (const other of root.querySelectorAll('button')) other.ariaPressed = other === button; });
+</script>
+```
+
+## Rate card
+Two things you know, and the price where they cross.
+> Build the prices for a village post office, for anybody with a parcel and no idea.
+- How heavy goes down the side and how far goes along the top. Yours is where the two lines cross.
+- Press any price to go there, or use the arrow keys. All the others stay in sight.
+- The heading says it as one sentence, to read out at the counter.
+- It tells you when a bit more weight would cost nothing.
+Avoid: a form that gives you one price at a time, footnotes, a PDF.
+Done: the jumper's gone, with a jar of jam in the sleeve.
+Also: price matrix, lookup table, tariff, shipping rates, price grid, price list
+Stage: half 560
+```html
+<style>
+/*kit*/
+.u-rates { --w: 31rem; } .u-rates h3 { font-size: 1.875rem; } .u-rates table { width: 100%; margin: 14px 0 12px; border-collapse: collapse; table-layout: fixed; } .u-rates th { height: 40px; font-weight: 750; text-align: right; } .u-rates th:first-child { width: 22%; text-align: left; } .u-rates td { padding: 0; border-top: 1px solid; } .u-rates tbody th { border-top: 1px solid; } .u-rates td button { width: 100%; height: 48px; padding: 0 8px 0 0; font: 500 1.0625rem/1 var(--u-font); text-align: right; color: inherit; background: none; border: 0; cursor: pointer; } .u-rates .line { color: #17191c; background: #fffaf0; } .u-rates .line button { font-weight: 700; } .u-rates .here button { font-size: 1.1875rem; font-weight: 850; background: #f8b62b; box-shadow: inset 0 0 0 2.5px #17191c; } .u-rates button:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; } .u-rates thead th.line { padding-right: 8px; font-weight: 850; } .u-rates thead th { padding-right: 8px; } .u-rates > p { min-height: 1.4em; } @media (max-width: 26rem) { .u-rates h3 { min-height: 2.2em; font-size: 1.75rem; } .u-rates thead { font-size: .9375rem; letter-spacing: -.02em; } .u-rates td button { padding-right: 5px; font-size: 1rem; } .u-rates .here button { font-size: 1.0625rem; } .u-rates thead th, .u-rates thead th.line { padding-right: 5px; } }
+</style>
+<section class="u-box u-rates"><h3 role="status"></h3><table aria-label="Parcel prices"></table><p></p></section>
+<script>
+const far = [['Dale', 'in the dale'], ['UK', 'anywhere in the UK'], ['Europe', 'to Europe'], ['World', 'to anywhere at all']], heavy = ['500 g', '1 kg', '2 kg', '5 kg', '10 kg'], price = [[3.2, 4.1, 8.9, 14.5], [3.2, 4.9, 11.2, 19], [4.6, 6.4, 14.6, 27.5], [4.6, 8.8, 22.4, 48], [9, 12.5, 36, 82]], pounds = n => `£${n.toFixed(2)}`, root = document.querySelector('.u-rates'), table = root.querySelector('table'); let row = 2, col = 0;
+table.innerHTML = `<thead><tr><th scope="col">Up to</th>${far.map(f => `<th scope="col">${f[0]}</th>`).join('')}</tr></thead><tbody>${price.map((p, r) => `<tr><th scope="row">${heavy[r]}</th>${p.map((n, c) => `<td><button type="button" data-row="${r}" data-col="${c}">${n.toFixed(2)}</button></td>`).join('')}</tr>`).join('')}</tbody>`;
+const show = focus => { for (const cell of table.querySelectorAll('th, td')) { const r = cell.parentNode.rowIndex - 1, c = cell.cellIndex - 1; cell.className = `${r === row && c <= col || c === col && r <= row ? 'line' : ''} ${r === row && c === col ? 'here' : ''}`; if (cell.firstChild.dataset) cell.firstChild.tabIndex = r === row && c === col ? 0 : -1; } const now = price[row][col], next = price[row + 1]?.[col]; root.querySelector('h3').textContent = `${pounds(now)} for ${heavy[row].replace(' ', '\u00a0')}, ${far[col][1]}`; root.querySelector('p').textContent = next === undefined ? 'Any heavier and it’ll need its own seat.' : next === now ? `You could go up to ${heavy[row + 1]} for nothing.` : `Going up to ${heavy[row + 1]} is another ${pounds(next - now)}.`; if (focus) table.querySelector('.here button').focus({ preventScroll: true }); };
+table.addEventListener('click', event => { const b = event.target.closest('button'); if (b) { row = +b.dataset.row; col = +b.dataset.col; show(true); } }); table.addEventListener('keydown', event => { const by = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[event.key]; if (by) { event.preventDefault(); row = Math.max(0, Math.min(4, row + by[0])); col = Math.max(0, Math.min(3, col + by[1])); show(true); } }); show();
+</script>
+```
+
+## Pivot table
+A year of receipts, added up whichever way you ask.
+> Build the "what sells when?" table for a bakery with nine hundred receipts and one pencil.
+- You say what goes down the side and what goes along the top. That's two menus, in words.
+- Each box adds up its receipts. The deeper the blue, the more it took.
+- The heading's the biggest one, as a sentence.
+- One button swaps the side and the top.
+- The totals round the edge always come to the same thing.
+Avoid: dragging field names into boxes, "Sum of Amount", pennies.
+Done: they've stopped making scones on a Wednesday.
+Also: crosstab, cross tabulation, summary table, group by, breakdown
+Stage: half 640
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-pivot { --w: 33rem; } .u-pivot h3 { font-size: 1.75rem; } .u-pivot .ask { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 8px; margin: 14px 0; font-weight: 650; } .u-pivot .ask label { display: grid; gap: 4px; } .u-pivot .ask .u-btn { min-height: 46px; } .u-pivot table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; } .u-pivot th { height: 34px; padding: 0; font-weight: 750; text-align: left; } .u-pivot thead th:not(:first-child) { text-align: center; } .u-pivot td { height: 46px; padding: 0; font-weight: 700; text-align: center; color: #17191c; background: var(--k); border-radius: 5px; } .u-pivot .sum { font-weight: 850; background: none; } .u-pivot .top { outline: 3px solid #17191c; } @media (max-width: 26rem) { .u-pivot h3 { min-height: 2.2em; } .u-pivot .ask { grid-template-columns: 1fr 1fr; } .u-pivot .ask .u-btn { grid-column: 1 / -1; } .u-pivot table { font-size: .9375rem; letter-spacing: -.02em; border-spacing: 2px; } .u-pivot thead th:first-child { width: 54px; } }
+</style>
+<section class="u-box u-pivot"><h3 role="status"></h3><div class="ask"><label>Down the side<select class="u-input"></select></label><label>Along the top<select class="u-input"></select></label><button type="button" class="u-btn">Swap</button></div><table></table></section>
+<script>
+const sides = { What: ['Pies', 'Bread', 'Scones', 'Cake'], Day: ['Wed', 'Thu', 'Fri', 'Sat'], Who: ['Ruth', 'Bill', 'Ola'] }, receipts = [];
+// Nine hundred made-up receipts: how well each thing sells, how busy each day is, and who's good at it.
+for (let i = 0; i < 900; i++) { const What = sides.What[[0, 1, 1, 2, 0, 3, 1, 0, 3][i % 9]], Day = sides.Day[[3, 2, 3, 0, 1, 3, 0, 1, 2, 3, 1][i % 11]], Who = sides.Who[[0, 0, 1, 2, 0, 1, 2][i % 7]]; if (What !== 'Scones' || Day !== 'Wed' || i % 5 === 0) receipts.push({ What, Day, Who, took: { Pies: 5, Bread: 3, Scones: 2, Cake: 4 }[What] * (1 + i * 7 % 3) }); }
+const root = document.querySelector('.u-pivot'), [side, along] = root.querySelectorAll('select'), table = root.querySelector('table'), pounds = n => n.toLocaleString('en-GB'), day = { Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' }; for (const s of [side, along]) s.innerHTML = Object.keys(sides).map(k => `<option>${k}</option>`).join(''); side.value = 'What'; along.value = 'Day'; let last = ['What', 'Day'];
+const show = () => { if (side.value === along.value) [side.value, along.value] = [last[1], last[0]]; last = [side.value, along.value]; const [a, b] = last, sum = (r, c) => receipts.reduce((s, x) => s + ((!r || x[a] === r) && (!c || x[b] === c) ? x.took : 0), 0), cells = sides[a].flatMap(r => sides[b].map(c => [sum(r, c), r, c])), [most, r, c] = cells.reduce((m, x) => x[0] > m[0] ? x : m), said = [r, c].map(k => day[k] ? `on a ${day[k]}` : sides.Who.includes(k) ? `from ${k}` : k).sort((x, y) => sides.What.includes(y) - sides.What.includes(x));
+  root.querySelector('h3').textContent = `${said[0][0].toUpperCase()}${said[0].slice(1)}, ${said[1]}: £${pounds(most)}`; table.innerHTML = `<thead><tr><th></th>${sides[b].map(k => `<th scope="col">${k}</th>`).join('')}<th scope="col">All</th></tr></thead><tbody>${sides[a].map(r => `<tr><th scope="row">${r}</th>${sides[b].map(c => { const n = sum(r, c); return `<td class="${n === most ? 'top' : ''}" style="--k: color-mix(in srgb, #2745bd ${Math.round(n / most * 66)}%, #fff)">${pounds(n)}</td>`; }).join('')}<td class="sum">${pounds(sum(r))}</td></tr>`).join('')}<tr><th scope="row">All</th>${sides[b].map(c => `<td class="sum">${pounds(sum(0, c))}</td>`).join('')}<td class="sum">${pounds(sum())}</td></tr></tbody>`; };
+side.addEventListener('change', show); along.addEventListener('change', show); root.querySelector('.u-btn').addEventListener('click', () => { [side.value, along.value] = [along.value, side.value]; show(); }); show();
+</script>
+```
+
+## Stacked table
+A table that turns into cards when there's no room.
+> Build the list of who's paid for the coach trip, for somebody reading it on a phone in a car park.
+- With room it's a table. Without, each row turns into a card and every number keeps its name.
+- Nothing's left out, and nothing slides off the side.
+- It goes by the room it's got, not by the size of the screen.
+- It's still a table to a screen reader, both ways.
+- Drag the slider to see where it turns.
+Avoid: tiny letters, sliding sideways to find the price, leaving out the column that mattered.
+Done: Bill can read it on his phone. He owes £36.
+Also: responsive table, mobile table, table to cards, collapsing table, container query
+Stage: half 600
+```html
+<style>
+/*kit*/
+/*range*/
+.u-fold { --w: 32rem; min-height: 540px; } .u-fold h3 { font-size: 1.875rem; } .u-fold label { display: grid; margin: 6px 0 10px; font-weight: 650; } .u-fold .room { width: var(--room, 100%); container-type: inline-size; } .u-fold table { width: 100%; border-collapse: collapse; color: #17191c; background: #fffaf0; border: 2px solid #17191c; } .u-fold :is(th, td) { padding: 12px 14px; text-align: left; border-top: 1px solid #17191c; } .u-fold thead th { font-weight: 850; border: 0; } .u-fold tbody th { font-size: 1.125rem; font-weight: 850; letter-spacing: -.03em; } .u-fold .owes { font-weight: 850; background: #f8b62b; } @container (max-width: 26rem) { .u-fold thead { position: absolute; clip-path: inset(50%); } .u-fold table { background: none; border: 0; } .u-fold tr { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 8px; background: #fffaf0; border: 2px solid #17191c; } .u-fold :is(th, td) { padding: 6px 12px 10px; border: 0; } .u-fold tbody th { grid-column: 1 / -1; padding-bottom: 0; font-size: 1.375rem; } .u-fold td::before { content: attr(data-name); display: block; font-size: .9375rem; font-weight: 500; } } @media (max-width: 26rem) { .u-fold label { display: none; } .u-fold { min-height: 0; } .u-fold h3 { margin-bottom: 12px; } }
+</style>
+<section class="u-box u-fold"><h3>£54 still to come</h3><label>How much room it’s got<span class="u-range" style="--at: 1"><input type="range" min="300" max="512" value="512"></span></label><div class="room"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Who</th><th role="columnheader">Paid</th><th role="columnheader">Owes</th><th role="columnheader">Gets on at</th></tr></thead><tbody role="rowgroup"></tbody></table></div></section>
+<script>
+const names = ['Who', 'Paid', 'Owes', 'Gets on at'], people = [['Ruth', '£36', 'Nothing', 'The hall'], ['Bill', 'Nothing', '£36', 'The pub'], ['Ola', '£18', 'Nothing', 'The hall'], ['Marnie', '£36', '£18', 'Her gate']], root = document.querySelector('.u-fold'), slide = root.querySelector('input');
+root.querySelector('tbody').innerHTML = people.map(p => `<tr role="row">${p.map((t, i) => i ? `<td role="cell" data-name="${names[i]}" class="${i === 2 && t !== 'Nothing' ? 'owes' : ''}">${t}</td>` : `<th role="rowheader">${t}</th>`).join('')}</tr>`).join(''); slide.addEventListener('input', () => { slide.parentNode.style.setProperty('--at', (slide.value - 300) / 212); root.style.setProperty('--room', slide.value === slide.max ? '100%' : `${slide.value}px`); });
 </script>
 ```

@@ -1,6 +1,7 @@
 ---
 title: Play
-order: 19
+order: 45
+group: Games
 intro: Parts for games and toys, and for anything that should feel like a thing you hold. They answer at once, and losing is never the software's fault.
 ink: vermilion
 cover: joystick 640

@@ -1,6 +1,7 @@
 ---
 title: Feedback
 order: 9
+group: The basics
 intro: Telling people what happened, what's happening and what to do next. Plain words first, then a shape, then colour, and never a colour on its own.
 ink: vermilion
 cover: error-page 760
@@ -711,5 +712,85 @@ const save = async () => {
   catch { clearTimeout(slow); say('Not saved yet. Trying again'); setTimeout(save, 3000); }
 };
 root.addEventListener('input', () => { line.className = ''; if (said.textContent !== 'Saving') said.textContent = 'Not saved yet'; clearTimeout(typing); typing = setTimeout(save, 600); });
+</script>
+```
+
+## Did you mean
+It knows what you were after, and says what it changed.
+> Build the search for a seed shop, where half the names are hard to spell.
+- If nothing's called that, it shows the nearest thing straight away.
+- The letters it changed are marked, so you can see what it did.
+- "No, I meant that" looks for exactly what you typed.
+- If there's truly nothing, it offers the three nearest.
+Avoid: "No results found", quietly changing what they typed, a joke instead of a cauliflower.
+Done: they typed "coliflour" and bought two packets.
+Also: spelling correction, search suggestion, no results, fuzzy search, typo tolerance
+Stage: half 560
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-seeds { --w: 30rem; } .u-seeds h3 { min-height: 2.2em; margin-top: 16px; font-size: 1.875rem; } .u-seeds mark { padding: 0 1px; color: #17191c; background: #f8b62b; border-radius: 3px; } .u-seeds .no { min-height: 44px; } .u-seeds .no button { min-height: 32px; padding: 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; } .u-seeds .no button:focus-visible { outline: 3px solid var(--u-accent); } .u-seeds li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-top: 1px solid; } .u-seeds li b { font-weight: 750; } .u-seeds ul { min-height: 146px; } .u-seeds .try { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 14px; border-top: 1px solid; } @media (min-width: 26.1rem) { .u-seeds h3 { min-height: 1.1em; } }
+</style>
+<section class="u-box u-seeds"><input class="u-input" type="search" aria-label="Look for seeds" value="coliflour" autocomplete="off" spellcheck="false"><h3 role="status"></h3><p class="no"></p><ul></ul><div class="try" role="group" aria-label="Try one"><button type="button" class="u-btn">rubarb</button><button type="button" class="u-btn">nastershum</button><button type="button" class="u-btn">leek</button></div></section>
+<script>
+const seeds = { cauliflower: ['All the Year Round, £2.40', 'Purple. It goes green, £2.90', 'Romanesco, £3.10'], rhubarb: ['Victoria, £2.20', 'Glaskin’s Perpetual, £2.60'], nasturtium: ['Empress of India, £1.90', 'Climbing. Mind the shed, £2.10'], leek: ['Musselburgh, £2.10', 'Blue Solaise, £2.80'], beetroot: ['Boltardy, £1.80'], chrysanthemum: ['Rainbow, £2.50'], courgette: ['Defender, £3.20'], parsnip: ['Tender and True, £2.20'], kohlrabi: ['Purple Vienna, £2.40'], aubergine: ['Black Beauty, £2.70'] }, names = Object.keys(seeds), root = document.querySelector('.u-seeds'), field = root.querySelector('input'), title = root.querySelector('h3'), no = root.querySelector('.no'), cap = t => t[0].toUpperCase() + t.slice(1), safe = t => t.replace(/[&<>]/g, c => `&#${c.charCodeAt()};`);
+// How many letters you'd change to get from a to b, and which letters of b are the new ones.
+const compare = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => i && j ? 0 : i + j)); for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); let i = a.length, j = b.length, out = ''; while (j) { if (i && a[i - 1] === b[j - 1] && d[i][j] === d[i - 1][j - 1]) { out = b[--j] + out; i--; } else if (i && d[i][j] === d[i - 1][j - 1] + 1) { out = `<mark>${b[--j]}</mark>${out}`; i--; } else if (d[i][j] === d[i][j - 1] + 1) out = `<mark>${b[--j]}</mark>${out}`; else i--; } return [d[a.length][b.length], out.replaceAll('</mark><mark>', '')]; };
+const list = name => { root.querySelector('ul').innerHTML = seeds[name].map(t => { const at = t.lastIndexOf(','); return `<li><b>${t.slice(0, at)}</b><span>${t.slice(at + 1)}</span></li>`; }).join(''); }, show = strict => { const typed = field.value.trim().toLowerCase(), exact = names.find(n => typed && n.startsWith(typed)), near = names.map(n => [...compare(typed, n), n]).sort((a, b) => a[0] - b[0]); no.innerHTML = ''; if (!typed) { title.textContent = 'What are you planting?'; root.querySelector('ul').innerHTML = ''; } else if (exact) { title.textContent = cap(exact); list(exact); } else if (!strict && near[0][0] <= Math.max(2, typed.length * .5)) { title.innerHTML = `${near[0][1].replace(/^(<mark>)?(.)/, (_, m, c) => `${m ?? ''}${c.toUpperCase()}`)}, we think`; no.innerHTML = `<button type="button">No, I meant “${safe(typed)}”</button>`; list(near[0][2]); } else { title.textContent = `Nothing’s called “${typed}”`; no.textContent = 'These are the nearest we’ve got.'; root.querySelector('ul').innerHTML = near.slice(0, 3).map(([, , n]) => `<li><b>${cap(n)}</b><button type="button" class="u-btn" value="${n}">Look</button></li>`).join(''); } };
+field.addEventListener('input', () => show()); root.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; if (b.closest('.no')) return show(true); field.value = b.value || b.textContent; show(); }); show();
+</script>
+```
+
+## Planned maintenance
+When it's shut, and what to do about it.
+> Build the notice for a village shop whose website's going off for an hour on Sunday night.
+- The evening's drawn as a line, with the hour that's missing and where you are now.
+- It says the hour, why, and what'll still work.
+- It says something different before, during and after, because you need different things.
+- While it's off it says when it's back, and that your basket's safe.
+Avoid: "scheduled maintenance window 23:00 to 00:00 UTC", a cog, "we apologise for any inconvenience".
+Done: Bill ordered his eggs at ten to eleven.
+Also: scheduled downtime, maintenance window, service notice, outage, back soon
+Stage: half 520
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-off { --w: 32rem; } .u-off article { padding: 20px; color: var(--on); background: var(--k); border: 2px solid #17191c; border-radius: 14px; } .u-off h3 { font-size: 2rem; } .u-off article p { min-height: 2.8em; margin: 8px 0 12px; } .u-off svg { overflow: visible; } .u-off text { font: 700 24px var(--u-font); fill: currentColor; } .u-off .now { transition: translate .5s; } .u-off .when { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; } .u-off .when .u-btn { --pad: 4px; } @media (max-width: 26rem) { .u-off h3 { min-height: 2.2em; font-size: 1.75rem; } .u-off article p { min-height: 4.2em; } } @media (prefers-reduced-motion: reduce) { .u-off .now { transition: none; } }
+</style>
+<section class="u-box u-off"><article><h3 role="status"></h3><p></p><svg viewBox="0 0 440 106" role="img" aria-label="Sunday evening, with the hour from eleven to midnight marked as shut"><path d="M4 58H436" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M64 48v20M184 48v20" stroke="currentColor" stroke-width="3"/><rect x="304" y="38" width="62" height="40" fill="#f2542d" stroke="#17191c" stroke-width="3"/><text x="64" y="98" text-anchor="middle">7</text><text x="184" y="98" text-anchor="middle">9</text><text x="304" y="98" text-anchor="middle">11</text><text x="366" y="98" text-anchor="middle">12</text><text x="335" y="64" text-anchor="middle" style="fill: #17191c; font-weight: 850; font-size: 21px">Shut</text><g class="now"><path d="M0 58V24" stroke="currentColor" stroke-width="5"/><circle cy="58" r="10" fill="#fff" stroke="#17191c" stroke-width="4"/><text y="16" text-anchor="middle">Now</text></g></svg></article><div class="when" role="group" aria-label="See it at"><button type="button" class="u-btn">Teatime</button><button type="button" class="u-btn">Half eleven</button><button type="button" class="u-btn">Midnight</button></div></section>
+<script>
+const says = [['#f8b62b', '#17191c', 34, 'We’re shut for an hour tonight', 'From eleven till midnight, while Bill moves the computer. You can order right up till then.'], ['#17191c', '#fff', 335, 'We’ll be back at midnight', 'Your basket’s safe. If it’s eggs you’re after, there’s a box on the wall.'], ['#c8dc4b', '#17191c', 382, 'We’re back, by the window', 'It took Bill the whole hour. Your basket’s how you left it.']], root = document.querySelector('.u-off'), when = root.querySelector('.when');
+const show = i => { const [k, on, x, title, text] = says[i], card = root.querySelector('article'); card.style.setProperty('--k', k); card.style.setProperty('--on', on); root.querySelector('.now').style.translate = `${x}px 0`; root.querySelector('h3').textContent = title; root.querySelector('p').textContent = text; [...when.children].forEach((b, j) => { b.ariaPressed = i === j; }); }; when.addEventListener('click', event => { const i = [...when.children].indexOf(event.target); if (i >= 0) show(i); }); show(0);
+</script>
+```
+
+## Read-only notice
+You can look. Somebody else has got the pen.
+> Build the bar across the top of a village newsletter that only one person can write in at a time.
+- It says who's got it and that you can still read. There's nothing greyed out.
+- Try to type and the bar answers. It doesn't just ignore you.
+- You can ask for a turn. It says when it's yours, and the whole bar changes colour.
+- When you've done, you give it back.
+Avoid: a padlock in the corner, a message after you've written a page, "contact your administrator".
+Done: Priya's finishing a sentence. Then it's you.
+Also: view only, locked, someone is editing, checked out, no permission, edit lock
+Stage: half 460
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-pen { --w: 33rem; border: 2px solid #17191c; border-radius: 14px; overflow: hidden; color: #17191c; background: #fffaf0; } .u-pen .bar { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px; min-height: 84px; padding: 12px 14px; background: var(--k); border-bottom: 2px solid #17191c; } .u-pen img { width: 52px; height: 52px; border: 2px solid #17191c; border-radius: 50%; } .u-pen .bar span span { display: block; text-wrap: balance; } .u-pen .bar b { display: block; font-size: 1.1875rem; line-height: 1.15; font-weight: 850; letter-spacing: -.03em; } .u-pen textarea { display: block; width: 100%; height: 230px; padding: 18px 20px; font: 1.125rem/1.5 var(--u-font); color: inherit; background: none; border: 0; resize: none; } .u-pen textarea:focus-visible { outline: 3px solid var(--u-accent); outline-offset: -5px; border-radius: 10px; } @media (max-width: 26rem) { .u-pen .bar { grid-template-columns: 52px 1fr; min-height: 142px; } .u-pen .bar .u-btn { grid-column: 1 / -1; } .u-pen textarea { height: 300px; } }
+</style>
+<section class="u-box u-pen"><div class="bar"><img alt=""><span role="status"><b></b><span></span></span><button type="button" class="u-btn"></button></div><textarea aria-label="The newsletter" readonly>The hall’s got a new boiler. It’s in the old boiler’s place, and the old boiler’s in the car park. If you want it, bring four friends.
+
+The goat was seen on Tuesday, going the other</textarea></section>
+<script>
+/*face-js*/
+const root = document.querySelector('.u-pen'), bar = root.querySelector('.bar'), [big, small] = bar.querySelectorAll('span > *'), button = bar.querySelector('button'), text = root.querySelector('textarea'); let state;
+const says = { look: ['Priya’s got the pen', 'You can still read it.', 'Ask for a turn', '#f8b62b', 7], asked: ['She knows you’re waiting', 'She’s finishing a sentence.', 'Never mind', '#f8b62b', 7], mine: ['You’ve got the pen', 'It’s yours till you give it back.', 'Give it back', '#c8dc4b', 4] }, show = to => { state = to; const [a, b, c, k, n] = says[to]; big.textContent = a; small.textContent = b; button.textContent = c; bar.style.setProperty('--k', k); bar.querySelector('img').src = face(n); text.readOnly = to !== 'mine'; }; let timer;
+button.addEventListener('click', () => { clearTimeout(timer); if (state === 'look') { show('asked'); timer = setTimeout(() => { text.value += ' way.'; show('mine'); }, 2400); } else show('look'); }); text.addEventListener('keydown', event => { if (state === 'mine' || event.key.length > 1 && event.key !== 'Backspace' || event.metaKey || event.ctrlKey) return; small.textContent = state === 'asked' ? 'Nearly. Give her a second.' : 'You can’t write till she’s done.'; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) bar.animate([0, -9, 7, -4, 0].map(x => ({ translate: `${x}px 0` })), 260); }); show('look');
 </script>
 ```

@@ -1,6 +1,7 @@
 ---
 title: Tools
-order: 18
+order: 52
+group: At work
 intro: Editors, builders and panels for people who sit in front of them all day. Keys do everything, undo always works, and nothing hides.
 ink: maroon
 cover: keyframe-timeline 760
@@ -988,5 +989,97 @@ form.addEventListener('submit', event => {
   if (wrong.length) { tell(`${fresh.length ? `${fresh.length} sent. ` : ''}“${wrong[0]}” isn’t finished. Is the end missing?`, true); field.focus(); } else tell(fresh.length ? `${fresh.length === 1 ? 'Sent' : `${fresh.length} sent`}. They can look, but not change it` : typed.length ? 'They already have it' : 'Type an address first', !typed.length);
 });
 const open = () => { root.querySelector('.link span span').textContent = link.checked ? 'Anyone who has the link can look at it' : 'Off. Only the people above can see it'; }; link.addEventListener('change', open); open(); show();
+</script>
+```
+
+## Transform box
+Four corners to pull and a stalk to turn it by.
+> Build the box round the picture on a poster for a lost goat.
+- Drag the picture to move it, a corner to size it, and the stalk to turn it.
+- The far corner stays put, and the picture never gets squashed.
+- It catches when it's level.
+- The four numbers are the same thing. Type one and the picture goes there.
+- Arrow keys move it by one, or by ten with Shift.
+Avoid: handles too small for a thumb, eight of them, a squashed goat.
+Done: he's on every lamp post, and he's the right way up.
+Also: resize handles, bounding box, rotate handle, scale, free transform, move and resize
+Stage: half 640
+```html
+<style>
+/*kit*/
+/*field*/
+.u-pull { --w: 27rem; } .u-pull .paper { position: relative; height: 430px; overflow: hidden; color: #17191c; background: #fffaf0; border: 2px solid; touch-action: none; } .u-pull .paper b { position: absolute; inset: 12px 0 auto; font-size: 5.5rem; line-height: .9; font-weight: 850; letter-spacing: -.07em; text-align: center; } .u-pull .paper span { position: absolute; inset: auto 12px 16px; text-wrap: balance; font-size: 1.125rem; font-weight: 700; text-align: center; } .u-pull .pic { position: absolute; left: 0; top: 0; aspect-ratio: 4 / 3; translate: calc(var(--x) * 1px - 50%) calc(var(--y) * 1px - 50%); rotate: calc(var(--a) * 1deg); width: calc(var(--s) * 1px); background: #8ecbf5; outline: 2px solid #17191c; cursor: move; } .u-pull .pic:focus-visible { outline: 4px solid var(--u-accent); } .u-pull .pic > svg { width: 100%; height: 100%; } .u-pull i { position: absolute; width: 18px; height: 18px; margin: -9px; background: #f8b62b; border: 2px solid #17191c; } .u-pull i::before { content: ""; position: absolute; inset: -14px; } .u-pull .turn { left: 50%; top: -36px; border-radius: 50%; cursor: grab; } .u-pull .turn::after { content: ""; position: absolute; left: 6px; top: 16px; height: 18px; border-left: 2px solid #17191c; } .u-pull .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; } .u-pull label { font-weight: 650; } .u-pull input { padding-inline: 8px; } @media (max-width: 26rem) { .u-pull .paper { height: 380px; } }
+</style>
+<section class="u-box u-pull"><div class="paper"><b>LOST</b><span>Answers to Keith. He doesn’t, actually.</span><div class="pic" tabindex="0" role="group" aria-label="Picture of a goat. Arrow keys move it."><svg viewBox="0 0 160 120"><path fill="#16794a" d="M0 98h160v22H0z"/><g stroke="#17191c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#fff"><path fill="none" stroke-width="6" d="M46 78v28M58 78v28M94 78v28M106 78v28M120 24q-2-15-16-16M128 24q2-14-6-20M36 54l-12-9"/><path d="M42 48h58l16-24h22l12 14-7 11h-15l-14 20v13H36V60q0-12 6-12z"/><path fill="#f78fb3" d="M116 28l-15 3 10 9z"/><path d="M138 50l-2 13-7-12z"/></g><circle cx="133" cy="34" r="3" fill="#17191c"/></svg><i class="turn"></i><i style="left: 0; top: 0; cursor: nwse-resize"></i><i style="left: 100%; top: 0; cursor: nesw-resize"></i><i style="left: 0; top: 100%; cursor: nesw-resize"></i><i style="left: 100%; top: 100%; cursor: nwse-resize"></i></div></div><div class="nums"></div></section>
+<script>
+/*drag-js*/
+const root = document.querySelector('.u-pull'), paper = root.querySelector('.paper'), pic = root.querySelector('.pic'), nums = root.querySelector('.nums'), wide = paper.clientWidth, at = { x: Math.round(wide / 2), y: 216, s: Math.round(wide * .5), a: -7 }, names = { x: 'Across', y: 'Down', s: 'Wide', a: 'Turn' }, limit = { x: [0, wide], y: [0, 430], s: [60, 400], a: [-180, 180] }; let from, far, line, long;
+nums.innerHTML = Object.keys(names).map(k => `<label>${names[k]}<input class="u-input" type="number" data-k="${k}"></label>`).join('');
+const show = typing => { for (const k in at) { at[k] = Math.round(Math.min(limit[k][1], Math.max(limit[k][0], at[k]))); pic.style.setProperty(`--${k}`, at[k]); const field = nums.querySelector(`[data-k=${k}]`); if (field !== typing) field.value = at[k]; } }, middle = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+drag(pic, (event, down) => { at.x = from.x + event.clientX - down.clientX; at.y = from.y + event.clientY - down.clientY; show(); }, down => { if (down.target.matches('i')) return false; from = { ...at }; });
+for (const corner of pic.querySelectorAll('i:not(.turn)')) drag(corner, event => { const pull = Math.max(75, (event.clientX - far[0]) * line[0] + (event.clientY - far[1]) * line[1]); Object.assign(at, { s: from.s * pull / long, x: from.x + line[0] * (pull - long) / 2, y: from.y + line[1] * (pull - long) / 2 }); show(); }, () => { const c = middle(pic), h = middle(corner); from = { ...at }; far = [2 * c[0] - h[0], 2 * c[1] - h[1]]; long = Math.hypot(h[0] - far[0], h[1] - far[1]); line = [(h[0] - far[0]) / long, (h[1] - far[1]) / long]; });
+drag(pic.querySelector('.turn'), event => { const c = middle(pic); let a = Math.atan2(event.clientY - c[1], event.clientX - c[0]) * 180 / Math.PI + 90; if (a > 180) a -= 360; at.a = Math.abs(a) < 4 ? 0 : a; show(); });
+pic.addEventListener('keydown', event => { const way = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', -1], ArrowDown: ['y', 1] }[event.key]; if (way) { event.preventDefault(); at[way[0]] += way[1] * (event.shiftKey ? 10 : 1); show(); } }); nums.addEventListener('input', event => { if (event.target.value !== '') { at[event.target.dataset.k] = +event.target.value; show(event.target); } }); nums.addEventListener('change', () => show()); show();
+</script>
+```
+
+## Live cursors
+Everybody's pointer on the same plan, with a name on it.
+> Build the plan for a village fete, where four people are moving the tents about at once.
+- Everybody else's pointer has a name and a colour. Yours hasn't, because you know where you are.
+- They glide from place to place. They don't jump.
+- What somebody's got hold of has their colour round it, and you can't take it off them.
+- The heading says what just happened, for anyone who can't see the pointers.
+- Somebody who's stopped for a while goes faint.
+Avoid: a name bigger than a tent, a pointer that stays when they've gone for lunch.
+Done: the tea tent's moved twice and nobody's had to ring anybody.
+Also: multiplayer cursors, presence, collaboration, who's here, shared pointers
+Stage: half 560
+```html
+<style>
+/*kit*/
+.u-fete { --w: 33rem; } .u-fete h3 { font-size: 1.75rem; } .u-fete .plan { position: relative; aspect-ratio: 4 / 3; margin: 12px 0; overflow: hidden; background: #c8dc4b; border: 2px solid #17191c; border-radius: 12px; touch-action: none; } .u-fete .plan > svg { position: absolute; inset: 0; } .u-fete .tent, .u-fete .at { position: absolute; left: 0; top: 0; translate: calc(var(--x) * 1px) calc(var(--y) * 1px); transition: translate 1s cubic-bezier(.3, .1, .3, 1); } .u-fete .tent { width: 92px; height: 74px; margin: -46px 0 0 -46px; padding: 0; font: inherit; color: #17191c; background: none; border: 0; border-radius: 10px; cursor: grab; } .u-fete .tent svg { stroke: #17191c; stroke-width: 2.5; stroke-linejoin: round; } .u-fete .tent span { display: block; margin-top: -1px; font-weight: 750; } .u-fete .tent.mine { transition: none; cursor: grabbing; } .u-fete .tent.held { outline: 4px solid var(--k); outline-offset: 3px; cursor: not-allowed; } .u-fete .at { z-index: 2; pointer-events: none; } .u-fete .at svg { width: 22px; height: 26px; stroke: #17191c; stroke-width: 2; stroke-linejoin: round; fill: var(--k); } .u-fete .at b { position: absolute; left: 18px; top: 20px; padding: 1px 8px 3px; font-size: .9375rem; font-weight: 750; color: #17191c; background: var(--k); border: 2px solid; border-radius: 0 8px 8px 8px; } .u-fete .at.left b { left: auto; right: 14px; border-radius: 8px 0 8px 8px; } .u-fete .at.up b { top: auto; bottom: 20px; border-radius: 8px; } .u-fete .at.quiet { opacity: .4; } .u-fete ul { display: flex; flex-wrap: wrap; gap: 4px 18px; } .u-fete li { display: flex; align-items: center; gap: 7px; } .u-fete li i { width: 16px; height: 16px; background: var(--k); border: 2px solid #17191c; border-radius: 4px; } @media (max-width: 26rem) { .u-fete h3 { min-height: 2.2em; } .u-fete .tent { width: 72px; height: 62px; margin: -36px 0 0 -36px; font-size: .9375rem; } } @media (prefers-reduced-motion: reduce) { .u-fete * { transition: none !important; } }
+</style>
+<section class="u-box u-fete"><h3 role="status">Four of you are on this</h3><div class="plan"><svg viewBox="0 0 400 300" aria-hidden="true"><path fill="none" stroke="#fffaf0" stroke-width="26" d="M-10 262Q140 214 210 262T420 232"/><g stroke="#17191c" stroke-width="3" stroke-linejoin="round"><path fill="#fffaf0" d="M150 40h104v44H150z"/><path fill="#f2542d" d="M142 40 202 8l60 32z"/></g><g fill="#16794a"><circle cx="28" cy="36" r="20"/><circle cx="58" cy="24" r="16"/><circle cx="372" cy="40" r="24"/><circle cx="376" cy="178" r="16"/></g></svg></div><ul></ul></section>
+<script>
+/*drag-js*/
+const root = document.querySelector('.u-fete'), plan = root.querySelector('.plan'), list = root.querySelector('ul'), people = { Priya: { k: '#f78fb3', x: .82, y: .42 }, Bill: { k: '#f8b62b', x: .4, y: .7 }, Tom: { k: '#8ecbf5', x: .62, y: .88 } }, tents = { Tea: { k: '#f2542d', x: .2, y: .46 }, Cakes: { k: '#2f55e0', x: .5, y: .42 }, Raffle: { k: '#f78fb3', x: .8, y: .62 } };
+const place = o => { o.el.style.setProperty('--x', o.x * plan.clientWidth); o.el.style.setProperty('--y', o.y * plan.clientHeight); o.el.classList.toggle('left', o.x > .7); o.el.classList.toggle('up', o.y > .8); }, add = (o, tag, html, name) => { o.el = document.createElement(tag); o.el.className = name; o.el.style.setProperty('--k', o.k); o.el.innerHTML = html; plan.append(o.el); place(o); }, say = text => { root.querySelector('h3').textContent = text; };
+for (const [name, t] of Object.entries(tents)) { add(t, 'button', `<svg viewBox="0 0 92 50"><path fill="#fffaf0" d="M12 24h68v24H12z"/><path fill="${t.k}" d="M46 3 6 26h80z"/><path fill="#17191c" d="M40 48V34h12v14z"/></svg><span>${name}</span>`, 'tent'); t.el.type = 'button'; let from; const put = (x, y) => { t.x = Math.min(.88, Math.max(.12, x)); t.y = Math.min(.86, Math.max(.24, y)); place(t); }; drag(t.el, (event, down) => put(from.x + (event.clientX - down.clientX) / plan.clientWidth, from.y + (event.clientY - down.clientY) / plan.clientHeight), () => { if (t.by) { say(`${t.by}’s got that one`); return false; } t.mine = true; t.el.classList.add('mine'); from = { ...t }; }, () => { t.mine = false; t.el.classList.remove('mine'); say(`You moved the ${name.toLowerCase()} tent`); }); t.el.addEventListener('keydown', event => { const way = { ArrowLeft: [-.03, 0], ArrowRight: [.03, 0], ArrowUp: [0, -.03], ArrowDown: [0, .03] }[event.key]; if (way) { event.preventDefault(); if (t.by) say(`${t.by}’s got that one`); else put(t.x + way[0], t.y + way[1]); } }); }
+for (const [name, p] of Object.entries(people)) add(p, 'div', `<svg viewBox="0 0 22 26"><path d="M2 2v19l5-5 4 8 5-2-4-8h7z"/></svg><b>${name}</b>`, 'at'); const who = () => { list.innerHTML = Object.entries(people).map(([name, p]) => `<li style="--k: ${p.k}"><i></i>${name}${p.quiet ? ', gone quiet' : ''}</li>`).join('') + '<li>and you</li>'; };
+// What the others get up to. A real one would hear this from the server.
+const news = [['Bill', 'Tea'], ['Bill', 'Tea', .3, .78, 'Bill’s moved the tea tent'], ['Priya', 'Tea'], ['Priya', 'Tea', .18, .44, 'Priya’s put it back'], ['Tom', 'Raffle'], ['Tom', 'Raffle', .78, .76, 'Tom’s moved the raffle'], ['Bill', 'Cakes'], ['Bill', 'Cakes', .55, .56, 'Bill’s moved the cakes'], ['Priya', 'Cakes'], ['Priya', 'Cakes', .5, .42, 'Priya’s put them back'], ['Tom', 'Raffle', .8, .62, 'Tom’s thought better of it']]; let step = 0;
+const next = () => { const [name, tent, x, y, text] = news[step++ % news.length], p = people[name], t = tents[tent]; for (const n in people) { people[n].last = n === name ? 0 : (people[n].last || 0) + 1; people[n].quiet = people[n].last > 3; people[n].el.classList.toggle('quiet', people[n].quiet); } for (const o of Object.values(tents)) { o.by = ''; o.el.classList.remove('held'); } if (!t.mine) { if (x) { t.by = name; t.el.style.setProperty('--k', p.k); t.el.classList.add('held'); t.x = x; t.y = y; place(t); say(text); } p.x = t.x + .02; p.y = t.y; place(p); } who(); }; who(); setInterval(next, 1700); new ResizeObserver(() => [...Object.values(people), ...Object.values(tents)].forEach(place)).observe(plan);
+</script>
+```
+
+## Smart guides
+Lines that turn up when two things line up.
+> Build the way to plan four pictures on a wall, before anybody picks up a hammer.
+- Drag one, and a line appears when its edge or its middle meets another one's.
+- It catches there for a moment. Pull a bit harder and it lets go.
+- The heading says what's in line with what.
+- Arrow keys move it by one, and the lines turn up for them too.
+- When you let go, the lines go.
+Avoid: a grid you didn't ask for, lines that stay, sticking so hard you can't get off.
+Done: four pictures, all level, and only four holes in the wall.
+Also: alignment guides, snapping, magnetic guides, snap to object, align
+Stage: half 560
+```html
+<style>
+/*kit*/
+.u-hang { --w: 32rem; } .u-hang h3 { min-height: 2.2em; font-size: 1.625rem; } .u-hang svg { margin-top: 10px; background: #fffaf0; border: 2px solid #17191c; border-radius: 10px; touch-action: none; user-select: none; } .u-hang g { cursor: grab; } .u-hang g:focus-visible { outline: 4px solid var(--u-accent); outline-offset: 3px; } .u-hang rect { fill: #fff; stroke: #17191c; stroke-width: 3; } .u-hang line { stroke: #f2542d; stroke-width: 2.5; } @media (max-width: 26rem) { .u-hang h3 { min-height: 3.3em; font-size: 1.5rem; } }
+</style>
+<section class="u-box u-hang"><h3 role="status"></h3><svg viewBox="0 0 440 330"></svg></section>
+<script>
+/*art-js*/
+/*drag-js*/
+const items = [{ name: 'harbour', n: 2, x: 34, y: 40, w: 132, h: 96 }, { name: 'mountain', n: 4, x: 250, y: 40, w: 84, h: 112 }, { name: 'street', n: 6, x: 64, y: 190, w: 72, h: 90 }, { name: 'boat', n: 5, x: 226, y: 190, w: 132, h: 96 }], svg = document.querySelector('.u-hang svg'), title = document.querySelector('.u-hang h3'), side = { x: ['left edge', 'middle', 'right edge'], y: ['top', 'middle', 'bottom'] }, size = { x: 'w', y: 'h' };
+svg.innerHTML = items.map(m => `<g tabindex="0" role="img" aria-label="The ${m.name}"><rect width="${m.w}" height="${m.h}"/><image href="${art(m.n, m.w - 16, m.h - 16)}" x="8" y="8" width="${m.w - 16}" height="${m.h - 16}"/></g>`).join('') + '<g class="lines" pointer-events="none"></g>';
+const lines = svg.querySelector('.lines'), points = (m, axis) => [0, .5, 1].map(p => m[axis] + p * m[size[axis]]), place = () => items.forEach((m, i) => svg.children[i].setAttribute('transform', `translate(${m.x} ${m.y})`));
+// Every edge and middle of this one, against every edge and middle of the others.
+const pairs = (m, axis) => items.filter(o => o !== m).flatMap(o => points(m, axis).flatMap((a, i) => points(o, axis).map((b, j) => ({ o, i, j, at: b, off: b - a })))), near = (m, axis) => pairs(m, axis).sort((p, q) => Math.abs(p.off) - Math.abs(q.off) || Math.abs(p.i - p.j) - Math.abs(q.i - q.j))[0];
+const guide = m => { const found = ['x', 'y'].map(axis => ({ axis, ...near(m, axis) })).filter(p => Math.abs(p.off) < .5); lines.innerHTML = found.map(({ axis, at, o }) => { const other = axis === 'x' ? 'y' : 'x', a = Math.min(m[other], o[other]) - 12, b = Math.max(m[other] + m[size[other]], o[other] + o[size[other]]) + 12; return axis === 'x' ? `<line x1="${at}" x2="${at}" y1="${a}" y2="${b}"/>` : `<line x1="${a}" x2="${b}" y1="${at}" y2="${at}"/>`; }).join(''); const p = found[0]; title.textContent = p ? `The ${m.name}’s ${side[p.axis][p.i]} is in line with the ${p.o.name}’s${p.i === p.j ? '' : ` ${side[p.axis][p.j]}`}` : `The ${m.name} isn’t in line with anything`; };
+items.forEach((m, i) => { const el = svg.children[i]; let from; const keep = () => { m.x = Math.min(436 - m.w, Math.max(4, m.x)); m.y = Math.min(326 - m.h, Math.max(4, m.y)); place(); guide(m); }; drag(el, (event, down) => { const k = 440 / svg.clientWidth; m.x = from.x + (event.clientX - down.clientX) * k; m.y = from.y + (event.clientY - down.clientY) * k; for (const axis of ['x', 'y']) { const p = near(m, axis); if (Math.abs(p.off) < 7) m[axis] += p.off; } keep(); }, () => { from = { ...m }; }, () => { lines.innerHTML = ''; }); el.addEventListener('keydown', event => { const way = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', -1], ArrowDown: ['y', 1] }[event.key]; if (way) { event.preventDefault(); m[way[0]] = Math.round(m[way[0]]) + way[1]; keep(); } }); el.addEventListener('blur', () => { lines.innerHTML = ''; }); }); place(); guide(items[3]);
 </script>
 ```

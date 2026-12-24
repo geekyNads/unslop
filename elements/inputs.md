@@ -1,6 +1,7 @@
 ---
 title: Text inputs
 order: 2
+group: The basics
 intro: Places to type, attach and sign. A sunken edge means fill this in. Labels stay visible, and errors say what to do next.
 ink: cobalt
 cover: signature-pad 520
@@ -1056,5 +1057,111 @@ form.addEventListener('input', event => { if (event.target === day || event.targ
 mail.addEventListener('blur', () => { if (mail.value) check(); });
 form.addEventListener('submit', event => { event.preventDefault(); if (!check()) return mail.focus(); go.textContent = 'Booked. Check your email'; go.setAttribute('aria-disabled', 'true'); });
 name();
+</script>
+```
+
+## Email field
+It knows how to spell Gmail, so you don't have to.
+> Build the email field for a choir's sign-up, where one in thirty gets it wrong.
+- Get the end nearly right and it asks if you meant the real one. One press fixes it.
+- After the @ it offers the common endings, and you can keep typing.
+- It waits until you've left the field before it says anything's wrong.
+- When it's right it says where the letter's going, so you can read it back.
+Avoid: "invalid email", typing it twice, turning red on the first letter.
+Done: nobody's waiting for a letter that went to gmial.
+Also: email input, typo correction, domain suggestion, validation
+Stage: 380
+```html
+<style>
+/*btn*/
+/*field*/
+.u-mail { min-height: 200px; align-content: start; } .u-mail .u-input { font-size: 1.125rem; font-weight: 600; } .u-mail p { margin: 0; min-height: 1.45em; } .u-mail p b { font-weight: 800; } .u-mail div { display: flex; flex-wrap: wrap; gap: 6px; } .u-mail .u-btn { --pad: 12px; }
+</style>
+<form class="u-field u-mail" novalidate><label for="u-mail">Your email</label><input class="u-input" id="u-mail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="marnie@gmial.com" aria-describedby="u-mail-say"><p id="u-mail-say" role="status"></p><div></div></form>
+<script>
+const ends = ['gmail.com', 'outlook.com', 'hotmail.co.uk', 'icloud.com', 'yahoo.co.uk', 'btinternet.com'], root = document.querySelector('.u-mail'), field = root.querySelector('input'), say = root.querySelector('p'), offer = root.querySelector('div');
+// How many letters you'd have to change to get from one to the other.
+const far = (a, b) => { let row = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = next; } return row.at(-1); };
+const show = left => { const [name, end] = field.value.trim().split('@'), near = end && !ends.includes(end) && ends.find(e => far(end, e) < 3), some = end !== undefined && !near ? ends.filter(e => e.startsWith(end) && e !== end).slice(0, 3) : []; say.className = ''; offer.innerHTML = near ? `<button type="button" class="u-btn main" value="${near}">Yes, fix it</button>` : some.map(e => `<button type="button" class="u-btn" value="${e}">@${e}</button>`).join(''); say.innerHTML = near ? `Did you mean <b>${near}</b>?` : some.length ? 'Is it one of these?' : name && /.\../.test(end ?? '') ? 'We’ll write to you there.' : left && field.value ? end === undefined ? 'It needs an @ in the middle.' : 'It’s missing the end, like .com or .org.uk.' : 'It’s only for the choir. We won’t pass it on.'; };
+field.addEventListener('input', () => show()); field.addEventListener('blur', () => show(true)); offer.addEventListener('click', event => { const b = event.target.closest('button'); if (b) { field.value = `${field.value.split('@')[0]}@${b.value}`; show(); field.focus({ preventScroll: true }); } }); root.addEventListener('submit', event => { event.preventDefault(); show(true); }); show();
+</script>
+```
+
+## Duration field
+Write how long, however you'd say it.
+> Build the "how long does it take?" field for a pie shop's oven sheet.
+- 80, 1h 20, 1:20 and "an hour and a half" all work.
+- It says back what it understood, in words, and when that'd be up.
+- Five minutes more or less is a button each.
+- If it can't tell, it gives you two examples and keeps what you typed.
+Avoid: three little boxes for hours, minutes and seconds, a wheel, "HH:MM".
+Done: the pies come out at twenty to seven.
+Also: length of time, time span, hours and minutes, timer input
+Stage: 400
+```html
+<style>
+/*btn*/
+/*field*/
+.u-long .in { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; } .u-long .u-input { font-size: 1.125rem; font-weight: 600; } .u-long .u-btn { --pad: 12px; min-height: 46px; } .u-long h3 { margin: 14px 0 0; font-size: 1.75rem; line-height: 1.02; font-weight: 850; letter-spacing: -.05em; } .u-long p { margin: 0; min-height: 1.45em; }
+</style>
+<div class="u-field u-long"><label for="u-long">How long do the pies take?</label><div class="in"><input class="u-input" id="u-long" value="1h 20" autocomplete="off"><button type="button" class="u-btn" value="-5" aria-label="Five minutes less">− 5</button><button type="button" class="u-btn" value="5" aria-label="Five minutes more">+ 5</button></div><h3 role="status"></h3><p></p></div>
+<script>
+const root = document.querySelector('.u-long'), field = root.querySelector('input'), start = 17 * 60 + 20, words = ['nought', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']; let mins;
+const read = text => { let t = text.toLowerCase().trim().replace(',', '.'); const clock = t.match(/^(\d+):(\d\d?)$/); if (clock) return clock[1] * 60 + +clock[2]; t = t.replace(/three[- ]quarters of an hour/, '45m').replace(/quarter of an hour/, '15m').replace(/half an hour/, '30m').replace(/ and a half/, '.5').replace(/\ban?\b/g, '1').replace(/hour(?=\.5)/, 'one.5hour').replace(/1 one\.5/, '1.5 ').replace(/\b[a-z]+\b/g, w => words.includes(w) ? words.indexOf(w) : w); const h = t.match(/(\d+(?:\.\d+)?)\s*h/), m = t.match(/(\d+)\s*m/) ?? (h && t.match(/h[a-z]*\s*(?:and\s*)?(\d+)/)); if (h || m) return Math.round((h ? h[1] * 60 : 0) + (m ? +m[1] : 0)); return /^\d+(\.\d+)?$/.test(t) ? Math.round(t < 10 ? t * 60 : +t) : NaN; };
+const say = n => { const h = Math.floor(n / 60), m = n % 60; return [h && `${h} hour${h > 1 ? 's' : ''}`, m && `${m} minute${m > 1 ? 's' : ''}`].filter(Boolean).join(' '); }, show = () => { mins = read(field.value); const ok = mins > 0 && mins < 1440, end = start + mins; root.querySelector('h3').textContent = ok ? say(mins) : field.value ? 'Not sure what that is' : 'How long?'; root.querySelector('p').textContent = ok ? `In now, at 5:20. Out at ${(Math.floor(end / 60) + 11) % 12 + 1}:${String(end % 60).padStart(2, '0')}.` : 'Try 80, or 1h 20.'; };
+field.addEventListener('input', show); root.querySelector('.in').addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; const n = Math.max(5, (mins || 0) + +b.value); field.value = n < 60 ? `${n} min` : `${Math.floor(n / 60)}h${n % 60 ? ` ${n % 60}` : ''}`; show(); }); show();
+</script>
+```
+
+## Paste a list
+Throw it all in, and it sorts out what's what.
+> Build the "who's coming?" box for a village supper, where the names are in somebody's email.
+- Commas, new lines and semicolons all work, and so do names with the address in brackets.
+- The heading counts who it found.
+- Somebody who's in there twice is only kept once, and it says so.
+- One that's wrong stays on the list, marked, so you can fix it.
+Avoid: "one per line, no spaces", throwing the lot out for one mistake, a spreadsheet template.
+Done: forty people in one paste.
+Also: bulk add, import list, multiple entries, invite many
+Stage: half 560
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-many { --w: 32rem; } .u-many h3 { min-height: 2.2em; font-size: 1.75rem; } .u-many textarea { height: 128px; margin: 12px 0 10px; padding-top: 10px; line-height: 1.45; resize: none; } .u-many ul { height: 196px; overflow-y: auto; } .u-many ul:focus-visible { outline: 3px solid var(--u-accent); } .u-many li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 8px; border-top: 1px solid; } .u-many li b { font-weight: 750; } .u-many li.bad { color: #17191c; background: #f8b62b; } @media (max-width: 26rem) { .u-many li { display: block; padding: 7px 8px; } .u-many li b { display: block; } }
+</style>
+<section class="u-box u-many"><h3 role="status"></h3><textarea class="u-input" aria-label="Names and addresses">Ola Brandt <ola@dent.example>, bill@dent.example
+Ruth <ruth@dent.example>; ola@dent.example
+Tom at the garage</textarea><ul tabindex="0" aria-label="Who it found"></ul></section>
+<script>
+const root = document.querySelector('.u-many'), field = root.querySelector('textarea'), list = root.querySelector('ul'), safe = t => t.replace(/[&<>]/g, c => `&#${c.charCodeAt()};`), words = ['Nobody', 'One person', 'Two people', 'Three people', 'Four people', 'Five people'];
+const show = () => { const seen = new Map(), bad = []; let twice = 0; for (const bit of field.value.split(/[\n,;]+/).map(t => t.trim()).filter(Boolean)) { const at = bit.match(/[^\s<>]+@[^\s<>]+\.[^\s<>]+/)?.[0].toLowerCase(), name = bit.replace(/<.*>/, '').trim(); if (!at) bad.push(bit); else if (seen.has(at)) twice++; else seen.set(at, name.includes('@') || !name ? at.split('@')[0].replace(/^./, c => c.toUpperCase()) : name); } const n = seen.size; root.querySelector('h3').textContent = `${words[n] ?? `${n} people`}${twice ? `, and ${twice > 1 ? twice : 'one'} in there twice` : bad.length ? ' so far' : n ? ', all fine' : ' yet'}`; list.innerHTML = bad.map(b => `<li class="bad"><b>${safe(b)}</b><span>Hasn’t got an address</span></li>`).join('') + [...seen].map(([at, name]) => `<li><b>${safe(name)}</b><span>${safe(at)}</span></li>`).join(''); };
+field.addEventListener('input', show); show();
+</script>
+```
+
+## Inline suggestion
+The rest of the sentence, in grey, till you say yes.
+> Build the message box for a village noticeboard where everybody writes the same six things.
+- As soon as it's sure what you're writing, the rest appears after the cursor.
+- Tab or the right arrow takes it. Anything else and you've carried on without it.
+- On a phone there's a button that does the same.
+- Escape makes it go away, and it doesn't come back for that sentence.
+Avoid: a list that covers what you're typing, filling it in without asking, grey nobody can read.
+Done: the goat notice takes four seconds.
+Also: ghost text, autocomplete, autosuggest, smart compose, predictive text
+Stage: half 400
+```html
+<style>
+/*btn*/
+/*field*/
+.u-ghost { width: min(30rem, 100%); } .u-ghost .both { display: grid; } .u-ghost .both > * { grid-area: 1 / 1; height: 158px; margin: 0; padding: 13px 14px; font: 500 1.25rem/1.45 var(--u-font); letter-spacing: -.01em; white-space: pre-wrap; overflow-wrap: break-word; } .u-ghost .behind { box-sizing: border-box; overflow: hidden; text-wrap: wrap; color: transparent; border: 1px solid transparent; z-index: 1; pointer-events: none; } .u-ghost .behind span { color: var(--u-muted); } .u-ghost textarea { resize: none; box-shadow: none; } .u-ghost .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; } .u-ghost .u-btn { flex: none; } .u-ghost kbd { padding: 2px 8px 4px; font: 700 1rem/1 var(--u-font); background: var(--u-ground); border: 1.5px solid; border-bottom-width: 4px; border-radius: 6px; }
+</style>
+<div class="u-field u-ghost"><label for="u-ghost">What’s happened?</label><div class="both"><textarea class="u-input" id="u-ghost" spellcheck="false" aria-describedby="u-ghost-say">Thanks for the jam. The goat’s</textarea><p class="behind" aria-hidden="true"></p></div><div class="foot"><span id="u-ghost-say" role="status"></span><button type="button" class="u-btn">Finish it</button></div></div>
+<script>
+const known = ['The goat’s out again. Shut your gates, please.', 'Thanks for the jam. It’s already gone.', 'The road’s shut till Thursday, by the bridge.', 'Has anybody got a long ladder?', 'There’s soup at the hall from twelve.', 'I’ve found a glove. It’s on the wall.'], root = document.querySelector('.u-ghost'), field = root.querySelector('textarea'), behind = root.querySelector('.behind'), say = root.querySelector('.foot span'), button = root.querySelector('button'); let rest = '', no = '';
+const plain = t => t.toLowerCase().replace(/'/g, '’'), last = () => field.value.split(/(?<=[.!?])\s+|\n/).at(-1), show = () => { const now = last(), hit = now.length > 3 && now !== no && known.find(k => plain(k).startsWith(plain(now)) && k.length > now.length); rest = hit ? hit.slice(now.length) : ''; behind.replaceChildren(field.value, Object.assign(document.createElement('span'), { textContent: rest })); say.innerHTML = rest ? '<kbd>Tab</kbd> yes, <kbd>Esc</kbd> no' : 'Try “The road” or “Has any”'; button.hidden = !rest; behind.scrollTop = field.scrollTop; }, take = () => { field.value += rest; show(); field.focus({ preventScroll: true }); };
+field.addEventListener('input', show); field.addEventListener('scroll', () => { behind.scrollTop = field.scrollTop; }); field.addEventListener('keydown', event => { if (!rest) return; const end = field.selectionStart === field.value.length; if (event.key === 'Tab' && !event.shiftKey || event.key === 'ArrowRight' && end) { event.preventDefault(); take(); } else if (event.key === 'Escape') { no = last(); show(); } }); button.addEventListener('click', take); show();
 </script>
 ```

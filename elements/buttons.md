@@ -1,6 +1,7 @@
 ---
 title: Buttons
 order: 1
+group: The basics
 intro: Things you press to make something happen. A raised edge means press here, and the label says what you will get.
 ink: vermilion
 cover: slide-to-confirm 400
@@ -594,5 +595,55 @@ bar.addEventListener('click', event => {
   if (step) zoom.textContent = `${+step ? Math.min(400, Math.max(25, parseInt(zoom.textContent) + +step)) : 100}%`;
   else all.forEach(other => { if (!other.dataset.zoom) other.setAttribute('aria-checked', other === button); });
 });
+</script>
+```
+
+## Download button
+What you're getting, how big it is, and then a way to open it.
+> Build the button that downloads a walking map from a page people open on bad hotel Wi-Fi.
+- It says how big it is before you press it.
+- It fills up as it comes down, and counts the megabytes.
+- Press it halfway and it stops. Press it again and it carries on from there.
+- When it's all there, the same button opens it.
+Avoid: a button that says "Download" and nothing else, a new tab, starting from nought after a pause.
+Done: nobody presses it four times.
+Also: get file, save file, pause, resume, install
+Stage: 380
+```html
+<style>
+/*kit*/
+.u-get .go { position: relative; display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 14px; width: 100%; height: 84px; padding: 0 18px; overflow: hidden; font: inherit; text-align: left; color: #17191c; background: #fff; border: 2px solid #17191c; border-radius: 12px; box-shadow: 0 6px #17191c; cursor: pointer; } .u-get .go::before { content: ""; position: absolute; inset: 0; background: #f8b62b; transform-origin: 0 0; scale: var(--at, 0) 1; } .u-get .go:active { translate: 0 4px; box-shadow: 0 2px #17191c; } .u-get .go:focus-visible { outline: 3px solid #2f55e0; outline-offset: 3px; } .u-get .go > * { position: relative; } .u-get .go svg { fill: none; stroke: #17191c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .u-get .go b { display: block; font-size: 1.375rem; line-height: 1.15; font-weight: 850; letter-spacing: -.04em; } .u-get p { margin-top: 20px; } .u-get p button { padding: 4px 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; } .u-get p button:focus-visible { outline: 3px solid #2f55e0; }
+</style>
+<div class="u-box u-get"><button type="button" class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span role="status"><b></b><i style="font-style: normal"></i></span></button><p>Not on a Mac? Get it for <button type="button">Windows</button> or <button type="button">a phone</button>.</p></div>
+<script>
+const root = document.querySelector('.u-get'), go = root.querySelector('.go'), [big, small] = root.querySelectorAll('.go b, .go i'), draw = { get: 'M12 3v12M6 10l6 6 6-6M4 21h16', stop: 'M8 5v14M16 5v14', on: 'M7 4l12 8-12 8z', open: 'M3 19V6h6l2 3h10v10z' }; let size = 48, kind = 'for a Mac', got = 0, state = 'get', timer;
+const show = () => { const n = Math.floor(got); go.style.setProperty('--at', got / size); go.querySelector('path').setAttribute('d', draw[state]); [big.textContent, small.textContent] = { get: ['Get the map', `${size} MB, ${kind}`], stop: [`${n} of ${size} MB`, 'Press to pause it'], on: [`Paused at ${n} MB`, 'Press to carry on'], open: ['Open the map', 'It’s in your downloads'] }[state]; };
+go.addEventListener('click', () => { clearInterval(timer); if (state === 'open') { got = 0; state = 'get'; } else if (state === 'stop') state = 'on'; else { state = 'stop'; timer = setInterval(() => { got = Math.min(size, got + .9); if (got === size) { clearInterval(timer); state = 'open'; } show(); }, 90); } show(); });
+root.querySelector('p').addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; clearInterval(timer); [size, kind] = b.textContent === 'Windows' ? [52, 'for Windows'] : [31, 'for a phone']; got = 0; state = 'get'; show(); }); show();
+</script>
+```
+
+## Add and count
+Add one, and the button turns into how many.
+> Build the buttons down the side of a feed shop's price list.
+- It says Add till there's one in the basket. Then it's a minus, a number and a plus in the same place.
+- Taking the last one out turns it back into Add.
+- When you've got all there is, plus goes quiet and it says so.
+- The total under the list keeps up.
+Avoid: a trip to the basket to change a number, a drop-down of 1 to 10, a pop-up saying it's been added.
+Done: two bags and a salt lick, without leaving the list.
+Also: add to cart, quantity, quantity stepper, add to basket, grocery
+Stage: 480
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-feed li { display: grid; grid-template-columns: 1fr 132px; align-items: center; gap: 12px; min-height: 74px; border-top: 1px solid; } .u-feed li b { display: block; font-size: 1.125rem; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; } .u-feed .count { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; } .u-feed .count .u-btn { --pad: 0; } .u-feed .count .add { grid-column: 1 / -1; } .u-feed output { font-size: 1.25rem; font-weight: 850; text-align: center; } .u-feed > p { padding-top: 14px; font-size: 1.375rem; font-weight: 850; letter-spacing: -.03em; border-top: 5px solid; }
+</style>
+<section class="u-box u-feed"><ul></ul><p role="status"></p></section>
+<script>
+const goods = [['Goat nuts', 4.5, 2, 9], ['Hoof oil', 6.2, 0, 9], ['Salt lick', 3, 1, 3]], root = document.querySelector('.u-feed'), list = root.querySelector('ul'), pounds = n => `£${n.toFixed(2)}`;
+const show = () => { list.innerHTML = goods.map(([name, price, n, most]) => `<li><span><b>${name}</b>${n === most ? 'That’s all we’ve got' : pounds(price)}</span><div class="count">${n ? `<button type="button" class="u-btn" value="-1" aria-label="${n > 1 ? `One fewer ${name}` : `Take out ${name}`}">−</button><output>${n}</output><button type="button" class="u-btn" value="1" aria-label="One more ${name}" ${n === most ? 'disabled' : ''}>+</button>` : `<button type="button" class="u-btn main add" value="1" aria-label="Add ${name}">Add</button>`}</div></li>`).join(''); const many = goods.reduce((a, g) => a + g[2], 0); root.querySelector('p').textContent = many ? `${many} thing${many > 1 ? 's' : ''}, ${pounds(goods.reduce((a, g) => a + g[1] * g[2], 0))}` : 'Nothing in the basket yet'; };
+list.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; const li = b.closest('li'), i = [...list.children].indexOf(li); goods[i][2] += +b.value; show(); const all = [...list.children[i].querySelectorAll('button:not(:disabled)')]; (all.find(x => x.value === b.value) ?? all[0]).focus({ preventScroll: true }); }); show();
 </script>
 ```

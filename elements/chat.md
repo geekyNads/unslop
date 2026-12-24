@@ -1,6 +1,7 @@
 ---
 title: Chat
-order: 17
+order: 31
+group: People
 intro: For talking to people, and to assistants. Show who said it, what it's based on and what it's about to do. Leave out the sparkles.
 ink: sky
 cover: voice-mode 540
@@ -29,7 +30,7 @@ Stage: half 540
 .u-thread .first { margin-top: 14px; }
 .u-thread :is(.who, .day, .seen) { padding: 0; background: none; }
 .u-thread .who { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; }
-.u-thread .who img { width: 36px; border-radius: var(--u-r-control); }
+.u-thread .who img { width: 36px; height: 36px; border-radius: var(--u-r-control); }
 .u-thread .day { align-self: center; margin: 16px 0 0; font-weight: 700; }
 .u-thread .seen { align-self: end; margin-left: 0; }
 .u-thread form { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 10px; border-top: 1px solid; }
@@ -300,7 +301,7 @@ Every claim points at the page it came from.
 - A sentence with no source says so.
 Avoid: a row of tiny website icons, numbers that lead to a front page, ten sources for one fact.
 Done: you can check the date in the newspaper without leaving the answer.
-Also: references, footnotes, inline citation
+Also: references, inline citation
 Stage: half 500
 ```html
 <style>
@@ -785,5 +786,88 @@ button.addEventListener('click', async () => {
   state('speaking', 'Squawk', 'Interrupt'); await speak(answer, mine); if (run === mine) state('ready', 'Anything else?', 'Talk');
 });
 addEventListener('pagehide', () => window.speechSynthesis?.cancel());
+</script>
+```
+
+## Memory list
+What it remembers about you, and how to make it forget.
+> Build the page that shows what a cooking helper's remembered about somebody.
+- Each thing's a whole sentence, with when you said it.
+- What it worked out by itself is marked, and you can say whether it's true.
+- Forget something and it's crossed out. You can put it back while you're still here.
+- One switch stops it picking up anything new.
+Avoid: "personalisation data", a page you can only reach through settings, forgetting that needs an email.
+Done: it's stopped thinking Marnie doesn't like onions.
+Also: saved facts, what it knows about you, personalisation, user memory, forget
+Stage: half 600
+```html
+<style>
+/*kit*/
+/*btn*/
+/*switch*/
+.u-knows { --w: 33rem; } .u-knows h3 { font-size: 2.125rem; } .u-knows ul { margin-top: 12px; border-bottom: 1px solid; } .u-knows li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; min-height: 76px; padding: 10px 0; border-top: 1px solid; } .u-knows li b { font-size: 1.125rem; line-height: 1.25; font-weight: 750; letter-spacing: -.02em; } .u-knows li span { display: block; } .u-knows mark { padding: 1px 6px 2px; font-weight: 700; color: #17191c; background: #f8b62b; border-radius: 4px; } .u-knows .gone b { text-decoration: line-through 2px; opacity: .6; } .u-knows .do { display: flex; gap: 6px; } .u-knows label { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-weight: 650; } @media (max-width: 26rem) { .u-knows h3 { font-size: 1.75rem; min-height: 2.2em; } .u-knows .guess { grid-template-columns: 1fr; } .u-knows .guess .u-btn { flex: 1; } }
+</style>
+<section class="u-box u-knows"><h3 role="status"></h3><ul></ul><label><input type="checkbox" role="switch" class="u-switch" checked><span></span></label></section>
+<script>
+const facts = [{ text: 'You don’t eat fish', from: 'You said so on 4 March' }, { text: 'There are five of you on Sundays', from: 'You said so in June' }, { text: 'You can’t get coriander in Dent', from: 'You’ve said so twice' }, { text: 'You don’t like onions', from: 'because you left them out of the soup', guess: true }], root = document.querySelector('.u-knows'), list = root.querySelector('ul'), learn = root.querySelector('input'), number = ['nothing', 'one thing', 'two things', 'three things', 'four things'];
+const show = (i = -1) => { root.querySelector('h3').textContent = `It knows ${number[facts.filter(f => !f.gone).length]} about you`; list.innerHTML = facts.map((f, n) => `<li class="${f.gone ? 'gone' : f.guess ? 'guess' : ''}"><div><b>${f.text}</b><span>${f.gone ? 'Forgotten.' : f.guess ? `<mark>A guess</mark> ${f.from}` : f.from}</span></div><div class="do">${(f.gone ? ['Put it back'] : f.guess ? ['It’s true', 'It isn’t'] : ['Forget it']).map(t => `<button type="button" class="u-btn" data-n="${n}">${t}</button>`).join('')}</div></li>`).join(''); learn.nextElementSibling.textContent = learn.checked ? 'Remember new things' : 'It won’t pick up anything new'; list.children[i]?.querySelector('button').focus(); };
+list.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; const f = facts[b.dataset.n]; if (b.textContent === 'It’s true') { f.guess = false; f.from = 'You said it was true just now'; } else f.gone = !f.gone; show(+b.dataset.n); }); learn.addEventListener('change', () => show()); show();
+</script>
+```
+
+## Hand over to a person
+When it's out of its depth, and somebody real picks it up.
+> Build the moment a washing machine firm's helper gives up and fetches Priya.
+- It says who you're getting, how long it'll be and how many are in front.
+- What you've already said goes with you, so you don't say it again. You can put it right first.
+- You can be rung instead of waiting.
+- When she's there the heading says so, and her first question's the next one, not the first one.
+Avoid: "an agent will be with you shortly", starting again from your name, pretending the helper's a person.
+Done: she's asked about the drawer, because she already knew about the filter.
+Also: live agent, escalate, talk to a human, transfer, customer support, queue
+Stage: 660
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-over h3 { font-size: 2rem; } .u-over .soon { min-height: 1.4em; } .u-over .line { display: flex; align-items: end; gap: 6px; height: 84px; margin: 12px 0 14px; border-bottom: 3px solid; } .u-over .line img { display: block; width: 52px; height: 52px; border: 2px solid #17191c; border-radius: 50%; transition: opacity .3s, width .3s; } .u-over .line .her { width: 78px; height: 78px; margin-right: auto; border-radius: 12px 12px 0 0; border-bottom: 0; } .u-over .line .went { width: 0; opacity: 0; border-width: 0; } .u-over .line img:last-child { margin: 0 4px 4px 0; box-shadow: 0 0 0 4px #f8b62b; } .u-over .notes { padding: 12px; color: #17191c; background: #fffaf0; border: 2px solid; border-radius: 10px; } .u-over .notes > b { display: block; margin-bottom: 6px; } .u-over .notes input { min-height: 40px; margin-top: 5px; } .u-over .notes p { font-size: 1.125rem; font-weight: 600; } .u-over > .u-btn { width: 100%; margin-top: 12px; } @media (prefers-reduced-motion: reduce) { .u-over img { transition: none; } }
+</style>
+<section class="u-box u-over"><h3 role="status"></h3><p class="soon"></p><div class="line"><img class="her" alt="Priya" width="78" height="78"><img alt="Somebody waiting" width="52" height="52"><img alt="Somebody waiting" width="52" height="52"><img alt="You" width="52" height="52"></div><div class="notes"></div><button type="button" class="u-btn"></button></section>
+<script>
+/*face-js*/
+const root = document.querySelector('.u-over'), [her, first, second, me] = root.querySelectorAll('img'), notes = root.querySelector('.notes'), button = root.querySelector('button'); let ahead = 2, ring = false;
+her.src = face(7); first.src = face(3); second.src = face(6); me.src = face(4); const ask = () => { notes.innerHTML = `<b>She’ll have this in front of her</b>${['It’s the WM200', 'It leaks from the front', 'I’ve cleaned the filter'].map((t, i) => `<input class="u-input" value="${t}" aria-label="Thing ${i + 1} you’ve told us">`).join('')}`; };
+const show = () => { const here = ahead < 0; root.querySelector('h3').textContent = here ? 'Priya’s here' : ring ? 'She’ll ring you' : ['You’re next', 'One in front of you', 'Two in front of you'][ahead]; root.querySelector('.soon').textContent = here ? 'She’s read what you said.' : ring ? '07700 900142, in about four minutes. You can shut this.' : ['Priya, any second now.', 'Priya, in about two minutes.', 'Priya, in about four minutes.'][ahead]; first.classList.toggle('went', ahead < 2); second.classList.toggle('went', ahead < 1); button.textContent = here ? 'Start again' : ring ? 'I’ll wait instead' : 'Ring me instead'; };
+const next = () => { if (!ring) ahead--; if (ahead < 0) { const model = notes.querySelector('input').value; notes.innerHTML = '<b>Priya</b><p></p>'; notes.lastChild.textContent = `Hello. ${model.replace(/\.$/, '')}, and it’s leaking. Is there water in the soap drawer?`; } else setTimeout(next, 4e3); show(); };
+button.addEventListener('click', () => { if (ahead < 0) { ahead = 2; ask(); setTimeout(next, 4e3); } else ring = !ring; show(); }); ask(); show(); setTimeout(next, 4e3);
+</script>
+```
+
+## Rewrite options
+Shorter, plainer or kinder, and you can see what's changed.
+> Build the part of a neighbour's email that offers to put it another way.
+- Your words stay in the box until you choose something else.
+- What's gone is crossed out, and what's new is marked. You never have to spot the difference.
+- It counts the words, before and after.
+- Keep the new one or put yours back. Nothing's sent.
+Avoid: a sparkle, "Improve", swapping your words without showing you, six tones of voice.
+Done: Bill's got his ladder back.
+Also: tone changer, rephrase, improve writing, summarise, make it shorter
+Stage: half 560
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-again { --w: 32rem; } .u-again h3 { font-size: 2rem; } .u-again .text { min-height: 196px; margin: 12px 0; padding: 16px 18px; font-size: 1.1875rem; line-height: 1.5; color: #17191c; background: #fffaf0; border: 2px solid; border-radius: 10px; text-wrap: wrap; } .u-again del { opacity: .55; } .u-again ins { padding: 1px 3px 2px; font-weight: 700; text-decoration: none; background: #f8b62b; border-radius: 3px; } .u-again div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .u-again div + div { grid-template-columns: 1fr 1fr; margin-top: 14px; } .u-again .u-btn { --pad: 6px; } @media (max-width: 26rem) { .u-again .text { min-height: 300px; } }
+</style>
+<section class="u-box u-again"><h3 role="status"></h3><p class="text"></p><div role="group" aria-label="Put it another way"></div><div><button type="button" class="u-btn main">Keep this one</button><button type="button" class="u-btn">Put mine back</button></div></section>
+<script>
+const mine = 'I am writing to ask whether it might at some point be possible for you to return the ladder that you borrowed from me in the spring.', ways = { Shorter: 'Can I have the ladder that you borrowed in the spring?', Plainer: 'Please could you return the ladder that you borrowed from me in the spring.', Kinder: 'I am writing to ask whether it might at some point be possible for you to return the ladder that you borrowed from me in the spring. There’s no rush. I hope the roof’s all right.' }; // A real one would ask the model for these.
+const root = document.querySelector('.u-again'), box = root.querySelector('.text'), [pick, end] = root.querySelectorAll('div'), [keep, back] = end.children, count = t => t.split(' ').length; let now = mine, way = 'Shorter'; pick.innerHTML = Object.keys(ways).map(w => `<button type="button" class="u-btn">${w}</button>`).join('');
+// The longest run of words the two have in common stays. Everything else is crossed out or marked.
+const compare = (a, b) => { const t = [...Array(a.length + 1)].map(() => Array(b.length + 1).fill(0)), out = []; for (let i = a.length; i--;) for (let j = b.length; j--;) t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]); let i = 0, j = 0; const add = (tag, word) => out.at(-1)?.tag === tag ? out.at(-1).words.push(word) : out.push({ tag, words: [word] }); while (i < a.length || j < b.length) if (a[i] === b[j]) { add('', a[i++]); j++; } else if (j >= b.length || (i < a.length && t[i + 1][j] >= t[i][j + 1])) add('del', a[i++]); else add('ins', b[j++]); return out; };
+const show = () => { const next = way && ways[way]; box.replaceChildren(...compare(now.split(' '), (next || now).split(' ')).flatMap(({ tag, words }) => { const e = tag ? document.createElement(tag) : document.createTextNode(''); e.textContent = words.join(' '); return [e, ' ']; })); root.querySelector('h3').textContent = next ? `${count(next)} words, not ${count(now)}` : now === mine ? 'What you wrote' : 'What you’ll send'; [...pick.children].forEach(b => { b.ariaPressed = b.textContent === way; }); keep.disabled = !next; back.disabled = !next && now === mine; };
+pick.addEventListener('click', event => { if (event.target.matches('button')) { now = mine; way = way === event.target.textContent ? '' : event.target.textContent; show(); } }); keep.addEventListener('click', () => { now = ways[way]; way = ''; show(); }); back.addEventListener('click', () => { now = mine; way = ''; show(); }); show();
 </script>
 ```

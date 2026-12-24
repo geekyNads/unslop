@@ -10,7 +10,7 @@ export const generateStaticParams = () => loadPages().map(({ slug }) => ({ colle
 export async function generateMetadata({ params }) {
   const { collection } = await params;
   const { title, intro } = loadPages().find(({ slug }) => slug === collection);
-  return { title: `${title}, unslop`, description: intro };
+  return { title, description: intro };
 }
 
 export default async function Page({ params }) {

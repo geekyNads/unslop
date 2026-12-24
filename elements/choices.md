@@ -1,6 +1,7 @@
 ---
 title: Choosing
 order: 3
+group: The basics
 intro: One of many, some of many, yes or no. Show the choices when there is room, and only hide them behind a click when there isn't.
 ink: marigold
 cover: choice-cards 540
@@ -734,5 +735,53 @@ body.addEventListener('change', ({ target: { dataset: { x, y }, checked } }) => 
   const list = new Intl.ListFormat('en-GB').format(changed.map(box => actions[box.dataset.y].toLowerCase()));
   note.textContent = changed.length ? `${roles[x]} also ${checked ? 'gained' : 'lost'}: ${list}` : 'Owners can do everything, including changing this table.';
 });
+</script>
+```
+
+## Include or exclude
+Must have it, mustn't have it, or don't mind.
+> Build the filters for a walks site where people care about two things and hate one.
+- Press once for "with", again for "without", and again for "don't mind".
+- With and without have different marks as well as different colours.
+- The heading's the whole search as a sentence you could say.
+- The walks change underneath while you press.
+Avoid: two lists of the same tick boxes, "NOT", a tick that might mean either.
+Done: a pub, no stiles, four walks.
+Also: three-state filter, tri-state, negative filter, must have, without
+Stage: half 560
+```html
+<style>
+/*kit*/
+.u-with { --w: 32rem; } .u-with h3 { font-size: 1.75rem; } .u-with .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; } .u-with .chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 11px 0 8px; font: 700 1rem/1 var(--u-font); color: #17191c; background: #fff; border: 2px solid #17191c; border-radius: 10px; cursor: pointer; } .u-with .chips button:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; } .u-with .chips svg { width: 20px; fill: none; stroke: #17191c; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .u-with .yes { background: #c8dc4b !important; } .u-with .no { background: #f2542d !important; } .u-with .no span { text-decoration: line-through; text-decoration-thickness: 2px; } .u-with li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-top: 1px solid; } .u-with li b { font-weight: 750; } .u-with ul { min-height: 192px; } @media (max-width: 26rem) { .u-with h3 { min-height: 2.2em; } }
+</style>
+<section class="u-box u-with"><h3 role="status"></h3><div class="chips"></div><ul></ul></section>
+<script>
+const tags = ['a pub', 'a view', 'stiles', 'cows', 'mud'], state = [1, 0, -1, 0, 0], walks = [['Mill Road and back', 2.5, [0]], ['The long way to Ruth’s', 6, [0, 1, 4]], ['Over the top', 9, [1, 2, 3]], ['Round the reservoir', 4, [0, 1]], ['The churchyard', 1, []], ['Bill’s bottom field', 3, [2, 3, 4]], ['River to the bridge', 5, [0, 3, 4]]], root = document.querySelector('.u-with'), chips = root.querySelector('.chips'), and = (a, w) => a.length > 1 ? `${a.slice(0, -1).join(', ')} ${w} ${a.at(-1)}` : a[0], words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'];
+chips.innerHTML = tags.map(t => `<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>${t[0].toUpperCase() + t.slice(1)}</span></button>`).join('');
+const show = () => { const yes = tags.filter((_, i) => state[i] > 0), no = tags.filter((_, i) => state[i] < 0), hits = walks.filter(w => state.every((s, i) => !s || w[2].includes(i) === s > 0)); [...chips.children].forEach((b, i) => { b.className = ['no', '', 'yes'][state[i] + 1]; b.querySelector('path').setAttribute('d', ['M6 6l12 12M18 6L6 18', 'M12 12h.1', 'M4 13l5 6L20 5'][state[i] + 1]); b.ariaLabel = `${tags[i]}: ${['without', 'don’t mind', 'with'][state[i] + 1]}`; }); root.querySelector('h3').textContent = `${words[hits.length]} walk${hits.length === 1 ? '' : 's'}${yes.length ? ` with ${and(yes, 'and')}` : ''}${no.length ? `${yes.length ? ',' : ''} without ${and(no, 'or')}` : ''}`; root.querySelector('ul').innerHTML = hits.slice(0, 4).map(([name, miles]) => `<li><b>${name}</b><span>${miles} mile${miles === 1 ? '' : 's'}</span></li>`).join('') || '<li>Mind one thing less.</li>'; };
+chips.addEventListener('click', event => { const b = event.target.closest('button'); if (b) { const i = [...chips.children].indexOf(b); state[i] = { 0: 1, 1: -1, '-1': 0 }[state[i]]; show(); } }); show();
+</script>
+```
+
+## Priority picker
+How soon, and what that means for somebody.
+> Build the "how urgent is it?" step on a parish council's repairs form.
+- The four steps get taller, so you can see which way it goes without reading.
+- They're named after when, not after how cross you are.
+- Each one says who'd be told and by when.
+- The top one asks you to ring instead, because nobody's reading forms at night.
+Avoid: P1 to P4, everything set to high, four coloured flags.
+Done: the bench is "whenever", and the wall isn't.
+Also: urgency, severity, importance, level, ticket priority
+Stage: 520
+```html
+<style>
+/*kit*/
+.u-soon h3 { font-size: 1.875rem; } .u-soon .steps { display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; gap: 5px; height: 190px; margin: 16px 0 8px; } .u-soon label { position: relative; display: block; height: calc(25% + var(--i) * 25%); cursor: pointer; } .u-soon input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: #fff; border: 2px solid #17191c; border-radius: 8px; cursor: pointer; } .u-soon label:has(~ label :checked) input, .u-soon input:checked { background: var(--k); } .u-soon input:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; } .u-soon .ends { display: flex; justify-content: space-between; font-weight: 650; } .u-soon .say { min-height: 6.6em; margin-top: 14px; padding-top: 12px; border-top: 1px solid; } .u-soon .say b { display: block; margin-bottom: 4px; font-size: 1.5rem; line-height: 1.1; font-weight: 850; letter-spacing: -.04em; }
+</style>
+<section class="u-box u-soon"><h3 id="u-soon">How soon does it need doing?</h3><div class="steps" role="radiogroup" aria-labelledby="u-soon"></div><div class="ends"><span>It can wait</span><span>It can’t</span></div><p class="say" role="status"></p></section>
+<script>
+const levels = [['Whenever', 'It goes on the list. Bill does the list on Fridays.'], ['This week', 'Bill gets told today, and it’s done by Sunday.'], ['Today', 'Bill gets a phone call, and he won’t enjoy it.'], ['Right now', 'Don’t send this. Ring 01632 960 411 and somebody’ll come.']], root = document.querySelector('.u-soon'), steps = root.querySelector('.steps');
+const show = i => { steps.style.setProperty('--k', ['#c8dc4b', '#f8b62b', '#f39a2e', '#f2542d'][i]); root.querySelector('.say').innerHTML = `<b>${levels[i][0]}</b>${levels[i][1]}`; }; steps.innerHTML = levels.map(([name], i) => `<label style="--i: ${i}"><input type="radio" name="u-soon" value="${i}" aria-label="${name}" ${i === 1 ? 'checked' : ''}></label>`).join(''); steps.addEventListener('change', event => show(+event.target.value)); show(1);
 </script>
 ```

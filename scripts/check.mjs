@@ -48,6 +48,7 @@ if (files.length) {
     if (!ids.has(cover)) fail(`its cover, "${cover}", is not one of its entries`);
     if (!(room > 0)) fail('its cover needs a width in pixels after its name, such as "calendar 380"');
     for (const { title, brief, extra, code, slop, needs = '', show } of entries) {
+      if (kind === 'elements' && titles.has(title)) fail(`${title} is already on another page`);
       if (kind === 'elements') titles.add(title);
       // Every agent must get the whole brief and the shared rules.
       for (const { id, name } of agents) for (const part of [/behavior/i, /avoid/i, /done.when/i, /visible keyboard focus/]) if (!part.test(promptFor(id, { brief, extra }, rules))) fail(`${title}: the ${name} prompt is missing ${part}`);
@@ -63,6 +64,9 @@ if (files.length) {
   }
   const all = Object.values(groups).flat(), names = new Set(all.map(([name]) => name));
   for (const [title, [, ...by]] of Object.entries(found)) for (const missing of [!titles.has(title) && 'an element', by.some(name => !names.has(name)) && 'a library']) if (missing) { failed = true; console.log(`libraries.json  "${title}" names ${missing} that doesn't exist`); }
+  // The README and the skills link to elements by address.
+  const places = new Set(['libraries', 'tokens', 'search.json', ...pages.flatMap(({ slug, entries }) => [slug, ...entries.map(({ id }) => `${slug}#${id}`)])]);
+  for (const file of ['README.md', 'SKILL.md', 'skills/unslop-ideas/SKILL.md']) for (const [, place] of read(file).matchAll(/unslop-ui\.pages\.dev\/([\w.#-]+)/g)) if (!places.has(place)) { failed = true; console.log(`${file}  links to ${place}, which doesn't exist`); }
   if (!failed) console.log(`${pages.flatMap(page => page.entries).length} entries on ${pages.length} pages and ${all.length} libraries checked, no problems.`);
 }
 process.exitCode = failed ? 1 : 0;

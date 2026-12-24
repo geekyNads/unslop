@@ -2,7 +2,7 @@ import { read } from '../../scripts/lib.mjs';
 import Copy from '../copy';
 import { paint } from '../frame';
 
-export const metadata = { title: 'Colour tokens, unslop', description: 'The colours, corners and typeface every snippet reads.' };
+export const metadata = { title: 'Colour tokens', description: 'The colours, corners and typeface every snippet reads.' };
 
 const isDark = hex => [.299, .587, .114].reduce((sum, share, i) => sum + share * parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16), 0) < 110;
 

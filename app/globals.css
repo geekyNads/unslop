@@ -9,14 +9,15 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 .contents b, .next { word-spacing: .08em; } /* as tokens.css does for headings */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 var(--side); background: var(--u-ground); view-transition-name: bar; }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 64px; padding: 0 var(--side); background: var(--u-ground); view-transition-name: bar; }
 .bar nav { display: flex; gap: 8px; }
 .mark { font-size: 1.75rem; font-weight: 850; line-height: 1; letter-spacing: -.055em; text-decoration: none; }
-.sections { inset: 64px 0 auto auto; width: min(60rem, 100vw); max-height: calc(100dvh - 64px); margin: 0; padding: 0; overflow: auto; border: 0; }
-.sections:popover-open { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 2px; }
-.sections a { padding: 14px 16px 26px; font-size: 1.125rem; font-weight: 750; line-height: 1.15; letter-spacing: -.02em; text-decoration: none; color: var(--on); background: var(--field); outline-offset: -5px; }
+.sections { inset: 64px 0 auto; width: 100%; max-height: calc(100dvh - 64px); margin: 0; padding: 0 var(--side) 28px; overflow: auto; overscroll-behavior: contain; columns: 12rem; column-gap: 20px; color: inherit; background: var(--u-ground); border: 0; border-bottom: 1px solid var(--u-ink); }
+.sections section { break-inside: avoid; padding-top: 16px; }
+.sections h2 { margin: 0; font-size: 1rem; font-weight: 650; line-height: 36px; }
+.sections a { display: block; margin-bottom: 2px; padding: 9px 12px 10px; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; text-decoration: none; color: var(--on); background: var(--field); outline-offset: -5px; }
 .sections a:focus-visible { outline-color: currentColor; }
-.sections a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.sections a:hover, .sections [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* The home page opens under a generic version of itself. --at is where the real one ends, and it can be dragged. */
 @property --at { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
@@ -74,6 +75,8 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 .every > h2 { max-width: 60rem; }
 .every > p { max-width: 36rem; margin-block: 20px 36px; font-size: 1.1875rem; line-height: 1.45; }
 .contents { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-top: 1px solid var(--u-ink); }
+.contents section + section { margin-top: 44px; }
+.contents h3 { position: sticky; top: 64px; z-index: 1; margin: 0; padding: 12px 24px 12px var(--side); font-size: 1.1875rem; font-weight: 650; line-height: 1.3; background: var(--u-ground); border-bottom: 1px solid var(--u-ink); }
 .contents ul { margin: 0; padding: 0; list-style: none; }
 .contents li { border-bottom: 1px solid var(--u-line); }
 .contents a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 3px 16px; padding: 12px 24px 14px var(--side); text-decoration: none; outline-offset: -6px; background: linear-gradient(var(--field) 0 0) no-repeat 0 0 / 0 100%; }
@@ -83,11 +86,11 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 .contents .now a { color: var(--on); background-size: 100% 100%; }
 .contents .now small { color: inherit; }
 .contents a:focus-visible { outline-color: currentColor; }
-.stand { position: sticky; top: 64px; height: calc(100svh - 64px); margin-left: -1px; overflow: hidden; container-type: size; } /* the overlap hides a hairline of white at some widths */
+.stand { position: sticky; top: 64px; z-index: 2; height: calc(100svh - 64px); margin-left: -1px; overflow: hidden; container-type: size; } /* the overlap hides a hairline of white at some widths */
 .stand > div { position: absolute; inset: 0; display: grid; color: var(--on); background: var(--field); }
-/* A demo is laid out at the width it needs, then enlarged to fill the stage. tan(atan2()) divides one length by another. */
-.stand .stage { --zoom: tan(atan2(100cqw, var(--room))); background: none; }
-.stand .stage iframe { inset: 0 auto auto 0; width: var(--room); height: calc(100cqh / var(--zoom)); transform: scale(var(--zoom)); transform-origin: 0 0; }
+/* A demo is laid out at the width it needs, then enlarged to fill the stage, or as far as a short window allows. tan(atan2()) divides one length by another. */
+.stand .stage { --zoom: min(tan(atan2(100cqw, var(--room))), tan(atan2(100cqh, calc(var(--room) * .875)))); background: none; }
+.stand .stage iframe { inset: 0 auto auto 0; width: calc(100cqw / var(--zoom)); height: calc(100cqh / var(--zoom)); transform: scale(var(--zoom)); transform-origin: 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   .contents a { transition: background-size .2s, color .2s; }
   .stand > div:nth-child(2) { animation: across .4s .1s cubic-bezier(.3, .8, .2, 1) backwards; }
@@ -153,13 +156,13 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 .libs ol li { display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; gap: 12px; }
 .libs ol span { display: flex; align-items: center; gap: 8px; }
 .libs ol span::before { content: ""; width: calc(var(--share) * (100% - 3.5rem)); height: 20px; background: var(--field); }
-.libs section + section, .sift + section { margin-top: 56px; }
+.libs section + section, .sift + section, #apps { margin-top: 56px; }
 .sift { position: sticky; top: 64px; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 24rem) 1fr; align-items: center; gap: 4px 16px; margin: 64px calc(var(--side) * -1) 0; padding: 14px var(--side); background: var(--u-ground); border-block: 1px solid var(--u-ink); }
 .sift label { font-weight: 650; }
 .sift input { width: 100%; min-height: 48px; padding: 3px 14px 0; font: inherit; color: inherit; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: var(--u-r-control); box-shadow: inset 0 3px var(--u-panel); }
 .sift input::placeholder { color: var(--u-muted); opacity: 1; }
 .sift p { margin: 0; }
-.libs [data-group] { scroll-margin-top: 170px; }
+.libs [data-group], #apps { scroll-margin-top: 170px; }
 
 .drawer { width: min(46rem, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; overflow: hidden; color: var(--u-ink); background: var(--u-ground); border: 0; }
 .drawer::backdrop, .search::backdrop { background: rgb(23 25 28 / .5); }
@@ -190,10 +193,11 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 .search input { width: 100%; height: 68px; padding: 0 20px; font: 600 1.375rem/1 var(--u-font); letter-spacing: -.02em; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--u-line); outline-offset: -4px; border-radius: 9px 9px 0 0; }
 .search input::placeholder { color: var(--u-muted); opacity: 1; }
 .search ul { max-height: min(26rem, 55vh); margin: 0; padding: 6px; overflow: auto; list-style: none; }
-.search li { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; border-radius: 4px; cursor: pointer; }
+.search li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 10px 14px; border-radius: 4px; cursor: pointer; }
 .search li b { font-weight: 650; }
 .search li i { font-style: normal; }
 .search li span { margin-left: auto; }
+.search li small { flex: 0 0 100%; font-size: 1rem; }
 .search li[aria-selected="true"] { color: #fff; background: var(--u-ink); }
 .search p { margin: 0; padding: 12px 20px 24px; }
 
@@ -210,7 +214,14 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
   .top .swatches { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
+  .sift { grid-template-columns: 1fr auto; }
+  .sift input { grid-area: 2 / 1 / auto / -1; }
+  .libs [data-group], #apps { scroll-margin-top: 200px; }
   .lead { grid-template-columns: minmax(0, 1fr); }
+  .sections { columns: auto; }
+  .sections section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+  .sections h2 { grid-column: 1 / -1; }
+  .sections a { margin: 0; padding-block: 13px 14px; }
   .contents { grid-template-columns: minmax(0, 1fr); }
   .stand { display: none; }
   .top > div, .top nav { grid-column: 1 / -1; }

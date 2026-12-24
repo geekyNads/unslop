@@ -1,6 +1,7 @@
 ---
 title: Layout
 order: 13
+group: The basics
 intro: How things sit next to each other. Start with one column and an even gap, then add a second when there's something worth putting beside the first.
 ink: lime
 cover: bento-grid 800
@@ -399,7 +400,7 @@ A row of things you push sideways.
 - It never moves on its own.
 Avoid: dots nobody can hit, sliding every five seconds, putting the only important link on slide four.
 Done: you can get to the last walk with a thumb, a wheel or the keyboard.
-Also: slider, slideshow, swiper
+Also: image slider, slideshow, swiper
 Stage: half 440
 ```html
 <style>
@@ -705,5 +706,78 @@ Stage: half 500
 <script>
 const frame = document.querySelector('.u-frame'), buttons = [...document.querySelectorAll('.u-device button')];
 for (const button of buttons) button.addEventListener('click', () => { frame.classList.toggle('browser', button === buttons[1]); for (const other of buttons) other.ariaPressed = other === button; });
+</script>
+```
+
+## Sticky stack
+Cards that pile up as you go down, with their names still showing.
+> Build the four reasons on a campsite's page, so that by the bottom you can see all of them.
+- Each card stops near the top, and the next one slides over it.
+- It leaves the name of the last one showing. Press a name to go back to it.
+- The price and the button land last, under all four names.
+- Nothing watches you scroll, and what's underneath doesn't shrink, fade or blur.
+Avoid: grabbing the scroll wheel, cards taller than the screen, more than five.
+Done: four names in a pile, and they've booked the one by the river.
+Also: stacking cards, sticky cards, card stack on scroll, overlapping sections, scroll pile
+Stage: half 560
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-heap { --w: 32rem; } .u-heap .view { position: relative; height: 480px; overflow-y: auto; border: 2px solid #17191c; border-radius: 14px; color: #17191c; background: #fffaf0; } .u-heap .view:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 3px; } .u-heap article { position: sticky; top: calc(var(--i) * 52px); height: 318px; background: var(--k); border-bottom: 2px solid #17191c; } .u-heap article + article { border-top: 2px solid #17191c; } .u-heap article button { display: block; width: 100%; height: 52px; padding: 0 18px; font: 850 1.5rem/1 var(--u-font); letter-spacing: -.045em; text-align: left; color: inherit; background: none; border: 0; cursor: pointer; } .u-heap article button:focus-visible { outline: 3px solid #17191c; outline-offset: -6px; } .u-heap article p { padding: 0 18px 14px; } .u-heap article img { display: block; width: calc(100% - 36px); height: 182px; margin: 0 18px; object-fit: cover; border: 2px solid #17191c; border-radius: 8px; } .u-heap .end { position: sticky; top: 208px; display: grid; align-content: center; gap: 8px; box-sizing: border-box; height: 268px; padding: 18px; background: #fffaf0; border-top: 2px solid #17191c; } .u-heap .end b { font-size: 2.5rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; } .u-heap article button, .u-heap .end .u-btn { justify-self: start; }
+</style>
+<section class="u-box u-heap"><div class="view" tabindex="0" role="region" aria-label="Why camp here"></div></section>
+<script>
+/*art-js*/
+const why = [['There’s a river', 'You can hear it from every pitch but one. That one’s cheaper.', 18, '#8ecbf5'], ['It gets dark', 'Properly dark. Bring a torch, and then don’t use it.', 10, '#f8b62b'], ['There’s a shop', 'It’s got milk, pegs and Ruth. It shuts when she’s fed the goat.', 9, '#c8dc4b'], ['There’s nothing else', 'That’s the main one, really.', 11, '#f78fb3']], view = document.querySelector('.u-heap .view');
+view.innerHTML = why.map(([name, text, n, k], i) => `<article style="--i: ${i}; --k: ${k}"><button type="button">${name}</button><p>${text}</p><img src="${art(n, 480, 182)}" alt=""></article>`).join('') + '<div class="end"><b>£9 a night</b><span>Goats are extra.</span><button type="button" class="u-btn main">Book a pitch</button></div>'; view.addEventListener('click', event => { const card = event.target.closest('article button')?.parentNode; if (event.target.matches('.u-btn')) event.target.textContent = 'Booked. Bring a torch'; if (!card) return; const i = [...view.children].indexOf(card), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; view.scrollTo({ top: i * (318 - 52), behavior: calm ? 'auto' : 'smooth' }); }); view.scrollTop = 330;
+</script>
+```
+
+## Expanding panels
+Five in a row, and the one you want makes room for itself.
+> Build the way to choose a bedroom at an inn that's got five of them.
+- All five are always there. The open one's wide, and the rest are slices with their names up the side.
+- Press one, or use the arrow keys. It doesn't open because you went past.
+- What's inside doesn't rearrange itself on the way.
+- On a phone they go down the page instead of across.
+Avoid: opening on hover, more than six, words that wrap differently halfway through.
+Done: they've looked in all five, and they want the one with the bath.
+Also: image accordion, horizontal accordion, expanding cards, flex gallery, slices
+Stage: wide 520
+```html
+<style>
+/*kit*/
+.u-rooms { --w: 56rem; container-type: inline-size; display: flex; gap: 8px; height: 400px; } .u-rooms label { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; color: #17191c; background: var(--k); border: 2px solid #17191c; border-radius: 14px; cursor: pointer; transition: flex-grow .4s cubic-bezier(.3, 1, .4, 1); } .u-rooms label:has(:checked) { flex-grow: 6.5; } .u-rooms label:has(:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; } .u-rooms input { position: absolute; opacity: 0; } .u-rooms .name { position: absolute; left: 50%; bottom: 16px; font-size: 1.375rem; line-height: 1; font-weight: 850; letter-spacing: -.04em; white-space: nowrap; writing-mode: vertical-rl; rotate: 180deg; translate: -50% 0; transition: opacity .15s; } .u-rooms .in { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; width: calc((100cqi - 32px) * .62); opacity: 0; transition: opacity .2s; } .u-rooms .in img { flex: 1; display: block; width: 100%; height: 0; object-fit: cover; border-bottom: 2px solid #17191c; } .u-rooms .say { padding: 14px 18px 18px; } .u-rooms .in b { display: block; font-size: 1.875rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; } .u-rooms .in b { margin-bottom: 6px; } .u-rooms :checked ~ .in { opacity: 1; transition-delay: .1s; } .u-rooms :checked ~ .name { opacity: 0; } @media (max-width: 40rem) { .u-rooms { flex-direction: column; height: 560px; } .u-rooms .name { left: 16px; bottom: 50%; writing-mode: horizontal-tb; rotate: none; translate: 0 50%; } .u-rooms .in { width: 100%; } .u-rooms label:has(:checked) { flex-grow: 5.5; } } @media (prefers-reduced-motion: reduce) { .u-rooms * { transition: none !important; } }
+</style>
+<div class="u-box u-rooms" role="radiogroup" aria-label="Which room"></div>
+<script>
+/*art-js*/
+const rooms = [['The Blue Room', 'It’s got a bath in it. Not next to it. In it.', '£94', 6, '#8ecbf5'], ['The Attic', 'Mind your head on the way in, on the way out and at three in the morning.', '£62', 7, '#f8b62b'], ['The Harbour', 'You can see the boats. They can see you.', '£88', 2, '#f78fb3'], ['The Quiet One', 'It’s over the kitchen, so it’s quiet from ten till five.', '£70', 11, '#c8dc4b'], ['The Good One', 'It’s usually got the owner’s mother in it.', '£110', 3, '#fffaf0']];
+document.querySelector('.u-rooms').innerHTML = rooms.map(([name, text, price, n, k], i) => `<label style="--k: ${k}"><input type="radio" name="u-room" aria-label="${name}, ${price} a night" ${i ? '' : 'checked'}><span class="name" aria-hidden="true">${name}</span><span class="in"><img src="${art(n, 480, 260)}" alt=""><span class="say"><b>${name}, ${price}</b>${text}</span></span></label>`).join('');
+</script>
+```
+
+## Aligned cards
+Three cards of different lengths, with every line level.
+> Build the three evening classes at a village hall, one of which has got a very long name.
+- The names, the words, the prices and the buttons line up right across.
+- Each row's as tall as the longest thing in it. Nobody typed a height.
+- One switch shows what it'd be like without. It isn't good.
+- On a phone they're one under another, and each is its own size.
+Avoid: cutting the name off after two lines, buttons at three heights, a fixed height that breaks in German.
+Done: you can read straight across the prices.
+Also: subgrid, equal height cards, card grid, card deck, matching rows, alignment
+Stage: wide 520
+```html
+<style>
+/*kit*/
+/*btn*/
+/*switch*/
+.u-level { --w: 58rem; } .u-level > label { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-weight: 700; } .u-level ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; column-gap: 14px; min-height: 312px; } .u-level li { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 12px; align-content: start; padding: 18px; color: #17191c; background: #fffaf0; border: 2px solid #17191c; border-radius: 12px; } .u-level li:nth-child(1) { background: #f8b62b; } .u-level li:nth-child(2) { background: #8ecbf5; } .u-level li:nth-child(3) { background: #f78fb3; } .u-level h3 { align-self: end; font-size: 1.5rem; } .u-level .price { padding-top: 10px; font-size: 2.25rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; border-top: 2px solid; } .u-level .price span { font-size: 1rem; font-weight: 600; letter-spacing: 0; } .u-level .ragged li { grid-template-rows: none; align-self: start; } @media (max-width: 46rem) { .u-level ul { grid-template-columns: 1fr; gap: 10px; } .u-level li { grid-template-rows: none; grid-row: auto; } .u-level > label { display: none; } }
+</style>
+<section class="u-box u-level"><label><input type="checkbox" role="switch" class="u-switch" checked>Line them up</label><ul><li><h3>Bread</h3><p>Six weeks, six loaves. You take them home, and your house smells like somebody else’s.</p><p class="price">£48 <span>for six</span></p><button type="button" class="u-btn main">Book Bread</button></li><li><h3>Mending things that you’d been about to throw away</h3><p>Bring one thing.</p><p class="price">£5 <span>a go</span></p><button type="button" class="u-btn main">Book Mending</button></li><li><h3>Clay, for beginners</h3><p>It’ll be a bowl. Whatever you’d planned, it’ll be a bowl, and you’ll keep your keys in it for years.</p><p class="price">£72 <span>for eight</span></p><button type="button" class="u-btn main">Book Clay</button></li></ul></section>
+<script>
+const root = document.querySelector('.u-level'); root.querySelector('input').addEventListener('change', event => root.querySelector('ul').classList.toggle('ragged', !event.target.checked)); root.querySelector('ul').addEventListener('click', event => { const b = event.target.closest('button'); if (b) b.textContent = b.textContent.startsWith('Book') ? 'You’re in' : `Book ${b.closest('li').querySelector('h3').textContent.split(/[ ,]/)[0]}`; });
 </script>
 ```
