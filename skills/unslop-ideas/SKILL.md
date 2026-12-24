@@ -21,7 +21,7 @@ No Node, or no library? Read https://unslop-ui.pages.dev/search.json instead. Ea
 
 Say it back in one sentence: who uses it, where they are when they do, and what they came to get done. "People with a plot on an allotment, standing in the mud with one glove off, finding out whose turn it is to water."
 
-If a gap in that sentence would change what you pick, ask before going on. Send at most two questions, together:
+If a gap in that sentence would change what you pick, ask now, before you look anything up. Nobody should wait through a search to be asked who it's for. Send your sentence, so they can put it right, with at most two questions under it:
 
 - Who is it for, and how do they manage without it today?
 - What will they open it for most often?

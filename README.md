@@ -116,7 +116,14 @@ git clone https://github.com/geekyNads/unslop .claude/skills/unslop
 git clone https://github.com/geekyNads/unslop .agents/skills/unslop
 ```
 
-Then ask for what you want, such as "add a date range picker to the bookings page" or "what would suit an app for our allotment?". To call `unslop-ideas` by name, copy its folder out of `unslop/skills` so that it sits beside `unslop`.
+Then say what you want, starting with `/unslop` in Claude Code or `$unslop` in Codex. Ideas are passed on to `unslop-ideas`:
+
+```
+/unslop add a date range picker to the bookings page
+/unslop what would suit an app for our allotment?
+```
+
+Agents can pick a skill by themselves. But Codex goes by its name alone, and so can Claude Code when you have a lot of skills, so it's safer to say which one.
 
 **Use it from the terminal.** Two scripts work on their own, with nothing to install:
 

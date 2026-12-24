@@ -21,14 +21,17 @@ const tests = [
   ({ names }) => names.some(name => name.includes(query)),
 ];
 const hits = query ? tests.map(test => all.filter(test)).find(found => found.length) ?? [] : [];
+// An exact match can hide a better idea ("copy" is another name for a reference number), so the next closest are named too.
+const others = query && [...new Set(tests.slice(2, 5).flatMap(test => all.filter(test)))].filter(entry => !hits.includes(entry)).slice(0, 12).map(({ title }) => title).join(', ');
 
 if (!query) {
   for (const [group, sections] of grouped(pages)) console.log(`${group}\n${sections.map(({ slug, title, intro, entries }) => `- ${slug}: ${title}, ${entries.length}. ${intro}`).join('\n')}\n`);
 } else if (hits.length === 1) {
-  const [{ title, link, brief, rules, code }] = hits, others = [...new Set([hits[0], ...tests.slice(2, 5).flatMap(test => all.filter(test))])].slice(1, 13).map(({ title }) => title).join(', ');
+  const [{ title, link, brief, rules, code }] = hits;
   console.log(`# ${title}\n${link}\n${others && `Also matches: ${others}\n`}\n${brief}${given.includes('--brief') ? '' : `\n\n${rules}\n\n<code>\n${code}\n</code>`}`);
 } else if (hits.length) {
   list(hits);
+  if (others) console.log(`\nAlso matches: ${others}`);
 } else {
   console.log(`Nothing matches "${query}". Try a plainer word, such as list, date or menu.`);
   process.exitCode = 1;
