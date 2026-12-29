@@ -871,3 +871,38 @@ const show = () => { const next = way && ways[way]; box.replaceChildren(...compa
 pick.addEventListener('click', event => { if (event.target.matches('button')) { now = mine; way = way === event.target.textContent ? '' : event.target.textContent; show(); } }); keep.addEventListener('click', () => { now = ways[way]; way = ''; show(); }); back.addEventListener('click', () => { now = mine; way = ''; show(); }); show();
 </script>
 ```
+
+## Symbol board
+Press the pictures and it says the sentence.
+> Build the talking board for a six-year-old who doesn't speak, on the family tablet.
+- Each picture says its word when it's pressed, and one button says the whole sentence.
+- Pictures never move, because hands learn where they are.
+- People are yellow, doing words are green, things are orange.
+- In one-button mode it steps through the rows by itself, so a single switch is enough.
+Avoid: pictures that shuffle, a keyboard, a baby voice, shrinking everything to fit more in.
+Done: the first sentence is "I want more biscuit".
+Also: AAC, communication board, talking board, speech board, switch access, picture exchange
+Stage: half 680
+```html
+<style>
+/*kit*/
+/*btn*/
+/*switch*/
+.u-say { --w: 31rem; } .u-say .line { display: flex; align-items: center; gap: 4px; min-height: 92px; padding: 6px 10px; overflow-x: auto; color: #17191c; background: #fff; border: 3px solid #17191c; border-radius: 12px; } .u-say .line.now { background: #fff3c4; } .u-say .line li { flex: none; width: 66px; font-weight: 750; line-height: 1.1; text-align: center; } .u-say .line svg { width: 44px; margin: 0 auto 2px; } .u-say .line .none { width: auto; padding-left: 6px; font-weight: 500; text-align: left; } .u-say .acts, .u-say .board { display: grid; gap: 8px; margin-top: 8px; } .u-say .acts { grid-template-columns: 2fr 1fr; } .u-say .board { grid-template-columns: repeat(4, 1fr); } .u-say .board button { padding: 8px 2px 9px; font: 750 1.0625rem/1.1 var(--u-font); color: #17191c; background: var(--k); border: 2px solid #17191c; border-radius: 12px; cursor: pointer; } .u-say .board button:active { translate: 0 2px; } .u-say .board svg { width: min(62px, 82%); margin: 0 auto 4px; } .u-say .here { outline: 5px solid #2f55e0; outline-offset: 1px; } .u-say label { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-weight: 650; } .u-say .only { width: 100%; min-height: 64px; margin-top: 10px; font-size: 1.25rem; }
+</style>
+<section class="u-box u-say"><ol class="line" aria-label="Your sentence" aria-live="polite"></ol><div class="acts"><button type="button" class="u-btn main">Say it</button><button type="button" class="u-btn">Take one off</button></div><div class="board"></div><label>One button does everything<input type="checkbox" class="u-switch" role="switch"></label><button type="button" class="u-btn main only" hidden>Press when it’s blue</button></section>
+<script>
+const people = '#ffd84d', doing = '#a9d66b', like = '#8ecbf5', things = '#fbb164', other = '#f9b6cb', who = (x, k) => `<circle cx="${x}" cy="17" r="10" fill="${k}"/><path fill="${k}" d="M${x - 14} 55q0-24 14-24t14 24z"/>`;
+const words = [['I', people, who(30, '#fff') + '<path fill="#fff" d="M47 55V43q0-6-6-6H30"/><circle cx="28" cy="38" r="4.5" fill="#f2542d"/>'], ['want', doing, '<path fill="#fff" d="M15 55V38l-6-8q2-5 7-2l5 5V15q6-4 8 1v11-14q6-4 8 1v14-9q6-3 7 2v10-4q6-2 6 3-1 15-9 25z"/>'], ['more', like, '<path stroke-width="10" d="M30 11v38M11 30h38"/>'], ['biscuit', things, '<path fill="#d6a56c" d="M36 9q0 9 8 8 0 8 8 7A23 23 0 1 1 36 9z"/><path stroke-width="7" d="M22 24v.1M33 33v.1M21 41v.1M41 42v.1"/>'], ['you', people, who(15, '#fff') + who(46, '#f2542d') + '<path d="M19 42h13"/>'], ['like', doing, '<path fill="#f2542d" d="M30 53Q6 36 8 22q3-12 13-11 7 1 9 8 3-7 10-8 11 0 12 12 0 14-22 30z"/>'], ['big', like, '<path fill="#fff" d="M7 7h33v47H7z"/><path fill="#fff" d="M46 41h9v13h-9z"/>'], ['drink', things, '<path fill="#fff" d="M14 19h32l-5 36H19z"/><path fill="#2f55e0" d="M16 33h28l-3 22H19z"/><path d="m32 19 5-14h10"/>'], ['not', other, '<path stroke="#b0300c" stroke-width="10" d="m13 13 34 34m0-34L13 47"/>'], ['go', doing, '<path fill="#fff" d="M6 22h23V9l25 21-25 21V38H6z"/>'], ['all done', other, '<path stroke="#125f3a" stroke-width="10" d="m9 32 14 14 28-31"/>'], ['outside', things, '<circle cx="47" cy="13" r="8" fill="#ffe7a1"/><path d="M23 36v19"/><path fill="#16794a" d="M23 7q18 1 16 17 1 15-16 15T7 24Q5 8 23 7z"/>']];
+const root = document.querySelector('.u-say'), line = root.querySelector('.line'), acts = [...root.querySelectorAll('.acts button')], board = root.querySelector('.board'), one = root.querySelector('input'), only = root.querySelector('.only'), draw = art => `<svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#17191c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${art}</svg>`; let said = [], row = 0, col = -1, idle = 0, timer;
+const speak = text => { if (!window.speechSynthesis || !text) return; speechSynthesis.cancel(); const voice = new SpeechSynthesisUtterance(text); voice.lang = 'en-GB'; voice.rate = .9; speechSynthesis.speak(voice); };
+const show = () => { line.classList.remove('now'); line.innerHTML = said.map(i => `<li>${draw(words[i][2])}${words[i][0]}</li>`).join('') || '<li class="none">Press a picture</li>'; line.scrollLeft = line.scrollWidth; acts.forEach(b => { b.disabled = !said.length; }); };
+board.innerHTML = words.map(([word, k, art], i) => `<button type="button" data-i="${i}" style="--k: ${k}">${draw(art)}${word}</button>`).join('');
+board.addEventListener('click', event => { const b = event.target.closest('button'); if (b) { said.push(+b.dataset.i); speak(words[b.dataset.i][0]); show(); } });
+acts[0].addEventListener('click', () => { speak(said.map(i => words[i][0]).join(' ')); line.classList.add('now'); }); acts[1].addEventListener('click', () => { said.pop(); show(); });
+const rows = [acts, ...[0, 4, 8].map(at => [...board.children].slice(at, at + 4))], light = () => { root.querySelectorAll('.here').forEach(b => b.classList.remove('here')); if (one.checked) (col < 0 ? rows[row] : [rows[row][col]]).forEach(b => b.classList.add('here')); };
+const step = () => { if (col < 0) row = (row + 1) % 4; else if (++idle > 8) { col = -1; idle = 0; } else col = (col + 1) % rows[row].length; light(); }, run = () => { clearInterval(timer); if (one.checked) timer = setInterval(step, 1100); light(); };
+only.addEventListener('click', () => { if (col < 0) col = 0; else { rows[row][col].click(); col = -1; row = 1; } idle = 0; run(); });
+one.addEventListener('change', () => { only.hidden = !one.checked; row = 1; col = -1; run(); }); said = [0, 1]; show();
+</script>
+```

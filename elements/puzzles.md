@@ -514,3 +514,32 @@ let held, from; drag(svg, (event, first) => { const k = 340 / svg.clientWidth, x
 svg.addEventListener('keydown', event => { const by = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[event.key], i = +event.target.dataset.i; if (by && spots[i]) { event.preventDefault(); put(i, spots[i][0] + by[0], spots[i][1] + by[1]); show(i); } }); root.querySelector('button').addEventListener('click', () => tip()); tip([4, 7, 5]);
 </script>
 ```
+
+## Chess clock
+Press it, and it's their problem.
+> Build the clock for two people and one phone, lying flat on the table between them.
+- It's two halves, each the right way up for whoever's sitting there.
+- Press your half when you've moved, and theirs starts.
+- The half that's running is the coloured one, and it says so as well.
+- Under twenty seconds it counts in tenths, because by then they matter.
+Avoid: small buttons, two clocks facing the same person, a beep nobody asked for.
+Done: nobody says "it was your go".
+Also: game clock, two-player timer, blitz, increment, turn timer
+Stage: 660
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-turns { --w: 21rem; } .u-turns .half { display: grid; place-content: center; gap: 6px; width: 100%; height: 196px; padding: 0; font: inherit; color: #17191c; text-align: center; background: #fff; border: 3px solid #17191c; border-radius: 16px; cursor: pointer; } .u-turns .half:first-child { rotate: 180deg; } .u-turns .half b { font-size: 5rem; line-height: .86; font-weight: 850; letter-spacing: -.055em; font-variant-numeric: tabular-nums; } .u-turns .half span { min-height: 1.4em; font-size: 1.125rem; font-weight: 600; } .u-turns .half.on { background: #f8b62b; } .u-turns .half.gone { color: #fff; background: #b0300c; } .u-turns .half:focus-visible { outline: 4px solid #2f55e0; outline-offset: 3px; } .u-turns .half:active { background: #c8dc4b; } .u-turns .mid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0; } .u-turns .mid .u-btn { --pad: 4px; }
+</style>
+<section class="u-box u-turns"><button type="button" class="half"><b></b><span></span></button><div class="mid"><button type="button" class="u-btn" data-do="long"></button><button type="button" class="u-btn" data-do="extra"></button><button type="button" class="u-btn" data-do="hold">Hold on</button><button type="button" class="u-btn" data-do="again">Start again</button></div><button type="button" class="half"><b></b><span></span></button></section>
+<script>
+const root = document.querySelector('.u-turns'), halves = [...root.querySelectorAll('.half')], [long, extra, hold, again] = root.querySelectorAll('.mid button'), longs = [3, 10, 30], extras = [0, 2, 10]; let mins = 0, plus = 1, left, turn, held, since, over;
+const clock = ms => { const s = Math.max(0, ms) / 1000; return s < 20 ? s.toFixed(1) : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; }, now = i => left[i] - (turn === i && !held && !over ? performance.now() - since : 0);
+const show = () => { halves.forEach((h, i) => { const mine = turn === i; h.className = `half${mine && !over ? ' on' : ''}${over && mine ? ' gone' : ''}`; h.firstChild.textContent = clock(now(i)); h.lastChild.textContent = over ? mine ? 'Out of time' : 'You win' : turn === undefined ? 'Press when they’re ready' : held ? 'Holding' : mine ? 'Your go. Press when you’ve moved' : 'Their go'; }); const fresh = turn === undefined; long.textContent = `${longs[mins]} minutes`; extra.textContent = extras[plus] ? `Plus ${extras[plus]} a move` : 'Nothing extra'; long.disabled = extra.disabled = !fresh; hold.disabled = fresh || over; again.disabled = fresh; hold.textContent = held ? 'Carry on' : 'Hold on'; };
+const reset = () => { left = [0, 0].map(() => longs[mins] * 60000); turn = undefined; held = over = false; show(); };
+halves.forEach((h, i) => h.addEventListener('click', () => { if (over || held || turn === 1 - i) return; if (turn === i) left[i] = now(i) + extras[plus] * 1000; turn = 1 - i; since = performance.now(); halves[turn].focus({ preventScroll: true }); show(); }));
+root.querySelector('.mid').addEventListener('click', event => { const what = event.target.dataset.do; if (what === 'long') { mins = (mins + 1) % 3; reset(); } else if (what === 'extra') { plus = (plus + 1) % 3; show(); } else if (what === 'again') { reset(); long.focus({ preventScroll: true }); } else if (what === 'hold') { if (held) since = performance.now(); else left[turn] = now(turn); held = !held; show(); } });
+setInterval(() => { if (turn === undefined || held || over) return; if (now(turn) <= 0) { left[turn] = 0; over = true; } show(); }, 100); reset();
+</script>
+```

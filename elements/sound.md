@@ -576,3 +576,36 @@ const show = () => { if (Math.abs(slider.value - 1) < .04) slider.value = 1; con
 slider.addEventListener('input', show); show();
 </script>
 ```
+
+## Spectrogram
+A sound you can look at.
+> Build the birdsong screen for the dawn walk at a nature reserve.
+- High notes are at the top, low ones at the bottom, and it says so.
+- Every bird has its own shape, colour and name. Press a name to hear just that bird.
+- A line crosses as it plays, so your eyes and ears agree.
+- Two birds at once are easy to tell apart, which is the point.
+Avoid: rainbow colours, hertz with no explanation, playing before anybody's asked.
+Done: somebody hears the second bird.
+Also: sonogram, sound picture, frequency over time, voiceprint, birdsong, waterfall plot
+Stage: wide 520
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-song { --w: 56rem; } .u-song .plot { display: grid; grid-template-columns: max-content 1fr; margin: 14px 0 12px; color: #17191c; background: #fffaf0; border: 2px solid #17191c; border-radius: 12px; } .u-song .names { position: relative; width: 9.2rem; border-right: 2px solid #17191c; } .u-song .time { position: relative; min-width: 0; } .u-song .time span { position: absolute; left: 12px; font-weight: 600; } .u-song svg { height: 310px; } .u-song .bird { fill: none; stroke: var(--k); stroke-width: var(--fat); stroke-linecap: round; stroke-linejoin: round; } .u-song .faint { stroke-opacity: .28; stroke-width: calc(var(--fat) * .7); } .u-song .dim { opacity: .16; } .u-song .names button { position: absolute; left: 8px; right: 8px; min-height: 40px; padding: 0 6px 1px; font: 750 1.0625rem/1 var(--u-font); letter-spacing: -.02em; color: #fff; background: var(--k); border: 2px solid #17191c; border-radius: 8px; cursor: pointer; translate: 0 -50%; } .u-song .names button:focus-visible { outline: 3px solid #2f55e0; outline-offset: 2px; } .u-song .time > i { position: absolute; top: -6px; bottom: -6px; left: calc(var(--at) * 100%); width: 4px; margin-left: -2px; background: #17191c; } .u-song p { min-height: 1.4em; margin-bottom: 12px; } @media (max-width: 40rem) { .u-song .plot { grid-template-columns: 1fr; } .u-song .names { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 6px; width: auto; padding: 8px; border: 0; border-bottom: 2px solid #17191c; } .u-song .names button { position: static; translate: none; min-height: 44px; } .u-song svg { height: 230px; } .u-song .bird { stroke-width: calc(var(--fat) * .5); stroke-linecap: butt; } .u-song .faint { stroke-width: calc(var(--fat) * .35); } }
+</style>
+<section class="u-box u-song"><h3 role="status">Three birds, all at once</h3><div class="plot" style="--at: 0"><div class="names"></div><div class="time"><span style="top: 6px">High</span><span style="bottom: 6px">Low</span><svg viewBox="0 0 900 310" preserveAspectRatio="none" aria-hidden="true"></svg><i></i></div></div><p>Six seconds, from left to right.</p><button type="button" class="u-btn main">Play it</button></section>
+<script>
+const coo = [.1, .55, 1.25, 1.75, 2.1], birds = [
+  { name: 'Chiffchaff', k: '#b0300c', says: 'It spends all day saying its own name.', y: 20, wide: 8, notes: Array.from({ length: 16 }, (_, i) => [.25 + i * .355, .1, i % 2 ? [5200, 3900] : [6600, 4500]]) },
+  { name: 'Blackbird', k: '#2745bd', says: 'It’s the one that sounds like it’s thinking.', y: 43, wide: 10, notes: [[.5, .3, [2100, 2500, 2100]], [.9, .25, [1900, 1700]], [1.2, .4, [2300, 2900, 2500]], [2.9, .35, [1800, 2200, 2000]], [3.35, .3, [2600, 2300]], [3.7, .25, [2000, 2500]], [4.05, .4, [2900, 2400, 2700]], [4.6, .2, [3300, 3000]]] },
+  { name: 'Wood pigeon', k: '#125f3a', says: 'It’s the low one: my toe HURTS, Betty.', y: 79, wide: 22, notes: [0, 2.9].flatMap(from => coo.map((t, i) => [from + t + .05, [.32, .55, .36, .26, .4][i], [470, 500, 460]])) }];
+const root = document.querySelector('.u-song'), plot = root.querySelector('.plot'), svg = plot.querySelector('svg'), play = root.querySelector('.u-btn'), title = root.querySelector('h3'), text = root.querySelector('p'), y = hz => 296 - (Math.log(hz / 330) / Math.log(8400 / 330)) * 280, curve = ([t, long, hz], up = 1) => { const p = hz.map((f, j) => [(t + long * j / (hz.length - 1)) * 150, y(f * up)]); return p[2] ? `M${p[0]}Q${p[1][0]} ${2 * p[1][1] - (p[0][1] + p[2][1]) / 2} ${p[2]}` : `M${p[0]}Q${p[0][0] + (p[1][0] - p[0][0]) * .2} ${p[0][1] + (p[1][1] - p[0][1]) * .8} ${p[1]}`; }; let audio, live, begun;
+svg.innerHTML = [1, 2, 3, 4, 5].map(s => `<path stroke="#17191c" stroke-opacity=".16" stroke-width="2" d="M${s * 150} 0V310"/>`).join('') + birds.map((b, i) => `<g class="bird" data-i="${i}" style="--k: ${b.k}; --fat: ${b.wide}px">${b.notes.map(n => `${i ? `<path class="faint" vector-effect="non-scaling-stroke" d="${curve(n, 2)}"/>` : ''}<path vector-effect="non-scaling-stroke" d="${curve(n)}"/>`).join('')}</g>`).join('');
+plot.querySelector('.names').insertAdjacentHTML('beforeend', birds.map((b, i) => `<button type="button" data-i="${i}" style="--k: ${b.k}; top: ${b.y}%">${b.name}</button>`).join(''));
+const stop = () => { live?.close(); live = null; play.textContent = 'Play it'; plot.style.setProperty('--at', 0); svg.querySelectorAll('.dim').forEach(g => g.classList.remove('dim')); };
+const run = () => { if (!live) return; const at = (live.currentTime - begun) / 6; if (at >= 1) { stop(); title.textContent = 'Three birds, all at once'; text.textContent = 'Now press one and listen for it.'; return; } plot.style.setProperty('--at', Math.max(0, at)); requestAnimationFrame(run); };
+const sing = only => { stop(); live = new AudioContext(); live.resume().catch(() => {}); begun = live.currentTime + .1; birds.forEach((b, i) => { const mute = only !== undefined && i !== only; svg.querySelector(`[data-i="${i}"]`).classList.toggle('dim', mute); if (mute) return; for (const [t, long, hz] of b.notes) { const tone = new OscillatorNode(live, { type: 'sine' }), loud = new GainNode(live, { gain: 0 }), at = begun + t; hz.forEach((f, j) => tone.frequency[j ? 'linearRampToValueAtTime' : 'setValueAtTime'](f, at + long * j / (hz.length - 1))); loud.gain.setValueAtTime(0, at); loud.gain.linearRampToValueAtTime([.05, .09, .22][i], at + long * .25); loud.gain.linearRampToValueAtTime(0, at + long); tone.connect(loud).connect(live.destination); tone.start(at); tone.stop(at + long + .02); } }); play.textContent = 'Stop'; title.textContent = only === undefined ? 'Three birds, all at once' : birds[only].name; text.textContent = only === undefined ? 'Six seconds, from left to right.' : birds[only].says; requestAnimationFrame(run); };
+play.addEventListener('click', () => live ? stop() : sing()); plot.addEventListener('click', event => { const i = event.target.closest('button')?.dataset.i; if (i) sing(+i); });
+</script>
+```

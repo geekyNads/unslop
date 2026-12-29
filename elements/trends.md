@@ -418,3 +418,32 @@ root.querySelector('thead tr').insertAdjacentHTML('beforeend', ['Start', '1', '2
 const pick = b => { body.querySelectorAll('button').forEach(x => { x.ariaPressed = x === b; }); const { r, c } = b.dataset, all = rows[r][1], now = long[+r + +c]; say.textContent = +c ? `${all[0]} joined in ${long[r]}. ${all[c]} were still singing in ${now}${all[c - 1] - all[c] > 3 ? ', after the concert in March' : ''}.` : `${all[0]} joined in ${long[r]}. They’re all here, by definition.`; }; body.addEventListener('click', event => { const b = event.target.closest('button'); if (b) pick(b); }); pick(body.querySelector('[data-r="0"][data-c="3"]'));
 </script>
 ```
+
+## Lifespans
+Who could have met whom.
+> Build the timeline for a museum wall about people who changed things.
+- Everybody's a bar from the year they were born to the year they died, all on one scale.
+- Slide the line to a year and it says who was alive, and about how old they were.
+- Pick two people and it says how long they were both here.
+- If they just missed each other, it says by how much.
+Avoid: a zig-zag timeline, a list of dates, portraits with no scale.
+Done: somebody says "hang on, she could have met Darwin".
+Also: lifelines, biography timeline, contemporaries, history chart, who lived when
+Stage: half 700
+```html
+<style>
+/*kit*/
+/*btn*/
+/*range*/
+.u-lives { --w: 34rem; } .u-lives h3 + p { min-height: 1.4em; margin-top: 5px; } .u-lives .plot { position: relative; margin: 14px 0 0; background: #fff; border: 2px solid #17191c; border-radius: 10px; } .u-lives .plot button { position: relative; display: block; width: 100%; height: 50px; padding: 0; font: 700 1rem/1.2 var(--u-font); color: #17191c; background: none; border: 0; border-top: 1px solid var(--u-line); cursor: pointer; } .u-lives .plot button:first-child { border: 0; } .u-lives .plot button:focus-visible { outline: 3px solid #2f55e0; outline-offset: -4px; } .u-lives .plot b { position: absolute; z-index: 2; top: 4px; padding: 0 3px; white-space: nowrap; background: #fff; } .u-lives .plot i { position: absolute; bottom: 6px; left: calc(var(--from) * 1%); width: calc(var(--long) * 1%); height: 18px; background: #cfd4da; border: 2px solid #17191c; border-radius: 3px; } .u-lives .on i { background: var(--k); } .u-lives .plot button[aria-pressed="true"] i { background: #f8b62b; } .u-lives .age { position: absolute; bottom: 5px; left: calc(var(--at) * 1%); z-index: 2; padding: 0 5px; font-weight: 800; line-height: 20px; color: #fff; background: #17191c; border-radius: 3px; translate: -50%; } .u-lives .line { position: absolute; z-index: 1; top: -2px; bottom: -14px; left: calc(var(--at) * 1%); width: 4px; margin-left: -2px; background: #17191c; pointer-events: none; } .u-lives .both { position: absolute; top: 0; bottom: 0; left: calc(var(--from) * 1%); width: calc(var(--long) * 1%); background: #f8b62b; opacity: .3; pointer-events: none; } .u-lives .u-range { margin-top: 8px; } .u-lives .ends { display: flex; justify-content: space-between; font-weight: 600; } @media (max-width: 30rem) { .u-lives h3 { min-height: 2.16em; } }
+</style>
+<section class="u-box u-lives"><h3 role="status"></h3><p></p><div class="plot"></div><div class="u-range"><input type="range" min="1775" max="1940" value="1851" aria-label="Year"></div><p class="ends" aria-hidden="true"><span>1775</span><span>1940</span></p></section>
+<script>
+const lives = [['Jane Austen', 1775, 1817], ['Mary Anning', 1799, 1847], ['Mary Seacole', 1805, 1881], ['Charles Darwin', 1809, 1882], ['Ada Lovelace', 1815, 1852], ['Florence Nightingale', 1820, 1910], ['Emmeline Pankhurst', 1858, 1928], ['Beatrix Potter', 1866, 1943]], inks = ['#8ecbf5', '#c8dc4b', '#f78fb3', '#a9d6b8'], from = 1770, to = 1948, root = document.querySelector('.u-lives'), plot = root.querySelector('.plot'), slide = root.querySelector('input'); let year = 1851, picked = [];
+const at = y => (y - from) / (to - from) * 100, years = n => `${n} ${n === 1 ? 'year' : 'years'}`, words = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+const show = focus => { const here = lives.filter(([, b, d]) => b <= year && year <= d), pair = picked.map(i => lives[i]).sort((a, b) => a[1] - b[1]), start = pair[1]?.[1], end = pair[1] && Math.min(pair[0][2], pair[1][2]);
+  plot.innerHTML = lives.map(([name, b, d], i) => { const late = at(b) > 48, alive = here.includes(lives[i]) && picked.length < 2; return `<button type="button" data-i="${i}" aria-pressed="${picked.includes(i)}" aria-label="${name}, ${b} to ${d}" class="${alive ? 'on' : ''}" style="--from: ${at(b)}; --long: ${at(d) - at(b)}; --k: ${inks[i % 4]}"><b style="${late ? `right: ${Math.max(1.5, 100 - at(d))}%` : `left: ${Math.max(1.5, at(b))}%`}">${name}</b><i></i>${alive ? `<span class="age" style="--at: ${at(year)}">${year - b}</span>` : ''}</button>`; }).join('') + (pair[1] ? end >= start ? `<span class="both" style="--from: ${at(start)}; --long: ${at(end) - at(start)}"></span>` : '' : `<span class="line" style="--at: ${at(year)}"></span>`); slide.parentElement.style.setProperty('--at', (year - 1775) / 165);
+  root.querySelector('h3').textContent = pair[1] ? end >= start ? `They were both alive for ${years(end - start)}` : `They missed each other by ${years(start - end)}` : `In ${year}, ${words[here.length]} of these eight ${here.length === 1 ? 'was' : 'were'} alive`; root.querySelector('h3 + p').textContent = pair[1] ? end >= start ? `${pair[0][0]} was about ${start - pair[0][1]} when ${pair[1][0]} was born.` : `${pair[0][0]} died in ${pair[0][2]}. ${pair[1][0]} was born in ${start}.` : pair[0] ? `${pair[0][0]}, and who else?` : 'Press two people to see if they could have met.'; if (focus !== undefined) plot.querySelector(`[data-i="${focus}"]`).focus({ preventScroll: true }); };
+plot.addEventListener('click', event => { const i = event.target.closest('button')?.dataset.i; if (i === undefined) return; const n = +i; picked = picked.includes(n) ? picked.filter(p => p !== n) : [...picked.slice(-1), n]; show(n); }); slide.addEventListener('input', () => { year = +slide.value; if (picked.length > 1) picked = []; show(); }); show();
+</script>
+```

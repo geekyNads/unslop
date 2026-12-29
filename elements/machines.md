@@ -524,3 +524,66 @@ const start = () => { if (state === 'me') return; clearTimeout(wait); note(880, 
 talk.addEventListener('pointerdown', event => { talk.setPointerCapture(event.pointerId); start(); }); for (const t of ['pointerup', 'pointercancel', 'blur', 'keyup']) talk.addEventListener(t, stop); talk.addEventListener('contextmenu', event => event.preventDefault()); talk.addEventListener('keydown', event => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); start(); } }); row.addEventListener('click', event => { if (event.target.matches('button')) { on = event.target.textContent; state = ''; clearTimeout(wait); show(); } }); show();
 </script>
 ```
+
+## Print layers
+A morning's printing, one layer at a time.
+> Build the progress screen for the 3D printer in a school library.
+- You see the thing itself, as far as it's got, with an outline of the rest.
+- Slide back down to look at any layer, and it says what went on there.
+- It says when it'll be done, as a time.
+- Stopping asks first, because there's no carrying on from half a duck.
+Avoid: a temperature graph, a percentage on its own, a stop button next to the pause.
+Done: somebody notices the spaghetti before the reel runs out.
+Also: 3D printer, print progress, layer preview, slicer, job progress
+Stage: half 620
+```html
+<style>
+/*kit*/
+/*btn*/
+/*range*/
+.u-print { --w: 29rem; } .u-print > svg { margin-bottom: 14px; border: 2px solid #17191c; border-radius: 12px; } .u-print > p { min-height: 2.8em; margin-top: 4px; } .u-print .head { transition: transform .5s; } .u-print .busy { animation: u-print 1.7s ease-in-out infinite alternate; } @keyframes u-print { from { transform: translateX(-44px); } to { transform: translateX(52px); } } .u-print .slide { position: relative; } .u-print .slide > i { position: absolute; top: 2px; left: calc(14px + var(--at) * (100% - 28px)); width: 4px; height: 12px; margin-left: -2px; background: #b0300c; } .u-print footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; } .u-print footer b { flex: 1 1 100%; }
+</style>
+<section class="u-box u-print"><svg viewBox="0 0 440 280" aria-hidden="true"></svg><h3 role="status"></h3><p></p><div class="slide"><div class="u-range"><input type="range" min="1" max="180" aria-label="Layer"></div></div><footer></footer></section>
+<script>
+const duck = 'M96 244Q64 226 72 186L58 158Q92 172 134 164 152 158 158 138 146 118 156 96 172 66 206 70 244 74 248 108L288 118Q292 130 246 134 244 150 256 160 306 176 304 212 300 236 286 244z', root = document.querySelector('.u-print'), svg = root.querySelector('svg'), slide = root.querySelector('input'), foot = root.querySelector('footer'), all = 180; let made = 112, look = null, state = 'going';
+svg.innerHTML = `<defs><pattern id="u-lay" width="8" height="5" patternUnits="userSpaceOnUse"><path fill="#f8b62b" d="M0 0h8v5H0z"/><path stroke="#17191c" stroke-opacity=".45" stroke-width="1.2" d="M0 4.4h8"/></pattern><clipPath id="u-done"><rect x="0" width="440" height="300"/></clipPath></defs><path fill="#fffaf0" d="M0 0h440v280H0z"/><path fill="#cfd4da" stroke="#17191c" stroke-width="3" d="M22-4h20v256H22zM398-4h20v256h-20z"/><path fill="#17191c" d="M8 246h424v14H8z"/><path fill="#7b1832" stroke="#17191c" stroke-width="3" d="M50 236h340v10H50z"/><g transform="translate(24 -8)"><path fill="none" stroke="#17191c" stroke-width="2" stroke-dasharray="5 6" d="${duck}"/><g clip-path="url(#u-done)"><path fill="url(#u-lay)" stroke="#17191c" stroke-width="3.5" stroke-linejoin="round" d="${duck}"/><circle cx="208" cy="100" r="6" fill="#17191c"/></g></g><g class="head" stroke="#17191c" stroke-width="3" stroke-linejoin="round"><path fill="#cfd4da" d="M14-52h412v14H14z"/><g class="busy"><path fill="#2f55e0" d="M186-66h52v40h-52z"/><path fill="#f8b62b" d="M200-26h24l-8 20h-8z"/><path fill="none" d="M212-66q-6-60 40-90"/></g></g>`;
+const at = n => 244 - n / all * 174, clock = n => { const m = 9 * 60 + 5 + Math.round(n * 2.2), h = Math.floor(m / 60) % 12 || 12; return `${h}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; }, notes = { 1: 'The first one stuck down, which is half the battle.', 62: 'Somebody opened the door here, and it wobbled.', 96: 'The new reel starts here. It’s a slightly different yellow.' };
+const show = () => { const n = look ?? made, near = Object.keys(notes).find(k => Math.abs(k - n) < 3), busy = state === 'going' && look === null; svg.querySelector('#u-done rect').setAttribute('y', at(n)); svg.querySelector('.head').style.transform = `translateY(${at(n) - 8}px)`; svg.querySelector('.busy').style.animationPlayState = busy ? 'running' : 'paused'; slide.value = n; slide.parentElement.style.setProperty('--at', (n - 1) / (all - 1)); slide.setAttribute('aria-valuetext', `Layer ${n} of ${all}`);
+  root.querySelector('h3').textContent = look !== null ? `Layer ${n}, at ${clock(n)}` : state === 'gone' ? 'Stopped. That’s most of a duck' : made === all ? 'It’s a duck' : state === 'paused' ? 'Paused. It’ll wait' : `Done by ${clock(all)}`; root.querySelector('p').textContent = look !== null && near ? notes[near] : state === 'gone' ? 'The bed’s still hot. Give it ten minutes.' : `Layer ${n} of ${all}. ${look !== null ? 'Nothing to report.' : 'Nozzle 205°, bed 60°.'}`; };
+const acts = () => { foot.innerHTML = state === 'sure' ? '<b>There’s no carrying on from half a duck.</b><button type="button" class="u-btn main" data-do="keep">Keep printing</button><button type="button" class="u-btn" data-do="gone">Stop it</button>' : `${look !== null ? '<button type="button" class="u-btn main" data-do="now">Back to now</button>' : ''}${state === 'gone' || made === all ? '<button type="button" class="u-btn" data-do="again">Print another</button>' : `<button type="button" class="u-btn" data-do="${state === 'paused' ? 'keep' : 'pause'}">${state === 'paused' ? 'Carry on' : 'Pause'}</button><button type="button" class="u-btn" data-do="sure" style="margin-left: auto">Stop</button>`}`; };
+foot.addEventListener('click', event => { const what = event.target.dataset.do; if (!what) return; if (what === 'now') look = null; else if (what === 'again') { made = 1; look = null; state = 'going'; } else { look = null; state = { keep: 'going', pause: 'paused', sure: 'sure', gone: 'gone' }[what]; } acts(); show(); foot.querySelector('button').focus({ preventScroll: true }); });
+for (const n in notes) if (n > 1) slide.parentElement.insertAdjacentHTML('beforebegin', `<i style="--at: ${(n - 1) / (all - 1)}"></i>`);
+slide.addEventListener('input', () => { const n = Math.min(made, +slide.value), was = look; look = n === made ? null : n; if ((was === null) !== (look === null)) acts(); show(); }); setInterval(() => { if (state === 'going' && made < all) { made++; if (made === all) acts(); show(); } }, 2200); acts(); show();
+</script>
+```
+
+## Artificial horizon
+Which way's up, when you can't see out.
+> Build the horizon for a flight simulator made from a kitchen chair and a laptop.
+- The sky and the ground move, and the little plane stays put, because you're in it.
+- Lean it with a finger or the arrow keys.
+- It says in words what the picture shows: "Leaning left 20°, nose up 5°".
+- Lean too far and it tells you which way to roll back.
+Avoid: a plane that tips while the horizon stays still, numbers with no picture, a red light for everything.
+Done: they land it next to the toaster.
+Also: attitude indicator, gyro, pitch and roll, flight instrument, aircraft
+Stage: half 600
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-level { --w: 23rem; text-align: center; } .u-level svg { touch-action: none; cursor: grab; } .u-level svg:active { cursor: grabbing; } .u-level svg:focus-visible { outline: 4px solid #2f55e0; outline-offset: 4px; border-radius: 50%; } .u-level text { font: 800 17px var(--u-font); text-anchor: middle; fill: #fff; } .u-level h3 { min-height: 1.1em; margin-top: 14px; } .u-level p { min-height: 1.4em; margin: 3px 0 12px; }
+</style>
+<section class="u-box u-level"><svg viewBox="0 0 400 400" tabindex="0" role="slider" aria-label="Lean" aria-valuemin="-90" aria-valuemax="90"><defs><clipPath id="u-glass"><circle cx="200" cy="200" r="146"/></clipPath></defs><circle cx="200" cy="200" r="194" fill="#17191c"/><g class="ring"></g><g clip-path="url(#u-glass)"><g class="world"></g></g><circle cx="200" cy="200" r="146" fill="none" stroke="#fff" stroke-width="4"/><path fill="#f8b62b" stroke="#17191c" stroke-width="3" stroke-linejoin="round" d="m200 60-13 25h26z"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#17191c" stroke-width="15" d="M108 200h54l20 20h36l20-20h54M200 200v.1"/><path stroke="#f8b62b" stroke-width="8" d="M108 200h54l20 20h36l20-20h54M200 200v.1"/></g></svg><h3 role="status"></h3><p></p><button type="button" class="u-btn">Level off</button></section>
+<script>
+/*drag-js*/
+const root = document.querySelector('.u-level'), svg = root.querySelector('svg'), world = svg.querySelector('.world'), said = root.querySelector('h3'), still = matchMedia('(prefers-reduced-motion: reduce)'); let roll = -20, nose = 5, held;
+world.innerHTML = `<path fill="#4aa3e0" d="M-200-500h800v700h-800z"/><path fill="#9a5f33" d="M-200 200h800v700h-800z"/><path stroke="#fff" stroke-width="5" d="M-200 200h800"/>${[-20, -10, 10, 20].map(d => { const y = 200 - d * 4, w = d % 20 ? 34 : 54; return `<path stroke="#fff" stroke-width="3.5" d="M${200 - w} ${y}h${w * 2}M170 ${y + 20 * Math.sign(d)}h60"/><text x="${200 - w - 17}" y="${y + 5}">${Math.abs(d)}</text><text x="${200 + w + 17}" y="${y + 5}">${Math.abs(d)}</text>`; }).join('')}`;
+svg.querySelector('.ring').innerHTML = [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60].map(d => `<path stroke="#fff" stroke-width="${d % 30 ? 3 : 6}" d="M200 ${d % 30 ? 34 : 24}V50" transform="rotate(${d} 200 200)"/>`).join('') + [-60, -30, 30, 60].map(d => `<text x="${200 + 170 * Math.sin((d + 8 * Math.sign(d)) * Math.PI / 180)}" y="${206 - 170 * Math.cos((d + 8 * Math.sign(d)) * Math.PI / 180)}">${Math.abs(d)}</text>`).join('');
+const show = () => { world.setAttribute('transform', `rotate(${-roll} 200 200) translate(0 ${nose * 4})`); svg.querySelector('.ring').setAttribute('transform', `rotate(${-roll} 200 200)`); const r = Math.round(roll), n = Math.round(nose), lean = r ? `Leaning ${r < 0 ? 'left' : 'right'} ${Math.abs(r)}°` : 'Wings level', tip = n ? `nose ${n > 0 ? 'up' : 'down'} ${Math.abs(n)}°` : ''; said.textContent = tip ? `${lean}, ${tip}` : r ? lean : 'Straight and level'; root.querySelector('p').textContent = Math.abs(r) > 45 ? `Too far. Roll ${r < 0 ? 'right' : 'left'}` : n > 20 ? 'Too steep. Nose down a bit' : n < -20 ? 'That’s the ground. Nose up' : r || n ? '' : 'Tea can be served.'; svg.ariaValueNow = r; svg.setAttribute('aria-valuetext', said.textContent); };
+const to = (r, n) => { roll = Math.max(-90, Math.min(90, r)); nose = Math.max(-30, Math.min(30, n)); show(); };
+drag(svg, (event, down) => to(held[0] + (event.clientX - down.clientX) / 2.4, held[1] + (event.clientY - down.clientY) / 6), () => { held = [roll, nose]; });
+svg.addEventListener('keydown', event => { const by = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[event.key]; if (by) { event.preventDefault(); to(roll + by[0], nose + by[1]); } });
+root.querySelector('button').addEventListener('click', () => { const from = [roll, nose], start = performance.now(), go = now => { const k = still.matches ? 0 : Math.max(0, 1 - (now - start) / 900) ** 3; to(from[0] * k, from[1] * k); if (k > 0) requestAnimationFrame(go); }; requestAnimationFrame(go); }); show();
+</script>
+```

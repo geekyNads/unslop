@@ -406,3 +406,35 @@ const show = text => { const now = `${days}`.padStart(3, 0); box.innerHTML = [..
 near.addEventListener('click', () => { misses++; show(`Thank you. That’s ${misses} we know about now. What nearly happened?`); }); hurt.addEventListener('click', () => { if (hurt.textContent === 'Put it back') { days = 214; hurt.textContent = 'Somebody’s hurt'; show(); } else { days = 0; hurt.textContent = 'Put it back'; show('See to them first. Then tell us what happened, so it doesn’t happen again.'); } }); show();
 </script>
 ```
+
+## Any objections
+Not "who likes it?" but "who can't live with it?"
+> Build the decision page for a community café that runs itself.
+- Everyone has three answers: fine by me, I've a worry, or I object.
+- One objection stops it, and it has to say what would make it all right.
+- Worries don't stop anything. They're written down and kept with the decision.
+- The table shows who's answered and who you're waiting for.
+Avoid: a percentage, "the motion is carried", an objection with no reason given.
+Done: the quiet one says something.
+Also: consent decision, group decision, objection round, sociocracy, sign-off
+Stage: half 720
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-round { --w: 28rem; text-align: center; } .u-round .table { position: relative; width: min(340px, 100%); aspect-ratio: 1; margin: 34px auto; } .u-round .table::before { content: ""; position: absolute; inset: 31%; background: #fff; border: 2px solid #17191c; border-radius: 50%; } .u-round .table > b { color: #17191c; position: absolute; inset: 31%; display: grid; place-items: center; font-size: 1.75rem; font-weight: 850; letter-spacing: -.04em; } .u-round h3 + p { min-height: 1.4em; margin-top: 4px; } .u-round .who { position: absolute; left: calc(50% + var(--x) * 42%); top: calc(50% + var(--y) * 42%); width: 80px; font-weight: 700; line-height: 1.15; translate: -50% -50%; } .u-round .who img, .u-round .who > svg { display: block; box-sizing: border-box; width: 56px; height: 56px; margin: 0 auto 2px; border: 4px dashed #7c828a; border-radius: 50%; } .u-round .who.fine img { border: 5px solid #16794a; } .u-round .who.worry img { border: 5px solid #17191c; outline: 4px solid #f8b62b; outline-offset: -5px; } .u-round .who.no img { border: 6px solid #b0300c; border-radius: 12px; } .u-round .who span { display: block; font-weight: 500; } .u-round .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .u-round form { display: grid; grid-template-columns: 1fr auto; gap: 6px; text-align: left; } .u-round form label { grid-column: 1 / -1; font-weight: 650; } .u-round .kept { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--u-line); }
+</style>
+<section class="u-box u-round"><h3></h3><p role="status"></p><div class="table"></div><div class="acts"></div><p class="kept"></p></section>
+<script>
+/*face-js*/
+const root = document.querySelector('.u-round'), table = root.querySelector('.table'), acts = root.querySelector('.acts'), says = { fine: 'Fine', worry: 'Worried', no: 'Objects', wait: 'Not yet' }, people = [['You', 4], ['Ife', 2], ['Marta', 7], ['Joel', 6], ['Sam', 9], ['Ola', 11]]; let plan = 'Open on Mondays until Easter', answers = ['wait', 'fine', 'fine', 'worry', 'fine', 'wait'], worries = { Joel: 'Who’s got the keys on a Sunday night?' }, writing = null, timer;
+const safe = text => text.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), show = () => { const left = answers.filter(a => a === 'wait').length, no = answers.indexOf('no'), done = !left && no < 0;
+  root.querySelector('h3').textContent = done ? `Agreed. ${plan}` : `${plan}?`; root.querySelector('[role=status]').textContent = no >= 0 ? 'One objection, so it stops here for now.' : done ? 'Everybody’s answered and nobody objects.' : `Waiting for ${people.filter((_, i) => answers[i] === 'wait').map(([name]) => name === 'You' ? 'you' : name).join(' and ')}.`; table.innerHTML = `<b aria-hidden="true">${no >= 0 ? 'Stop' : done ? 'Yes' : `${6 - left} of 6`}</b>` + people.map(([name, n], i) => { const a = i * Math.PI / 3 + Math.PI / 2; return `<div class="who ${answers[i]}" style="--x: ${Math.cos(a).toFixed(3)}; --y: ${Math.sin(a).toFixed(3)}"><img src="${face(n)}" alt="">${name}<span>${i ? says[answers[i]] : { fine: 'It’s fine', worry: 'A worry', no: 'You object', wait: 'Your turn' }[answers[0]]}</span></div>`; }).join('');
+  acts.innerHTML = writing ? `<form><label for="u-why">${writing === 'no' ? 'What would make it all right?' : 'What’s the worry?'}</label><input class="u-input" id="u-why" required autocomplete="off"><button class="u-btn main">Say so</button></form>` : no >= 0 ? '<button type="button" class="u-btn main" data-do="change">Put that in and ask again</button><button type="button" class="u-btn" data-do="back">Change my mind</button>' : answers[0] === 'wait' ? '<button type="button" class="u-btn main" data-do="fine">Fine by me</button><button type="button" class="u-btn" data-do="worry">I’ve a worry</button><button type="button" class="u-btn" data-do="no">I object</button>' : '<button type="button" class="u-btn" data-do="back">Change my mind</button>';
+  root.querySelector('.kept').innerHTML = no >= 0 ? `You said: “${safe(worries.You)}”` : Object.entries(worries).map(([who, what]) => `<b>${who}:</b> ${safe(what)}`).join('<br>') || 'Nobody’s worried.'; };
+const answer = a => { answers[0] = a; writing = null; show(); clearTimeout(timer); if (a !== 'no') timer = setTimeout(() => { answers = answers.map(x => x === 'wait' ? 'fine' : x); show(); }, 1300); };
+acts.addEventListener('click', event => { const what = event.target.dataset.do; if (!what) return; if (what === 'fine') answer('fine'); else if (what === 'worry' || what === 'no') { writing = what; show(); acts.querySelector('input').focus(); return; } else { clearTimeout(timer); if (what === 'change') { plan = `${plan.split(', ')[0]}, ${worries.You.replace(/[.!]+$/, '')}`; answers = ['wait', 'fine', 'fine', 'worry', 'fine', 'wait']; } else answers[0] = 'wait'; delete worries.You; show(); } acts.querySelector('button')?.focus(); });
+acts.addEventListener('submit', event => { event.preventDefault(); const why = acts.querySelector('input').value.trim(); if (!why) return; worries.You = why; answer(writing); acts.querySelector('button')?.focus(); }); show();
+</script>
+```

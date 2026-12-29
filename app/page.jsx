@@ -19,7 +19,7 @@ export default function Home() {
     <main>
       <Opening>
         <div className="lead">
-          <h1>{count} interface elements that don’t look AI&#8209;generated</h1>
+          <h1>{count.toLocaleString('en')} interface elements that don’t look AI&#8209;generated</h1>
           <p>Try each one here. Then copy its code, or a prompt written for Claude Code, Codex, Copilot, Cursor or Gemini.</p>
           <Search className="find">Find an element</Search>
         </div>

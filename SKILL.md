@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Builds interface elements that don't look AI-generated, from a library of nearly 1,100 elements and techniques, and suggests which of them suit an idea. Use when creating or restyling any part of a user interface (buttons, inputs, pickers, dates, navigation, menus, dialogs, toasts, tables, charts, maps, layouts, page sections, shop, money, travel, food, health, home, sport, games, chat, media, settings, forms or editors), when adding a hover effect, background, scroll effect or animation, when someone has an idea for an app, site or game and wants to know what to build it from, or when they say a UI looks generic or like AI slop.
+description: Builds interface elements that don't look AI-generated, from a library of over 1,100 elements and techniques, and suggests which of them suit an idea. Use when creating or restyling any part of a user interface (buttons, inputs, pickers, dates, navigation, menus, dialogs, toasts, tables, charts, maps, layouts, page sections, shop, money, travel, food, health, home, sport, games, chat, media, settings, forms or editors), when adding a hover effect, background, scroll effect or animation, when someone has an idea for an app, site or game and wants to know what to build it from, or when they say a UI looks generic or like AI slop.
 ---
 
 Run these from the folder this file is in.

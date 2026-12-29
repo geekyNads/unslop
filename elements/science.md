@@ -603,3 +603,34 @@ const show = () => { const w = svg.clientWidth; svg.setAttribute('viewBox', `0 0
 slider.addEventListener('input', () => { mm = +slider.value; sure = false; show(); }); save.addEventListener('click', () => { sure = true; try { localStorage.setItem('screen-mm', mm); } catch { /* it'll ask again next time */ } show(); }); new ResizeObserver(show).observe(svg);
 </script>
 ```
+
+## DNA sequence
+Four letters, read three at a time.
+> Build the gene reader for a sixth-form open day. It's the start of the one for insulin.
+- Both strands are there, so every letter sits with its partner.
+- The letters are set out in threes, with what each three makes written underneath.
+- Press a letter to change it, and it says whether that matters.
+- Type a few letters and it marks everywhere they turn up.
+Avoid: a wall of letters with no gaps, a colour for each letter and no key, a made-up gene.
+Done: somebody changes one letter and breaks it.
+Also: gene viewer, genome, codon, base pairs, mutation, amino acids, protein
+Stage: half 620
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-gene { --w: 34rem; } .u-gene .strand { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 12px 4px; margin: 14px 0 16px; } .u-gene .three { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; } .u-gene .three button, .u-gene .three span { padding: 0; font: 750 1.1875rem/1 ui-monospace, Menlo, monospace; color: #17191c; } .u-gene .three button { height: 38px; background: #fff; border: solid #17191c; border-width: 2px 1px 2px 1px; cursor: pointer; } .u-gene .three button:first-child { border-left-width: 2px; border-radius: 7px 0 0 0; } .u-gene .three button:nth-child(3) { border-right-width: 2px; border-radius: 0 7px 0 0; } .u-gene .three button:focus-visible { position: relative; outline: 3px solid #2f55e0; } .u-gene .three span { display: grid; place-items: center; height: 30px; font-weight: 500; background: #e4c2cb; border-bottom: 2px solid #17191c; } .u-gene .three b { grid-column: 1 / -1; margin-top: 3px; line-height: 1.2; } .u-gene .found { background: #f8b62b; } .u-gene .three .new { color: #fff; background: #7b1832; } .u-gene .off { opacity: .35; } .u-gene form { display: flex; align-items: end; gap: 8px; } .u-gene form label { flex: 1; font-weight: 650; } .u-gene form input { margin-top: 4px; font-family: ui-monospace, Menlo, monospace; } @media (max-width: 30rem) { .u-gene h3 { min-height: 2.16em; } }
+</style>
+<section class="u-box u-gene"><h3 role="status">How the insulin gene begins</h3><div class="strand"></div><form><label>Look for<input class="u-input" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CTG"></label><button type="button" class="u-btn">Put it back</button></form></section>
+<script>
+const real = 'ATGGCCCTGTGGATGCGCCTCCTGCCCCTGCTGGCG', order = 'TCAG', code = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG', names = { A: 'Alanine', R: 'Arginine', N: 'Asparagine', D: 'Aspartate', C: 'Cysteine', Q: 'Glutamine', E: 'Glutamate', G: 'Glycine', H: 'Histidine', I: 'Isoleucine', L: 'Leucine', K: 'Lysine', M: 'Methionine', F: 'Phenylalanine', P: 'Proline', S: 'Serine', T: 'Threonine', W: 'Tryptophan', Y: 'Tyrosine', V: 'Valine', '*': 'Stop' }, short = { A: 'Ala', R: 'Arg', N: 'Asn', D: 'Asp', C: 'Cys', Q: 'Gln', E: 'Glu', G: 'Gly', H: 'His', I: 'Ile', L: 'Leu', K: 'Lys', M: 'Met', F: 'Phe', P: 'Pro', S: 'Ser', T: 'Thr', W: 'Trp', Y: 'Tyr', V: 'Val', '*': 'Stop' }, pair = { A: 'T', T: 'A', C: 'G', G: 'C' };
+const root = document.querySelector('.u-gene'), strand = root.querySelector('.strand'), title = root.querySelector('h3'), field = root.querySelector('input'), back = root.querySelector('.u-btn'); let gene = real, look = ''; const makes = three => code[order.indexOf(three[0]) * 16 + order.indexOf(three[1]) * 4 + order.indexOf(three[2])], threes = text => text.match(/.{3}/g);
+const show = focus => { const all = threes(gene), stop = all.findIndex(t => makes(t) === '*'), hit = new Set(); if (look) for (let i = gene.indexOf(look); i >= 0; i = gene.indexOf(look, i + 1)) for (let j = 0; j < look.length; j++) hit.add(i + j);
+  strand.innerHTML = all.map((three, n) => { const past = stop >= 0 && n > stop || makes(all[0]) !== 'M'; return `<div class="three ${past ? 'off' : ''}">${[...three].map((l, j) => { const i = n * 3 + j; return `<button type="button" data-i="${i}" class="${l !== real[i] ? 'new' : hit.has(i) ? 'found' : ''}" aria-label="Letter ${i + 1}, ${l}. Change it">${l}</button>`; }).join('')}${[...three].map(l => `<span aria-hidden="true">${pair[l]}</span>`).join('')}<b>${short[makes(three)]}</b></div>`; }).join(''); back.disabled = gene === real; if (focus !== undefined) strand.querySelector(`[data-i="${focus}"]`).focus(); };
+const matters = i => { const n = Math.floor(i / 3), was = makes(threes(real)[n]), now = makes(threes(gene)[n]), name = names[was]; return gene[i] === real[i] ? 'Back as it was' : !n ? 'Without that start, nothing gets made' : now === '*' ? 'It stops there, so the rest never gets made' : now === was ? `No difference. It still makes ${name.toLowerCase()}` : `${name} has turned into ${names[now].toLowerCase()}`; };
+strand.addEventListener('click', event => { const i = event.target.closest('button')?.dataset.i; if (i === undefined) return; const n = +i; gene = gene.slice(0, n) + 'ACGT'['ACGT'.indexOf(gene[n]) + 1 & 3] + gene.slice(n + 1); show(n); title.textContent = matters(n); });
+back.addEventListener('click', () => { gene = real; show(); title.textContent = 'How the insulin gene begins'; field.focus(); });
+field.addEventListener('input', () => { look = field.value = field.value.toUpperCase().replace(/[^ACGT]/g, ''); show(); let times = 0; if (look) for (let i = gene.indexOf(look); i >= 0; i = gene.indexOf(look, i + 1)) times++; title.textContent = look ? `${look} turns up ${times === 0 ? 'nowhere here' : times === 1 ? 'once' : times === 2 ? 'twice' : `${times} times`}` : 'How the insulin gene begins'; }); root.querySelector('form').addEventListener('submit', event => event.preventDefault()); show();
+</script>
+```

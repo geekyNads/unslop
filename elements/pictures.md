@@ -525,3 +525,37 @@ const print = shots => { strip.innerHTML = `${shots.map(face).join('')}${shots.l
 view.innerHTML = face(0); print([0, 2, 3, 1]); strip.classList.add('done'); button.addEventListener('click', async () => { button.disabled = true; strip.classList.remove('done'); const shots = []; print(shots); for (const n of [1, 3, 2, 0]) { for (const c of [3, 2, 1]) { view.innerHTML = `${face((n + c) % 4)}<b>${c}</b>`; button.textContent = `${c}`; await wait(420); } view.innerHTML = face(n); view.classList.remove('flash'); void view.offsetWidth; view.classList.add('flash'); shots.push(n); print(shots); await wait(450); } strip.classList.add('done'); button.disabled = false; button.textContent = 'Another go'; });
 </script>
 ```
+
+## Colour vision check
+See it the way one man in twelve might.
+> Build the check for the people who draw a town's bus map.
+- Drag across the picture. One side's yours, and the other side's theirs.
+- Choose who's looking: can't see red, green, blue, or any colour at all.
+- It names the two colours that turn into the same one.
+- It says how common that is, in people.
+- One press puts letters on the lines, which is what mends it.
+Avoid: a pass mark, "suffers from", a special mode as the fix.
+Done: the lines have names as well as colours.
+Also: colour blindness simulator, colour blind, deuteranopia, protanopia, accessibility
+Stage: half 640
+```html
+<style>
+/*kit*/
+/*btn*/
+/*range*/
+.u-see { --w: 34rem; } .u-see h3 + p { min-height: 1.4em; margin-top: 4px; } .u-see .two { position: relative; touch-action: pan-y; cursor: ew-resize; margin-top: 14px; overflow: hidden; background: #fffaf0; border: 2px solid #17191c; border-radius: 12px 12px 0 0; } .u-see .two svg + svg { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--at) * 100%)); } .u-see .two > i { position: absolute; top: 0; bottom: 0; left: calc(var(--at) * 100%); width: 4px; margin-left: -2px; background: #17191c; } .u-see text { font: 850 22px var(--u-font); text-anchor: middle; } .u-see .side { display: flex; justify-content: space-between; padding: 5px 12px 6px; font-weight: 650; color: #17191c; background: #fff; border: solid #17191c; border-width: 0 2px 2px; border-radius: 0 0 12px 12px; } .u-see .u-range { margin: 4px 0; } .u-see .who { display: flex; flex-wrap: wrap; gap: 6px; } .u-see .who .u-btn { --pad: 12px; } .u-see .fix { margin-left: auto; } @media (max-width: 30rem) { .u-see h3 { min-height: 2.16em; } .u-see h3 + p { min-height: 2.8em; } .u-see .fix { margin: 0; } }
+</style>
+<section class="u-box u-see"><h3 role="status"></h3><p></p><div class="two"></div><div class="side" aria-hidden="true"><span>You</span><span>Them</span></div><div class="u-range"><input type="range" min="0" max="100" value="42" aria-label="How much is drawn your way"></div><div class="who"></div></section>
+<script>
+/*drag-js*/
+const lines = [['Harbour', '#c8321c', 'M14 52H196L262 118H466', 60, 52], ['Kiln Lane', '#2f7d32', 'M14 206H150L238 118 300 56H466', 70, 206], ['Market', '#7d5a14', 'M14 130H128L204 206H466', 60, 130], ['Station', '#e58a1f', 'M96 14V170L132 206 160 234H466', 96, 90], ['Beach', '#2745bd', 'M342 14V130L396 184V250', 342, 34], ['Priory', '#7a3f94', 'M424 14V118L340 206V250', 424, 34]];
+const eyes = { red: ['Can’t see red', 'About one man in a hundred sees it like this.', [.152286, 1.052583, -.204868, .114503, .786281, .099216, -.003882, -.048116, 1.051998]], green: ['Can’t see green', 'About one man in a hundred, and one in twenty has some of it.', [.367322, .860646, -.227968, .280085, .672501, .047413, -.01182, .04294, .968881]], blue: ['Can’t see blue', 'It’s rare, about one person in ten thousand.', [1.255528, -.076749, -.178779, -.078411, .930809, .147602, .004733, .691367, .3039]], none: ['No colours', 'Very rare. It’s also what a black and white printer does.', [.2126, .7152, .0722, .2126, .7152, .0722, .2126, .7152, .0722]] };
+const root = document.querySelector('.u-see'), two = root.querySelector('.two'), slide = root.querySelector('input'), who = root.querySelector('.who'); let eye = 'green', named = false;
+// How far apart two colours look, once somebody else's eyes have had them.
+const light = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), seen = (hex, m) => { const c = light(hex); return [0, 3, 6].map(r => Math.min(1, Math.max(0, m[r] * c[0] + m[r + 1] * c[1] + m[r + 2] * c[2]))); }, lab = ([r, g, b]) => { const f = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116, x = f((.4124 * r + .3576 * g + .1805 * b) / .95047), y = f(.2126 * r + .7152 * g + .0722 * b), z = f((.0193 * r + .1192 * g + .9505 * b) / 1.08883); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+const show = () => { const [, says, m] = eyes[eye], map = `<path fill="#d9ecd0" d="M0 0h480v264H0z"/><path fill="#cde4f2" d="M480 150Q420 170 410 264h70z"/>${lines.map(([, k, d]) => `<path fill="none" stroke="#fff" stroke-width="15" stroke-linejoin="round" d="${d}"/><path fill="none" stroke="${k}" stroke-width="10" stroke-linejoin="round" d="${d}"/>`).join('')}${[[96, 52], [96, 130], [96, 206], [250, 106], [342, 118], [424, 118], [342, 56], [340, 206], [396, 206], [424, 56]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#17191c" stroke-width="4"/>`).join('')}${named ? lines.map(([name, , , x, y]) => `<g><rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="7" fill="#fff" stroke="#17191c" stroke-width="3"/><text x="${x}" y="${y + 8}">${name[0]}</text></g>`).join('') : ''}`;
+  two.innerHTML = `<svg viewBox="0 0 480 264" role="img" aria-label="A bus map with six coloured lines">${map}</svg><svg viewBox="0 0 480 264" aria-hidden="true"><filter id="u-eye" x="0" y="0" width="100%" height="100%" color-interpolation-filters="linearRGB"><feColorMatrix values="${[0, 3, 6].map(r => `${m.slice(r, r + 3).join(' ')} 0 0`).join(' ')} 0 0 0 1 0"/></filter><g filter="url(#u-eye)">${map}</g></svg><i></i>`; root.style.setProperty('--at', slide.value / 100);
+  const close = lines.flatMap((a, i) => lines.slice(i + 1).map(b => { const [p, q] = [a, b].map(l => lab(seen(l[1], m))); return [Math.hypot(...p.map((v, j) => v - q[j])), a[0], b[0]]; })).filter(([far]) => far < 20).sort((a, b) => a[0] - b[0]); root.querySelector('h3').textContent = named ? 'Now it doesn’t matter' : `${close[0][1]} and ${close[0][2]} look the same`; root.querySelector('h3 + p').textContent = named ? 'Every line’s got its letter, so nobody needs the colours.' : says; who.innerHTML = Object.entries(eyes).map(([k, [name]]) => `<button type="button" class="u-btn" data-k="${k}" aria-pressed="${k === eye}">${name}</button>`).join('') + `<button type="button" class="u-btn fix" data-fix>${named ? 'Take the letters off' : 'Put letters on'}</button>`; };
+who.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; if (b.dataset.k) eye = b.dataset.k; else named = !named; show(); who.querySelector(b.dataset.k ? `[data-k="${eye}"]` : '[data-fix]').focus({ preventScroll: true }); }); const aim = event => { const b = two.getBoundingClientRect(); slide.value = (event.clientX - b.x) / b.width * 100; root.style.setProperty('--at', slide.value / 100); }; drag(two, aim, aim); slide.addEventListener('input', () => root.style.setProperty('--at', slide.value / 100)); show();
+</script>
+```

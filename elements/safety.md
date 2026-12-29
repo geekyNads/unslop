@@ -445,3 +445,32 @@ open.addEventListener('click', () => { note.textContent = secret; secret = ''; p
 const shut = text => { title.textContent = text; post.className = 'post'; open.hidden = false; open.disabled = false; form.hidden = true; }; form.addEventListener('submit', event => { event.preventDefault(); secret = field.value.trim(); if (!secret) return field.focus(); field.value = ''; shut('It’s sealed. Not even you can peek'); }); shut('From Marnie. It only opens once');
 </script>
 ```
+
+## Picture sign-in
+Three pictures, in your own order.
+> Build the sign-in for five-year-olds who share the tablets in a reception class.
+- You press your own three pictures in order. There's nothing to read or type.
+- The pictures swap places each time, so watching somebody's finger doesn't help.
+- What you've pressed shows as blobs, and you can rub the last one out.
+- Getting it wrong isn't red. The second time, it offers a grown-up.
+Avoid: capital letters and a number, a lock-out, a sad face.
+Done: they're all in before the register's finished.
+Also: picture password, child login, pre-reader, visual password, kids' sign in
+Stage: 620
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-pics { --w: 21rem; text-align: center; } .u-pics header { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: left; } .u-pics header img { width: 56px; border: 2px solid #17191c; border-radius: 50%; } .u-pics header p { min-height: 1.4em; } .u-pics .blobs { display: flex; justify-content: center; gap: 10px; margin: 16px 0; } .u-pics .blobs i { width: 46px; height: 46px; background: #fff; border: 2px dashed #17191c; border-radius: 12px; } .u-pics .blobs i.on { background: #17191c; border-style: solid; border-radius: 50%; } .u-pics .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .u-pics .grid button { padding: 11%; background: #fff; border: 2px solid #17191c; border-radius: 14px; box-shadow: 0 4px #17191c; cursor: pointer; } .u-pics .grid button:active { translate: 0 4px; box-shadow: none; } .u-pics .grid button:focus-visible { outline: 4px solid #2f55e0; outline-offset: 2px; } .u-pics footer { display: flex; justify-content: center; gap: 8px; min-height: 44px; margin-top: 16px; }
+</style>
+<section class="u-box u-pics"><header><img alt="" class="me"><div><h3 role="status">Hello, Priya</h3><p>Which are your three?</p></div></header><div class="blobs" role="img"></div><div class="grid"></div><footer></footer></section>
+<script>
+/*face-js*/
+const pictures = { snail: '<path fill="#e3ad82" d="M5 54q-2-9 8-9h26q8-2 8-12V22q0-5 5-5t6 6v12q0 19-16 19z"/><path d="M50 17l-3-9M56 18l4-8"/><circle cx="26" cy="33" r="18" fill="#f2542d"/><path fill="none" d="M26 33q4-3 6 2 1 8-7 8-10 0-10-11 1-12 13-12"/>', kite: '<path fill="#2f55e0" d="M34 4l19 21-19 27-19-27z"/><path fill="#8ecbf5" d="M34 4l19 21H34zM34 25v27L15 25z"/><path fill="none" d="M34 52q-9 3-5 6t-6 4"/>', boat: '<path fill="#fff" d="M30 6v34H9z"/><path fill="#f8b62b" d="M35 12v28h20z"/><path fill="#7b1832" d="M4 45h56L49 58H15z"/>', cake: '<path fill="#f2c9a5" d="M8 30h48v26H8z"/><path fill="#f78fb3" d="M8 30q0-9 9-9h30q9 0 9 9v7q-4 6-8 0-4 6-8 0-4 6-8 0-4 6-8 0-4 6-8 0-4 6-8 0z"/><path d="M8 47h48"/><circle cx="32" cy="14" r="6" fill="#b0300c"/>', star: '<path fill="#f8b62b" d="m32 4 8 19 20 2-15 14 4 20-17-10-17 10 4-20L4 25l20-2z"/>', drum: '<path fill="#f2542d" d="M8 26h48v24q-24 14-48 0z"/><ellipse cx="32" cy="26" rx="24" ry="9" fill="#fff"/><path fill="none" d="m8 48 10-15 10 21 10-1 9-20 9 15"/><path stroke-width="4" d="M20 22 8 6M44 22 56 6"/>', leaf: '<path fill="#16794a" d="M56 6Q14 4 10 34q-1 18 14 20Q56 52 56 6z"/><path fill="none" stroke="#c8dc4b" d="M46 16 20 44"/><path d="M20 44 6 59"/>', hat: '<path fill="#8ecbf5" d="M12 42q0-28 20-28t20 28z"/><path fill="#fff" d="M7 42h50v13H7z"/><circle cx="32" cy="10" r="7" fill="#fff"/><path d="M22 20v20M32 17v23M42 20v20"/>', key: '<path fill="#c8dc4b" fill-rule="evenodd" d="M20 6a16 16 0 1 0 12 26l22 22 6-6-5-5 4-4-6-6-4 4-13-13A16 16 0 0 0 20 6zm0 10a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/>' };
+const root = document.querySelector('.u-pics'), [grid, blobs, foot, title, text] = ['.grid', '.blobs', 'footer', 'h3', 'header p'].map(q => root.querySelector(q)), hers = 'snail,kite,cake'; let pressed = [], wrong = 0, inside = false; root.querySelector('.me').src = face(7);
+const mix = () => { const names = Object.keys(pictures); for (let i = names.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; } grid.innerHTML = names.map(n => `<button type="button" data-n="${n}" aria-label="${n[0].toUpperCase() + n.slice(1)}"><svg viewBox="0 0 64 64" aria-hidden="true" stroke="#17191c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${pictures[n]}</svg></button>`).join(''); };
+const show = () => { blobs.innerHTML = [0, 1, 2].map(i => `<i class="${i < pressed.length || inside ? 'on' : ''}"></i>`).join(''); blobs.ariaLabel = `${pressed.length} of 3 pressed`; grid.hidden = inside; foot.innerHTML = inside ? '<button type="button" class="u-btn" data-do="out">Finished</button>' : pressed.length ? '<button type="button" class="u-btn" data-do="rub">Rub one out</button>' : wrong > 1 ? '<button type="button" class="u-btn" data-do="help">Ask a grown-up</button>' : ''; };
+grid.addEventListener('click', event => { const n = event.target.closest('button')?.dataset.n; if (!n) return; pressed.push(n); if (pressed.length === 3) { if (pressed.join() === hers) { inside = true; title.textContent = 'In you come, Priya'; text.textContent = 'Your tortoise is where you left it.'; } else { wrong++; title.textContent = 'Not those'; text.textContent = 'Have another go.'; mix(); } pressed = []; } show(); });
+foot.addEventListener('click', event => { const what = event.target.dataset.do; if (what === 'rub') pressed.pop(); else if (what === 'help') { title.textContent = 'Grown-ups only'; text.textContent = 'It’s snail, kite, cake.'; } else if (what === 'out') { inside = false; wrong = 0; title.textContent = 'Hello, Priya'; text.textContent = 'Which are your three?'; mix(); } else return; show(); }); mix(); show();
+</script>
+```

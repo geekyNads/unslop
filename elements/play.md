@@ -583,3 +583,35 @@ ball.addEventListener('pointerdown', down => {
 ball.addEventListener('keydown', event => { const by = { ArrowLeft: -10, ArrowRight: 10 }[event.key]; if (by) { event.preventDefault(); turn(spin + by); } }); pick(0); spin = 36.8; draw();
 </script>
 ```
+
+## Typing test
+One line, and how fast your fingers went.
+> Build the warm-up for people who type up other people's meetings.
+- The line is printed out, and each letter changes as you type over it.
+- It starts when you do. There's no three, two, one.
+- A wrong letter is marked where it happened, and you can go back for it or leave it.
+- The keyboard underneath shows the next key, and the ones you keep missing go red.
+- At the end it says how fast you were, and which key to blame.
+Avoid: a leaderboard, a box that goes red all over, words nobody says.
+Done: they find out it was always the "e".
+Also: typing speed, words per minute, WPM, keyboard practice, touch typing
+Stage: half 620
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-typing { --w: 34rem; } .u-typing h3 { min-height: 1.1em; } .u-typing h3 + p { min-height: 1.4em; margin-top: 4px; } .u-typing .page { position: relative; display: block; margin: 16px 0; padding: 20px 22px 24px; background: #fff; border: 2px solid #17191c; border-radius: 10px; cursor: text; text-wrap: wrap; } .u-typing .page:has(:focus-visible) { outline: 4px solid #2f55e0; outline-offset: 2px; } .u-typing input { position: absolute; inset: 0; width: 100%; font-size: 1rem; opacity: 0; } .u-typing .line { display: block; font: 600 1.625rem/1.55 ui-monospace, Menlo, monospace; letter-spacing: -.03em; color: #54595f; } .u-typing .line span { padding: 2px 0; } .u-typing .line .word { padding: 0; white-space: nowrap; } .u-typing .ok { color: #17191c; background: #cfe6c0; } .u-typing .bad { color: #fff; background: #b0300c; text-decoration: line-through 2px; } .u-typing .now { color: #17191c; background: #f8b62b; } .u-typing .keys { display: grid; gap: 4px; margin-bottom: 16px; } .u-typing .keys div { display: flex; justify-content: center; gap: 4px; } .u-typing .keys i { display: grid; place-items: center; flex: 0 1 44px; min-width: 0; height: 38px; font: 700 1.0625rem/1 var(--u-font); font-style: normal; color: #17191c; background: #fff; border: 2px solid #17191c; border-radius: 6px; box-shadow: inset 0 -3px #cfd4da; } .u-typing .keys i.space { flex-basis: 250px; } .u-typing .keys i.next { background: #f8b62b; box-shadow: inset 0 -3px #c98a12; } .u-typing .keys i.miss { color: #fff; background: #b0300c; box-shadow: inset 0 -3px #7b1832; text-decoration: underline 2px; } @media (max-width: 30rem) { .u-typing .line { font-size: 1.375rem; } .u-typing .page { padding: 14px 14px 18px; } .u-typing h3 + p { min-height: 2.8em; } .u-typing .keys, .u-typing .keys div { gap: 3px; } .u-typing .keys i { height: 34px; } }
+</style>
+<section class="u-box u-typing"><h3 role="status"></h3><p></p><label class="page"><span class="line" aria-hidden="true"></span><input autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><div class="keys" aria-hidden="true"></div><button type="button" class="u-btn">Another line</button></section>
+<script>
+const lines = ['The ferry was late again, so we ate the sandwiches on the quay and watched a gull leave with a hat.', 'Nobody at number nine has ever explained the goose, and by now it feels rude to ask.', 'Put the kettle on, find the good biscuits and tell them the boiler man is running forty minutes behind.'];
+const root = document.querySelector('.u-typing'), box = root.querySelector('.line'), field = root.querySelector('input'), title = root.querySelector('h3'), text = root.querySelector('h3 + p'); let at = 0, begun, missed, before, letters;
+const fresh = () => { begun = 0; missed = {}; before = ''; field.value = ''; field.readOnly = false; field.maxLength = lines[at].length; field.ariaLabel = `Type this: ${lines[at]}`; title.textContent = 'Type the line'; text.textContent = 'It starts when you do.'; box.innerHTML = lines[at].split(/(?<= )(?=\S+ )/).map(word => `<span class="word">${[...word].map(c => `<span>${c}</span>`).join('')}</span>`).join('<wbr>'); letters = [...box.querySelectorAll('.word > span')]; mark(); light(); }, keys = root.querySelector('.keys');
+keys.innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm,.', ' '].map(row => `<div>${[...row].map(k => `<i data-k="${k}" ${k === ' ' ? 'class="space"' : ''}>${k}</i>`).join('')}</div>`).join('');
+const mark = () => letters.forEach((s, i) => { const typed = field.value[i]; s.className = typed === undefined ? i === field.value.length ? 'now' : '' : typed === lines[at][i] ? 'ok' : 'bad'; }), light = () => { const next = lines[at][field.value.length]?.toLowerCase(); keys.querySelectorAll('i').forEach(k => { k.classList.toggle('next', k.dataset.k === next); k.classList.toggle('miss', (missed[k.dataset.k] ?? 0) > 1 && k.dataset.k !== next); }); };
+field.addEventListener('input', () => { const line = lines[at], typed = field.value, n = typed.length; begun ||= performance.now(); for (let i = before.length; i < n; i++) if (typed[i] !== line[i]) { const key = line[i].toLowerCase(); missed[key] = (missed[key] ?? 0) + 1; } before = typed; mark(); light(); const right = [...typed].filter((c, i) => c === line[i]).length, minutes = (performance.now() - begun) / 60000, speed = Math.round(right / 5 / Math.max(minutes, .01));
+  if (n < line.length) { if (n > 12) text.textContent = `About ${speed} words a minute so far.`; return; }
+  const [worst] = Object.entries(missed).sort((a, b) => b[1] - a[1]), wrong = Object.values(missed).reduce((a, b) => a + b, 0); field.readOnly = true; title.textContent = `${speed} words a minute`; text.textContent = !wrong ? 'And not one of them wrong.' : `${wrong} ${wrong === 1 ? 'slip' : 'slips'}. ${worst[1] > 1 ? `The one you keep missing is ${worst[0] === ' ' ? 'the space bar' : `“${worst[0]}”`}.` : 'Nothing to worry about.'}`; });
+root.querySelector('.u-btn').addEventListener('click', () => { at = (at + 1) % lines.length; fresh(); field.focus({ preventScroll: true }); }); fresh();
+</script>
+```

@@ -582,3 +582,33 @@ list.innerHTML = been.map((b, i) => stamp(b, i)).join('');
 root.querySelector('button').addEventListener('click', event => { const now = next.shift(); if (now) list.insertAdjacentHTML('beforeend', stamp(now, list.children.length, true)); if (!next.length) { event.target.disabled = true; event.target.textContent = 'That’s all of them, so far'; } });
 </script>
 ```
+
+## Bike dock
+Is there a bike, and will there be somewhere to leave it?
+> Build the docking station card for a city's hire bikes.
+- Every slot is drawn, so you can see the bikes and the spaces in one look.
+- Say whether you're taking one or leaving one, and the number changes to the one you need.
+- Broken bikes aren't counted, and it says so.
+- Say how far off you are, and it tells you what'll be left when you get there.
+Avoid: one number with no word next to it, "limited availability", a pin on a map.
+Done: nobody pushes a bike round town looking for a hole to put it in.
+Also: bike share, cycle hire, docking station, availability, rental
+Stage: half 560
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-dock { --w: 33rem; } .u-dock .way { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 18px; } .u-dock h3 { font-size: 1.875rem; } .u-dock h3 + p { min-height: 2.8em; margin-top: 5px; } .u-dock .slots { display: grid; grid-template-columns: repeat(12, 1fr); margin: 10px 0 18px; } .u-dock .slots li { border-bottom: 5px solid #17191c; } .u-dock .slots li.dim svg { opacity: .3; } .u-dock fieldset { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; } .u-dock legend { margin-bottom: 8px; font-size: 1rem; font-weight: 650; letter-spacing: 0; } @media (max-width: 30rem) { .u-dock .slots { grid-template-columns: repeat(6, 1fr); row-gap: 8px; } }
+</style>
+<section class="u-box u-dock"><div class="way"><button type="button" class="u-btn" data-way="take">I need a bike</button><button type="button" class="u-btn" data-way="leave">I’ve got one to leave</button></div><h3 role="status"></h3><p></p><ul class="slots" aria-hidden="true"></ul><fieldset><legend>How far away are you?</legend><button type="button" class="u-btn" data-off="0">I’m here</button><button type="button" class="u-btn" data-off="5">5 minutes</button><button type="button" class="u-btn" data-off="15">15 minutes</button></fieldset></section>
+<script>
+const root = document.querySelector('.u-dock'), slots = ['bike', 'bike', 'power', '', '', 'bike', 'broken', '', 'power', '', '', '']; let way = 'take', off = 0;
+const bike = kind => { const k = { bike: '#f2542d', power: '#2f55e0', broken: '#cfd4da' }[kind]; return `<g stroke="#17191c" stroke-linejoin="round" stroke-linecap="round"><path fill="none" stroke-width="3.5" d="M4 24q2-9 10-9h20q8 0 10 9"/><path stroke-width="6" d="M4 24v3M44 24v3"/><path stroke-width="5" d="M24 34v18"/><path fill="#17191c" stroke-width="2" d="M13 30q11-11 22 0l-3 5H16z"/><rect x="19" y="62" width="10" height="46" rx="5" fill="#17191c" stroke="none"/><path fill="${k}" stroke-width="2.5" d="M14 86V62q0-13 10-13t10 13v24h-5V67q0-4-5-4t-5 4v19z"/></g>${kind === 'power' ? '<path fill="#fff" stroke="#17191c" stroke-width="1.5" stroke-linejoin="round" d="m27 46-9 10h5l-3 8 10-10h-5z"/>' : kind === 'broken' ? '<path stroke="#b0300c" stroke-width="5" stroke-linecap="round" d="m13 50 22 26M35 50 13 76"/>' : '<circle cx="24" cy="55" r="3" fill="#fff"/>'}`; };
+const draw = kind => `<svg viewBox="0 0 48 110"><path fill="${kind ? '#8f9197' : '#fff'}" stroke="#17191c" stroke-width="2.5" ${kind ? '' : 'stroke-dasharray="5 4"'} stroke-linejoin="round" d="M6 112V82q0-6 6-6h24q6 0 6 6v30z"/>${kind ? bike(kind) : '<path fill="#17191c" d="M20 86h8v24h-8z"/>'}</svg>`;
+const few = (n, one, many) => `${n} ${n === 1 ? one : many}`, said = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'], count = kinds => slots.filter(s => kinds.includes(s)).length;
+const show = () => { const take = way === 'take', bikes = count(['bike', 'power']), power = count(['power']), spaces = count(['']), gone = { 0: 0, 5: 2, 15: 5 }[off], then = take ? Math.max(0, bikes - gone) : Math.min(11, spaces + gone);
+  root.querySelector('.slots').innerHTML = slots.map(s => `<li class="${(take ? ['bike', 'power'] : ['']).includes(s) ? '' : 'dim'}">${draw(s)}</li>`).join(''); root.querySelector('h3').textContent = take ? !off ? `${few(bikes, 'bike', 'bikes')} to take` : then ? `${bikes} now, about ${then} by then` : `${bikes} now, but they’ll have gone` : off ? `${few(spaces, 'space', 'spaces')}, about ${then} by then` : `${few(spaces, 'space', 'spaces')} to leave it in`;
+  root.querySelector('h3 + p').textContent = take ? then || !off ? `${said[power]} ${power === 1 ? 'is' : 'are'} electric. ${count(['broken']) ? 'One’s broken, so it isn’t counted.' : ''}` : 'Everyone’s going home. Fish Market is three minutes further and has 14.' : off ? 'It fills up again after eight, so don’t hang about.' : 'Push the front wheel in till it clunks.'; for (const b of root.querySelectorAll('button')) b.ariaPressed = b.dataset.way ? b.dataset.way === way : +b.dataset.off === off; };
+root.addEventListener('click', event => { const { way: w, off: o } = event.target.dataset; if (w) way = w; else if (o) off = +o; else return; show(); }); show();
+</script>
+```

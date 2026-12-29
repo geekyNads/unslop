@@ -8,11 +8,11 @@ Interface elements that don't look AI-generated. Each one has a live demo, code 
 
 ## What's in it
 
-Nearly 1,000 elements, from a plain button to a boarding pass, a chess board and a kettle that boils while people wait. There are also over 100 techniques: smaller ideas for motion, texture and layout, collected from Instagram reels.
+More than 1,000 elements, from a plain button to a boarding pass, a chess board and a kettle that boils while people wait. There are also over 100 techniques: smaller ideas for motion, texture and layout, collected from Instagram reels.
 
 [![Twelve elements on bright backgrounds: colour picker, boarding pass, vending machine, bump chart, kettle loader, audio player, chess board, watch face, character select, bookshelf, event calendar and metronome.](docs/elements.webp)](https://unslop-ui.pages.dev)
 
-The first 342 came from going through 1,473 UI libraries, listing what they offer and merging the repeats. The rest came from the component lists of 58 apps with public code, such as Home Assistant and Lichess, and from our own ideas. We designed and wrote every one ourselves. The [Libraries page](https://unslop-ui.pages.dev/libraries) links to everything we went through.
+The first 342 came from going through 1,473 UI libraries, listing what they offer and merging the repeats. The rest came from the component lists of 78 apps with public code, such as Home Assistant and Lichess, and from our own ideas. We designed and wrote every one ourselves. The [Libraries page](https://unslop-ui.pages.dev/libraries) links to everything we went through.
 
 <details>
 <summary>Every section, with examples</summary>
