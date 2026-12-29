@@ -49,7 +49,7 @@ Stage: 480
 <style>
 /*kit*/
 .u-week li { display: grid; grid-template-columns: 2.8rem 34px 1fr; gap: 12px; padding: 7px 0; } .u-week li > :last-child { margin: 0; } .u-week li:first-child { border: 0; }
-.u-week .run { position: relative; height: 30px; } .u-week .run::before { content: ""; position: absolute; inset: 14px 0 auto; border-top: 1px solid var(--u-edge); } .u-week .run i { position: absolute; left: var(--a); right: calc(100% - var(--b)); top: 0; display: flex; align-items: center; justify-content: space-between; min-width: 4.4rem; height: 30px; padding: 0 7px; font: 750 1rem/1 var(--u-font); background: #f8b62b; border: 1px solid #17191c; border-radius: 4px; } .u-week .frost i { color: #fff; background: #2745bd; }
+.u-week .run { position: relative; height: 30px; } .u-week .run::before { content: ""; position: absolute; inset: 14px 0 auto; border-top: 1px solid var(--u-edge); } .u-week .run i { color: #17191c; position: absolute; left: var(--a); right: calc(100% - var(--b)); top: 0; display: flex; align-items: center; justify-content: space-between; min-width: 4.4rem; height: 30px; padding: 0 7px; font: 750 1rem/1 var(--u-font); background: #f8b62b; border: 1px solid #17191c; border-radius: 4px; } .u-week .frost i { color: #fff; background: #2745bd; }
 .u-week h3 { margin-bottom: 10px; }
 </style>
 <section class="u-box u-week"><h3>Frost on Friday night. Cover the beans.</h3><ul class="u-rows"></ul></section>
@@ -427,7 +427,7 @@ Stage: 480
 const glass = document.querySelector('.u-glass'), slider = glass.querySelector('input'), y = t => 268 - t * 5.4; let most = 34, least = 9;
 const show = () => {
   const t = +slider.value; most = Math.max(most, t); least = Math.min(least, t);
-  glass.querySelector('svg').innerHTML = `<rect x="38" y="${y(27)}" width="92" height="${y(18) - y(27)}" fill="#c8dc4b"/><text x="124" y="${y(22)}" text-anchor="end">Just right</text><rect x="18" y="8" width="22" height="280" rx="11" fill="#fff" stroke="#17191c" stroke-width="3"/><circle cx="29" cy="298" r="24" fill="#f2542d" stroke="#17191c" stroke-width="3"/><rect class="red" x="24" y="${y(t)}" width="10" height="${290 - y(t)}" fill="#f2542d"/>${[0, 10, 20, 30, 40].map(n => `<path stroke="#17191c" stroke-width="2" d="M40 ${y(n)}h10"/>${n === 20 ? '' : `<text x="54" y="${y(n) + 5}">${n}°</text>`}`).join('')}<path fill="#2745bd" d="m16 ${y(least)}-12-7v14z"/><path fill="#f2542d" stroke="#17191c" d="m16 ${y(most)}-12-7v14z"/>`;
+  glass.querySelector('svg').innerHTML = `<rect x="38" y="${y(27)}" width="92" height="${y(18) - y(27)}" fill="#c8dc4b"/><text x="124" y="${y(22)}" text-anchor="end" fill="#17191c">Just right</text><rect x="18" y="8" width="22" height="280" rx="11" fill="#fff" stroke="#17191c" stroke-width="3"/><circle cx="29" cy="298" r="24" fill="#f2542d" stroke="#17191c" stroke-width="3"/><rect class="red" x="24" y="${y(t)}" width="10" height="${290 - y(t)}" fill="#f2542d"/>${[0, 10, 20, 30, 40].map(n => `<path stroke="currentColor" stroke-width="2" d="M40 ${y(n)}h10"/>${n === 20 ? '' : `<text x="54" y="${y(n) + 5}" fill="currentColor">${n}°</text>`}`).join('')}<path fill="#2745bd" d="m16 ${y(least)}-12-7v14z"/><path fill="#f2542d" stroke="#17191c" d="m16 ${y(most)}-12-7v14z"/>`;
   glass.querySelector('.u-big').textContent = `${t}°`; glass.querySelector('h3').textContent = t > 30 ? 'Open the roof vent' : t > 27 ? 'Getting warm' : t < 10 ? 'Close it all up' : t < 18 ? 'A bit cool' : 'Leave it alone'; glass.querySelector('h3 + p').textContent = `Between ${least}° and ${most}° since midnight`; slider.parentNode.style.setProperty('--at', t / 45);
 };
 slider.addEventListener('input', show); show();
@@ -500,7 +500,7 @@ Stage: half 460
 <style>
 /*kit*/
 /*range*/
-.u-season { --w: 33rem; } .u-season > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; } .u-season svg { flex: 0 0 270px; width: 270px; margin: 0 auto; } .u-season [role=status] { flex: 1 1 11rem; } .u-season h3 { margin-bottom: 8px; font-size: 2rem; } .u-season li { padding: 3px 0; } .u-season li::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -1px; background: var(--k); border: 1px solid #17191c; border-radius: 3px; } .u-season text { font: 700 15px var(--u-font); text-anchor: middle; dominant-baseline: central; }
+.u-season { --w: 33rem; } .u-season > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; } .u-season svg { flex: 0 0 270px; width: 270px; margin: 0 auto; } .u-season [role=status] { flex: 1 1 11rem; } .u-season h3 { margin-bottom: 8px; font-size: 2rem; } .u-season li { padding: 3px 0; } .u-season li::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -1px; background: var(--k); border: 1px solid #17191c; border-radius: 3px; } .u-season text { fill: currentColor; font: 700 15px var(--u-font); text-anchor: middle; dominant-baseline: central; }
 </style>
 <section class="u-box u-season"><div><svg viewBox="0 0 270 270" aria-hidden="true"></svg><div role="status"><h3></h3><ul></ul></div></div><div class="u-range"><input type="range" min="0" max="11" value="0" aria-label="Month"></div></section>
 <script>

@@ -645,8 +645,8 @@ Stage: half 340
 .u-scale [hidden] { display: none; }
 .u-scale > div:first-of-type { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; }
 .u-scale div:first-of-type label { position: relative; display: grid; place-items: center; height: 48px; font-weight: 650; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: var(--u-r-control); box-shadow: inset 0 -3px var(--u-line); cursor: pointer; }
-.u-scale label:has(:checked) { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: inset 0 3px var(--u-accent-press); }
-.u-scale label:has(:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; }
+.u-scale div:first-of-type label:has(:checked) { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: inset 0 3px var(--u-accent-press); }
+.u-scale div:first-of-type label:has(:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; }
 .u-scale label input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .u-more { display: grid; gap: 6px; font-weight: 600; }
 .u-scale > p { display: flex; justify-content: space-between; margin: 0; color: var(--u-muted); }

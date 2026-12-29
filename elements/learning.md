@@ -286,14 +286,14 @@ Stage: half 420
 <style>
 /*kit*/
 /*range*/
-.u-walkline { --w: 34rem; } .u-walkline h3 { font-size: 2.75rem; } .u-walkline svg { overflow: visible; margin: 6px 0 8px; } .u-walkline text { font: 600 15px var(--u-font); text-anchor: middle; } .u-walkline label { display: flex; justify-content: space-between; font-weight: 700; }
+.u-walkline { --w: 34rem; } .u-walkline h3 { font-size: 2.75rem; } .u-walkline svg { overflow: visible; margin: 6px 0 8px; } .u-walkline text { fill: currentColor; font: 600 15px var(--u-font); text-anchor: middle; } .u-walkline label { display: flex; justify-content: space-between; font-weight: 700; }
 </style>
 <section class="u-box u-walkline"><h3 role="status"></h3><svg height="112" aria-hidden="true"></svg><label for="from"><span>Stand at</span><output></output></label><div class="u-range"><input id="from" type="range" min="-8" max="8" value="-3"></div><label for="by"><span>Walk</span><output></output></label><div class="u-range"><input id="by" type="range" min="-8" max="8" value="7"></div></section>
 <script>
 const root = document.querySelector('.u-walkline'), svg = root.querySelector('svg'), [from, by] = root.querySelectorAll('input'), [a, b] = root.querySelectorAll('output'), neg = n => String(n).replace('-', '−');
 const show = () => {
   const s = +from.value, d = +by.value, end = s + d, w = svg.clientWidth, low = Math.min(-8, end), high = Math.max(8, end), x = n => 14 + (n - low) / (high - low) * (w - 28), way = Math.sign(d), gap = Math.abs(x(1) - x(0)), every = gap < 19 ? 2 : 1; svg.setAttribute('viewBox', `0 0 ${w} 112`);
-  svg.innerHTML = `<path stroke="#17191c" stroke-width="3" stroke-linecap="round" d="M${x(low)} 76H${x(high)}"/>${Array.from({ length: high - low + 1 }, (_, i) => low + i).map(n => `<path stroke="#17191c" stroke-width="${n ? 2 : 4}" d="M${x(n)} ${n ? 70 : 64}V${n ? 82 : 88}"/>${every > 1 && n !== s && n !== end && (n % 2 || Math.min(Math.abs(n - s), Math.abs(n - end)) < 2) ? '' : `<text x="${x(n)}" y="106" style="font-weight: ${n === end || n === s ? 850 : 500}">${neg(n)}</text>`}`).join('')}${Array.from({ length: Math.abs(d) }, (_, i) => `<path fill="none" stroke="#2f55e0" stroke-width="4" stroke-linecap="round" d="M${x(s + i * way)} 72Q${x(s + (i + .5) * way)} ${72 - gap * 1.5} ${x(s + (i + 1) * way)} 72"/>`).join('')}<circle cx="${x(s)}" cy="76" r="9" fill="#fff" stroke="#17191c" stroke-width="3"/><circle cx="${x(end)}" cy="76" r="11" fill="#f2542d" stroke="#17191c" stroke-width="3"/>`;
+  svg.innerHTML = `<path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M${x(low)} 76H${x(high)}"/>${Array.from({ length: high - low + 1 }, (_, i) => low + i).map(n => `<path stroke="currentColor" stroke-width="${n ? 2 : 4}" d="M${x(n)} ${n ? 70 : 64}V${n ? 82 : 88}"/>${every > 1 && n !== s && n !== end && (n % 2 || Math.min(Math.abs(n - s), Math.abs(n - end)) < 2) ? '' : `<text x="${x(n)}" y="106" style="font-weight: ${n === end || n === s ? 850 : 500}">${neg(n)}</text>`}`).join('')}${Array.from({ length: Math.abs(d) }, (_, i) => `<path fill="none" stroke="#2f55e0" stroke-width="4" stroke-linecap="round" d="M${x(s + i * way)} 72Q${x(s + (i + .5) * way)} ${72 - gap * 1.5} ${x(s + (i + 1) * way)} 72"/>`).join('')}<circle cx="${x(s)}" cy="76" r="9" fill="#fff" stroke="#17191c" stroke-width="3"/><circle cx="${x(end)}" cy="76" r="11" fill="#f2542d" stroke="#17191c" stroke-width="3"/>`;
   root.querySelector('h3').textContent = `${neg(s)} ${d < 0 ? '−' : '+'} ${Math.abs(d)} = ${neg(end)}`; a.textContent = neg(s); b.textContent = d ? `${Math.abs(d)} ${way > 0 ? 'to the right' : 'to the left'}` : 'nowhere'; for (const i of [from, by]) i.parentNode.style.setProperty('--at', (+i.value + 8) / 16);
 };
 for (const i of [from, by]) i.addEventListener('input', show); new ResizeObserver(show).observe(svg);
@@ -393,7 +393,7 @@ Stage: 560
 <style>
 /*kit*/
 /*btn*/
-.u-path svg { overflow: visible; } .u-path svg text { font: 700 17px var(--u-font); } .u-path g[role] { cursor: pointer; } .u-path g:focus-visible { outline: 3px solid transparent; } .u-path g:focus-visible .stop { stroke: #2f55e0; stroke-width: 7; } .u-path footer { min-height: 6.4em; margin-top: 6px; padding-top: 12px; border-top: 3px solid; }
+.u-path svg { overflow: visible; } .u-path svg text { fill: currentColor; font: 700 17px var(--u-font); } .u-path g[role] { cursor: pointer; } .u-path g:focus-visible { outline: 3px solid transparent; } .u-path g:focus-visible .stop { stroke: #2f55e0; stroke-width: 7; } .u-path footer { min-height: 6.4em; margin-top: 6px; padding-top: 12px; border-top: 3px solid; }
 </style>
 <section class="u-box u-path"><svg viewBox="0 0 352 330" role="group" aria-label="Lessons"></svg><footer role="status"><h3></h3><p></p></footer></section>
 <script>

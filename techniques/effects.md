@@ -443,10 +443,10 @@ Done: turn forwards and back quickly, and no page ever shows through another.
 .leaves { position: relative; width: min(440px, 88vw); height: 270px; transform-style: preserve-3d; }
 .leaf { position: absolute; left: 50%; width: 50%; height: 100%; transform-origin: left; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.4, 0, .2, 1); }
 .leaf.turned { transform: rotateY(-180deg); }
-.side { position: absolute; inset: 0; box-sizing: border-box; padding: 24px; overflow: hidden; backface-visibility: hidden; background: #fffefb; border: 1px solid var(--u-line); box-shadow: inset 14px 0 18px -14px rgb(22 24 29 / .3); }
+.side { color: #17191c; position: absolute; inset: 0; box-sizing: border-box; padding: 24px; overflow: hidden; backface-visibility: hidden; background: #fffefb; border: 1px solid var(--u-line); box-shadow: inset 14px 0 18px -14px rgb(22 24 29 / .3); }
 .side + .side { transform: rotateY(180deg); box-shadow: inset -14px 0 18px -14px rgb(22 24 29 / .3); }
 .side h3 { font-size: 1.375rem; }
-.cover { color: #fff; background: var(--u-accent); }
+.cover { color: var(--u-on-accent); background: var(--u-accent); }
 .turns { display: flex; gap: 8px; }
 .fx button:disabled { color: var(--u-muted); background: var(--u-panel); cursor: default; }
 @media (prefers-reduced-motion: reduce) { .leaf { transition: none; } }

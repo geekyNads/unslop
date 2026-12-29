@@ -45,7 +45,7 @@ Stage: wide 260
 ```html
 <style>
 /*btn*/
-.u-banner { display: flex; align-items: center; gap: 12px 24px; box-sizing: border-box; width: 100%; padding: 22px 24px; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-mark); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-banner { display: flex; align-items: center; gap: 12px 24px; box-sizing: border-box; width: 100%; padding: 22px 24px; font: 1.0625rem/1.4 var(--u-font); color: #17191c; background: var(--u-mark); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
 .u-banner div { flex: 1; }
 .u-banner b { display: block; font-size: clamp(1.375rem, 3vw, 1.875rem); line-height: 1.15; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
 .u-banner .shut { width: 44px; --pad: 0; }
@@ -73,7 +73,7 @@ Stage: wide 220
 ```html
 <style>
 .u-strip { width: 100%; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
-.u-strip p { margin: 0; padding: 11px 20px; text-align: center; color: #fff; background: var(--u-ink); }
+.u-strip p { margin: 0; padding: 11px 20px; text-align: center; color: #fff; background: #17191c; }
 .u-strip a { font-weight: 700; color: var(--u-mark); text-underline-offset: 4px; }
 .u-strip header { display: flex; justify-content: space-between; align-items: baseline; padding: 20px; font-weight: 600; }
 .u-strip header b { font-size: 1.25rem; letter-spacing: -.03em; }
@@ -417,7 +417,7 @@ Stage: wide 420
 @media (max-width: 680px) { .u-lost { grid-template-columns: 1fr; } .u-lost > svg { width: 130px; height: 156px; } }
 </style>
 <section class="u-lost">
-  <svg viewBox="0 0 250 300" aria-hidden="true"><path d="M8 292h234" stroke="#17191c" stroke-width="4"/><g stroke="#17191c" stroke-width="2"><path fill="#f2542d" d="M14 60h36v230H14z"/><path fill="#fff" d="M50 34h28v256H50z"/><path fill="#17191c" d="M78 82h42v208H78z"/><path fill="none" stroke-dasharray="7 7" d="M122 50h40v238h-40z"/><path fill="#ffd6c9" d="m166 288 44-219 33 7-44 219z" transform="translate(-4 -4)"/></g><path d="M20 90h24M20 100h24M56 64h16M85 112h28M85 122h28M85 262h28" stroke="#fff" stroke-width="4"/><path d="M56 64h16M56 250h16" stroke="#f2542d" stroke-width="4"/><text x="142" y="190" text-anchor="middle" font-family="var(--u-font)" font-weight="850" font-size="54" fill="#b0300c">?</text></svg>
+  <svg viewBox="0 0 250 300" aria-hidden="true"><path d="M8 292h234" stroke="currentColor" stroke-width="4"/><g stroke="#17191c" stroke-width="2"><path fill="#f2542d" d="M14 60h36v230H14z"/><path fill="#fff" d="M50 34h28v256H50z"/><path fill="#17191c" d="M78 82h42v208H78z"/><path fill="none" stroke="currentColor" stroke-dasharray="7 7" d="M122 50h40v238h-40z"/><path fill="#ffd6c9" d="m166 288 44-219 33 7-44 219z" transform="translate(-4 -4)"/></g><path d="M20 90h24M20 100h24M56 64h16M85 112h28M85 122h28M85 262h28" stroke="#fff" stroke-width="4"/><path d="M56 64h16M56 250h16" stroke="#f2542d" stroke-width="4"/><text x="142" y="190" text-anchor="middle" font-family="var(--u-font)" font-weight="850" font-size="54" style="fill: var(--u-danger)">?</text></svg>
   <div><h2>This one isn’t on the shelf</h2><p>The page has moved, or it never existed. Were you looking for this?</p><form role="search"><input class="u-input" type="search" name="q" value="the salt road" aria-label="Search the library"><button class="u-btn main">Search</button></form><p>Or try <a href="/new">new books</a>, <a href="/hours">opening hours</a> or <a href="/ask">ask a librarian</a></p></div>
 </section>
 <script>
@@ -545,7 +545,7 @@ Stage: 400
 <style>
 /*btn*/
 .u-dep { width: 18rem; max-width: 100%; height: 330px; overflow: hidden; font: 1.0625rem/1.3 var(--u-font); color: var(--u-ink); background: var(--u-accent); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-dep > p { height: 0; margin: 0; padding-top: 17px; text-align: center; color: #fff; font-weight: 600; }
+.u-dep > p { height: 0; margin: 0; padding-top: 17px; text-align: center; color: var(--u-on-accent); font-weight: 600; }
 .u-dep > div { position: relative; height: 100%; margin-top: -17px; background: var(--u-ground); translate: 0 var(--pull, 0); transition: translate .25s; touch-action: none; cursor: grab; }
 .u-dep.held > div { transition: none; }
 .u-dep header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 18px; font-weight: 750; border-bottom: 2px solid var(--u-ink); }

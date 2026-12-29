@@ -259,7 +259,7 @@ Stage: half 620
 <style>
 /*kit*/
 /*btn*/
-.u-papers { --w: 30rem; } .u-papers h3 { font-size: 1.875rem; } .u-papers ul { margin-top: 14px; border-bottom: 1px solid #17191c; } .u-papers li { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 14px; padding: 11px 0; border-top: 1px solid #17191c; line-height: 1.25; } .u-papers li svg { height: 74px; } .u-papers li b { display: block; font-size: 1.125rem; letter-spacing: -.02em; } .u-papers li p { overflow-wrap: anywhere; } .u-papers li .no { font-weight: 650; color: #8f1d12; } .u-papers label { position: relative; overflow: hidden; } .u-papers label:focus-within { outline: 3px solid #0d588e; outline-offset: 2px; } .u-papers input { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 1rem; cursor: pointer; }
+.u-papers { --w: 30rem; } .u-papers h3 { font-size: 1.875rem; } .u-papers ul { margin-top: 14px; border-bottom: 1px solid #17191c; } .u-papers li { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 14px; padding: 11px 0; border-top: 1px solid #17191c; line-height: 1.25; } .u-papers li svg { height: 74px; } .u-papers li b { display: block; font-size: 1.125rem; letter-spacing: -.02em; } .u-papers li p { overflow-wrap: anywhere; } .u-papers li .no { font-weight: 650; color: var(--u-danger); } .u-papers label { position: relative; overflow: hidden; } .u-papers label:focus-within { outline: 3px solid #0d588e; outline-offset: 2px; } .u-papers input { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 1rem; cursor: pointer; }
 </style>
 <section class="u-box u-papers"><h3 role="status"></h3><ul></ul></section>
 <script>

@@ -270,7 +270,7 @@ Stage: half 480
 ```html
 <style>
 /*kit*/
-.u-gloss { --w: 34rem; } .u-gloss > p { font-size: 1.1875rem; line-height: 1.6; } .u-gloss > p span { white-space: nowrap; } .u-gloss > p button { padding: 0; font: inherit; color: inherit; background: none; border: 0; border-bottom: 3px dotted #b0300c; cursor: pointer; } .u-gloss > p .got { background: #ffe08a; border-bottom-style: solid; } .u-gloss aside { margin-top: 18px; padding: 14px 16px; background: #fff; border: 1px solid #17191c; border-radius: var(--u-r-panel); min-height: 11rem; } .u-gloss dt { margin-top: 10px; font-weight: 750; }
+.u-gloss { --w: 34rem; } .u-gloss > p { font-size: 1.1875rem; line-height: 1.6; } .u-gloss > p span { white-space: nowrap; } .u-gloss > p button { padding: 0; font: inherit; color: inherit; background: none; border: 0; border-bottom: 3px dotted #b0300c; cursor: pointer; } .u-gloss > p .got { color: #17191c; background: #ffe08a; border-bottom-style: solid; } .u-gloss aside { color: #17191c; margin-top: 18px; padding: 14px 16px; background: #fff; border: 1px solid #17191c; border-radius: var(--u-r-panel); min-height: 11rem; } .u-gloss dt { margin-top: 10px; font-weight: 750; }
 </style>
 <section class="u-box u-gloss"><p>We’ll do the operation under a <span><button type="button">spinal</button>,</span> so you’ll be awake. Dr Osei will make a small cut, look inside with an <span><button type="button">arthroscope</button>,</span> and trim the torn <span><button type="button">meniscus</button>.</span> You can go home the same day.</p><aside><b>Words you asked about</b><dl role="status"></dl></aside></section>
 <script>

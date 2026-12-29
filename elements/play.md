@@ -495,7 +495,7 @@ Stage: wide 600
 .u-shed .picture { position: relative; } .u-shed .picture > svg { display: block; width: 100%; border: 1px solid; border-radius: var(--u-r-panel); box-sizing: border-box; }
 .u-shed .point { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 40px; height: 40px; padding: 0 0 2px; font: 800 1.125rem/1 var(--u-font); color: #17191c; background: #fff; border: 3px solid #17191c; border-radius: 50%; translate: -50% -50%; cursor: pointer; }
 .u-shed .point[aria-pressed="true"] { color: #fff; background: #17191c; }
-.u-shed .tag { position: absolute; left: calc(var(--x) * 1% + 14px); top: calc(var(--y) * 1%); box-sizing: border-box; width: 15.5rem; margin: 0; padding: 14px 16px 16px 46px; background: #fff; clip-path: polygon(26px 0, 100% 0, 100% 100%, 26px 100%, 0 50%); translate: 0 -50%; }
+.u-shed .tag { color: #17191c; position: absolute; left: calc(var(--x) * 1% + 14px); top: calc(var(--y) * 1%); box-sizing: border-box; width: 15.5rem; margin: 0; padding: 14px 16px 16px 46px; background: #fff; clip-path: polygon(26px 0, 100% 0, 100% 100%, 26px 100%, 0 50%); translate: 0 -50%; }
 .u-shed .tag::before { content: ""; position: absolute; left: 20px; top: calc(50% - 6px); width: 12px; height: 12px; background: #17191c; border-radius: 50%; }
 .u-shed .tag b { display: block; font-size: 1.75rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; margin-bottom: 4px; }
 .u-shed .tag.left { left: auto; right: calc(100% - var(--x) * 1% + 14px); padding: 14px 46px 16px 16px; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); } .u-shed .tag.left::before { left: auto; right: 20px; }
@@ -530,7 +530,7 @@ Stage: wide 620
 /*btn*/
 .u-globe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); align-items: center; gap: 24px clamp(20px, 5vw, 64px); width: 100%; font: 1rem/1.35 var(--u-font); color: var(--u-ink); }
 .u-globe .ball { display: block; width: 100%; border-radius: var(--u-r-panel); touch-action: pan-y; cursor: grab; }
-.u-globe .card { display: grid; grid-template-columns: 1fr 8.5rem; box-sizing: border-box; width: min(29rem, 100%); min-height: 17.5rem; padding: 20px; background: #fff; border: 1px solid; rotate: -2deg; }
+.u-globe .card { color: #17191c; display: grid; grid-template-columns: 1fr 8.5rem; box-sizing: border-box; width: min(29rem, 100%); min-height: 17.5rem; padding: 20px; background: #fff; border: 1px solid; rotate: -2deg; }
 .u-globe .card h3 { margin: 0 0 10px; font-size: clamp(2rem, 4vw, 3rem); line-height: .9; font-weight: 850; letter-spacing: -.065em; }
 .u-globe .card p { margin: 0; padding-right: 16px; font-size: clamp(1.125rem, 1.8vw, 1.4375rem); line-height: 1.25; letter-spacing: -.015em; }
 .u-globe .card div:last-child { padding-left: 16px; border-left: 1px solid; }

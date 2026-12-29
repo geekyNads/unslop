@@ -351,7 +351,7 @@ Stage: wide 560
 .u-pdf nav button::before { content: ""; position: absolute; inset: 14px 12px auto; height: 8px; background: currentColor; box-shadow: 0 18px 0 -2.5px var(--u-edge), 0 26px 0 -2.5px var(--u-edge), 0 34px 0 -2.5px var(--u-edge); }
 .u-pdf nav [aria-current] { border: 0; outline: 4px solid var(--u-ink); }
 .u-pdf main { grid-area: pages; padding: 18px; overflow: auto; outline-offset: -4px; }
-.u-pdf article { box-sizing: border-box; width: 34em; min-height: 46em; margin: 0 auto 18px; padding: 3em; font-size: calc(var(--z, 1) * 14px); line-height: 1.5; background: #fff; border: 1px solid var(--u-edge); }
+.u-pdf article { color: #17191c; box-sizing: border-box; width: 34em; min-height: 46em; margin: 0 auto 18px; padding: 3em; font-size: calc(var(--z, 1) * 14px); line-height: 1.5; background: #fff; border: 1px solid var(--u-edge); }
 .u-pdf h3 { margin: 0 0 .5em; font-size: 2.6em; line-height: .95; font-weight: 850; letter-spacing: -.055em; }
 .u-pdf article p { margin: 0 0 1em; font-size: 1.15em; }
 .u-pdf article svg { display: block; width: 100%; margin: 1.5em 0; }
@@ -675,7 +675,7 @@ Stage: half 520
 .u-words ol { height: 332px; margin: 0; padding: 8px 0; overflow: auto; list-style: none; outline-offset: -5px; }
 .u-words li button { display: grid; grid-template-columns: 3.25rem 1fr; gap: 0 8px; width: 100%; padding: 9px 18px 11px; font: inherit; color: inherit; text-align: left; background: none; border: 0; outline-offset: -4px; cursor: pointer; }
 .u-words li button:hover { background: var(--u-panel); }
-.u-words li [aria-current] { background: #f8b62b; }
+.u-words li [aria-current] { color: #17191c; background: #f8b62b; }
 .u-words li b { grid-column: 2; }
 .u-words li p { grid-column: 2; margin: 0; }
 .u-words mark { color: #fff; background: #17191c; border-radius: 2px; box-shadow: 0 0 0 2px #17191c; }
@@ -724,7 +724,7 @@ Stage: wide 520
 .u-town ul { margin: 0; padding: 0; overflow: auto; list-style: none; border-right: 1px solid; }
 .u-town li button { display: grid; grid-template-columns: 34px 1fr; gap: 0 12px; width: 100%; padding: 13px 18px; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--u-line); outline-offset: -5px; cursor: pointer; }
 .u-town li button:hover { background: var(--u-panel); }
-.u-town li [aria-pressed="true"] { background: #f8b62b; border-color: var(--u-ink); }
+.u-town li [aria-pressed="true"] { color: #17191c; background: #f8b62b; border-color: var(--u-ink); }
 .u-town li i { display: grid; place-items: center; grid-row: span 2; width: 34px; height: 34px; font-style: normal; font-weight: 800; color: #fff; background: #17191c; border-radius: var(--u-r-control); }
 .u-town li b { font-size: 1.125rem; letter-spacing: -.02em; }
 .u-town > div { position: relative; min-width: 0; overflow: hidden; }

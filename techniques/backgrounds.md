@@ -11,7 +11,7 @@ bleed: yes
 
 ```html base
 <style>
-.bg { position: relative; display: flex; align-items: flex-end; height: 340px; padding: 32px; box-sizing: border-box; overflow: hidden; isolation: isolate; font: 700 clamp(1.75rem, 6vw, 2.75rem)/1.05 var(--u-font); letter-spacing: -.03em; color: var(--u-ink); }
+.bg { position: relative; display: flex; align-items: flex-end; height: 340px; padding: 32px; box-sizing: border-box; overflow: hidden; isolation: isolate; font: 700 clamp(1.75rem, 6vw, 2.75rem)/1.05 var(--u-font); letter-spacing: -.03em; color: #17191c; }
 .bg > p { max-width: 14ch; margin: 0; }
 .bg > canvas, .bg > svg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 </style>

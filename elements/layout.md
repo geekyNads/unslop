@@ -28,7 +28,7 @@ Stage: wide 560
 .u-bento .hero > :is(h2, p) { position: relative; }
 .u-bento .hero svg { position: absolute; inset: auto 0 0; width: 100%; }
 .u-bento b { display: block; font-size: 5rem; line-height: .8; font-weight: 850; letter-spacing: -.07em; }
-.u-bento .count { background: var(--u-mark); text-wrap: balance; }
+.u-bento .count { color: #17191c; background: var(--u-mark); text-wrap: balance; }
 .u-bento .count b { margin: 4px 0 14px -.04em; }
 .u-bento .price { grid-row: span 2; display: flex; flex-direction: column; }
 .u-bento .price p { margin: auto 0 0; }
@@ -36,14 +36,14 @@ Stage: wide 560
 .u-bento dl div { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--u-ink); }
 .u-bento dd { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.04em; }
 .u-bento h3 { margin: 0; font-size: 1.1875rem; line-height: 1.15; letter-spacing: -.02em; }
-.u-bento .dogs { color: var(--u-ink); background: #f8b62b; }
+.u-bento .dogs { color: #17191c; background: #f8b62b; }
 .u-bento .dogs svg { position: absolute; right: 0; bottom: 0; width: 128px; }
 .u-bento .open { grid-column: span 3; display: grid; align-content: space-between; }
 .u-bento ol { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; text-align: center; font-weight: 700; }
 .u-bento li { padding: 14px 0; background: var(--u-panel); border-radius: 4px; }
-.u-bento li.on { background: var(--u-mark); }
-.u-bento .book { display: grid; align-content: end; font-size: 1.75rem; line-height: 1; font-weight: 800; letter-spacing: -.045em; color: #fff; text-decoration: none; background: var(--u-ink); }
-.u-bento .book:hover { color: var(--u-ink); background: var(--u-mark); }
+.u-bento li.on { color: #17191c; background: var(--u-mark); }
+.u-bento .book { display: grid; align-content: end; font-size: 1.75rem; line-height: 1; font-weight: 800; letter-spacing: -.045em; color: var(--u-ground); text-decoration: none; background: var(--u-ink); }
+.u-bento .book:hover { color: #17191c; background: var(--u-mark); }
 @media (max-width: 720px) { .u-bento { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(150px, auto); } .u-bento :is(.open, .book) { grid-column: span 2; } .u-bento li { padding: 9px 0; } .u-bento .hero { min-height: 270px; } .u-bento > * { padding: 14px 16px; } .u-bento .dogs svg { width: 104px; } }
 </style>
 <div class="u-bento">
@@ -175,7 +175,7 @@ Stage: wide 500
 .u-dock :is(.left, .right) section { width: 188px; }
 .u-dock .left:not(:empty) { border-right: 1px solid; } .u-dock .right:not(:empty) { border-left: 1px solid; } .u-dock .below:not(:empty) { border-top: 1px solid; }
 .u-dock .below section { flex: 1; } .u-dock .below section + section { border-left: 1px solid; }
-.u-dock h3 { margin: 0; padding: 11px 16px; font-size: 1rem; line-height: 1.3; background: var(--u-mark); border-bottom: 1px solid; cursor: grab; touch-action: none; user-select: none; outline-offset: -4px; }
+.u-dock h3 { color: #17191c; margin: 0; padding: 11px 16px; font-size: 1rem; line-height: 1.3; background: var(--u-mark); border-bottom: 1px solid; cursor: grab; touch-action: none; user-select: none; outline-offset: -4px; }
 .u-dock section > :last-child { margin: 0; padding: 14px 16px; }
 .u-dock main { grid-area: main; display: grid; place-items: center; padding: 20px; min-width: 0; min-height: 0; }
 .u-dock main svg { max-width: 100%; max-height: 100%; min-height: 0; }
@@ -224,7 +224,7 @@ Stage: wide 460
 .u-dash { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 172px; grid-auto-flow: dense; gap: 10px; width: 100%; margin: 0; padding: 0; list-style: none; font: 1rem/1.35 var(--u-font); color: var(--u-ink); }
 .u-dash li { display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; padding: 4px 18px 16px; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
 .u-dash li.wide { grid-column: span 2; }
-.u-dash li.hot { background: var(--u-mark); }
+.u-dash li.hot { color: #17191c; background: var(--u-mark); }
 .u-dash li.held { opacity: .45; }
 .u-dash button { min-height: 40px; margin: 0 -6px; padding: 0 6px; font: 650 1rem/1.2 var(--u-font); color: inherit; text-align: left; background: none; border: 0; border-radius: 4px; cursor: grab; touch-action: none; }
 .u-dash b { display: block; margin-top: auto; font-size: 3.5rem; line-height: .9; font-weight: 850; letter-spacing: -.065em; }
@@ -280,7 +280,7 @@ Stage: wide 460
 ```html
 <style>
 .u-shell { display: grid; grid-template: "head head" auto "nav main" 1fr / 12rem 1fr; box-sizing: border-box; width: 100%; height: 400px; overflow: hidden; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-shell header { grid-area: head; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; color: #fff; background: var(--u-ink); }
+.u-shell header { grid-area: head; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; color: var(--u-ground); background: var(--u-ink); }
 .u-shell header b { font-size: 1.375rem; letter-spacing: -.035em; }
 .u-shell nav { grid-area: nav; display: flex; flex-direction: column; gap: 4px; padding: 14px 0 14px 12px; color: #17191c; background: var(--u-mark); border-right: 1px solid var(--u-ink); }
 .u-shell nav a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; font-weight: 600; color: inherit; text-decoration: none; text-underline-offset: 5px; border: 1px solid transparent; border-right: 0; border-radius: var(--u-r-control) 0 0 var(--u-r-control); }
@@ -323,7 +323,7 @@ Stage: wide 440
 .u-mail ul { margin: 0; padding: 0; overflow: auto; list-style: none; border-right: 1px solid; }
 .u-mail li { padding: 13px 20px; border-bottom: 1px solid var(--u-line); cursor: pointer; outline-offset: -5px; }
 .u-mail li:hover { background: var(--u-panel); }
-.u-mail li[aria-selected="true"] { background: var(--u-mark); border-color: var(--u-ink); }
+.u-mail li[aria-selected="true"] { color: #17191c; background: var(--u-mark); border-color: var(--u-ink); }
 .u-mail li b { display: flex; justify-content: space-between; }
 .u-mail li b span { font-weight: 400; }
 .u-mail article { padding: 22px 26px; overflow: auto; }
@@ -445,7 +445,7 @@ Stage: wide 300
 ```html
 <style>
 /*btn*/
-.u-strip { display: flex; align-items: center; width: 100%; overflow: hidden; color: var(--u-mark); background: var(--u-ink); border-radius: var(--u-r-panel); }
+.u-strip { display: flex; align-items: center; width: 100%; overflow: hidden; color: var(--u-mark); background: #17191c; border-radius: var(--u-r-panel); }
 .u-strip > div { flex: 1; min-width: 0; overflow: hidden; }
 .u-strip ul { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; font: 850 clamp(2.25rem, 6vw, 3.75rem)/1 var(--u-font); letter-spacing: -.055em; word-spacing: .08em; white-space: nowrap; animation: u-pass var(--time, 30s) linear infinite; }
 .u-strip li { padding: 26px 26px 30px 0; }
@@ -596,7 +596,7 @@ Stage: 420
 .u-stops li::before { content: ""; position: absolute; left: 25px; top: 0; bottom: 0; width: 6px; background: var(--u-ink); }
 .u-stops li::after { content: ""; position: absolute; left: 20px; top: calc(50% - 8px); width: 16px; height: 16px; box-sizing: border-box; background: var(--u-mark); border: 3px solid var(--u-ink); border-radius: 50%; }
 .u-stops li:first-child::before { top: 50%; } .u-stops li:last-child::before { bottom: 50%; }
-.u-stops p { position: absolute; left: 0; right: 0; margin: 0; padding: 7px 20px; font-size: 1rem; font-weight: 650; background: var(--u-mark); pointer-events: none; z-index: 1; }
+.u-stops p { color: #17191c; position: absolute; left: 0; right: 0; margin: 0; padding: 7px 20px; font-size: 1rem; font-weight: 650; background: var(--u-mark); pointer-events: none; z-index: 1; }
 .u-stops p:first-child { top: 0; border-bottom: 1px solid; } .u-stops p:last-child { bottom: 0; border-top: 1px solid; }
 .u-stops p[hidden] { display: none; }
 </style>
@@ -626,7 +626,7 @@ Stage: 420
 ```html
 <style>
 .u-diary { width: 18rem; max-width: 100%; height: 330px; box-sizing: border-box; overflow-y: auto; scroll-padding-top: 52px; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); outline-offset: 3px; }
-.u-diary h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 10px 18px 11px; font-size: 1.375rem; line-height: 1.15; font-weight: 850; letter-spacing: -.04em; background: var(--u-mark); border-block: 1px solid var(--u-ink); }
+.u-diary h3 { color: #17191c; position: sticky; top: 0; z-index: 1; margin: 0; padding: 10px 18px 11px; font-size: 1.375rem; line-height: 1.15; font-weight: 850; letter-spacing: -.04em; background: var(--u-mark); border-block: 1px solid var(--u-ink); }
 .u-diary section:first-child h3 { border-top: 0; }
 .u-diary ul { margin: 0; padding: 4px 18px 16px; list-style: none; }
 .u-diary li { display: grid; grid-template-columns: 4rem 1fr; padding: 11px 0; border-bottom: 1px solid var(--u-line); }
@@ -660,7 +660,7 @@ Stage: 380
 .u-panel summary::-webkit-details-marker { display: none; }
 .u-panel summary::after { content: ""; width: 12px; height: 8px; justify-self: end; background: currentColor; clip-path: polygon(0 0, 50% 100%, 100% 0); }
 .u-panel[open] summary::after { rotate: 180deg; }
-.u-panel[open] summary { background: var(--u-mark); border-bottom: 1px solid; }
+.u-panel[open] summary { color: #17191c; background: var(--u-mark); border-bottom: 1px solid; }
 .u-panel b { font-size: 1.1875rem; line-height: 1.2; letter-spacing: -.02em; }
 .u-panel summary span { grid-column: 1; }
 .u-panel div { padding: 13px 18px 15px; }
@@ -695,7 +695,7 @@ Stage: half 500
 .u-frame.browser > header::before { display: none; } .u-frame.browser > header span { display: block; }
 .u-frame main { padding: 8px 16px; }
 .u-frame b { display: block; font-size: 3.375rem; line-height: .95; white-space: nowrap; font-weight: 850; letter-spacing: -.07em; word-spacing: .08em; }
-.u-frame .next { margin: 0 -16px 8px; padding: 14px 16px 18px; background: var(--u-mark); }
+.u-frame .next { color: #17191c; margin: 0 -16px 8px; padding: 14px 16px 18px; background: var(--u-mark); }
 .u-frame p { margin: 0; }
 .u-frame li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--u-line); }
 .u-frame ul { margin: 0; padding: 0; list-style: none; }

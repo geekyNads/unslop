@@ -372,7 +372,7 @@ Stage: 340
 .u-facts dl > * { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--u-edge); }
 .u-facts dt { padding-right: 24px; }
 .u-facts dd { font-weight: 650; }
-.u-facts dl .first { grid-column: 1 / -1; padding: 10px 14px 12px; margin-bottom: 4px; color: #fff; background: var(--u-danger); border: 0; border-radius: var(--u-r-control); }
+.u-facts dl .first { grid-column: 1 / -1; padding: 10px 14px 12px; margin-bottom: 4px; color: var(--u-ground); background: var(--u-danger); border: 0; border-radius: var(--u-r-control); }
 .u-facts .first dd { margin: 0; font-size: 1.5rem; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; }
 .u-facts button { min-height: 28px; padding: 0; font: inherit; color: var(--u-accent); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; }
 </style>
@@ -627,7 +627,7 @@ Also: ranking, leaderboard, top list
 <style>
 .u-bars { width: min(20rem, 100%); margin: 0; padding: 0; list-style: none; font: 1rem/1.2 var(--u-font); color: var(--u-ink); }
 .u-bars button { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; height: 36px; margin-bottom: 4px; padding: 0 0 0 10px; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
-.u-bars button::before { content: ""; position: absolute; left: 0; top: 0; z-index: -1; width: calc(var(--w) * 82%); height: 100%; background: var(--u-mark); border-radius: 3px; }
+.u-bars button::before { content: ""; position: absolute; left: 0; top: 0; z-index: -1; width: calc(var(--w) * 82%); height: 100%; background: var(--u-mark); background: light-dark(var(--u-mark), color-mix(in srgb, var(--u-mark) 45%, var(--u-ground))); border-radius: 3px; }
 .u-bars li { position: relative; z-index: 0; }
 .u-bars button:hover::before { background: color-mix(in srgb, var(--u-mark), var(--u-ink) 14%); }
 .u-bars button[aria-pressed="true"] { font-weight: 700; color: var(--u-on-accent); }
@@ -840,7 +840,7 @@ Stage: half 640
 /*kit*/
 /*btn*/
 /*field*/
-.u-pivot { --w: 33rem; } .u-pivot h3 { font-size: 1.75rem; } .u-pivot .ask { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 8px; margin: 14px 0; font-weight: 650; } .u-pivot .ask label { display: grid; gap: 4px; } .u-pivot .ask .u-btn { min-height: 46px; } .u-pivot table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; } .u-pivot th { height: 34px; padding: 0; font-weight: 750; text-align: left; } .u-pivot thead th:not(:first-child) { text-align: center; } .u-pivot td { height: 46px; padding: 0; font-weight: 700; text-align: center; color: #17191c; background: var(--k); border-radius: 5px; } .u-pivot .sum { font-weight: 850; background: none; } .u-pivot .top { outline: 3px solid #17191c; } @media (max-width: 26rem) { .u-pivot h3 { min-height: 2.2em; } .u-pivot .ask { grid-template-columns: 1fr 1fr; } .u-pivot .ask .u-btn { grid-column: 1 / -1; } .u-pivot table { font-size: .9375rem; letter-spacing: -.02em; border-spacing: 2px; } .u-pivot thead th:first-child { width: 54px; } }
+.u-pivot { --w: 33rem; } .u-pivot h3 { font-size: 1.75rem; } .u-pivot .ask { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 8px; margin: 14px 0; font-weight: 650; } .u-pivot .ask label { display: grid; gap: 4px; } .u-pivot .ask .u-btn { min-height: 46px; } .u-pivot table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; } .u-pivot th { height: 34px; padding: 0; font-weight: 750; text-align: left; } .u-pivot thead th:not(:first-child) { text-align: center; } .u-pivot td { height: 46px; padding: 0; font-weight: 700; text-align: center; color: #17191c; background: var(--k); border-radius: 5px; } .u-pivot .sum { font-weight: 850; color: var(--u-ink); background: none; } .u-pivot .top { outline: 3px solid var(--u-ink); } @media (max-width: 26rem) { .u-pivot h3 { min-height: 2.2em; } .u-pivot .ask { grid-template-columns: 1fr 1fr; } .u-pivot .ask .u-btn { grid-column: 1 / -1; } .u-pivot table { font-size: .9375rem; letter-spacing: -.02em; border-spacing: 2px; } .u-pivot thead th:first-child { width: 54px; } }
 </style>
 <section class="u-box u-pivot"><h3 role="status"></h3><div class="ask"><label>Down the side<select class="u-input"></select></label><label>Along the top<select class="u-input"></select></label><button type="button" class="u-btn">Swap</button></div><table></table></section>
 <script>

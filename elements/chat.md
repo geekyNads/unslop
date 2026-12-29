@@ -308,7 +308,7 @@ Stage: half 500
 /*talk*/
 .u-cited .text { font-size: 1.3125rem; line-height: 1.45; letter-spacing: -.01em; }
 .u-cited .text span { transition: background .12s; }
-.u-cited .text span.on { background: var(--u-mark); box-shadow: 0 0 0 3px var(--u-mark); }
+.u-cited .text span.on { color: #17191c; background: var(--u-mark); box-shadow: 0 0 0 3px var(--u-mark); }
 .u-cited sup { line-height: 0; }
 .u-cited sup button { width: 25px; height: 25px; margin: 0 0 0 3px; padding: 0; font: 700 .9375rem/1 var(--u-font); color: var(--u-ink); vertical-align: 2px; background: var(--u-ground); border: 1px solid; border-radius: 4px; cursor: pointer; }
 .u-cited sup button.on { color: var(--u-on-accent); background: var(--u-accent); }
@@ -356,7 +356,7 @@ Stage: half 460
 .u-ask ul { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid; }
 .u-ask li { border-bottom: 1px solid; }
 .u-ask li button { width: 100%; padding: 11px 8px 13px 0; font: 600 1.1875rem/1.25 var(--u-font); letter-spacing: -.02em; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
-.u-ask li button:hover { background: var(--u-mark); }
+.u-ask li button:hover { color: #17191c; background: var(--u-mark); }
 .u-ask li u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .u-ask [role="status"] { min-height: 1.4em; margin: 8px 0 0; }
 </style>
@@ -399,7 +399,7 @@ Show: #birds
 .u-bird label b { align-self: end; font-size: 1.375rem; line-height: 1.1; letter-spacing: -.04em; }
 .u-bird label span { align-self: start; text-wrap: pretty; }
 .u-bird label:hover { background: var(--u-panel); }
-.u-bird label:has(:checked) { background: var(--u-mark); }
+.u-bird label:has(:checked) { color: #17191c; background: var(--u-mark); }
 .u-bird label:has(:focus-visible) { outline: 3px solid var(--u-ink); outline-offset: -3px; }
 .u-bird input { position: absolute; opacity: 0; }
 </style>
@@ -473,7 +473,7 @@ Stage: half 520
 .u-plan li > b { font-size: 1.625rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; }
 .u-plan li svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3.5; }
 .u-plan li strong { display: block; font-size: 1.125rem; letter-spacing: -.02em; }
-.u-plan li.now { grid-template-columns: 28px 1fr; background: var(--u-mark); border-block: 1px solid; }
+.u-plan li.now { color: #17191c; grid-template-columns: 28px 1fr; background: var(--u-mark); border-block: 1px solid; }
 .u-plan li.now + li { border-top: 0; }
 .u-plan li.now i { grid-column: 2; height: 10px; margin-top: 9px; overflow: hidden; background: var(--u-ground); border: 1px solid; border-radius: 4px; }
 .u-plan li.now i::before { content: ""; display: block; height: 100%; background: var(--u-ink); transform: scaleX(var(--n)); transform-origin: 0; }
@@ -597,7 +597,7 @@ Stage: half 400
 .u-word .u-btn { gap: 7px; --pad: 12px; }
 .u-word .u-btn img { width: 26px; margin-right: -13px; border: 1px solid var(--u-ink); border-radius: 5px; }
 .u-word .u-btn img:last-of-type { margin-right: 0; }
-.u-word .u-btn[aria-pressed="true"] { background: var(--u-mark); }
+.u-word .u-btn[aria-pressed="true"] { color: #17191c; background: var(--u-mark); }
 .u-word .none { background: none; border-style: dashed; border-color: var(--u-ink); box-shadow: none; }
 </style>
 <section class="u-word u-talk"><p class="said"><b>Bea</b>I’ve put the chairs out, all 140 of them. Now I need people to sit on them.</p><div role="group" aria-label="Short answers"></div><p role="status"></p></section>
@@ -712,7 +712,7 @@ Stage: 560
 .u-past .open :is(b, span) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .u-past .open b { font-size: 1.125rem; letter-spacing: -.02em; }
 .u-past li:hover { background: var(--u-panel); }
-.u-past li:has([aria-current]) { background: var(--u-mark); }
+.u-past li:has([aria-current]) { color: #17191c; background: var(--u-mark); }
 .u-past li > .u-btn { --pad: 11px; min-height: 36px; margin-bottom: 12px; }
 .u-past .open + .u-btn { margin-left: 16px; }
 .u-past li:not(:has([aria-current]), .gone) > .u-btn { display: none; }

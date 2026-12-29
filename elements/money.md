@@ -340,7 +340,7 @@ Stage: 440
 /*field*/
 .u-payee .row { display: flex; gap: 8px; margin: 6px 0 16px; } .u-payee .u-input { flex: 1; }
 .u-payee .says { min-height: 9.5rem; padding: 16px 18px; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-payee .says[data-is="no"] { background: #ffd6c9; } .u-payee .says[data-is="yes"] { background: #c9e8d5; } .u-payee .says[data-is="near"] { background: #ffe7a1; }
+.u-payee .says[data-is="no"] { color: #17191c; background: #ffd6c9; } .u-payee .says[data-is="yes"] { color: #17191c; background: #c9e8d5; } .u-payee .says[data-is="near"] { color: #17191c; background: #ffe7a1; }
 .u-payee .says h3 { margin-bottom: 6px; } .u-payee .says .u-btn { margin-top: 12px; }
 </style>
 <form class="u-box u-payee"><label class="u-label" for="payee">Name on the account ending 6819</label><div class="row"><input class="u-input" id="payee" value="Dunn Plumbing"><button class="u-btn">Check</button></div><div class="says" role="status"></div></form>
@@ -457,7 +457,7 @@ Stage: half 460
 /*range*/
 .u-tax { --w: 32rem; }
 .u-tax ol { display: grid; gap: 4px; margin: 14px 0 10px; }
-.u-tax li { position: relative; display: flex; align-items: center; justify-content: space-between; height: 66px; padding: 0 16px; overflow: hidden; background: var(--u-ground); border: 1px solid; border-radius: 4px; }
+.u-tax li { color: #17191c; position: relative; display: flex; align-items: center; justify-content: space-between; height: 66px; padding: 0 16px; overflow: hidden; background: #fff; border: 1px solid; border-radius: 4px; }
 .u-tax li::before { content: ""; position: absolute; inset: 0; background: var(--k); transform-origin: left; scale: var(--in) 1; } .u-tax li > * { position: relative; }
 .u-tax li b { font-size: 1.375rem; letter-spacing: -.03em; }
 .u-tax label { display: flex; justify-content: space-between; font-weight: 650; }
@@ -495,7 +495,7 @@ Stage: half 440
 .u-book h4 { padding-bottom: 6px; font-weight: 650; } .u-book .sell h4 { text-align: left; } .u-book .buy h4 { text-align: right; }
 .u-book ul { display: grid; gap: 4px; }
 .u-book button { position: relative; display: flex; justify-content: space-between; width: 100%; padding: 9px 12px; font: 1rem/1.3 var(--u-font); color: inherit; background: none; border: 1px solid transparent; cursor: pointer; } .u-book .buy button { flex-direction: row-reverse; }
-.u-book button::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; width: calc(var(--n) * 100%); background: #f7a58e; } .u-book .buy button::before { inset: 0 0 0 auto; background: #8fcaa9; }
+.u-book button::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; width: calc(var(--n) * 100%); background: #f7a58e; background: light-dark(#f7a58e, #8f4a38); } .u-book .buy button::before { inset: 0 0 0 auto; background: #8fcaa9; background: light-dark(#8fcaa9, #2f6b4c); }
 .u-book .sides { isolation: isolate; } .u-book button:hover { border-color: var(--u-ink); } .u-book button b { font-size: 1.125rem; }
 .u-book > p:last-child { margin-top: 16px; padding-top: 12px; font-size: 1.125rem; font-weight: 650; border-top: 1px solid; }
 </style>

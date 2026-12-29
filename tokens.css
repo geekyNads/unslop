@@ -1,4 +1,6 @@
-/* Paste this once. Every snippet reads its colours, corners and typeface from here. */
+/* Paste this once. Every snippet reads its colours, corners and typeface from here.
+   On a dark site, add "color-scheme: dark". Make ground, panel, line, tint and on-accent
+   dark, and the other colours light. */
 :root {
   --u-ground: #ffffff;
   --u-panel: #f0f1f3;        /* Sunken tracks and quiet fills */
@@ -10,7 +12,7 @@
   --u-accent-press: #122d57;
   --u-on-accent: #ffffff;
   --u-tint: #e6edf8;         /* Selected rows, soft fills of the accent */
-  --u-mark: #6394da;         /* Highlights */
+  --u-mark: #6394da;         /* Highlights. Keep it light, because the words on it stay dark */
   --u-good: #146534;
   --u-warn: #8a5300;
   --u-danger: #a8231b;

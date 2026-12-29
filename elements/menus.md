@@ -118,7 +118,7 @@ Stage: wide 480
 .u-sheet section a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .u-sheet .pick { display: grid; grid-template-rows: 1fr auto; color: inherit; text-decoration: none; outline-offset: -4px; }
 .u-sheet .pick img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; }
-.u-sheet .pick span { padding: 14px 18px; text-wrap: balance; font-size: 1.1875rem; font-weight: 700; line-height: 1.2; background: var(--u-mark); border-top: 1px solid var(--u-ink); }
+.u-sheet .pick span { color: #17191c; padding: 14px 18px; text-wrap: balance; font-size: 1.1875rem; font-weight: 700; line-height: 1.2; background: var(--u-mark); border-top: 1px solid var(--u-ink); }
 @media (max-width: 640px) { .u-sheet { grid-template-columns: 1fr 1fr; } .u-sheet section { border-bottom: 1px solid var(--u-line); } .u-sheet .pick { border-bottom: 0; } .u-mega > nav a:last-child { display: none; } .u-mega > nav :is(a, button) { padding: 0 14px; } }
 </style>
 <div class="u-mega">
@@ -156,8 +156,8 @@ Show: #m-view
 ```html
 <style>
 /*menu*/
-.u-strip { display: flex; padding: 0 6px; width: min(27rem, 100%); box-sizing: border-box; font: 1rem/1 var(--u-font); color: #fff; background: var(--u-ink); border-radius: var(--u-r-control); }
-.u-strip > button { height: 44px; padding: 0 14px; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; outline-offset: -4px; outline-color: #fff; }
+.u-strip { display: flex; padding: 0 6px; width: min(27rem, 100%); box-sizing: border-box; font: 1rem/1 var(--u-font); color: var(--u-ground); background: var(--u-ink); border-radius: var(--u-r-control); }
+.u-strip > button { height: 44px; padding: 0 14px; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; outline-offset: -4px; outline-color: var(--u-ground); }
 .u-strip > button:is(:hover, :has(+ :popover-open)) { color: #17191c; background: var(--u-mark); }
 .u-strip .u-menu { margin: 0 8px 0 0; min-width: 15rem; border-top-left-radius: 0; }
 .u-strip [role="menuitemcheckbox"]::before { content: ""; width: 12px; height: 7px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; rotate: -45deg; translate: 0 -2px; opacity: 0; }
@@ -459,7 +459,7 @@ Stage: wide 300
 /*btn*/
 .u-ribbon { width: 100%; font: .9375rem/1.2 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
 .u-ribbon [role="tablist"] { display: flex; padding: 0 8px; background: var(--u-ink); }
-.u-ribbon [role="tab"] { height: 42px; padding: 0 18px; font: 600 1rem/1 var(--u-font); color: #fff; background: none; border: 0; cursor: pointer; outline-color: #fff; outline-offset: -4px; }
+.u-ribbon [role="tab"] { height: 42px; padding: 0 18px; font: 600 1rem/1 var(--u-font); color: var(--u-ground); background: none; border: 0; cursor: pointer; outline-color: var(--u-ground); outline-offset: -4px; }
 .u-ribbon [aria-selected="true"] { color: var(--u-ink); background: var(--u-ground); outline-color: var(--u-ink); }
 .u-ribbon [role="tabpanel"] { display: flex; overflow-x: auto; }
 .u-ribbon section { flex: 1 0 auto; display: grid; justify-items: center; grid-template-rows: 88px auto; padding: 10px 14px 8px; }
@@ -470,7 +470,7 @@ Stage: wide 300
 .u-ribbon section button.big { grid-row: span 2; flex-direction: column; justify-content: center; min-width: 76px; }
 .u-ribbon section button.big svg { width: 34px; height: 34px; stroke-width: 1.5; }
 .u-ribbon section button:hover { border-color: var(--u-ink); }
-.u-ribbon section button[aria-pressed="true"] { background: var(--u-mark); border-color: var(--u-ink); box-shadow: inset 0 3px #17191c40; }
+.u-ribbon section button[aria-pressed="true"] { color: #17191c; background: var(--u-mark); border-color: var(--u-ink); box-shadow: inset 0 3px #17191c40; }
 </style>
 <div class="u-ribbon"><div role="tablist" aria-label="Tools"></div><div role="tabpanel" tabindex="0" id="rib"></div></div>
 <script>
@@ -551,7 +551,7 @@ Show: #tiles
 #tiles { position-area: bottom; justify-self: anchor-center; margin: 6px 0; padding: 0; overflow: hidden; background: var(--u-ink); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
 #tiles:popover-open { display: grid; grid-template-columns: repeat(3, 92px); gap: 1px; }
 #tiles a { display: grid; justify-items: center; align-content: center; gap: 8px; height: 96px; font: 600 1rem/1 var(--u-font); color: var(--u-ink); text-decoration: none; background: var(--u-ground); outline-offset: -5px; }
-#tiles a:hover { background: var(--u-mark); }
+#tiles a:hover { color: #17191c; background: var(--u-mark); }
 #tiles a[aria-current] { color: var(--u-on-accent); background: var(--u-accent); outline-color: var(--u-on-accent); }
 #tiles svg { width: 30px; height: 30px; stroke-width: 1.6; }
 #tiles .held { opacity: .4; }

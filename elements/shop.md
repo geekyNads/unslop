@@ -413,7 +413,7 @@ Stage: half 460
 .u-slots thead b { display: block; font-size: 1.875rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; }
 .u-slots tbody th { width: 6rem; text-align: left; }
 .u-slots td { position: relative; height: 58px; padding: 0; text-align: center; font-size: 1.25rem; font-weight: 750; letter-spacing: -.03em; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-control); box-shadow: inset 0 -3px var(--u-line); }
-.u-slots td.low { background: var(--u-mark); box-shadow: inset 0 -3px rgb(0 0 0 / .16); }
+.u-slots td.low { color: #17191c; background: var(--u-mark); box-shadow: inset 0 -3px rgb(0 0 0 / .16); }
 .u-slots td.full { font-size: 1rem; font-weight: 400; letter-spacing: 0; background: none; border-style: dashed; box-shadow: none; }
 .u-slots td:has(:checked) { color: var(--u-on-accent); background: var(--u-accent); box-shadow: none; }
 .u-slots td:has(:focus-visible) { outline: 3px solid var(--u-ink); outline-offset: 2px; }
@@ -613,7 +613,7 @@ Stage: wide 540
 .u-story label { position: relative; padding: 14px 16px 16px; border: 1px solid; border-radius: var(--u-r-control); cursor: pointer; }
 .u-story label b { display: block; margin-bottom: 4px; font-size: 2.5rem; line-height: .95; font-weight: 850; letter-spacing: -.065em; }
 .u-story label input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.u-story label:has(:checked) { background: var(--u-mark); outline: 2px solid var(--u-ink); }
+.u-story label:has(:checked) { color: #17191c; background: var(--u-mark); outline: 2px solid var(--u-ink); }
 .u-story label:has(:focus-visible) { outline: 3px solid var(--u-ink); outline-offset: 3px; }
 .u-story form footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 1rem; }
 .u-story a { color: inherit; }

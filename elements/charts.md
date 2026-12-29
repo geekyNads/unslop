@@ -61,9 +61,9 @@ Stage: half 380
 .u-stack { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; outline-offset: 8px; }
 .u-stack div { display: flex; gap: 2px; height: 40px; border-radius: 5px; overflow: hidden; }
 .u-stack div span { display: grid; align-items: center; flex: var(--n) 1 0; min-width: 0; padding-left: 10px; font-weight: 700; color: #17191c; background: var(--c); }
-.u-stack div span:nth-child(1) { color: #fff; background: var(--a); }
+.u-stack div span:nth-child(1) { color: var(--u-on-accent); background: var(--a); }
 .u-stack div span:nth-child(2) { background: var(--b); }
-.u-stack div .on { color: #fff !important; background: var(--u-ink) !important; }
+.u-stack div .on { color: var(--u-ground) !important; background: var(--u-ink) !important; }
 .u-names { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 14px; padding: 0; list-style: none; font-weight: 600; }
 .u-names li { display: flex; align-items: center; gap: 8px; }
 .u-names li::before { content: ""; width: 16px; height: 16px; background: var(--k); border-radius: 3px; }
@@ -129,10 +129,10 @@ Stage: half 440
 <style>
 /*chart*/
 .u-chart .sea { fill: var(--u-accent); }
-.u-chart .in { fill: #fff; font-weight: 700; }
+.u-chart .in { fill: var(--u-on-accent); font-weight: 700; }
 .u-chart .hour .boat { opacity: 0; }
 .u-chart .hour.on .boat { opacity: 1; }
-.u-chart .deep { stroke: #fff; stroke-opacity: .35; }
+.u-chart .deep { stroke: var(--u-on-accent); stroke-opacity: .35; }
 </style>
 <figure class="u-chart"><figcaption>High water at 9:10 and 21:35<span>Depth at the harbour steps today, in metres</span></figcaption><svg></svg></figure>
 <script>
@@ -350,7 +350,7 @@ Stage: 440
 /*btn*/
 .u-gauge { display: grid; justify-items: center; gap: 14px; font: 1rem/1.35 var(--u-font); color: var(--u-ink); text-align: center; }
 .u-gauge svg { width: 236px; height: 236px; }
-.u-gauge text { font: 700 15px var(--u-font); fill: var(--u-ink); text-anchor: middle; }
+.u-gauge text { font: 700 15px var(--u-font); fill: #17191c; text-anchor: middle; }
 .u-gauge .n { font-size: 40px; font-weight: 850; letter-spacing: -.05em; }
 .u-gauge .needle { rotate: calc((var(--bar) - 2) * 60deg); transform-origin: 118px 118px; transition: rotate .5s cubic-bezier(.3, 1.5, .6, 1); }
 .u-gauge p { margin: 0; min-height: 2.7em; max-width: 15rem; }
@@ -387,7 +387,7 @@ Stage: half 420
 /*chart*/
 .u-steps { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 3px 18px; margin: 0; }
 .u-steps dt b { display: block; font-size: 1.375rem; line-height: 1.1; font-weight: 800; letter-spacing: -.035em; }
-.u-steps dd { height: 58px; margin: 0; background: var(--u-accent); clip-path: polygon(calc(50% - var(--from) * 50%) 0, calc(50% + var(--from) * 50%) 0, calc(50% + var(--to) * 50%) 100%, calc(50% - var(--to) * 50%) 100%); display: grid; place-items: center; font-weight: 700; color: #fff; }
+.u-steps dd { height: 58px; margin: 0; background: var(--u-accent); clip-path: polygon(calc(50% - var(--from) * 50%) 0, calc(50% + var(--from) * 50%) 0, calc(50% + var(--to) * 50%) 100%, calc(50% - var(--to) * 50%) 100%); display: grid; place-items: center; font-weight: 700; color: var(--u-on-accent); }
 .u-steps dd.worst { color: #17191c; background: #f2542d; }
 </style>
 <figure class="u-chart"><figcaption>Half give up when they see delivery<span>What 1,240 people did last week</span></figcaption><dl class="u-steps"></dl></figure>
@@ -412,11 +412,11 @@ Stage: half 440
 <style>
 /*chart*/
 .u-tree { position: relative; height: 300px; outline-offset: 6px; }
-.u-tree div { position: absolute; box-sizing: border-box; padding: 8px 10px; overflow: hidden; line-height: 1.2; white-space: nowrap; color: #fff; background: var(--u-accent); border-radius: 4px; }
+.u-tree div { position: absolute; box-sizing: border-box; padding: 8px 10px; overflow: hidden; line-height: 1.2; white-space: nowrap; color: var(--u-on-accent); background: var(--u-accent); border-radius: 4px; }
 .u-tree div:first-child { color: #17191c; background: #f2542d; }
 .u-tree b { display: block; font-size: 1.0625rem; font-weight: 750; letter-spacing: -.02em; }
 @media (max-width: 480px) { .u-tree div { padding: 7px 8px; } .u-tree b { font-size: 1rem; } }
-.u-tree .on { color: #fff !important; background: var(--u-ink) !important; }
+.u-tree .on { color: var(--u-ground) !important; background: var(--u-ink) !important; }
 </style>
 <figure class="u-chart"><figcaption>Heating costs more than the roof<span>Spending at the hall in 2026, £11,900 in all</span></figcaption><div class="u-tree"></div></figure>
 <script>
@@ -750,14 +750,14 @@ Stage: half 500
 .u-tiles { position: relative; width: min(20rem, 100%); aspect-ratio: 1 / 1.02; margin: 0 auto; outline-offset: 4px; }
 .u-tiles div { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); display: grid; place-content: center; width: 21.8%; aspect-ratio: 1 / 1.13; text-align: center; font-size: .9375rem; line-height: 1.15; color: var(--on); background: color-mix(in srgb, var(--u-accent) calc(var(--n) * 1%), var(--u-ground)); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 .u-tiles b { font-size: 1.1875rem; }
-.u-tiles .on { color: #fff; background: var(--u-ink); }
+.u-tiles .on { color: var(--u-ground); background: var(--u-ink); }
 </style>
 <figure class="u-chart" style="--wide: 24rem"><figcaption>Scotland and Yorkshire ate half the jam<span>Orders by region this winter</span></figcaption><div class="u-tiles"></div></figure>
 <script>
 /*tips-js*/
 const regions = [['Scotland', 'Sco', 412, 1.5, 0], ['Northern Ireland', 'NI', 38, 0, 1], ['North East', 'NE', 121, 2, 1], ['North West', 'NW', 144, 1.5, 2], ['Yorkshire', 'Yor', 368, 2.5, 2], ['Wales', 'Wal', 77, 1, 3], ['West Midlands', 'WM', 62, 2, 3], ['East Midlands', 'EM', 58, 3, 3], ['South West', 'SW', 95, .5, 4], ['South East', 'SE', 83, 1.5, 4], ['London', 'Lon', 101, 2.5, 4], ['East', 'East', 49, 3.5, 4]].map(([name, short, n, col, row]) => ({ name, short, n, x: col * 22.4, y: row * 18.5 }));
 const plot = document.querySelector('.u-tiles'), most = Math.max(...regions.map(region => region.n));
-plot.innerHTML = regions.map(({ name, short, n, x, y }) => { const deep = n / most * 100; return `<div data-tip="${name}, ${n} orders" style="--x: ${x}; --y: ${y}; --n: ${deep}; --on: ${deep > 55 ? '#fff' : '#17191c'}">${short}<b>${n}</b></div>`; }).join('');
+plot.innerHTML = regions.map(({ name, short, n, x, y }) => { const deep = n / most * 100; return `<div data-tip="${name}, ${n} orders" style="--x: ${x}; --y: ${y}; --n: ${deep}; --on: ${deep > 55 ? 'var(--u-on-accent)' : 'var(--u-ink)'}">${short}<b>${n}</b></div>`; }).join('');
 tips(plot.closest('figure'), plot);
 </script>
 ```

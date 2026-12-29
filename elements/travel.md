@@ -91,7 +91,7 @@ Stage: half 440
 .u-fares { --w: 34rem; }
 .u-fares .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 18px 0 12px; }
 .u-fares .days span { text-align: center; }
-.u-fares button { position: relative; height: 62px; padding: 0 0 4px; font: 650 clamp(.875rem, 3vw, 1rem)/1 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid transparent; border-radius: 4px; overflow: hidden; cursor: pointer; }
+.u-fares button { position: relative; height: 62px; padding: 0 0 4px; font: 650 clamp(.875rem, 3vw, 1rem)/1 var(--u-font); color: #17191c; background: #fff; border: 1px solid transparent; border-radius: 4px; overflow: hidden; cursor: pointer; }
 .u-fares button::before { content: ""; position: absolute; inset: auto 0 0; height: var(--h); background: #9fd0f3; }
 .u-fares button b { position: absolute; left: 6px; top: 6px; font-size: .875rem; font-weight: 500; } .u-fares button i { position: absolute; inset: auto 0 6px; font-style: normal; }
 .u-fares button:hover { border-color: var(--u-ink); } .u-fares button.low::before { background: var(--u-mark, #f8b62b); background: #f8b62b; } .u-fares button[aria-pressed="true"] { border: 3px solid var(--u-ink); }

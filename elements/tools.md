@@ -149,7 +149,7 @@ Stage: half 500
 .u-pen .bar .u-btn { --pad: 12px; min-height: 38px; white-space: nowrap; }
 .u-pen ul { margin: 14px 0 0; padding: 12px 0 0; list-style: none; border-top: 1px solid; font-size: 1rem; line-height: 1.4; }
 .u-pen li + li { margin-top: 6px; }
-.u-pen li b { background: #fdd3e1; }
+.u-pen li b { color: #17191c; background: #fdd3e1; }
 </style>
 <section class="u-pen"><article><h3>Your lease, page 3</h3><p>The tenant won’t keep a goat, a drum kit or more than two bicycles in the hall.</p><p>The landlord will mend the roof within ten days of being told about it in writing. Rain that comes in before then belongs to the tenant.</p></article><div class="bar" role="toolbar" aria-label="For the selected words" hidden><button type="button" class="u-btn">Mark</button><button type="button" class="u-btn">Ask about this</button><button type="button" class="u-btn">Copy</button></div><ul aria-label="Questions"></ul></section>
 <script>
@@ -244,10 +244,12 @@ Stage: half 460
 .u-bells pre { overflow: hidden; background: var(--u-ground); }
 .u-bells pre div { position: relative; min-height: 1.75em; }
 .u-bells pre div::before { content: attr(data-n); position: absolute; left: -60px; width: 34px; padding-right: 12px; text-align: right; color: var(--u-muted); background: var(--u-ground); }
-.u-bells pre .bad { isolation: isolate; }
+.u-bells pre .bad { color: #17191c; isolation: isolate; }
 .u-bells pre .bad::after { content: ""; position: absolute; z-index: -1; inset: 0 -100vw 0 -14px; background: #fdd3e1; }
 .u-bells pre .bad::before { color: #fff; background: #b0300c; }
-.u-bells .name { font-weight: 700; } .u-bells .word { color: #125f3a; } .u-bells .number { color: #2745bd; }
+.u-bells .name { font-weight: 700; } .u-bells .word { color: light-dark(#125f3a, #7ed69a); } .u-bells .number { color: light-dark(#2745bd, #8fb8ff); }
+.u-bells .bad .word { color: #125f3a; }
+.u-bells .bad .number { color: #2745bd; }
 .u-bells footer { padding: 12px 16px 14px; font-weight: 600; border-top: 1px solid; }
 </style>
 <section class="u-bells"><div><pre aria-hidden="true"></pre><textarea aria-label="Bell settings" aria-describedby="bells-say" spellcheck="false" autocapitalize="off">

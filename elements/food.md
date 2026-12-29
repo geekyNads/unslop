@@ -74,7 +74,7 @@ Stage: half 440
 <style>
 /*kit*/
 /*btn*/
-.u-pans { --w: 34rem; } .u-pans ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .u-pans li { position: relative; padding: 14px 16px 14px; overflow: hidden; background: #fff; border: 1px solid #17191c; border-radius: var(--u-r-panel); isolation: isolate; } .u-pans li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--k); scale: 1 var(--left); transform-origin: bottom; } .u-pans b { font-size: 1.125rem; } .u-pans strong { display: block; margin: 8px 0 14px; font-size: clamp(2.25rem, 11vw, 3.5rem); line-height: .9; font-weight: 850; letter-spacing: -.06em; } .u-pans li.done { color: #fff; background: #17191c; } .u-pans .u-btn { --pad: 12px; }
+.u-pans { --w: 34rem; } .u-pans ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .u-pans li { color: #17191c; position: relative; padding: 14px 16px 14px; overflow: hidden; background: #fff; border: 1px solid #17191c; border-radius: var(--u-r-panel); isolation: isolate; } .u-pans li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--k); scale: 1 var(--left); transform-origin: bottom; } .u-pans b { font-size: 1.125rem; } .u-pans strong { display: block; margin: 8px 0 14px; font-size: clamp(2.25rem, 11vw, 3.5rem); line-height: .9; font-weight: 850; letter-spacing: -.06em; } .u-pans li.done { color: #fff; background: #17191c; } .u-pans .u-btn { --pad: 12px; }
 </style>
 <section class="u-box u-pans"><ul></ul></section>
 <script>
@@ -126,7 +126,7 @@ Stage: 520
 <style>
 /*kit*/
 /*btn*/
-.u-avoid .pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; } .u-avoid .u-rows b { font-size: 1.125rem; } .u-avoid small { display: block; font-size: 1rem; } .u-avoid .no b { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: #b0300c; } .u-avoid .no small { color: #8f2508; } .u-avoid .u-rows > li > :last-child { font-weight: 700; white-space: nowrap; }
+.u-avoid .pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; } .u-avoid .u-rows b { font-size: 1.125rem; } .u-avoid small { display: block; font-size: 1rem; } .u-avoid .no b { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: #b0300c; } .u-avoid .no small { color: var(--u-danger); } .u-avoid .u-rows > li > :last-child { font-weight: 700; white-space: nowrap; }
 </style>
 <section class="u-box u-avoid"><h3>I can’t have</h3><div class="pick" role="group" aria-label="I can’t have"></div><ul class="u-rows" role="status"></ul></section>
 <script>
@@ -399,7 +399,7 @@ Stage: 540
 ```html
 <style>
 /*kit*/
-.u-week button { position: relative; display: grid; grid-template-columns: 3.9rem 1fr; align-items: baseline; width: 100%; min-height: 48px; padding: 9px 0 9px 26px; font: inherit; text-align: left; color: inherit; background: none; border: 0; border-top: 1px solid; cursor: pointer; } .u-week button b { font-size: 1.25rem; line-height: 1.15; letter-spacing: -.03em; } .u-week li:first-child button { padding-block: 12px 16px; border-top: 0; } .u-week li:first-child b { font-size: 2.25rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; } .u-week button:hover { background: #fff; } .u-week [aria-pressed="true"] { background: #f8b62b; } .u-week li { position: relative; } .u-week svg { position: absolute; z-index: 1; left: 4px; width: 20px; fill: none; stroke: #b0300c; stroke-width: 3; pointer-events: none; } .u-week p { min-height: 2.8em; padding-top: 12px; border-top: 1px solid; }
+.u-week button { position: relative; display: grid; grid-template-columns: 3.9rem 1fr; align-items: baseline; width: 100%; min-height: 48px; padding: 9px 0 9px 26px; font: inherit; text-align: left; color: inherit; background: none; border: 0; border-top: 1px solid; cursor: pointer; } .u-week button b { font-size: 1.25rem; line-height: 1.15; letter-spacing: -.03em; } .u-week li:first-child button { padding-block: 12px 16px; border-top: 0; } .u-week li:first-child b { font-size: 2.25rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; } .u-week button:hover { color: #17191c; background: #fff; } .u-week [aria-pressed="true"] { color: #17191c; background: #f8b62b; } .u-week li { position: relative; } .u-week svg { position: absolute; z-index: 1; left: 4px; width: 20px; fill: none; stroke: #b0300c; stroke-width: 3; pointer-events: none; } .u-week p { min-height: 2.8em; padding-top: 12px; border-top: 1px solid; }
 </style>
 <section class="u-box u-week"><ol></ol><p role="status"></p></section>
 <script>

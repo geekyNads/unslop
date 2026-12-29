@@ -96,7 +96,7 @@ Stage: half 500
 ```html
 <style>
 /*chart*/
-.u-chart .r path { stroke: #17191c; stroke-width: 6; stroke-linecap: round; } .u-chart .r circle { fill: #f2542d; stroke: #17191c; stroke-width: 2.5; } .u-chart .r:first-child circle { fill: #f8b62b; } .u-chart .r.on circle { fill: #fff; } .u-chart .r .n { font-size: 1.0625rem; font-weight: 850; text-anchor: middle; } .u-chart .r text { font-size: 1.0625rem; }
+.u-chart .r path { stroke: var(--u-ink); stroke-width: 6; stroke-linecap: round; } .u-chart .r circle { fill: #f2542d; stroke: #17191c; stroke-width: 2.5; } .u-chart .r:first-child circle { fill: #f8b62b; } .u-chart .r.on circle { fill: #fff; } .u-chart .r .n { fill: #17191c; font-size: 1.0625rem; font-weight: 850; text-anchor: middle; } .u-chart .r text { font-size: 1.0625rem; }
 </style>
 <figure class="u-chart" style="--wide: 32rem"><figcaption>They’d walk 22 minutes for a pie<span>How far people say they’d go, one way</span></figcaption><svg></svg></figure>
 <script>
@@ -293,7 +293,7 @@ Stage: half 580
 ```html
 <style>
 /*chart*/
-.u-chart .q { stroke: #17191c; stroke-width: 2; } .u-chart .corner { font-size: 1.125rem; font-weight: 850; letter-spacing: -.02em; } .u-chart .b circle { fill: #17191c; stroke: #17191c; } .u-chart .b.on circle { fill: #fff; stroke-width: 4; } .u-chart .b text { font-weight: 600; } .u-chart .ax { font-weight: 500; }
+.u-chart .q { stroke: #17191c; stroke-width: 2; } .u-chart .corner { fill: #17191c; font-size: 1.125rem; font-weight: 850; letter-spacing: -.02em; } .u-chart .b circle { fill: #17191c; stroke: #17191c; } .u-chart .b.on circle { fill: #fff; stroke-width: 4; } .u-chart .b text { fill: #17191c; font-weight: 600; } .u-chart .ax { font-weight: 500; }
 </style>
 <figure class="u-chart" style="--wide: 31rem"><figcaption>Buy more custard creams. Stop buying wafers<span>What biscuits cost, and how fast they go</span></figcaption><svg></svg></figure>
 <script>

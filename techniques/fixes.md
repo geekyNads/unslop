@@ -174,7 +174,7 @@ Give one colour one job.
 Avoid: default indigo, using the accent on headings and icons too, a second accent.
 Done: anything in that colour can be pressed.
 ```html
-<div class="d"><h3>Olive oil from one hillside</h3><p>Picked in October, pressed the same night. <a href="#harvest" style="color:#55611c">Read about the harvest</a></p><button type="button" style="background:#55611c;border-color:#55611c">Order a bottle</button></div>
+<div class="d"><h3>Olive oil from one hillside</h3><p>Picked in October, pressed the same night. <a href="#harvest" style="color:light-dark(#55611c,#c3d071)">Read about the harvest</a></p><button type="button" style="color:#fff;background:#55611c;border-color:#55611c">Order a bottle</button></div>
 ```
 ```html before
 <div class="d" style="color:#444"><h3>Olive oil from one hillside</h3><p>Picked in October, pressed the same night. Read about the harvest</p><button type="button" style="color:#444;background:#e5e5e5;border-color:#e5e5e5">Order a bottle</button></div>
@@ -397,7 +397,7 @@ Choose a background for a reason.
 Avoid: beige under another name, cream with a terracotta accent.
 Done: you can say in one sentence why the background is that colour.
 ```html
-<div class="d" style="padding:28px;background:#dfeaf0"><h3>Sea swimming, all year</h3><p style="color:#3f5561">A guide, a hot drink and a warm van at every session.</p><button type="button" style="background:#174a63;border-color:#174a63">Find a session</button></div>
+<div class="d" style="padding:28px;color:#17191c;background:#dfeaf0"><h3>Sea swimming, all year</h3><p style="color:#3f5561">A guide, a hot drink and a warm van at every session.</p><button type="button" style="color:#fff;background:#174a63;border-color:#174a63">Find a session</button></div>
 ```
 ```html before
 <div class="d" style="padding:28px;background:#faf5eb"><h3 style="font-family:Georgia,serif;font-weight:400">Sea swimming, all year</h3><p>A guide, a hot drink and a warm van at every session.</p><button type="button" style="background:#c2613f;border-color:#c2613f">Find a session</button></div>
@@ -564,7 +564,7 @@ Texture isn't a subject.
 Avoid: halftone or grain in its place, dithering a photo to hide its poor quality.
 Done: the picture shows something people came to see.
 ```html
-<div class="d"><h3>Desks that remember your height</h3><svg viewBox="0 0 320 150" role="img" aria-label="A standing desk at its two saved heights" style="width:100%;max-width:26rem;font:600 13px var(--u-font)"><g fill="none" stroke="#16181d" stroke-width="5"><path d="M20 78h120M40 78v62M120 78v62M30 140h20M110 140h20"/><path d="M180 34h120M200 34v106M280 34v106M190 140h20M270 140h20"/></g><text x="56" y="66">Sit, 72 cm</text><text x="206" y="22">Stand, 110 cm</text></svg></div>
+<div class="d"><h3>Desks that remember your height</h3><svg viewBox="0 0 320 150" role="img" aria-label="A standing desk at its two saved heights" style="width:100%;max-width:26rem;font:600 13px var(--u-font);fill:currentColor"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M20 78h120M40 78v62M120 78v62M30 140h20M110 140h20"/><path d="M180 34h120M200 34v106M280 34v106M190 140h20M270 140h20"/></g><text x="56" y="66">Sit, 72 cm</text><text x="206" y="22">Stand, 110 cm</text></svg></div>
 ```
 ```html before
 <div class="d"><h3>Desks that remember your height</h3><canvas width="140" height="56" style="width:100%;image-rendering:pixelated"></canvas></div>

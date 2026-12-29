@@ -81,7 +81,7 @@ Also: profile picture, persona, initials
 .u-people { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 20px; margin: 0; padding: 0; list-style: none; font: 1rem/1.3 var(--u-font); color: var(--u-ink); text-align: center; }
 .u-people li { width: 84px; }
 .u-people b { display: block; }
-.u-face { display: grid; place-items: center; width: var(--size, 84px); height: var(--size, 84px); margin-bottom: 8px; overflow: hidden; font-size: calc(var(--size, 84px) * .4); font-weight: 800; letter-spacing: -.05em; border-radius: 50%; }
+.u-face { color: #17191c; display: grid; place-items: center; width: var(--size, 84px); height: var(--size, 84px); margin-bottom: 8px; overflow: hidden; font-size: calc(var(--size, 84px) * .4); font-weight: 800; letter-spacing: -.05em; border-radius: 50%; }
 .u-face.team { border-radius: 20%; }
 .u-face img { width: 100%; height: 100%; object-fit: cover; }
 </style>
@@ -152,7 +152,7 @@ Also: chip, label, token
 .u-tags { display: flex; flex-wrap: wrap; gap: 10px; width: min(18rem, 100%); margin: 0; padding: 0; list-style: none; font: 600 1rem/1 var(--u-font); color: var(--u-ink); }
 .u-tags li { position: relative; padding: 11px 14px 11px 32px; background: var(--u-ground); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 70%, 0 30%); }
 .u-tags li::before { content: ""; position: absolute; left: 13px; top: calc(50% - 5px); width: 10px; height: 10px; background: var(--u-tint); border-radius: 50%; }
-.u-tags li.warn { color: #fff; background: var(--u-ink); }
+.u-tags li.warn { color: var(--u-ground); background: var(--u-ink); }
 .u-tags a { margin: -11px -14px -11px 0; padding: 11px 14px 11px 0; color: var(--u-accent); text-underline-offset: 4px; }
 .u-tags li:has(a:hover) { background: var(--u-accent); }
 .u-tags a:hover { color: var(--u-on-accent); }
@@ -567,7 +567,7 @@ Stage: 280
 /*sr*/
 .u-roll { font: 1.0625rem/1.35 var(--u-font); color: var(--u-ink); }
 .u-roll > div { display: flex; gap: 3px; font-size: 3.75rem; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
-.u-roll div span { width: .78em; height: 1.24em; overflow: hidden; text-align: center; color: #fff; background: var(--u-ink); border-radius: 5px; }
+.u-roll div span { width: .78em; height: 1.24em; overflow: hidden; text-align: center; color: var(--u-ground); background: var(--u-ink); border-radius: 5px; }
 .u-roll div i { display: grid; grid-auto-rows: 1.24em; align-items: center; font-style: normal; translate: 0 calc(var(--turn) * -1.24em); transition: translate .5s cubic-bezier(.3, .9, .3, 1); }
 .u-roll div b { align-self: end; padding: 0 2px; }
 .u-roll p { margin: 10px 0 14px; }
@@ -613,7 +613,7 @@ Stage: 380
 .u-poll legend { margin-bottom: 14px; padding: 0; font-size: 1.625rem; line-height: 1.05; font-weight: 800; letter-spacing: -.04em; }
 .u-poll label { position: relative; display: flex; align-items: center; gap: 10px; height: 48px; margin-bottom: 6px; padding: 0 14px; font-weight: 600; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-control); overflow: hidden; cursor: pointer; }
 .u-poll label > * { position: relative; }
-.u-poll label::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--share) * 1%); background: var(--u-mark); transition: width .35s ease-out; }
+.u-poll label::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--share) * 1%); background: var(--u-mark); background: light-dark(var(--u-mark), color-mix(in srgb, var(--u-mark) 45%, var(--u-ground))); transition: width .35s ease-out; }
 .u-poll span:last-child { margin-left: auto; font-weight: 400; }
 .u-poll:not(.voted) label::before { width: 0; }
 .u-poll.voted input { display: none; }
@@ -814,7 +814,7 @@ Stage: half 420
 .u-log label { display: block; padding: 8px; border-bottom: 1px solid var(--u-ink); }
 .u-log ol { height: 268px; margin: 0; padding: 8px 0; box-sizing: border-box; overflow-y: auto; list-style: none; font: .9375rem/1.45 ui-monospace, Menlo, Consolas, monospace; outline-offset: -4px; }
 .u-log li { display: grid; grid-template-columns: 5.2rem 1fr; padding: 3px 16px; }
-.u-log li.bad { font-weight: 700; color: #fff; background: var(--u-danger); }
+.u-log li.bad { font-weight: 700; color: var(--u-ground); background: var(--u-danger); }
 .u-log time { opacity: .85; }
 .u-log .u-btn { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; }
 .u-log .u-btn[hidden] { display: none; }

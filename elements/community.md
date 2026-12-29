@@ -104,7 +104,7 @@ Stage: wide 420
 <style>
 /*kit*/
 /*btn*/
-.u-know { --w: 52rem; } .u-know ul { display: grid; grid-auto-flow: column; grid-auto-columns: 206px; gap: 12px; margin-top: 14px; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; } .u-know li { display: flex; flex-direction: column; padding: 12px; background: #fffaf0; border: 1px solid #17191c; border-radius: var(--u-r-panel); scroll-snap-align: start; transition: opacity .2s, scale .2s; } .u-know li.out { opacity: 0; scale: .92; } .u-know li img { width: 100%; border-radius: 9px; } .u-know li b { margin-top: 10px; font-size: 1.1875rem; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; } .u-know li p { flex: 1; margin: 3px 0 12px; line-height: 1.25; } .u-know li div { display: grid; grid-template-columns: 1fr auto; gap: 6px; } .u-know li .u-btn { --pad: 11px; }
+.u-know { --w: 52rem; } .u-know ul { display: grid; grid-auto-flow: column; grid-auto-columns: 206px; gap: 12px; margin-top: 14px; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; } .u-know li { color: #17191c; display: flex; flex-direction: column; padding: 12px; background: #fffaf0; border: 1px solid #17191c; border-radius: var(--u-r-panel); scroll-snap-align: start; transition: opacity .2s, scale .2s; } .u-know li.out { opacity: 0; scale: .92; } .u-know li img { width: 100%; border-radius: 9px; } .u-know li b { margin-top: 10px; font-size: 1.1875rem; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; } .u-know li p { flex: 1; margin: 3px 0 12px; line-height: 1.25; } .u-know li div { display: grid; grid-template-columns: 1fr auto; gap: 6px; } .u-know li .u-btn { --pad: 11px; }
 </style>
 <section class="u-box u-know"><h3>Do you know them?</h3><ul tabindex="0" role="list" aria-label="People"></ul></section>
 <script>
@@ -436,7 +436,7 @@ Stage: wide 600
 ```html
 <style>
 /*kit*/
-.u-kin { --w: 52rem; } .u-kin .slide { overflow-x: auto; } .u-kin .slide svg { width: 100%; min-width: 700px; } .u-kin svg text { font: 750 16px var(--u-font); text-anchor: middle; fill: #17191c; paint-order: stroke; stroke: var(--u-tint, #fff); stroke-width: 7px; stroke-linejoin: round; } .u-kin g[role] { cursor: pointer; } .u-kin g[role] circle { fill: none; stroke: #17191c; stroke-width: 3; } .u-kin g.on circle { stroke: #b0300c; stroke-width: 6; } .u-kin g[role]:focus-visible { outline: 3px solid transparent; } .u-kin g[role]:focus-visible circle { stroke: #2f55e0; stroke-width: 6; } .u-kin h3 { min-height: 2.2em; font-size: 1.75rem; }
+.u-kin { --w: 52rem; } .u-kin .slide { overflow-x: auto; } .u-kin .slide svg { width: 100%; min-width: 700px; } .u-kin svg text { font: 750 16px var(--u-font); text-anchor: middle; fill: var(--u-ink); paint-order: stroke; stroke: var(--u-tint, #fff); stroke-width: 7px; stroke-linejoin: round; } .u-kin g[role] { cursor: pointer; } .u-kin g[role] circle { fill: none; stroke: #17191c; stroke-width: 3; } .u-kin g.on circle { stroke: #b0300c; stroke-width: 6; } .u-kin g[role]:focus-visible { outline: 3px solid transparent; } .u-kin g[role]:focus-visible circle { stroke: #2f55e0; stroke-width: 6; } .u-kin h3 { min-height: 2.2em; font-size: 1.75rem; }
 </style>
 <section class="u-box u-kin"><h3 role="status"></h3><div class="slide" tabindex="0" role="group" aria-label="The family"><svg viewBox="0 0 760 452"></svg></div></section>
 <script>

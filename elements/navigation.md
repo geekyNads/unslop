@@ -613,7 +613,7 @@ Also: site footer
 Stage: wide 400
 ```html
 <style>
-.u-foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px 40px; box-sizing: border-box; width: 100%; padding: 36px; font: 1.0625rem/1.5 var(--u-font); color: #fff; background: var(--u-ink); border-radius: var(--u-r-panel); }
+.u-foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px 40px; box-sizing: border-box; width: 100%; padding: 36px; font: 1.0625rem/1.5 var(--u-font); color: #fff; background: #17191c; border-radius: var(--u-r-panel); }
 .u-foot address { font-style: normal; }
 .u-foot strong { display: block; margin-bottom: 14px; font-size: clamp(2rem, 6vw, 3.25rem); line-height: .95; font-weight: 850; letter-spacing: -.05em; word-spacing: .08em; }
 .u-foot h3 { margin: 0 0 8px; font-size: 1.0625rem; color: var(--u-mark); }
