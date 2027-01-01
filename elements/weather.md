@@ -48,15 +48,15 @@ Stage: 480
 ```html
 <style>
 /*kit*/
-.u-week li { display: grid; grid-template-columns: 2.8rem 34px 1fr; gap: 12px; padding: 7px 0; } .u-week li > :last-child { margin: 0; } .u-week li:first-child { border: 0; }
-.u-week .run { position: relative; height: 30px; } .u-week .run::before { content: ""; position: absolute; inset: 14px 0 auto; border-top: 1px solid var(--u-edge); } .u-week .run i { color: #17191c; position: absolute; left: var(--a); right: calc(100% - var(--b)); top: 0; display: flex; align-items: center; justify-content: space-between; min-width: 4.4rem; height: 30px; padding: 0 7px; font: 750 1rem/1 var(--u-font); background: #f8b62b; border: 1px solid #17191c; border-radius: 4px; } .u-week .frost i { color: #fff; background: #2745bd; }
-.u-week h3 { margin-bottom: 10px; }
+.u-week-forecast li { display: grid; grid-template-columns: 2.8rem 34px 1fr; gap: 12px; padding: 7px 0; } .u-week-forecast li > :last-child { margin: 0; } .u-week-forecast li:first-child { border: 0; }
+.u-week-forecast .run { position: relative; height: 30px; } .u-week-forecast .run::before { content: ""; position: absolute; inset: 14px 0 auto; border-top: 1px solid var(--u-edge); } .u-week-forecast .run i { color: #17191c; position: absolute; left: var(--a); right: calc(100% - var(--b)); top: 0; display: flex; align-items: center; justify-content: space-between; min-width: 4.4rem; height: 30px; padding: 0 7px; font: 750 1rem/1 var(--u-font); background: #f8b62b; border: 1px solid #17191c; border-radius: 4px; } .u-week-forecast .frost i { color: #fff; background: #2745bd; }
+.u-week-forecast h3 { margin-bottom: 10px; }
 </style>
-<section class="u-box u-week"><h3>Frost on Friday night. Cover the beans.</h3><ul class="u-rows"></ul></section>
+<section class="u-box u-week-forecast"><h3>Frost on Friday night. Cover the beans.</h3><ul class="u-rows"></ul></section>
 <script>
 const sun = '<circle cx="17" cy="17" r="8" fill="#f8b62b" stroke="#17191c" stroke-width="2"/><path stroke="#17191c" stroke-width="2.5" stroke-linecap="round" d="M17 2v3M17 29v3M2 17h3M29 17h3M6 6l2 2M26 26l2 2M6 28l2-2M26 8l2-2"/>', cloud = k => `<path fill="${k}" stroke="#17191c" stroke-width="2" stroke-linejoin="round" d="M9 24a6 6 0 0 1 0-12 8 8 0 0 1 15-2 7 7 0 0 1 1 14z"/>`, rain = cloud('#8ecbf5') + '<path stroke="#2745bd" stroke-width="3" stroke-linecap="round" d="m11 27-2 5M18 27l-2 5M25 27l-2 5"/>';
 const week = [['Mon', 8, 15, cloud('#fff'), 'Cloud'], ['Tue', 9, 13, rain, 'Rain'], ['Wed', 6, 14, rain, 'Rain'], ['Thu', 3, 12, sun, 'Sun'], ['Fri', -2, 9, sun, 'Clear and cold'], ['Sat', 1, 11, cloud('#fff'), 'Cloud'], ['Sun', 5, 16, sun, 'Sun']], place = t => `${(t + 3) / 20 * 100}%`;
-document.querySelector('.u-week ul').innerHTML = week.map(([day, a, b, art, word]) => `<li><b>${day}</b><svg viewBox="0 0 34 34" role="img" aria-label="${word}">${art}</svg><div class="run ${a < 1 ? 'frost' : ''}"><i style="--a: ${place(a)}; --b: ${place(b)}"><span>${String(a).replace('-', '−')}°</span><span>${b}°</span></i></div></li>`).join('');
+document.querySelector('.u-week-forecast ul').innerHTML = week.map(([day, a, b, art, word]) => `<li><b>${day}</b><svg viewBox="0 0 34 34" role="img" aria-label="${word}">${art}</svg><div class="run ${a < 1 ? 'frost' : ''}"><i style="--a: ${place(a)}; --b: ${place(b)}"><span>${String(a).replace('-', '−')}°</span><span>${b}°</span></i></div></li>`).join('');
 </script>
 ```
 

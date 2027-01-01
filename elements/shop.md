@@ -362,19 +362,19 @@ Needs: all-caps label
 <style>
 /*btn*/
 /*field*/
-.u-code { width: min(19rem, 100%); font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-code .sum { display: flex; justify-content: space-between; align-items: end; margin: 0 0 14px; padding-bottom: 14px; font-size: 3.5rem; line-height: .85; font-weight: 850; letter-spacing: -.07em; border-bottom: 1px solid; }
-.u-code .sum span { font-size: 1.375rem; letter-spacing: -.04em; }
-.u-code form div { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
-.u-code .u-input { text-transform: uppercase; }
-.u-code p { margin: 6px 0 0; }
-.u-code [role="status"] { min-height: 2.8em; }
-.u-code .got { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; background: var(--u-ground); border: 1px dashed; border-radius: var(--u-r-control); }
+.u-promo { width: min(19rem, 100%); font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-promo .sum { display: flex; justify-content: space-between; align-items: end; margin: 0 0 14px; padding-bottom: 14px; font-size: 3.5rem; line-height: .85; font-weight: 850; letter-spacing: -.07em; border-bottom: 1px solid; }
+.u-promo .sum span { font-size: 1.375rem; letter-spacing: -.04em; }
+.u-promo form div { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+.u-promo .u-input { text-transform: uppercase; }
+.u-promo p { margin: 6px 0 0; }
+.u-promo [role="status"] { min-height: 2.8em; }
+.u-promo .got { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; background: var(--u-ground); border: 1px dashed; border-radius: var(--u-r-control); }
 </style>
-<section class="u-code"><p class="sum"><span>To pay</span><b></b></p><div class="slot"></div><p role="status"></p></section>
+<section class="u-promo"><p class="sum"><span>To pay</span><b></b></p><div class="slot"></div><p role="status"></p></section>
 <script>
 const codes = { HARVEST10: [n => n * .1, 'a tenth off'], POST: [() => 4.95, 'free postage'], SUMMER: 'That one ended on 1 September.', MUGS5: 'That one is only for mugs, and there are none in your basket.' };
-const root = document.querySelector('.u-code'), slot = root.querySelector('.slot'), said = root.querySelector('[role=status]'), before = 76.5, pounds = n => `£${n.toFixed(2)}`;
+const root = document.querySelector('.u-promo'), slot = root.querySelector('.slot'), said = root.querySelector('[role=status]'), before = 76.5, pounds = n => `£${n.toFixed(2)}`;
 const total = n => { root.querySelector('.sum b').textContent = pounds(n); };
 const ask = (value = '') => {
   total(before);
@@ -407,24 +407,24 @@ Stage: half 460
 ```html
 <style>
 /*btn*/
-.u-slots { width: min(33rem, 100%); font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
-.u-slots table { width: 100%; table-layout: fixed; border-spacing: 5px; margin: 0 -5px; box-sizing: content-box; }
-.u-slots th { padding: 4px 0; font-weight: 600; }
-.u-slots thead b { display: block; font-size: 1.875rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; }
-.u-slots tbody th { width: 6rem; text-align: left; }
-.u-slots td { position: relative; height: 58px; padding: 0; text-align: center; font-size: 1.25rem; font-weight: 750; letter-spacing: -.03em; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-control); box-shadow: inset 0 -3px var(--u-line); }
-.u-slots td.low { color: #17191c; background: var(--u-mark); box-shadow: inset 0 -3px rgb(0 0 0 / .16); }
-.u-slots td.full { font-size: 1rem; font-weight: 400; letter-spacing: 0; background: none; border-style: dashed; box-shadow: none; }
-.u-slots td:has(:checked) { color: var(--u-on-accent); background: var(--u-accent); box-shadow: none; }
-.u-slots td:has(:focus-visible) { outline: 3px solid var(--u-ink); outline-offset: 2px; }
-.u-slots input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.u-slots p { margin: 14px 0; font-size: 1.125rem; }
-@media (max-width: 480px) { .u-slots tbody th { font-size: .9375rem; } .u-slots tbody th, .u-slots thead th:first-child { width: 4.25rem; } .u-slots thead b { font-size: 1.5rem; } }
+.u-delivery-slots { width: min(33rem, 100%); font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
+.u-delivery-slots table { width: 100%; table-layout: fixed; border-spacing: 5px; margin: 0 -5px; box-sizing: content-box; }
+.u-delivery-slots th { padding: 4px 0; font-weight: 600; }
+.u-delivery-slots thead b { display: block; font-size: 1.875rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; }
+.u-delivery-slots tbody th { width: 6rem; text-align: left; }
+.u-delivery-slots td { position: relative; height: 58px; padding: 0; text-align: center; font-size: 1.25rem; font-weight: 750; letter-spacing: -.03em; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-control); box-shadow: inset 0 -3px var(--u-line); }
+.u-delivery-slots td.low { color: #17191c; background: var(--u-mark); box-shadow: inset 0 -3px rgb(0 0 0 / .16); }
+.u-delivery-slots td.full { font-size: 1rem; font-weight: 400; letter-spacing: 0; background: none; border-style: dashed; box-shadow: none; }
+.u-delivery-slots td:has(:checked) { color: var(--u-on-accent); background: var(--u-accent); box-shadow: none; }
+.u-delivery-slots td:has(:focus-visible) { outline: 3px solid var(--u-ink); outline-offset: 2px; }
+.u-delivery-slots input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.u-delivery-slots p { margin: 14px 0; font-size: 1.125rem; }
+@media (max-width: 480px) { .u-delivery-slots tbody th { font-size: .9375rem; } .u-delivery-slots tbody th, .u-delivery-slots thead th:first-child { width: 4.25rem; } .u-delivery-slots thead b { font-size: 1.5rem; } }
 </style>
-<form class="u-slots"><table><thead></thead><tbody></tbody></table><p role="status"></p><button type="button" class="u-btn main">Use this time</button></form>
+<form class="u-delivery-slots"><table><thead></thead><tbody></tbody></table><p role="status"></p><button type="button" class="u-btn main">Use this time</button></form>
 <script>
 const days = [['Thu', 24, 'Thursday 24 December'], ['Tue', 29, 'Tuesday 29 December'], ['Wed', 30, 'Wednesday 30 December'], ['Thu', 31, 'Thursday 31 December']], times = { '8 to 12': [6, 4, 4, 0], '12 to 16': [0, 2, 2, 3], '16 to 20': [0, 5, 0, 3] };
-const root = document.querySelector('.u-slots'), low = Math.min(...Object.values(times).flat().filter(Boolean));
+const root = document.querySelector('.u-delivery-slots'), low = Math.min(...Object.values(times).flat().filter(Boolean));
 root.querySelector('thead').innerHTML = `<tr><th></th>${days.map(([day, date]) => `<th scope="col">${day}<b>${date}</b></th>`).join('')}</tr>`;
 root.querySelector('tbody').innerHTML = Object.entries(times).map(([time, prices]) => `<tr><th scope="row">${time}</th>${prices.map((price, i) => price ? `<td class="${price === low ? 'low' : ''}"><input type="radio" name="slot" value="${days[i][2]}, between ${time.replace(' to ', ':00 and ')}:00" data-price="${price}" aria-label="${days[i][2]}, ${time}, £${price}" ${i === 2 && price === low ? 'checked' : ''}>£${price}</td>` : '<td class="full">Full</td>').join('')}</tr>`).join('');
 const show = () => { const pick = root.querySelector(':checked'); root.querySelector('p').textContent = `${pick.value}, for £${pick.dataset.price}.`; };
@@ -485,16 +485,16 @@ Stage: 420
 ```html
 <style>
 /*btn*/
-.u-shelf { width: min(19rem, 100%); font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-shelf svg { display: block; width: 100%; }
-.u-shelf .gone { fill: none; stroke: #17191c; stroke-width: 1.5; stroke-dasharray: 3 5; opacity: .5; }
-.u-shelf h3 { margin: 16px 0 2px; font-size: 2.5rem; line-height: .95; font-weight: 850; letter-spacing: -.06em; }
-.u-shelf p { margin: 0 0 16px; min-height: 2.8em; }
-.u-shelf .u-btn { width: 100%; }
+.u-stock-level { width: min(19rem, 100%); font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-stock-level svg { display: block; width: 100%; }
+.u-stock-level .gone { fill: none; stroke: #17191c; stroke-width: 1.5; stroke-dasharray: 3 5; opacity: .5; }
+.u-stock-level h3 { margin: 16px 0 2px; font-size: 2.5rem; line-height: .95; font-weight: 850; letter-spacing: -.06em; }
+.u-stock-level p { margin: 0 0 16px; min-height: 2.8em; }
+.u-stock-level .u-btn { width: 100%; }
 </style>
-<section class="u-shelf"><svg viewBox="0 0 300 176" aria-hidden="true"></svg><h3 role="status"></h3><p></p><button type="button" class="u-btn main"></button></section>
+<section class="u-stock-level"><svg viewBox="0 0 300 176" aria-hidden="true"></svg><h3 role="status"></h3><p></p><button type="button" class="u-btn main"></button></section>
 <script>
-const root = document.querySelector('.u-shelf'), places = 10, button = root.querySelector('button');
+const root = document.querySelector('.u-stock-level'), places = 10, button = root.querySelector('button');
 let left = 4;
 const jar = i => { const x = 8 + i % 5 * 59, y = i < 5 ? 8 : 94; return i < left ? `<path fill="#f2542d" d="M${x + 4} ${y + 14}h40q4 0 4 5v38q0 7-7 7H${x + 7}q-7 0-7-7V${y + 19}q0-5 4-5z"/><path fill="#17191c" d="M${x + 4} ${y}h40v12h-40z"/><path fill="#fff3c4" d="M${x} ${y + 28}h48v20H${x}z"/>` : `<path class="gone" d="M${x + 4} ${y}h40v14q4 0 4 5v38q0 7-7 7H${x + 7}q-7 0-7-7V${y + 19}q0-5 4-5z"/>`; };
 const show = () => {
@@ -604,25 +604,25 @@ Stage: wide 540
 ```html
 <style>
 /*btn*/
-.u-story { width: min(40rem, 100%); font: 1.125rem/1.6 var(--u-font); color: var(--u-ink); }
-.u-story h2 { margin: 0 0 14px; font-size: clamp(2.25rem, 6vw, 4rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; text-wrap: balance; }
-.u-story p { margin: 0 0 .9em; }
-.u-story form { margin-top: 24px; padding: 20px 22px 22px; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); line-height: 1.4; }
-.u-story form h3 { margin: 0 0 4px; font-size: 1.5rem; line-height: 1.1; letter-spacing: -.045em; }
-.u-story form div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
-.u-story label { position: relative; padding: 14px 16px 16px; border: 1px solid; border-radius: var(--u-r-control); cursor: pointer; }
-.u-story label b { display: block; margin-bottom: 4px; font-size: 2.5rem; line-height: .95; font-weight: 850; letter-spacing: -.065em; }
-.u-story label input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.u-story label:has(:checked) { color: #17191c; background: var(--u-mark); outline: 2px solid var(--u-ink); }
-.u-story label:has(:focus-visible) { outline: 3px solid var(--u-ink); outline-offset: 3px; }
-.u-story form footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 1rem; }
-.u-story a { color: inherit; }
-@media (max-width: 480px) { .u-story form div { grid-template-columns: 100%; } }
+.u-paywall { width: min(40rem, 100%); font: 1.125rem/1.6 var(--u-font); color: var(--u-ink); }
+.u-paywall h2 { margin: 0 0 14px; font-size: clamp(2.25rem, 6vw, 4rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; text-wrap: balance; }
+.u-paywall p { margin: 0 0 .9em; }
+.u-paywall form { margin-top: 24px; padding: 20px 22px 22px; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); line-height: 1.4; }
+.u-paywall form h3 { margin: 0 0 4px; font-size: 1.5rem; line-height: 1.1; letter-spacing: -.045em; }
+.u-paywall form div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+.u-paywall label { position: relative; padding: 14px 16px 16px; border: 1px solid; border-radius: var(--u-r-control); cursor: pointer; }
+.u-paywall label b { display: block; margin-bottom: 4px; font-size: 2.5rem; line-height: .95; font-weight: 850; letter-spacing: -.065em; }
+.u-paywall label input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.u-paywall label:has(:checked) { color: #17191c; background: var(--u-mark); outline: 2px solid var(--u-ink); }
+.u-paywall label:has(:focus-visible) { outline: 3px solid var(--u-ink); outline-offset: 3px; }
+.u-paywall form footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 1rem; }
+.u-paywall a { color: inherit; }
+@media (max-width: 480px) { .u-paywall form div { grid-template-columns: 100%; } }
 </style>
-<article class="u-story"><h2>The bridge shuts in March. Nobody has told the ducks</h2><p>Forty-one of them live under the third arch, where the water stays open all winter and the baker’s bin is close.</p><p>The council says the work will take nine weeks. It has a plan for the buses, a plan for the school run, and a phone number for anyone with a boat.</p>
+<article class="u-paywall"><h2>The bridge shuts in March. Nobody has told the ducks</h2><p>Forty-one of them live under the third arch, where the water stays open all winter and the baker’s bin is close.</p><p>The council says the work will take nine weeks. It has a plan for the buses, a plan for the school run, and a phone number for anyone with a boat.</p>
   <form><h3>You’ve read your three free ones this month</h3>There are three more on 1 January. Until then:<div><label><input type="radio" name="how" value="Pay £1 and read on" checked><b>£1</b>Just this story</label><label><input type="radio" name="how" value="Pay £5 a month"><b>£5</b>Every story for a month. Stop when you like</label></div><footer><button class="u-btn main">Pay £1 and read on</button><span>Already paying? <a href="/sign-in">Sign in</a></span></footer></form></article>
 <script>
-const root = document.querySelector('.u-story'), form = root.querySelector('form'), pay = form.querySelector('button');
+const root = document.querySelector('.u-paywall'), form = root.querySelector('form'), pay = form.querySelector('button');
 form.addEventListener('change', event => { pay.textContent = event.target.value; });
 form.addEventListener('submit', event => {
   event.preventDefault();

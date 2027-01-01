@@ -1,15 +1,15 @@
 <style>
 /*btn*/
-.u-list { width: min(30rem, 100%); margin: 0; padding: 0; list-style: none; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 10px 9px 16px; }
-.u-list li + li { border-top: 1px solid var(--u-line); }
+.u-messages { width: min(30rem, 100%); margin: 0; padding: 0; list-style: none; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-messages li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 10px 9px 16px; }
+.u-messages li + li { border-top: 1px solid var(--u-line); }
 .u-toast { position: fixed; left: 16px; bottom: 16px; z-index: 10; display: flex; align-items: center; gap: 12px; box-sizing: border-box; max-width: calc(100% - 32px); padding: 6px 6px 6px 18px; font: 1rem/1.35 var(--u-font); color: #fff; background: #17191c; border-radius: var(--u-r-panel); }
 .u-toast:empty { display: none; }
 .u-toast button { min-height: 44px; padding: 0 14px; font: 700 1rem/1 var(--u-font); color: #17191c; background: #fff; border: 0; border-radius: var(--u-r-control); cursor: pointer; outline-color: #fff; }
 .u-toast button:hover { background: var(--u-mark); }
 </style>
 
-<ul class="u-list" id="messages">
+<ul class="u-messages" id="messages">
   <li><span>Invoice 2041 from Kaveri Print</span><button type="button" class="u-btn">Archive</button></li>
   <li><span>Site visit moved to Friday</span><button type="button" class="u-btn">Archive</button></li>
   <li><span>Paint samples have shipped</span><button type="button" class="u-btn">Archive</button></li>

@@ -22,16 +22,16 @@ Stage: half 500
 <style>
 /*btn*/
 /*range*/
-.u-tape { width: min(26rem, 100%); font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
-.u-tape > svg { display: block; width: 100%; }
-.u-tape .reel { transform-box: fill-box; transform-origin: center; animation: u-reel 4s linear infinite paused; }
-.u-tape.on .reel { animation-play-state: running; }
-.u-tape footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; white-space: nowrap; }
-.u-tape footer .main { min-width: 7rem; min-height: 52px; font-size: 1.125rem; }
-.u-tape footer span { margin-left: auto; font-weight: 600; }
+.u-audio-player { width: min(26rem, 100%); font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
+.u-audio-player > svg { display: block; width: 100%; }
+.u-audio-player .reel { transform-box: fill-box; transform-origin: center; animation: u-reel 4s linear infinite paused; }
+.u-audio-player.on .reel { animation-play-state: running; }
+.u-audio-player footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; white-space: nowrap; }
+.u-audio-player footer .main { min-width: 7rem; min-height: 52px; font-size: 1.125rem; }
+.u-audio-player footer span { margin-left: auto; font-weight: 600; }
 @keyframes u-reel { to { rotate: -360deg; } }
 </style>
-<section class="u-tape" aria-label="The Night Ferry, side B">
+<section class="u-audio-player" aria-label="The Night Ferry, side B">
   <svg viewBox="0 0 400 252" aria-hidden="true"><rect width="400" height="252" rx="16" fill="#17191c"/><rect x="22" y="20" width="356" height="150" rx="8" fill="#f8b62b"/><path fill="#f2542d" d="M22 128h356v18H22z"/><path fill="#2745bd" d="M22 146h356v16q0 8-8 8H30q-8 0-8-8z"/><text x="38" y="62" font-family="var(--u-font)" font-weight="850" font-size="34" letter-spacing="-2" word-spacing="3" fill="#17191c">The Night Ferry</text><text x="360" y="60" text-anchor="end" font-family="var(--u-font)" font-weight="700" font-size="20" fill="#17191c">side B</text><clipPath id="tape-window"><rect x="96" y="82" width="208" height="68" rx="34"/></clipPath><rect x="96" y="82" width="208" height="68" rx="34" fill="#17191c"/><g clip-path="url(#tape-window)"><circle class="pack" cx="134" cy="116" fill="#7a4a2c"/><circle class="pack" cx="266" cy="116" fill="#7a4a2c"/></g><g class="reel"><circle cx="134" cy="116" r="22" fill="#fff"/><path d="M134 98v8m0 20v8m-18-18h8m20 0h8" stroke="#17191c" stroke-width="6"/></g><g class="reel"><circle cx="266" cy="116" r="22" fill="#fff"/><path d="M266 98v8m0 20v8m-18-18h8m20 0h8" stroke="#17191c" stroke-width="6"/></g><path fill="#3a3e45" d="m82 252 12-50h212l12 50z"/><g fill="#17191c"><circle cx="128" cy="232" r="7"/><circle cx="272" cy="232" r="7"/><path d="M186 224h28v28h-28z"/></g></svg>
   <div class="u-range"><input type="range" min="0" max="1000" value="0" aria-label="Position"></div>
   <footer><button type="button" class="u-btn main">Play</button><button type="button" class="u-btn">Back 10 s</button><button type="button" class="u-btn" aria-label="Speed">1×</button><span></span></footer>
@@ -39,7 +39,7 @@ Stage: half 500
 <script>
 /*song-js*/
 /*clock-js*/
-const root = document.querySelector('.u-tape'), tape = song(38), player = new Audio(tape.url), [play, back, speed] = root.querySelectorAll('button'), bar = root.querySelector('input'), packs = root.querySelectorAll('.pack');
+const root = document.querySelector('.u-audio-player'), tape = song(38), player = new Audio(tape.url), [play, back, speed] = root.querySelectorAll('button'), bar = root.querySelector('input'), packs = root.querySelectorAll('.pack');
 const show = () => {
   const at = player.currentTime / tape.seconds;
   bar.value = at * 1000; bar.parentElement.style.setProperty('--at', at); bar.setAttribute('aria-valuetext', `${clock(player.currentTime)} of ${clock(tape.seconds)}`);
@@ -440,21 +440,21 @@ Also: story viewer, status updates
 Stage: 560
 ```html
 <style>
-.u-week { position: relative; width: min(17.5rem, 100%); aspect-ratio: 9 / 16; overflow: hidden; font: 700 1.5rem/1.1 var(--u-font); letter-spacing: -.035em; color: #fff; background: #17191c; border-radius: 16px; user-select: none; touch-action: manipulation; }
-.u-week img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 88%; }
-.u-week ol { position: absolute; inset: 10px 10px auto; z-index: 1; display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.u-week li { flex: 1; height: 6px; overflow: hidden; background: #fff; border: 1px solid #17191c; border-radius: 3px; }
-.u-week li::before { content: ""; display: block; height: 100%; background: #17191c; transform: scaleX(var(--n, 0)); transform-origin: 0; }
-.u-week p { position: absolute; inset: auto 0 0; margin: 0; padding: 18px 20px 24px; background: #17191c; }
-.u-week p span { display: block; margin-bottom: 4px; font-size: 1rem; letter-spacing: 0; font-weight: 600; }
-.u-week button { position: absolute; top: 0; bottom: 0; z-index: 2; width: 34%; background: none; border: 0; outline-offset: -6px; outline-color: #fff; cursor: pointer; }
-.u-week button + button { right: 0; width: 66%; }
+.u-stories { position: relative; width: min(17.5rem, 100%); aspect-ratio: 9 / 16; overflow: hidden; font: 700 1.5rem/1.1 var(--u-font); letter-spacing: -.035em; color: #fff; background: #17191c; border-radius: 16px; user-select: none; touch-action: manipulation; }
+.u-stories img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 88%; }
+.u-stories ol { position: absolute; inset: 10px 10px auto; z-index: 1; display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.u-stories li { flex: 1; height: 6px; overflow: hidden; background: #fff; border: 1px solid #17191c; border-radius: 3px; }
+.u-stories li::before { content: ""; display: block; height: 100%; background: #17191c; transform: scaleX(var(--n, 0)); transform-origin: 0; }
+.u-stories p { position: absolute; inset: auto 0 0; margin: 0; padding: 18px 20px 24px; background: #17191c; }
+.u-stories p span { display: block; margin-bottom: 4px; font-size: 1rem; letter-spacing: 0; font-weight: 600; }
+.u-stories button { position: absolute; top: 0; bottom: 0; z-index: 2; width: 34%; background: none; border: 0; outline-offset: -6px; outline-color: #fff; cursor: pointer; }
+.u-stories button + button { right: 0; width: 66%; }
 </style>
-<section class="u-week" aria-label="A week at the lighthouse"><img alt=""><ol aria-hidden="true"></ol><p aria-live="polite"><span></span><b></b></p><button type="button" aria-label="Back"></button><button type="button" aria-label="Next"></button></section>
+<section class="u-stories" aria-label="A week at the lighthouse"><img alt=""><ol aria-hidden="true"></ol><p aria-live="polite"><span></span><b></b></p><button type="button" aria-label="Back"></button><button type="button" aria-label="Next"></button></section>
 <script>
 /*art-js*/
 const days = [['Monday', 'The supply boat came on time, which never happens.', 18], ['Tuesday', 'Fog. I played cards against myself and lost.', 23], ['Thursday', 'Cleaned all 1,008 pieces of glass.', 10], ['Friday', 'Walked to the far end. The seals looked away.', 26], ['Sunday', 'Come and stay. There’s a spare bed in May.', 12]], each = 6000;
-const root = document.querySelector('.u-week'), bars = root.querySelector('ol'), [back, next] = root.querySelectorAll('button'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.querySelector('.u-stories'), bars = root.querySelector('ol'), [back, next] = root.querySelectorAll('button'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 bars.innerHTML = '<li></li>'.repeat(days.length);
 let at = 0, gone = 0, held = still, before;
 const show = () => { const [day, text, n] = days[at]; root.querySelector('img').src = art(n, 1200, 900); root.querySelector('span').textContent = day; root.querySelector('b').textContent = text; };
@@ -574,18 +574,18 @@ Stage: half 420
 ```html
 <style>
 /*btn*/
-.u-keys { width: min(34rem, 100%); font: 1rem/1.2 var(--u-font); color: var(--u-ink); }
-.u-keys > div { --n: 10; position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); height: 210px; margin-bottom: 14px; padding: 12px 8px 8px; background: #17191c; border-radius: var(--u-r-panel); touch-action: none; user-select: none; }
-.u-keys > div button { position: relative; display: grid; align-content: end; justify-items: center; padding: 0 0 14px; font: 700 1rem/1 var(--u-font); color: #17191c; background: #fff; border: 1px solid #17191c; border-top: 0; border-radius: 0 0 6px 6px; box-shadow: inset 0 -7px var(--u-line); outline-offset: -5px; cursor: pointer; }
-.u-keys > div button.black { position: absolute; top: 12px; left: calc(8px + var(--x) * (100% - 16px) / var(--n)); z-index: 1; width: calc((100% - 16px) / var(--n) * .7); height: 118px; padding-bottom: 12px; color: #fff; background: #17191c; border-radius: 0 0 5px 5px; box-shadow: inset 0 -7px #3a3e45; translate: -50%; }
-.u-keys > div button.on { color: #17191c; background: #f2542d; box-shadow: inset 0 5px #b0300c; }
-@media (max-width: 480px) { .u-keys > div { --n: 8; height: 190px; } .u-keys > div button.black { height: 106px; } .u-keys > div button:nth-child(n + 14) { display: none; } }
-@media (pointer: coarse) { .u-keys > div button { font-size: 0; } }
+.u-piano { width: min(34rem, 100%); font: 1rem/1.2 var(--u-font); color: var(--u-ink); }
+.u-piano > div { --n: 10; position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); height: 210px; margin-bottom: 14px; padding: 12px 8px 8px; background: #17191c; border-radius: var(--u-r-panel); touch-action: none; user-select: none; }
+.u-piano > div button { position: relative; display: grid; align-content: end; justify-items: center; padding: 0 0 14px; font: 700 1rem/1 var(--u-font); color: #17191c; background: #fff; border: 1px solid #17191c; border-top: 0; border-radius: 0 0 6px 6px; box-shadow: inset 0 -7px var(--u-line); outline-offset: -5px; cursor: pointer; }
+.u-piano > div button.black { position: absolute; top: 12px; left: calc(8px + var(--x) * (100% - 16px) / var(--n)); z-index: 1; width: calc((100% - 16px) / var(--n) * .7); height: 118px; padding-bottom: 12px; color: #fff; background: #17191c; border-radius: 0 0 5px 5px; box-shadow: inset 0 -7px #3a3e45; translate: -50%; }
+.u-piano > div button.on { color: #17191c; background: #f2542d; box-shadow: inset 0 5px #b0300c; }
+@media (max-width: 480px) { .u-piano > div { --n: 8; height: 190px; } .u-piano > div button.black { height: 106px; } .u-piano > div button:nth-child(n + 14) { display: none; } }
+@media (pointer: coarse) { .u-piano > div button { font-size: 0; } }
 </style>
-<section class="u-keys" aria-label="Piano"><div></div><button type="button" class="u-btn main">Play this week’s tune</button></section>
+<section class="u-piano" aria-label="Piano"><div></div><button type="button" class="u-btn main">Play this week’s tune</button></section>
 <script>
 /*note-js*/
-const root = document.querySelector('.u-keys'), board = root.querySelector('div'), tune = root.querySelector('.main');
+const root = document.querySelector('.u-piano'), board = root.querySelector('div'), tune = root.querySelector('.main');
 const names = ['C', 'C sharp', 'D', 'D sharp', 'E', 'F', 'F sharp', 'G', 'G sharp', 'A', 'A sharp', 'B'], letters = 'awsedftgyhujkolp;'; let white = 0;
 board.innerHTML = Array.from({ length: 17 }, (_, i) => { const dark = names[i % 12].includes('sharp'); if (!dark) white++; return `<button type="button" data-i="${i}" class="${dark ? 'black' : ''}" style="--x: ${white}" aria-label="${names[i % 12]}">${letters[i].toUpperCase()}</button>`; }).join('');
 const keys = [...board.children], fingers = new Map();

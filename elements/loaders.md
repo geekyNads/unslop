@@ -325,12 +325,12 @@ Stage: 500
 <style>
 /*kit*/
 /*btn*/
-.u-line { overflow: hidden; } .u-line .people { display: flex; gap: 4px; width: max-content; margin: 0 0 16px -20px; } .u-line .people.step { translate: -48px; transition: translate .6s; } .u-line img { display: block; width: 44px; border: 2px solid #17191c; border-radius: 10px 10px 0 0; border-bottom-width: 6px; } .u-line .u-big { display: block; } .u-line h3 { margin: 8px 0 6px; } .u-line .u-btn { width: 100%; margin-top: 14px; }
+.u-queue-place { overflow: hidden; } .u-queue-place .people { display: flex; gap: 4px; width: max-content; margin: 0 0 16px -20px; } .u-queue-place .people.step { translate: -48px; transition: translate .6s; } .u-queue-place img { display: block; width: 44px; border: 2px solid #17191c; border-radius: 10px 10px 0 0; border-bottom-width: 6px; } .u-queue-place .u-big { display: block; } .u-queue-place h3 { margin: 8px 0 6px; } .u-queue-place .u-btn { width: 100%; margin-top: 14px; }
 </style>
-<section class="u-box u-line"><div class="people" aria-hidden="true"></div><b class="u-big"></b><div role="status"><h3></h3><p></p></div><button type="button" class="u-btn main" hidden>Choose seats</button></section>
+<section class="u-box u-queue-place"><div class="people" aria-hidden="true"></div><b class="u-big"></b><div role="status"><h3></h3><p></p></div><button type="button" class="u-btn main" hidden>Choose seats</button></section>
 <script>
 /*face-js*/
-const root = document.querySelector('.u-line'), line = root.querySelector('.people'), big = root.querySelector('.u-big'), say = root.querySelector('h3'), more = root.querySelector('p'); let front = 214, who = 0;
+const root = document.querySelector('.u-queue-place'), line = root.querySelector('.people'), big = root.querySelector('.u-big'), say = root.querySelector('h3'), more = root.querySelector('p'); let front = 214, who = 0;
 line.innerHTML = Array.from({ length: 9 }, () => `<img src="${face(who++)}" alt="">`).join('');
 const show = () => { const mins = Math.ceil(front / 32); big.textContent = front || 'You'; say.textContent = front ? front === 1 ? 'person in front of you' : 'people in front of you' : 'It’s your turn'; more.textContent = front ? `About ${mins} ${mins === 1 ? 'minute' : 'minutes'}. Go and do something else, the tab will say when.` : 'You’ve got ten minutes to choose. Nobody can take your place.'; document.title = front ? `${front} in front of you` : 'It’s your turn'; root.querySelector('button').hidden = front > 0; line.hidden = !front; };
 const timer = setInterval(() => { front = Math.max(0, front - 5 - Math.floor(Math.random() * 14)); line.classList.add('step'); setTimeout(() => { line.classList.remove('step'); line.firstChild.remove(); line.insertAdjacentHTML('beforeend', `<img src="${face(who++)}" alt="">`); }, 640); show(); if (!front) clearInterval(timer); }, 1500); show();

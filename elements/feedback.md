@@ -72,15 +72,15 @@ Also: notice bar, top banner, promo bar
 Stage: wide 220
 ```html
 <style>
-.u-strip { width: 100%; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
-.u-strip p { margin: 0; padding: 11px 20px; text-align: center; color: #fff; background: #17191c; }
-.u-strip a { font-weight: 700; color: var(--u-mark); text-underline-offset: 4px; }
-.u-strip header { display: flex; justify-content: space-between; align-items: baseline; padding: 20px; font-weight: 600; }
-.u-strip header b { font-size: 1.25rem; letter-spacing: -.03em; }
+.u-announcement { width: 100%; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
+.u-announcement p { margin: 0; padding: 11px 20px; text-align: center; color: #fff; background: #17191c; }
+.u-announcement a { font-weight: 700; color: var(--u-mark); text-underline-offset: 4px; }
+.u-announcement header { display: flex; justify-content: space-between; align-items: baseline; padding: 20px; font-weight: 600; }
+.u-announcement header b { font-size: 1.25rem; letter-spacing: -.03em; }
 </style>
-<div class="u-strip"><p data-until="2027-01-07">Open until 21:00 on Thursday, with mulled apple. <a href="/thursday">Who’s reading</a></p><header><b>Second Shelf Books</b><span>Basket</span></header></div>
+<div class="u-announcement"><p data-until="2027-01-07">Open until 21:00 on Thursday, with mulled apple. <a href="/thursday">Who’s reading</a></p><header><b>Second Shelf Books</b><span>Basket</span></header></div>
 <script>
-const line = document.querySelector('.u-strip p');
+const line = document.querySelector('.u-announcement p');
 if (new Date(line.dataset.until) < new Date()) line.remove();
 </script>
 ```
@@ -143,26 +143,26 @@ Stage: half 460
 ```html
 <style>
 /*btn*/
-.u-news { box-sizing: border-box; width: min(24rem, 100%); font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
-.u-news header { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 18px; border-bottom: 1px solid var(--u-ink); }
-.u-news h3 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; }
-.u-news header button { min-height: 44px; padding: 0 10px; font: 600 1rem/1 var(--u-font); color: var(--u-accent); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; }
-.u-news h4 { margin: 0; padding: 12px 18px 4px; font-size: 1rem; font-weight: 400; color: var(--u-muted); }
-.u-news ul { margin: 0; padding: 0; list-style: none; }
-.u-news li { position: relative; padding: 9px 18px 11px 42px; }
-.u-news li::before { content: ""; position: absolute; left: 18px; top: 15px; width: 10px; height: 10px; box-sizing: border-box; border: 1.5px solid var(--u-edge); border-radius: 2px; }
-.u-news li.new::before { background: var(--u-accent); border-color: var(--u-accent); }
-.u-news li.new b { font-weight: 750; }
-.u-news li b { font-weight: 500; }
-.u-news li div { display: flex; gap: 8px; margin-top: 8px; }
+.u-notifications { box-sizing: border-box; width: min(24rem, 100%); font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
+.u-notifications header { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 18px; border-bottom: 1px solid var(--u-ink); }
+.u-notifications h3 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; }
+.u-notifications header button { min-height: 44px; padding: 0 10px; font: 600 1rem/1 var(--u-font); color: var(--u-accent); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; }
+.u-notifications h4 { margin: 0; padding: 12px 18px 4px; font-size: 1rem; font-weight: 400; color: var(--u-muted); }
+.u-notifications ul { margin: 0; padding: 0; list-style: none; }
+.u-notifications li { position: relative; padding: 9px 18px 11px 42px; }
+.u-notifications li::before { content: ""; position: absolute; left: 18px; top: 15px; width: 10px; height: 10px; box-sizing: border-box; border: 1.5px solid var(--u-edge); border-radius: 2px; }
+.u-notifications li.new::before { background: var(--u-accent); border-color: var(--u-accent); }
+.u-notifications li.new b { font-weight: 750; }
+.u-notifications li b { font-weight: 500; }
+.u-notifications li div { display: flex; gap: 8px; margin-top: 8px; }
 </style>
-<section class="u-news" aria-label="Notifications"><header><h3></h3><button type="button"></button></header>
+<section class="u-notifications" aria-label="Notifications"><header><h3></h3><button type="button"></button></header>
   <h4>Needs an answer</h4><ul><li class="new"><b>Can the plumber come on Tuesday at 9?</b><div><button type="button" class="u-btn main">Yes</button><button type="button" class="u-btn">Another day</button></div></li></ul>
   <h4>Today</h4><ul><li class="new"><b>Mrs Oyelaran took in a parcel for you</b></li><li class="new"><b>Bins go out tonight, not tomorrow</b></li></ul>
   <h4>Monday</h4><ul><li><b>Minutes from the meeting are up</b></li></ul>
 </section>
 <script>
-const root = document.querySelector('.u-news'), title = root.querySelector('h3'), all = root.querySelector('header button');
+const root = document.querySelector('.u-notifications'), title = root.querySelector('h3'), all = root.querySelector('header button');
 let before;
 const count = () => { const n = root.querySelectorAll('li.new').length; title.textContent = n ? `${n} new` : 'Nothing new'; all.textContent = before ? 'Undo' : 'Mark all as read'; all.style.visibility = n || before ? '' : 'hidden'; };
 all.addEventListener('click', () => {
@@ -266,18 +266,18 @@ Stage: half 320
 ```html
 <style>
 /*btn*/
-.u-site { position: relative; box-sizing: border-box; width: min(27rem, 100%); height: 240px; padding: 22px; overflow: hidden; font: 1rem/1.5 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-site i { position: absolute; left: 0; top: 0; width: 100%; height: 7px; background: var(--u-accent); transform-origin: 0; scale: 0 1; }
-.u-site nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.u-site nav .u-btn { --pad: 13px; }
-.u-site h3 { margin: 0 0 4px; font-size: 1.75rem; line-height: 1.1; letter-spacing: -.035em; outline-color: transparent; }
-.u-site p { margin: 0; }
-.u-site main { transition: opacity .2s; }
-.u-site.busy main { opacity: .45; }
+.u-page-load { position: relative; box-sizing: border-box; width: min(27rem, 100%); height: 240px; padding: 22px; overflow: hidden; font: 1rem/1.5 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-page-load i { position: absolute; left: 0; top: 0; width: 100%; height: 7px; background: var(--u-accent); transform-origin: 0; scale: 0 1; }
+.u-page-load nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.u-page-load nav .u-btn { --pad: 13px; }
+.u-page-load h3 { margin: 0 0 4px; font-size: 1.75rem; line-height: 1.1; letter-spacing: -.035em; outline-color: transparent; }
+.u-page-load p { margin: 0; }
+.u-page-load main { transition: opacity .2s; }
+.u-page-load.busy main { opacity: .45; }
 </style>
-<div class="u-site"><i></i><nav aria-label="Pages"><button type="button" class="u-btn">Walks</button><button type="button" class="u-btn">Weather</button><button type="button" class="u-btn">Huts</button></nav><main><h3 tabindex="-1">Walks</h3><p>Fourteen routes, sorted by how wet your feet will get.</p></main></div>
+<div class="u-page-load"><i></i><nav aria-label="Pages"><button type="button" class="u-btn">Walks</button><button type="button" class="u-btn">Weather</button><button type="button" class="u-btn">Huts</button></nav><main><h3 tabindex="-1">Walks</h3><p>Fourteen routes, sorted by how wet your feet will get.</p></main></div>
 <script>
-const root = document.querySelector('.u-site'), bar = root.querySelector('i'), main = root.querySelector('main');
+const root = document.querySelector('.u-page-load'), bar = root.querySelector('i'), main = root.querySelector('main');
 const pages = { Walks: 'Fourteen routes, sorted by how wet your feet will get.', Weather: 'Snow above 600 metres tonight. Clear by ten tomorrow.', Huts: 'Three have a fire going. Bring your own matches.' };
 const load = name => new Promise(done => setTimeout(done, 1600, `<h3 tabindex="-1">${name}</h3><p>${pages[name]}</p>`)); // stands in for fetch()
 root.querySelector('nav').addEventListener('click', async event => {
@@ -306,18 +306,18 @@ Also: loader, loading indicator, activity indicator
 ```html
 <style>
 /*btn*/
-.u-wait { display: grid; justify-items: center; gap: 16px; font: 600 1.0625rem/1.3 var(--u-font); color: var(--u-ink); }
-.u-wait svg { width: 72px; height: 72px; animation: u-turn 1s steps(12) infinite; }
-.u-wait path { stroke: var(--u-ink); stroke-width: 7; }
-.u-wait path:first-child { stroke: var(--u-accent); stroke-width: 13; }
-.u-wait p { margin: 0; }
+.u-spinner { display: grid; justify-items: center; gap: 16px; font: 600 1.0625rem/1.3 var(--u-font); color: var(--u-ink); }
+.u-spinner svg { width: 72px; height: 72px; animation: u-turn 1s steps(12) infinite; }
+.u-spinner path { stroke: var(--u-ink); stroke-width: 7; }
+.u-spinner path:first-child { stroke: var(--u-accent); stroke-width: 13; }
+.u-spinner p { margin: 0; }
 @keyframes u-turn { to { rotate: 360deg; } }
 @keyframes u-blink { 50% { opacity: .35; } }
-@media (prefers-reduced-motion: reduce) { .u-wait svg { animation: u-blink 2.4s ease-in-out infinite; } }
+@media (prefers-reduced-motion: reduce) { .u-spinner svg { animation: u-blink 2.4s ease-in-out infinite; } }
 </style>
-<div class="u-wait" role="status"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><p></p></div>
+<div class="u-spinner" role="status"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><p></p></div>
 <script>
-const wait = document.querySelector('.u-wait'), text = wait.querySelector('p');
+const wait = document.querySelector('.u-spinner'), text = wait.querySelector('p');
 wait.querySelector('svg').innerHTML = Array.from({ length: 12 }, (_, i) => `<path d="M50 6v${i ? 15 : 25}" transform="rotate(${i * 30} 50 50)"/>`).join('');
 text.textContent = 'Looking for trains';
 const slow = setTimeout(() => { text.textContent = 'Still looking. It’s slow today'; }, 5000);
@@ -339,21 +339,21 @@ Stage: 360
 ```html
 <style>
 /*btn*/
-.u-board { width: 18.5rem; max-width: 100%; margin: 0; padding: 0; list-style: none; font: 1rem/24px var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-board li { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; padding: 13px 16px; }
-.u-board li + li { border-top: 1px solid var(--u-line); }
-.u-board img, .u-board i:first-child { grid-row: span 2; width: 44px; height: 44px; border-radius: var(--u-r-control); }
-.u-board b { font-weight: 650; }
-.u-board i { background: var(--u-line); border-radius: 3px; }
-.u-board i:nth-child(2) { width: 85%; height: 14px; margin: 5px 0; } .u-board i:nth-child(3) { width: 50%; height: 14px; margin: 5px 0; }
-.u-board[aria-busy="true"] { animation: u-pulse 2.4s ease-in-out infinite; }
+.u-skeleton { width: 18.5rem; max-width: 100%; margin: 0; padding: 0; list-style: none; font: 1rem/24px var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-skeleton li { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; padding: 13px 16px; }
+.u-skeleton li + li { border-top: 1px solid var(--u-line); }
+.u-skeleton img, .u-skeleton i:first-child { grid-row: span 2; width: 44px; height: 44px; border-radius: var(--u-r-control); }
+.u-skeleton b { font-weight: 650; }
+.u-skeleton i { background: var(--u-line); border-radius: 3px; }
+.u-skeleton i:nth-child(2) { width: 85%; height: 14px; margin: 5px 0; } .u-skeleton i:nth-child(3) { width: 50%; height: 14px; margin: 5px 0; }
+.u-skeleton[aria-busy="true"] { animation: u-pulse 2.4s ease-in-out infinite; }
 @keyframes u-pulse { 50% { background: color-mix(in srgb, var(--u-ground), var(--u-panel)); } }
-@media (prefers-reduced-motion: reduce) { .u-board { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .u-skeleton { animation: none !important; } }
 </style>
-<ul class="u-board" aria-label="Noticeboard"></ul><button type="button" class="u-btn">Load it</button>
+<ul class="u-skeleton" aria-label="Noticeboard"></ul><button type="button" class="u-btn">Load it</button>
 <script>
 /*face-js*/
-const board = document.querySelector('.u-board'), button = document.querySelector('.u-btn');
+const board = document.querySelector('.u-skeleton'), button = document.querySelector('.u-btn');
 const posts = [[2, 'Free apples by the gate', 'Bryn, an hour ago'], [7, 'Has anyone seen a grey cat?', 'Nadia, yesterday'], [11, 'Choir needs two basses', 'Tomos, on Sunday']];
 const wait = () => { board.ariaBusy = true; board.innerHTML = '<li><i></i><i></i><i></i></li>'.repeat(3); button.textContent = 'Load it'; };
 const show = () => { board.ariaBusy = false; board.innerHTML = posts.map(([n, text, who]) => `<li><img alt="" src="${face(n)}"><b>${text}</b><span>${who}</span></li>`).join(''); button.textContent = 'Start again'; };
@@ -407,23 +407,23 @@ Stage: wide 420
 <style>
 /*btn*/
 /*field*/
-.u-lost { display: grid; grid-template-columns: auto 1fr; gap: 20px 48px; align-items: center; width: min(56rem, 100%); font: 1.0625rem/1.45 var(--u-font); color: var(--u-ink); }
-.u-lost > svg { width: 250px; height: 300px; }
-.u-lost h2 { margin: 0 0 10px; font-size: clamp(2.25rem, 6vw, 3.5rem); line-height: .98; font-weight: 850; letter-spacing: -.055em; text-wrap: balance; }
-.u-lost p { margin: 0 0 18px; }
-.u-lost form { display: flex; gap: 8px; width: min(26rem, 100%); }
-.u-lost a { color: inherit; font-weight: 650; text-underline-offset: 4px; }
-.u-lost p:last-child { margin: 16px 0 0; }
-@media (max-width: 680px) { .u-lost { grid-template-columns: 1fr; } .u-lost > svg { width: 130px; height: 156px; } }
+.u-error-page { display: grid; grid-template-columns: auto 1fr; gap: 20px 48px; align-items: center; width: min(56rem, 100%); font: 1.0625rem/1.45 var(--u-font); color: var(--u-ink); }
+.u-error-page > svg { width: 250px; height: 300px; }
+.u-error-page h2 { margin: 0 0 10px; font-size: clamp(2.25rem, 6vw, 3.5rem); line-height: .98; font-weight: 850; letter-spacing: -.055em; text-wrap: balance; }
+.u-error-page p { margin: 0 0 18px; }
+.u-error-page form { display: flex; gap: 8px; width: min(26rem, 100%); }
+.u-error-page a { color: inherit; font-weight: 650; text-underline-offset: 4px; }
+.u-error-page p:last-child { margin: 16px 0 0; }
+@media (max-width: 680px) { .u-error-page { grid-template-columns: 1fr; } .u-error-page > svg { width: 130px; height: 156px; } }
 </style>
-<section class="u-lost">
+<section class="u-error-page">
   <svg viewBox="0 0 250 300" aria-hidden="true"><path d="M8 292h234" stroke="currentColor" stroke-width="4"/><g stroke="#17191c" stroke-width="2"><path fill="#f2542d" d="M14 60h36v230H14z"/><path fill="#fff" d="M50 34h28v256H50z"/><path fill="#17191c" d="M78 82h42v208H78z"/><path fill="none" stroke="currentColor" stroke-dasharray="7 7" d="M122 50h40v238h-40z"/><path fill="#ffd6c9" d="m166 288 44-219 33 7-44 219z" transform="translate(-4 -4)"/></g><path d="M20 90h24M20 100h24M56 64h16M85 112h28M85 122h28M85 262h28" stroke="#fff" stroke-width="4"/><path d="M56 64h16M56 250h16" stroke="#f2542d" stroke-width="4"/><text x="142" y="190" text-anchor="middle" font-family="var(--u-font)" font-weight="850" font-size="54" style="fill: var(--u-danger)">?</text></svg>
   <div><h2>This one isn’t on the shelf</h2><p>The page has moved, or it never existed. Were you looking for this?</p><form role="search"><input class="u-input" type="search" name="q" value="the salt road" aria-label="Search the library"><button class="u-btn main">Search</button></form><p>Or try <a href="/new">new books</a>, <a href="/hours">opening hours</a> or <a href="/ask">ask a librarian</a></p></div>
 </section>
 <script>
 // Turn the address into a guess: /boks/the-salt-road becomes "the salt road".
 const words = location.pathname.split('/').at(-1).replace(/\.\w+$/, '').replaceAll(/[-_]+/g, ' ').trim();
-if (words && !words.startsWith('src')) document.querySelector('.u-lost input').value = words;
+if (words && !words.startsWith('src')) document.querySelector('.u-error-page input').value = words;
 </script>
 ```
 
@@ -582,21 +582,21 @@ Stage: half 420
 ```html
 <style>
 /*btn*/
-.u-files { width: min(27rem, 100%); font: 1rem/1.35 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-files h3 { margin: 0; padding: 14px 18px; font-size: 1.25rem; letter-spacing: -.02em; border-bottom: 1px solid var(--u-ink); }
-.u-files ul { margin: 0; padding: 0; list-style: none; }
-.u-files li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 10px 10px 18px; }
-.u-files li + li { border-top: 1px solid var(--u-line); }
-.u-files b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.u-files span { grid-column: 1; color: var(--u-muted); }
-.u-files .bad span { color: var(--u-danger); }
-.u-files .u-btn { grid-column: 2; grid-row: 1 / span 2; --pad: 12px; }
-.u-files i { grid-column: 1; height: 8px; border: 1px solid var(--u-edge); border-radius: 3px; overflow: hidden; }
-.u-files i::before { content: ""; display: block; width: calc(var(--at) * 1%); height: 100%; background: var(--u-accent); transition: width .3s linear; }
+.u-uploads { width: min(27rem, 100%); font: 1rem/1.35 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-uploads h3 { margin: 0; padding: 14px 18px; font-size: 1.25rem; letter-spacing: -.02em; border-bottom: 1px solid var(--u-ink); }
+.u-uploads ul { margin: 0; padding: 0; list-style: none; }
+.u-uploads li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 10px 10px 18px; }
+.u-uploads li + li { border-top: 1px solid var(--u-line); }
+.u-uploads b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.u-uploads span { grid-column: 1; color: var(--u-muted); }
+.u-uploads .bad span { color: var(--u-danger); }
+.u-uploads .u-btn { grid-column: 2; grid-row: 1 / span 2; --pad: 12px; }
+.u-uploads i { grid-column: 1; height: 8px; border: 1px solid var(--u-edge); border-radius: 3px; overflow: hidden; }
+.u-uploads i::before { content: ""; display: block; width: calc(var(--at) * 1%); height: 100%; background: var(--u-accent); transition: width .3s linear; }
 </style>
-<section class="u-files" aria-label="Files"><h3 role="status"></h3><ul></ul></section>
+<section class="u-uploads" aria-label="Files"><h3 role="status"></h3><ul></ul></section>
 <script>
-const root = document.querySelector('.u-files'), list = root.querySelector('ul');
+const root = document.querySelector('.u-uploads'), list = root.querySelector('ul');
 let files = [{ name: 'Menu, front.pdf', size: 4.2, at: 100 }, { name: 'Menu, back.pdf', size: 3.9, at: 46 }, { name: 'Logo.tif', size: 81, at: 0, bad: 'Too big. The limit is 50 MB, so try a PDF' }, { name: 'Notes for the printer.txt', size: .1, at: 100 }];
 const draw = () => {
   root.querySelector('h3').textContent = files.every(file => file.at === 100) ? 'All sent' : `${files.filter(file => file.at === 100).length} of ${files.length} sent`;

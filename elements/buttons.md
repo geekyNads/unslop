@@ -192,15 +192,15 @@ Stage: 340
 ```html
 <style>
 /*btn*/
-.u-notes { position: relative; width: min(20rem, 100%); height: 276px; overflow: hidden; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-notes ul { height: 100%; margin: 0; padding: 0 0 72px; overflow: auto; box-sizing: border-box; list-style: none; }
-.u-notes li { padding: 12px 16px; border-bottom: 1px solid var(--u-line); }
-.u-notes li span { display: block; color: var(--u-muted); }
+.u-notebook { position: relative; width: min(20rem, 100%); height: 276px; overflow: hidden; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-notebook ul { height: 100%; margin: 0; padding: 0 0 72px; overflow: auto; box-sizing: border-box; list-style: none; }
+.u-notebook li { padding: 12px 16px; border-bottom: 1px solid var(--u-line); }
+.u-notebook li span { display: block; color: var(--u-muted); }
 .u-fab { position: absolute; right: 14px; bottom: 14px; min-height: 52px; gap: 0; }
 .u-fab span { max-width: 6rem; margin-left: 8px; overflow: hidden; white-space: nowrap; transition: max-width .2s, margin .2s; }
 .u-fab.small span { max-width: 0; margin: 0; }
 </style>
-<div class="u-notes">
+<div class="u-notebook">
   <button type="button" class="u-btn main u-fab"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New note</span></button>
   <ul tabindex="0" aria-label="Notes">
     <li>Shelf measurements<span>Alcove is 84.5 cm at the top</span></li>
@@ -213,7 +213,7 @@ Stage: 340
   </ul>
 </div>
 <script>
-const list = document.querySelector('.u-notes ul'), fab = document.querySelector('.u-fab');
+const list = document.querySelector('.u-notebook ul'), fab = document.querySelector('.u-fab');
 let last = 0;
 list.addEventListener('scroll', () => {
   fab.classList.toggle('small', list.scrollTop > Math.max(last, 8));
@@ -638,11 +638,11 @@ Stage: 480
 <style>
 /*kit*/
 /*btn*/
-.u-feed li { display: grid; grid-template-columns: 1fr 132px; align-items: center; gap: 12px; min-height: 74px; border-top: 1px solid; } .u-feed li b { display: block; font-size: 1.125rem; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; } .u-feed .count { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; } .u-feed .count .u-btn { --pad: 0; } .u-feed .count .add { grid-column: 1 / -1; } .u-feed output { font-size: 1.25rem; font-weight: 850; text-align: center; } .u-feed > p { padding-top: 14px; font-size: 1.375rem; font-weight: 850; letter-spacing: -.03em; border-top: 5px solid; }
+.u-add-count li { display: grid; grid-template-columns: 1fr 132px; align-items: center; gap: 12px; min-height: 74px; border-top: 1px solid; } .u-add-count li b { display: block; font-size: 1.125rem; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; } .u-add-count .count { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; } .u-add-count .count .u-btn { --pad: 0; } .u-add-count .count .add { grid-column: 1 / -1; } .u-add-count output { font-size: 1.25rem; font-weight: 850; text-align: center; } .u-add-count > p { padding-top: 14px; font-size: 1.375rem; font-weight: 850; letter-spacing: -.03em; border-top: 5px solid; }
 </style>
-<section class="u-box u-feed"><ul></ul><p role="status"></p></section>
+<section class="u-box u-add-count"><ul></ul><p role="status"></p></section>
 <script>
-const goods = [['Goat nuts', 4.5, 2, 9], ['Hoof oil', 6.2, 0, 9], ['Salt lick', 3, 1, 3]], root = document.querySelector('.u-feed'), list = root.querySelector('ul'), pounds = n => `£${n.toFixed(2)}`;
+const goods = [['Goat nuts', 4.5, 2, 9], ['Hoof oil', 6.2, 0, 9], ['Salt lick', 3, 1, 3]], root = document.querySelector('.u-add-count'), list = root.querySelector('ul'), pounds = n => `£${n.toFixed(2)}`;
 const show = () => { list.innerHTML = goods.map(([name, price, n, most]) => `<li><span><b>${name}</b>${n === most ? 'That’s all we’ve got' : pounds(price)}</span><div class="count">${n ? `<button type="button" class="u-btn" value="-1" aria-label="${n > 1 ? `One fewer ${name}` : `Take out ${name}`}">−</button><output>${n}</output><button type="button" class="u-btn" value="1" aria-label="One more ${name}" ${n === most ? 'disabled' : ''}>+</button>` : `<button type="button" class="u-btn main add" value="1" aria-label="Add ${name}">Add</button>`}</div></li>`).join(''); const many = goods.reduce((a, g) => a + g[2], 0); root.querySelector('p').textContent = many ? `${many} thing${many > 1 ? 's' : ''}, ${pounds(goods.reduce((a, g) => a + g[1] * g[2], 0))}` : 'Nothing in the basket yet'; };
 list.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; const li = b.closest('li'), i = [...list.children].indexOf(li); goods[i][2] += +b.value; show(); const all = [...list.children[i].querySelectorAll('button:not(:disabled)')]; (all.find(x => x.value === b.value) ?? all[0]).focus({ preventScroll: true }); }); show();
 </script>

@@ -55,10 +55,10 @@ Show: #photo-menu
 ```html
 <style>
 /*menu*/
-.u-photo { width: 100%; height: 280px; object-fit: cover; border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); -webkit-touch-callout: none; }
+.u-album-photo { width: 100%; height: 280px; object-fit: cover; border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); -webkit-touch-callout: none; }
 #photo-menu { inset: var(--y, 120px) auto auto var(--x, 96px); margin: 0; }
 </style>
-<img class="u-photo" tabindex="0" alt="Hills at dusk, from the train" aria-haspopup="menu">
+<img class="u-album-photo" tabindex="0" alt="Hills at dusk, from the train" aria-haspopup="menu">
 <div class="u-menu" id="photo-menu" popover role="menu">
   <button type="button" role="menuitem">Use as cover</button>
   <button type="button" role="menuitem">Copy picture</button>
@@ -69,7 +69,7 @@ Show: #photo-menu
 <script>
 /*menukeys-js*/
 /*art-js*/
-const photo = document.querySelector('.u-photo'), menu = document.getElementById('photo-menu');
+const photo = document.querySelector('.u-album-photo'), menu = document.getElementById('photo-menu');
 photo.src = art(4, 600, 420);
 menuKeys(menu);
 const openAt = (x, y) => {
@@ -110,20 +110,20 @@ Stage: wide 480
 .u-mega > nav :is(a, button):hover { background: var(--u-panel); }
 .u-mega > nav [aria-expanded="true"] { color: var(--u-on-accent); background: var(--u-accent); }
 .u-mega [aria-expanded="true"] svg { rotate: 180deg; }
-.u-sheet { display: grid; grid-template-columns: repeat(3, 1fr) 1.5fr; border-top: 1px solid var(--u-ink); }
-.u-sheet[hidden] { display: none; }
-.u-sheet section { padding: 20px 8px 20px 18px; border-right: 1px solid var(--u-line); }
-.u-sheet h3 { margin: 0 0 8px; font-size: 1.1875rem; letter-spacing: -.01em; }
-.u-sheet section a { display: block; padding: 6px 0; color: inherit; text-decoration: none; }
-.u-sheet section a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.u-sheet .pick { display: grid; grid-template-rows: 1fr auto; color: inherit; text-decoration: none; outline-offset: -4px; }
-.u-sheet .pick img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; }
-.u-sheet .pick span { color: #17191c; padding: 14px 18px; text-wrap: balance; font-size: 1.1875rem; font-weight: 700; line-height: 1.2; background: var(--u-mark); border-top: 1px solid var(--u-ink); }
-@media (max-width: 640px) { .u-sheet { grid-template-columns: 1fr 1fr; } .u-sheet section { border-bottom: 1px solid var(--u-line); } .u-sheet .pick { border-bottom: 0; } .u-mega > nav a:last-child { display: none; } .u-mega > nav :is(a, button) { padding: 0 14px; } }
+.u-mega-sheet { display: grid; grid-template-columns: repeat(3, 1fr) 1.5fr; border-top: 1px solid var(--u-ink); }
+.u-mega-sheet[hidden] { display: none; }
+.u-mega-sheet section { padding: 20px 8px 20px 18px; border-right: 1px solid var(--u-line); }
+.u-mega-sheet h3 { margin: 0 0 8px; font-size: 1.1875rem; letter-spacing: -.01em; }
+.u-mega-sheet section a { display: block; padding: 6px 0; color: inherit; text-decoration: none; }
+.u-mega-sheet section a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.u-mega-sheet .pick { display: grid; grid-template-rows: 1fr auto; color: inherit; text-decoration: none; outline-offset: -4px; }
+.u-mega-sheet .pick img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; }
+.u-mega-sheet .pick span { color: #17191c; padding: 14px 18px; text-wrap: balance; font-size: 1.1875rem; font-weight: 700; line-height: 1.2; background: var(--u-mark); border-top: 1px solid var(--u-ink); }
+@media (max-width: 640px) { .u-mega-sheet { grid-template-columns: 1fr 1fr; } .u-mega-sheet section { border-bottom: 1px solid var(--u-line); } .u-mega-sheet .pick { border-bottom: 0; } .u-mega > nav a:last-child { display: none; } .u-mega > nav :is(a, button) { padding: 0 14px; } }
 </style>
 <div class="u-mega">
   <nav aria-label="Main"><button type="button" aria-expanded="true" aria-controls="plants">Plants<svg class="u-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><a href="/tools">Tools</a><a href="/advice">Advice</a><a href="/visit">Visit</a></nav>
-  <div class="u-sheet" id="plants">
+  <div class="u-mega-sheet" id="plants">
     <section><h3>By place</h3><a href="#">Shady balcony</a><a href="#">Dry and sunny</a><a href="#">Heavy clay</a><a href="#">Indoors</a></section>
     <section><h3>By kind</h3><a href="#">Climbers</a><a href="#">Ferns</a><a href="#">Fruit trees</a><a href="#">Grasses</a></section>
     <section><h3>Plant now</h3><a href="#">Bare-root roses</a><a href="#">Hedging</a><a href="#">Garlic</a><a href="#">Tulips, quickly</a></section>
@@ -132,7 +132,7 @@ Stage: wide 480
 </div>
 <script>
 /*art-js*/
-const root = document.querySelector('.u-mega'), button = root.querySelector('button'), sheet = root.querySelector('.u-sheet');
+const root = document.querySelector('.u-mega'), button = root.querySelector('button'), sheet = root.querySelector('.u-mega-sheet');
 root.querySelector('img').src = art(39, 500, 400);
 const set = open => { sheet.hidden = !open; button.ariaExpanded = open; };
 button.addEventListener('click', () => set(sheet.hidden));
@@ -156,18 +156,18 @@ Show: #m-view
 ```html
 <style>
 /*menu*/
-.u-strip { display: flex; padding: 0 6px; width: min(27rem, 100%); box-sizing: border-box; font: 1rem/1 var(--u-font); color: var(--u-ground); background: var(--u-ink); border-radius: var(--u-r-control); }
-.u-strip > button { height: 44px; padding: 0 14px; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; outline-offset: -4px; outline-color: var(--u-ground); }
-.u-strip > button:is(:hover, :has(+ :popover-open)) { color: #17191c; background: var(--u-mark); }
-.u-strip .u-menu { margin: 0 8px 0 0; min-width: 15rem; border-top-left-radius: 0; }
-.u-strip [role="menuitemcheckbox"]::before { content: ""; width: 12px; height: 7px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; rotate: -45deg; translate: 0 -2px; opacity: 0; }
-.u-strip [aria-checked="true"]::before { opacity: 1; }
-.u-strip .u-menu [aria-disabled="true"] { color: var(--u-muted); background: none; cursor: default; }
+.u-menu-bar { display: flex; padding: 0 6px; width: min(27rem, 100%); box-sizing: border-box; font: 1rem/1 var(--u-font); color: var(--u-ground); background: var(--u-ink); border-radius: var(--u-r-control); }
+.u-menu-bar > button { height: 44px; padding: 0 14px; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; outline-offset: -4px; outline-color: var(--u-ground); }
+.u-menu-bar > button:is(:hover, :has(+ :popover-open)) { color: #17191c; background: var(--u-mark); }
+.u-menu-bar .u-menu { margin: 0 8px 0 0; min-width: 15rem; border-top-left-radius: 0; }
+.u-menu-bar [role="menuitemcheckbox"]::before { content: ""; width: 12px; height: 7px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; rotate: -45deg; translate: 0 -2px; opacity: 0; }
+.u-menu-bar [aria-checked="true"]::before { opacity: 1; }
+.u-menu-bar .u-menu [aria-disabled="true"] { color: var(--u-muted); background: none; cursor: default; }
 </style>
-<div class="u-strip" role="menubar" aria-label="Floor plan"></div>
+<div class="u-menu-bar" role="menubar" aria-label="Floor plan"></div>
 <script>
 /*menukeys-js*/
-const bar = document.querySelector('.u-strip'), all = { File: ['New plan|Ctrl N', 'Open…|Ctrl O', '-', 'Print…|Ctrl P'], Edit: ['Undo wall|Ctrl Z', '!Redo|Ctrl Y', '-', 'Copy room', 'Turn 90°|R'], View: ['+Grid|G', '+Measurements|M', '=Furniture|F', '-', 'Zoom to fit|0'], Help: ['Keyboard shortcuts|?', 'Send us a question'] };
+const bar = document.querySelector('.u-menu-bar'), all = { File: ['New plan|Ctrl N', 'Open…|Ctrl O', '-', 'Print…|Ctrl P'], Edit: ['Undo wall|Ctrl Z', '!Redo|Ctrl Y', '-', 'Copy room', 'Turn 90°|R'], View: ['+Grid|G', '+Measurements|M', '=Furniture|F', '-', 'Zoom to fit|0'], Help: ['Keyboard shortcuts|?', 'Send us a question'] };
 bar.innerHTML = Object.entries(all).map(([title, rows], i) => { const id = `m-${title.toLowerCase()}`; return `<button type="button" role="menuitem" aria-haspopup="menu" tabindex="${i ? -1 : 0}" popovertarget="${id}">${title}</button><div class="u-menu" id="${id}" popover role="menu" aria-label="${title}">${rows.map(row => { if (row === '-') return '<hr>'; const [text, keys] = row.replace(/^[!+=]/, '').split('|'); return `<button type="button" tabindex="-1" ${/^[+=]/.test(row) ? `role="menuitemcheckbox" aria-checked="${row[0] === '+'}"` : 'role="menuitem"'} ${row[0] === '!' ? 'aria-disabled="true"' : ''}>${text}${keys ? `<small>${keys}</small>` : ''}</button>`; }).join('')}</div>`; }).join('');
 const heads = [...bar.querySelectorAll('[popovertarget]')], menus = heads.map(head => head.nextElementSibling), isOpen = menu => menu.matches(':popover-open');
 menus.forEach(menuKeys);
@@ -626,12 +626,12 @@ Show: #by
 /*kit*/
 /*btn*/
 /*menu*/
-.u-order .u-btn { margin-bottom: 14px; } .u-order li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; min-height: 66px; padding: 10px 0; align-content: center; border-top: 1px solid; } .u-order li b { font-size: 1.1875rem; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; } .u-order li span { grid-column: 1 / -1; }
+.u-sort-menu .u-btn { margin-bottom: 14px; } .u-sort-menu li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; min-height: 66px; padding: 10px 0; align-content: center; border-top: 1px solid; } .u-sort-menu li b { font-size: 1.1875rem; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; } .u-sort-menu li span { grid-column: 1 / -1; }
 </style>
-<section class="u-box u-order"><button type="button" class="u-btn" popovertarget="by" aria-haspopup="menu"><span></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="u-menu" id="by" popover role="menu"></div><ol></ol></section>
+<section class="u-box u-sort-menu"><button type="button" class="u-btn" popovertarget="by" aria-haspopup="menu"><span></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="u-menu" id="by" popover role="menu"></div><ol></ol></section>
 <script>
 /*menukeys-js*/
-const boats = [['Mild Panic', 5, 2900, 5.4, 3, 'New sails. Old everything else'], ['Sprat', 2, 400, 3.1, 12, 'Leaks, but only on one side'], ['Soup', 0, 850, 4.2, 40, 'Smells of it'], ['Ruth’s Regret', 21, 6200, 7.8, 1, 'Sleeps three, if they’re friends']], ways = [['When it went up', 'Newest first', 'Oldest first', n => n ? `${n} days ago` : 'Today'], ['Price', 'Cheapest first', 'Dearest first', n => `£${n.toLocaleString('en-GB')}`], ['Length', 'Shortest first', 'Longest first', n => `${n} m`], ['Distance', 'Nearest first', 'Furthest first', n => `${n} mile${n > 1 ? 's' : ''}`]], root = document.querySelector('.u-order'), menu = root.querySelector('.u-menu'), list = root.querySelector('ol'); let by = 1, back = false; menuKeys(menu);
+const boats = [['Mild Panic', 5, 2900, 5.4, 3, 'New sails. Old everything else'], ['Sprat', 2, 400, 3.1, 12, 'Leaks, but only on one side'], ['Soup', 0, 850, 4.2, 40, 'Smells of it'], ['Ruth’s Regret', 21, 6200, 7.8, 1, 'Sleeps three, if they’re friends']], ways = [['When it went up', 'Newest first', 'Oldest first', n => n ? `${n} days ago` : 'Today'], ['Price', 'Cheapest first', 'Dearest first', n => `£${n.toLocaleString('en-GB')}`], ['Length', 'Shortest first', 'Longest first', n => `${n} m`], ['Distance', 'Nearest first', 'Furthest first', n => `${n} mile${n > 1 ? 's' : ''}`]], root = document.querySelector('.u-sort-menu'), menu = root.querySelector('.u-menu'), list = root.querySelector('ol'); let by = 1, back = false; menuKeys(menu);
 const show = () => { const was = Object.fromEntries([...list.children].map(li => [li.dataset.boat, li.getBoundingClientRect().top])), sorted = [...boats].sort((a, b) => (a[by + 1] - b[by + 1]) * (back ? -1 : 1)); root.querySelector('.u-btn span').textContent = ways[by][back ? 2 : 1]; menu.innerHTML = ways.map(([name, one, two], i) => `<button type="button" role="menuitemradio" aria-checked="${i === by}">${name}<small>${i === by && !back ? two : one}</small></button>`).join(''); list.innerHTML = sorted.map(b => `<li data-boat="${b[0]}"><b>${b[0]}</b><b>${ways[by][3](b[by + 1])}</b><span>${b[5]}</span></li>`).join(''); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (const li of list.children) { const by = was[li.dataset.boat] - li.getBoundingClientRect().top; if (by) li.animate([{ translate: `0 ${by}px` }, { translate: '0 0' }], { duration: 280, easing: 'cubic-bezier(.3, 1, .4, 1)' }); } };
 menu.addEventListener('click', event => { const i = [...menu.children].indexOf(event.target.closest('button')); if (i < 0) return; back = i === by && !back; by = i; menu.hidePopover(); show(); }); show();
 </script>

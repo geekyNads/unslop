@@ -279,19 +279,19 @@ Stage: 420
 ```html
 <style>
 /*btn*/
-.u-more { width: 18rem; max-width: 100%; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-more ol { height: 226px; margin: 0; padding: 0; overflow: auto; list-style: none; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-more li { display: flex; justify-content: space-between; padding: 11px 14px; outline-offset: -4px; }
-.u-more li + li { border-top: 1px solid var(--u-line); }
-.u-more li span { color: var(--u-muted); }
-.u-more p { margin: 12px 0 6px; }
-.u-more i { display: block; height: 10px; margin-bottom: 12px; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: 3px; overflow: hidden; }
-.u-more i::before { content: ""; display: block; width: calc(var(--seen) * 100%); height: 100%; background: var(--u-accent); transition: width .3s; }
-.u-more .u-btn { width: 100%; }
+.u-load-more { width: 18rem; max-width: 100%; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-load-more ol { height: 226px; margin: 0; padding: 0; overflow: auto; list-style: none; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-load-more li { display: flex; justify-content: space-between; padding: 11px 14px; outline-offset: -4px; }
+.u-load-more li + li { border-top: 1px solid var(--u-line); }
+.u-load-more li span { color: var(--u-muted); }
+.u-load-more p { margin: 12px 0 6px; }
+.u-load-more i { display: block; height: 10px; margin-bottom: 12px; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: 3px; overflow: hidden; }
+.u-load-more i::before { content: ""; display: block; width: calc(var(--seen) * 100%); height: 100%; background: var(--u-accent); transition: width .3s; }
+.u-load-more .u-btn { width: 100%; }
 </style>
-<div class="u-more"><ol tabindex="0" aria-label="Walks"></ol><p role="status"></p><i></i><button type="button" class="u-btn"></button></div>
+<div class="u-load-more"><ol tabindex="0" aria-label="Walks"></ol><p role="status"></p><i></i><button type="button" class="u-btn"></button></div>
 <script>
-const root = document.querySelector('.u-more'), list = root.querySelector('ol'), more = root.querySelector('button');
+const root = document.querySelector('.u-load-more'), list = root.querySelector('ol'), more = root.querySelector('button');
 const walks = 'Harbour loop,Old railway,Beacon hill,Three bridges,Salt marsh,Mill stream,Quarry rim,Two churches,Long meadow,Fox wood,Lighthouse,Ridge and back,Ferry steps,Black lake,Orchard lane,Windmill,Chalk pits,Deer park,Sea wall,Nine elms,Castle ditch,Heron pond,Drovers’ road'.split(',').map((name, i) => [name, `${2 + (i * 7) % 11} km`]);
 const add = count => {
   const at = list.children.length;
@@ -320,21 +320,21 @@ Also: steps, progress steps, step indicator
 Stage: half 220
 ```html
 <style>
-.u-line { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: min(32rem, 100%); margin: 0; padding: 0; list-style: none; font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
-.u-line li { position: relative; display: grid; justify-items: center; gap: 12px; }
-.u-line li + li::before { content: ""; position: absolute; top: 17px; right: 50%; width: 100%; height: 10px; box-sizing: border-box; background: var(--u-ground); border: 1px solid var(--u-ink); }
-.u-line li.done::before, .u-line li.now::before { background: var(--u-accent); }
-.u-line button { position: relative; z-index: 1; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 50%; cursor: pointer; }
-.u-line button::before { content: ""; position: absolute; inset: 10px; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: 50%; }
-.u-line .done button::before { inset: 8px; background: var(--u-accent); box-shadow: inset 0 0 0 4px var(--u-ground); }
-.u-line .now button::before { inset: 2px; border-width: 9px; }
-.u-line button[aria-disabled="true"] { cursor: default; }
-.u-line .now { font-weight: 750; }
-@media (max-width: 480px) { .u-line { grid-auto-flow: row; } .u-line li { grid-template-columns: 44px 1fr; align-items: center; justify-items: start; min-height: 56px; } .u-line li + li::before { top: -50%; left: 17px; right: auto; width: 10px; height: 100%; } }
+.u-stepper { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: min(32rem, 100%); margin: 0; padding: 0; list-style: none; font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
+.u-stepper li { position: relative; display: grid; justify-items: center; gap: 12px; }
+.u-stepper li + li::before { content: ""; position: absolute; top: 17px; right: 50%; width: 100%; height: 10px; box-sizing: border-box; background: var(--u-ground); border: 1px solid var(--u-ink); }
+.u-stepper li.done::before, .u-stepper li.now::before { background: var(--u-accent); }
+.u-stepper button { position: relative; z-index: 1; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.u-stepper button::before { content: ""; position: absolute; inset: 10px; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: 50%; }
+.u-stepper .done button::before { inset: 8px; background: var(--u-accent); box-shadow: inset 0 0 0 4px var(--u-ground); }
+.u-stepper .now button::before { inset: 2px; border-width: 9px; }
+.u-stepper button[aria-disabled="true"] { cursor: default; }
+.u-stepper .now { font-weight: 750; }
+@media (max-width: 480px) { .u-stepper { grid-auto-flow: row; } .u-stepper li { grid-template-columns: 44px 1fr; align-items: center; justify-items: start; min-height: 56px; } .u-stepper li + li::before { top: -50%; left: 17px; right: auto; width: 10px; height: 100%; } }
 </style>
-<ol class="u-line" aria-label="Passport renewal"><li><button type="button"></button>Your details</li><li><button type="button"></button>Photo</li><li><button type="button"></button>Pay</li><li><button type="button"></button>Send it</li></ol>
+<ol class="u-stepper" aria-label="Passport renewal"><li><button type="button"></button>Your details</li><li><button type="button"></button>Photo</li><li><button type="button"></button>Pay</li><li><button type="button"></button>Send it</li></ol>
 <script>
-const steps = [...document.querySelectorAll('.u-line li')];
+const steps = [...document.querySelectorAll('.u-stepper li')];
 const go = at => steps.forEach((step, i) => {
   const state = i < at ? 'done' : i === at ? 'now' : '', button = step.firstElementChild;
   step.className = state; button.ariaLabel = `${step.textContent}, ${state === 'done' ? 'done' : state ? 'you are here' : 'still to come'}`;
@@ -360,20 +360,20 @@ Stage: half 400
 <style>
 /*btn*/
 /*tick*/
-.u-ask { display: grid; grid-template-rows: auto 1fr auto; gap: 18px; width: min(25rem, 100%); min-height: 330px; box-sizing: border-box; padding: 22px; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-ask h3 { margin: 4px 0 0; font-size: 1.625rem; line-height: 1.15; letter-spacing: -.03em; outline-color: transparent; }
-.u-ask p { margin: 0; color: var(--u-muted); }
-.u-ask fieldset { display: grid; align-content: start; margin: 0; padding: 0; border: 0; }
-.u-ask label { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 1.0625rem; border-bottom: 1px solid var(--u-line); cursor: pointer; }
-.u-ask label:has(:checked) { font-weight: 700; }
-.u-ask footer { display: flex; justify-content: space-between; }
-.u-ask dl { display: grid; grid-template-columns: 1fr auto; margin: 0; align-content: start; }
-.u-ask dl > * { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--u-line); }
-.u-ask dd button { padding: 4px 0; font: inherit; font-weight: 650; color: var(--u-accent); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; }
+.u-wizard { display: grid; grid-template-rows: auto 1fr auto; gap: 18px; width: min(25rem, 100%); min-height: 330px; box-sizing: border-box; padding: 22px; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-wizard h3 { margin: 4px 0 0; font-size: 1.625rem; line-height: 1.15; letter-spacing: -.03em; outline-color: transparent; }
+.u-wizard p { margin: 0; color: var(--u-muted); }
+.u-wizard fieldset { display: grid; align-content: start; margin: 0; padding: 0; border: 0; }
+.u-wizard label { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 1.0625rem; border-bottom: 1px solid var(--u-line); cursor: pointer; }
+.u-wizard label:has(:checked) { font-weight: 700; }
+.u-wizard footer { display: flex; justify-content: space-between; }
+.u-wizard dl { display: grid; grid-template-columns: 1fr auto; margin: 0; align-content: start; }
+.u-wizard dl > * { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--u-line); }
+.u-wizard dd button { padding: 4px 0; font: inherit; font-weight: 650; color: var(--u-accent); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; }
 </style>
-<form class="u-ask"></form>
+<form class="u-wizard"></form>
 <script>
-const form = document.querySelector('.u-ask'), asks = [['Where will you ride it?', ['Mostly on roads', 'Tracks and towpaths', 'A bit of both']], ['How far is a normal ride?', ['Under 5 miles', '5 to 15 miles', 'All day']], ['What will you carry?', ['Nothing much', 'Shopping or a laptop', 'A child']]];
+const form = document.querySelector('.u-wizard'), asks = [['Where will you ride it?', ['Mostly on roads', 'Tracks and towpaths', 'A bit of both']], ['How far is a normal ride?', ['Under 5 miles', '5 to 15 miles', 'All day']], ['What will you carry?', ['Nothing much', 'Shopping or a laptop', 'A child']]];
 const said = ['A bit of both']; let at = 1, back = false;
 const draw = focus => {
   const [question, choices] = asks[at] ?? [];
@@ -441,19 +441,19 @@ Also: toc, scrollspy, scroll spy, on this page
 Stage: half 400
 ```html
 <style>
-.u-guide { display: grid; grid-template-columns: 10.5rem 1fr; width: min(32rem, 100%); height: 330px; font: 1rem/1.5 var(--u-font); color: var(--u-ink); }
-.u-guide nav { position: relative; padding-top: 6px; }
-.u-guide nav a { display: block; padding: 6px 12px 6px 18px; color: inherit; text-decoration: none; }
-.u-guide nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.u-guide nav a[aria-current] { font-weight: 700; }
-.u-guide nav::before { content: ""; position: absolute; left: 0; top: 0; width: 8px; height: 26px; background: var(--u-accent); border-radius: 2px; translate: 0 var(--y, 11px); transition: translate .25s; }
-.u-guide article { padding: 0 20px 200px; overflow: auto; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); scroll-behavior: smooth; }
-.u-guide h3 { margin: 0; padding: 18px 0 4px; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.02em; }
-.u-guide p { margin: 0 0 8px; }
-@media (max-width: 520px) { .u-guide { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 10px; height: 360px; } .u-guide nav { display: flex; flex-wrap: wrap; padding: 0; } .u-guide nav a { padding: 5px 14px 5px 0; } .u-guide nav::before { display: none; } .u-guide nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } }
-@media (prefers-reduced-motion: reduce) { .u-guide article { scroll-behavior: auto; } }
+.u-contents { display: grid; grid-template-columns: 10.5rem 1fr; width: min(32rem, 100%); height: 330px; font: 1rem/1.5 var(--u-font); color: var(--u-ink); }
+.u-contents nav { position: relative; padding-top: 6px; }
+.u-contents nav a { display: block; padding: 6px 12px 6px 18px; color: inherit; text-decoration: none; }
+.u-contents nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.u-contents nav a[aria-current] { font-weight: 700; }
+.u-contents nav::before { content: ""; position: absolute; left: 0; top: 0; width: 8px; height: 26px; background: var(--u-accent); border-radius: 2px; translate: 0 var(--y, 11px); transition: translate .25s; }
+.u-contents article { padding: 0 20px 200px; overflow: auto; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); scroll-behavior: smooth; }
+.u-contents h3 { margin: 0; padding: 18px 0 4px; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.02em; }
+.u-contents p { margin: 0 0 8px; }
+@media (max-width: 520px) { .u-contents { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 10px; height: 360px; } .u-contents nav { display: flex; flex-wrap: wrap; padding: 0; } .u-contents nav a { padding: 5px 14px 5px 0; } .u-contents nav::before { display: none; } .u-contents nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } }
+@media (prefers-reduced-motion: reduce) { .u-contents article { scroll-behavior: auto; } }
 </style>
-<div class="u-guide">
+<div class="u-contents">
   <nav aria-label="On this page"><a href="#place">Choosing a place</a><a href="#hive">The hive</a><a href="#year">The first year</a><a href="#honey">Taking honey</a></nav>
   <article tabindex="0" aria-label="Keeping bees">
     <h3 id="place">Choosing a place</h3><p>Morning sun, shelter from the wind and a hedge in front, so the bees fly up and over the neighbours.</p><p>Leave yourself space to stand behind the hive.</p>
@@ -463,7 +463,7 @@ Stage: half 400
   </article>
 </div>
 <script>
-const [nav, article] = document.querySelector('.u-guide').children, links = [...nav.children], heads = links.map(link => article.querySelector(link.hash));
+const [nav, article] = document.querySelector('.u-contents').children, links = [...nav.children], heads = links.map(link => article.querySelector(link.hash));
 const mark = () => {
   const line = article.getBoundingClientRect().top + 60, at = Math.max(0, heads.findLastIndex(head => head.getBoundingClientRect().top <= line));
   links.forEach((link, i) => { link.ariaCurrent = i === at ? 'true' : null; });
@@ -543,16 +543,16 @@ Also: skip to content, skip nav
 ```html
 <style>
 /*btn*/
-.u-page { position: relative; width: min(19rem, 100%); overflow: hidden; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-skip-page { position: relative; width: min(19rem, 100%); overflow: hidden; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
 .u-skip { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 1; padding: 14px; font-size: 1.125rem; font-weight: 700; text-align: center; color: var(--u-ground); background: var(--u-ink); border-radius: 4px; translate: 0 -200%; }
 .u-skip:focus { translate: 0; outline-offset: -6px; outline-color: var(--u-mark); }
-.u-page header { display: flex; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--u-line); }
-.u-page header a { padding: 4px 0; color: inherit; }
-.u-page main { padding: 16px; outline-offset: -5px; }
-.u-page h3 { margin: 0 0 10px; font-size: 1.25rem; line-height: 1.2; }
-.u-page main:focus { outline: 3px solid var(--u-accent); }
+.u-skip-page header { display: flex; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--u-line); }
+.u-skip-page header a { padding: 4px 0; color: inherit; }
+.u-skip-page main { padding: 16px; outline-offset: -5px; }
+.u-skip-page h3 { margin: 0 0 10px; font-size: 1.25rem; line-height: 1.2; }
+.u-skip-page main:focus { outline: 3px solid var(--u-accent); }
 </style>
-<div class="u-page">
+<div class="u-skip-page">
   <a class="u-skip" href="#content">Skip to the content</a>
   <header><a href="/bins">Bins</a><a href="/parking">Parking</a><a href="/schools">Schools</a><a href="/all">37 more</a></header>
   <main id="content" tabindex="-1"><h3>Report a pothole</h3><button type="button" class="u-btn">Show me the skip link</button></main>
@@ -560,7 +560,7 @@ Also: skip to content, skip nav
 <script>
 const skip = document.querySelector('.u-skip'), content = document.getElementById('content');
 skip.addEventListener('click', event => { event.preventDefault(); content.focus(); });
-document.querySelector('.u-page button').addEventListener('click', () => skip.focus());
+document.querySelector('.u-skip-page button').addEventListener('click', () => skip.focus());
 </script>
 ```
 
@@ -579,15 +579,15 @@ Stage: wide 260
 <style>
 /*btn*/
 /*menu*/
-.u-top { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: end; width: 100%; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-top > a { grid-column: 1 / -1; justify-self: start; padding: 4px 0; color: inherit; text-underline-offset: 4px; }
-.u-top h2 { margin: 0; font-size: clamp(1.875rem, 5vw, 2.75rem); line-height: 1.05; font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }
-.u-top p { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 6px 0 0; }
-.u-top p b { padding: 3px 8px; color: var(--u-on-accent); background: var(--u-accent); border-radius: 4px; }
-.u-top > div { display: flex; gap: 8px; grid-column: 2; grid-row: 2 / span 2; }
-@media (max-width: 640px) { .u-top { grid-template-columns: 1fr; } .u-top > div { grid-column: 1; grid-row: auto; margin-top: 14px; } .u-top .main { flex: 1; } .u-top .wide { display: none; } }
+.u-page-head { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: end; width: 100%; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-page-head > a { grid-column: 1 / -1; justify-self: start; padding: 4px 0; color: inherit; text-underline-offset: 4px; }
+.u-page-head h2 { margin: 0; font-size: clamp(1.875rem, 5vw, 2.75rem); line-height: 1.05; font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }
+.u-page-head p { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 6px 0 0; }
+.u-page-head p b { padding: 3px 8px; color: var(--u-on-accent); background: var(--u-accent); border-radius: 4px; }
+.u-page-head > div { display: flex; gap: 8px; grid-column: 2; grid-row: 2 / span 2; }
+@media (max-width: 640px) { .u-page-head { grid-template-columns: 1fr; } .u-page-head > div { grid-column: 1; grid-row: auto; margin-top: 14px; } .u-page-head .main { flex: 1; } .u-page-head .wide { display: none; } }
 </style>
-<header class="u-top">
+<header class="u-page-head">
   <a href="/jobs">All jobs</a>
   <h2>Oak stairs for 14 Quay Street</h2>
   <p><b>Fitting Thursday</b> Quoted at £4,850. Half paid.</p>
@@ -814,12 +814,12 @@ Stage: half 460
 ```html
 <style>
 /*kit*/
-.u-turn { --w: 33rem; } .u-turn .page { min-height: 86px; } .u-turn .page p { margin-top: 8px; } .u-turn h3 { font-size: 2rem; } .u-turn nav { display: grid; grid-template-columns: 2fr 3fr; gap: 10px; } .u-turn a { display: grid; align-content: end; min-height: 132px; padding: 12px 14px; color: #17191c; text-decoration: none; background: #fffaf0; border: 2px solid #17191c; border-radius: 12px; overflow: hidden; } .u-turn a:last-child { position: relative; background: #f8b62b; } .u-turn a img { position: absolute; right: 0; top: 0; width: 44%; height: 100%; object-fit: cover; border-left: 2px solid #17191c; } .u-turn a:last-child span, .u-turn a:last-child b { width: 54%; } .u-turn a b { font-size: 1.125rem; line-height: 1.12; font-weight: 850; letter-spacing: -.03em; } .u-turn a:last-child b { font-size: 1.375rem; } .u-turn a:hover b { text-decoration: underline; text-decoration-thickness: 2px; } .u-turn a:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; } @media (max-width: 26rem) { .u-turn nav { grid-template-columns: 1fr; } .u-turn a { min-height: 0; } .u-turn a:last-child { order: -1; min-height: 124px; } .u-turn .page { min-height: 150px; } }
+.u-prev-next { --w: 33rem; } .u-prev-next .page { min-height: 86px; } .u-prev-next .page p { margin-top: 8px; } .u-prev-next h3 { font-size: 2rem; } .u-prev-next nav { display: grid; grid-template-columns: 2fr 3fr; gap: 10px; } .u-prev-next a { display: grid; align-content: end; min-height: 132px; padding: 12px 14px; color: #17191c; text-decoration: none; background: #fffaf0; border: 2px solid #17191c; border-radius: 12px; overflow: hidden; } .u-prev-next a:last-child { position: relative; background: #f8b62b; } .u-prev-next a img { position: absolute; right: 0; top: 0; width: 44%; height: 100%; object-fit: cover; border-left: 2px solid #17191c; } .u-prev-next a:last-child span, .u-prev-next a:last-child b { width: 54%; } .u-prev-next a b { font-size: 1.125rem; line-height: 1.12; font-weight: 850; letter-spacing: -.03em; } .u-prev-next a:last-child b { font-size: 1.375rem; } .u-prev-next a:hover b { text-decoration: underline; text-decoration-thickness: 2px; } .u-prev-next a:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; } @media (max-width: 26rem) { .u-prev-next nav { grid-template-columns: 1fr; } .u-prev-next a { min-height: 0; } .u-prev-next a:last-child { order: -1; min-height: 124px; } .u-prev-next .page { min-height: 150px; } }
 </style>
-<section class="u-box u-turn"><div class="page" aria-live="polite"><h3></h3><p></p></div><nav aria-label="Chapters"></nav></section>
+<section class="u-box u-prev-next"><div class="page" aria-live="polite"><h3></h3><p></p></div><nav aria-label="Chapters"></nav></section>
 <script>
 /*art-js*/
-const story = [['The goat arrives', 'It came on the Tuesday bus. Nobody had bought it a ticket, and nobody liked to ask.', 1], ['Bill buys a gate', 'It was a good gate. It had a latch, and the latch had a reputation.', 9], ['The gate doesn’t help', 'By Friday it was in the bakery. It had been very neat about it.', 6], ['Ruth has an idea', 'It was the same idea she’d had about the geese, and look how that went.', 11], ['Snow', 'Forty centimetres of it. The goat stood on the wall and looked pleased.', 12]], root = document.querySelector('.u-turn'), nav = root.querySelector('nav'); let at = 1;
+const story = [['The goat arrives', 'It came on the Tuesday bus. Nobody had bought it a ticket, and nobody liked to ask.', 1], ['Bill buys a gate', 'It was a good gate. It had a latch, and the latch had a reputation.', 9], ['The gate doesn’t help', 'By Friday it was in the bakery. It had been very neat about it.', 6], ['Ruth has an idea', 'It was the same idea she’d had about the geese, and look how that went.', 11], ['Snow', 'Forty centimetres of it. The goat stood on the wall and looked pleased.', 12]], root = document.querySelector('.u-prev-next'), nav = root.querySelector('nav'); let at = 1;
 const link = (i, label) => `<a href="#${i + 1}" data-to="${i}"><span>${label}</span><b>${story[i][0]}</b></a>`, show = () => { const [title, text] = story[at], end = at === story.length - 1, to = end ? 0 : at + 1; root.querySelector('h3').textContent = `${at + 1}. ${title}`; root.querySelector('p').textContent = text; nav.innerHTML = (at ? link(at - 1, 'Before') : '<span></span>') + link(to, end ? 'That’s the lot. Start again' : 'Next').replace('</a>', `<img src="${art(story[to][2], 240, 180)}" alt=""></a>`); }, go = to => { at = Math.max(0, Math.min(story.length - 1, to)); show(); };
 nav.addEventListener('click', event => { const a = event.target.closest('a'); if (!a) return; event.preventDefault(); const last = a === nav.lastElementChild; go(+a.dataset.to); (last ? nav.lastElementChild : nav.querySelector('a')).focus({ preventScroll: true }); }); addEventListener('keydown', event => { if (event.target.closest('input, textarea')) return; if (event.key === 'ArrowRight') go(at + 1); if (event.key === 'ArrowLeft') go(at - 1); }); show();
 </script>
@@ -869,13 +869,13 @@ Show: #beside
 /*kit*/
 /*btn*/
 /*menu*/
-.u-path { --w: 32rem; } .u-path ol { display: flex; flex-wrap: wrap; gap: 6px 4px; padding-bottom: 14px; border-bottom: 1px solid; } .u-path ol li { display: flex; } .u-path ol button { min-height: 44px; padding: 0 10px; font: 700 1rem/1 var(--u-font); color: inherit; background: none; border: 0; border-radius: 6px; cursor: pointer; } .u-path ol .go:hover { text-decoration: underline; } .u-path ol li:last-child .go { font-weight: 850; } .u-path ol .more { display: grid; place-items: center; width: 34px; padding: 0; border: 1px solid var(--u-ink); background: var(--u-ground); } .u-path ol .more svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .u-path ol button:focus-visible { outline: 3px solid var(--u-accent); } .u-path .in { min-height: 262px; padding-top: 16px; } .u-path .in img { display: block; width: 100%; height: 176px; object-fit: cover; border: 2px solid #17191c; border-radius: 10px; } .u-path .in h3 { margin-bottom: 12px; } .u-path .in .u-btn { margin: 0 6px 6px 0; }
+.u-crumb-menus { --w: 32rem; } .u-crumb-menus ol { display: flex; flex-wrap: wrap; gap: 6px 4px; padding-bottom: 14px; border-bottom: 1px solid; } .u-crumb-menus ol li { display: flex; } .u-crumb-menus ol button { min-height: 44px; padding: 0 10px; font: 700 1rem/1 var(--u-font); color: inherit; background: none; border: 0; border-radius: 6px; cursor: pointer; } .u-crumb-menus ol .go:hover { text-decoration: underline; } .u-crumb-menus ol li:last-child .go { font-weight: 850; } .u-crumb-menus ol .more { display: grid; place-items: center; width: 34px; padding: 0; border: 1px solid var(--u-ink); background: var(--u-ground); } .u-crumb-menus ol .more svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .u-crumb-menus ol button:focus-visible { outline: 3px solid var(--u-accent); } .u-crumb-menus .in { min-height: 262px; padding-top: 16px; } .u-crumb-menus .in img { display: block; width: 100%; height: 176px; object-fit: cover; border: 2px solid #17191c; border-radius: 10px; } .u-crumb-menus .in h3 { margin-bottom: 12px; } .u-crumb-menus .in .u-btn { margin: 0 6px 6px 0; }
 </style>
-<section class="u-box u-path"><nav aria-label="Where you are"><ol></ol></nav><div class="in"></div><div class="u-menu" id="beside" popover role="menu"></div></section>
+<section class="u-box u-crumb-menus"><nav aria-label="Where you are"><ol></ol></nav><div class="in"></div><div class="u-menu" id="beside" popover role="menu"></div></section>
 <script>
 /*menukeys-js*/
 /*art-js*/
-const archive = { Photos: { '1960s': { 'The flood': 41, 'The new bus': 8 }, '1970s': { 'Carnival, 1974': 63, 'The hot summer': 27, 'School trip': 19 }, '1980s': { 'Carnival, 1983': 88, 'Snowed in': 34 } }, Maps: { 'Before the road': { 'Tithe map': 1, 'Bill’s grandad’s map': 1 }, 'After the road': { 'Road plans': 12 } }, Letters: { 'About the goat': { 'From the council': 6, 'To the council': 31 } } }, root = document.querySelector('.u-path'), line = root.querySelector('ol'), inside = root.querySelector('.in'), menu = root.querySelector('.u-menu'); let path = ['Photos', '1970s', 'Carnival, 1974'], level = 0;
+const archive = { Photos: { '1960s': { 'The flood': 41, 'The new bus': 8 }, '1970s': { 'Carnival, 1974': 63, 'The hot summer': 27, 'School trip': 19 }, '1980s': { 'Carnival, 1983': 88, 'Snowed in': 34 } }, Maps: { 'Before the road': { 'Tithe map': 1, 'Bill’s grandad’s map': 1 }, 'After the road': { 'Road plans': 12 } }, Letters: { 'About the goat': { 'From the council': 6, 'To the council': 31 } } }, root = document.querySelector('.u-crumb-menus'), line = root.querySelector('ol'), inside = root.querySelector('.in'), menu = root.querySelector('.u-menu'); let path = ['Photos', '1970s', 'Carnival, 1974'], level = 0;
 const under = n => path.slice(0, n).reduce((a, k) => a[k], archive), first = (list, n) => { while (typeof list === 'object' && n--) { const k = Object.keys(list)[0]; path.push(k); list = list[k]; } }; menuKeys(menu);
 const show = () => { line.innerHTML = path.map((name, i) => `<li><button type="button" class="go" value="${i}" ${i === path.length - 1 ? 'aria-current="page"' : ''}>${name}</button><button type="button" class="more" value="${i}" popovertarget="beside" aria-haspopup="menu" aria-label="What’s beside ${name}"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></li>`).join(''); const now = under(path.length), name = path.at(-1); inside.innerHTML = typeof now === 'number' ? `<h3>${name}</h3><img src="${art(name.length % 12 + 2, 520, 176)}" alt=""><p style="padding-top: 8px">${now > 1 ? `${now} of them, in a shoebox.` : 'Only the one. Mind the corners.'}</p>` : `<h3>${name}</h3>${Object.keys(now).map(k => `<button type="button" class="u-btn" value="${k}">${k}</button>`).join('')}`; };
 const fill = n => { level = n; menu.innerHTML = Object.keys(under(level)).map(k => `<button type="button" role="menuitemradio" aria-checked="${k === path[level]}" value="${k}">${k}${k === path[level] ? '<small>You’re here</small>' : ''}</button>`).join(''); };

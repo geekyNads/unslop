@@ -550,15 +550,15 @@ Stage: 400
 ```html
 <style>
 /*field*/
-.u-icons { width: 18rem; gap: 10px; }
-.u-icons h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.02em; }
-.u-icons svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.u-icons div { display: grid; grid-template-columns: repeat(6, 1fr); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
-.u-icons button { display: grid; place-items: center; height: 46px; padding: 0; color: inherit; background: var(--u-ground); border: 0; cursor: pointer; outline-offset: -4px; }
-.u-icons button:hover { background: var(--u-tint); }
-.u-icons button[aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); outline-color: var(--u-on-accent); }
+.u-icon-picker { width: 18rem; gap: 10px; }
+.u-icon-picker h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.02em; }
+.u-icon-picker svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.u-icon-picker div { display: grid; grid-template-columns: repeat(6, 1fr); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
+.u-icon-picker button { display: grid; place-items: center; height: 46px; padding: 0; color: inherit; background: var(--u-ground); border: 0; cursor: pointer; outline-offset: -4px; }
+.u-icon-picker button:hover { background: var(--u-tint); }
+.u-icon-picker button[aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); outline-color: var(--u-on-accent); }
 </style>
-<div class="u-field u-icons">
+<div class="u-field u-icon-picker">
   <h3><span></span>Moving house</h3>
   <input class="u-input" type="search" aria-label="Find an icon" placeholder="Try food, travel or home">
   <div role="group" aria-label="Icons"></div>
@@ -566,7 +566,7 @@ Stage: 400
 </div>
 <script>
 const icons = { House: ['home move', 'M4 11 12 4l8 7v9h-5v-6H9v6H4z'], Key: ['home lock', 'M15 9a4 4 0 1 0-4 4l1-.3 2 2h2v2h2v2h3v-3l-6.3-6.3zM10 8h.01'], Cup: ['food drink coffee', 'M5 8h11v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h2a2 2 0 0 1 0 5h-2M8 3v2M12 3v2'], Bag: ['food shopping', 'M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0'], Train: ['travel', 'M7 4h10a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM6 11h12M9 14h.01M15 14h.01M8 17l-2 3M16 17l2 3'], Bike: ['travel sport', 'M6 19a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM18 19a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM6 15.5 10 8h5l3 7.5M9 8H7M14 5h2l-1 3-4 7'], Book: ['reading school', 'M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14'], Leaf: ['garden plants', 'M5 19C4 10 10 5 20 5c0 9-4 14-12 13M5 19c2-5 5-7 9-9'], Heart: ['health love', 'M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.5 2C20.5 15 12 20 12 20z'], Bell: ['reminder', 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4'], Coin: ['money bills', 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-3 0-3 3.5 0 4s3 4 0 4c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5'], Tools: ['repairs work', 'M14 7a4 4 0 0 1 5-3l-2.5 2.5 1 1L20 5a4 4 0 0 1-5 5l-8 9-2-2 9-8z'] };
-const root = document.querySelector('.u-icons'), find = root.querySelector('input'), grid = root.querySelector('div'), note = root.querySelector('p'), spot = root.querySelector('h3 span');
+const root = document.querySelector('.u-icon-picker'), find = root.querySelector('input'), grid = root.querySelector('div'), note = root.querySelector('p'), spot = root.querySelector('h3 span');
 let now = 'Key';
 const svg = path => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const draw = () => {
@@ -753,12 +753,12 @@ Stage: 620
 <style>
 /*kit*/
 /*btn*/
-.u-pull h3 { min-height: 2.2em; font-size: 1.75rem; } .u-pull .top, .u-pull .low { display: flex; justify-content: center; } .u-pull .low { justify-content: space-between; } .u-pull .top { margin-top: 12px; } .u-pull .u-btn { color: #17191c; background: var(--k); } .u-pull > svg { margin: 4px 0; touch-action: none; cursor: grab; } .u-pull circle:focus-visible { outline: 3px solid transparent; stroke: var(--u-accent); stroke-width: 9; } .u-pull ul { margin-top: 14px; } .u-pull li { padding: 8px 0; border-top: 1px solid; } .u-pull li:first-child { font-size: 1.5rem; font-weight: 850; letter-spacing: -.04em; }
+.u-trade-off h3 { min-height: 2.2em; font-size: 1.75rem; } .u-trade-off .top, .u-trade-off .low { display: flex; justify-content: center; } .u-trade-off .low { justify-content: space-between; } .u-trade-off .top { margin-top: 12px; } .u-trade-off .u-btn { color: #17191c; background: var(--k); } .u-trade-off > svg { margin: 4px 0; touch-action: none; cursor: grab; } .u-trade-off circle:focus-visible { outline: 3px solid transparent; stroke: var(--u-accent); stroke-width: 9; } .u-trade-off ul { margin-top: 14px; } .u-trade-off li { padding: 8px 0; border-top: 1px solid; } .u-trade-off li:first-child { font-size: 1.5rem; font-weight: 850; letter-spacing: -.04em; }
 </style>
-<section class="u-box u-pull"><h3 role="status"></h3><div class="top"><button type="button" class="u-btn" style="--k: #f2542d" value="0">Quick</button></div><svg viewBox="0 0 320 216"><path d="M160 6L6 208h308z" fill="#fffaf0" stroke="#17191c" stroke-width="3" stroke-linejoin="round"/><g></g><circle r="17" fill="#fff" stroke="#17191c" stroke-width="5" tabindex="0" role="slider" aria-label="Your mix" aria-valuemin="0" aria-valuemax="100"/></svg><div class="low"><button type="button" class="u-btn" style="--k: #c8dc4b" value="1">Cheap</button><button type="button" class="u-btn" style="--k: #8ecbf5" value="2">Careful</button></div><ul></ul></section>
+<section class="u-box u-trade-off"><h3 role="status"></h3><div class="top"><button type="button" class="u-btn" style="--k: #f2542d" value="0">Quick</button></div><svg viewBox="0 0 320 216"><path d="M160 6L6 208h308z" fill="#fffaf0" stroke="#17191c" stroke-width="3" stroke-linejoin="round"/><g></g><circle r="17" fill="#fff" stroke="#17191c" stroke-width="5" tabindex="0" role="slider" aria-label="Your mix" aria-valuemin="0" aria-valuemax="100"/></svg><div class="low"><button type="button" class="u-btn" style="--k: #c8dc4b" value="1">Cheap</button><button type="button" class="u-btn" style="--k: #8ecbf5" value="2">Careful</button></div><ul></ul></section>
 <script>
 /*drag-js*/
-const ends = [[160, 18], [26, 196], [294, 196]], names = ['quick', 'cheap', 'careful'], colours = ['#f2542d', '#c8dc4b', '#8ecbf5'], root = document.querySelector('.u-pull'), svg = root.querySelector('svg'), ring = svg.querySelector('circle'); let mix = [.44, .1, .46];
+const ends = [[160, 18], [26, 196], [294, 196]], names = ['quick', 'cheap', 'careful'], colours = ['#f2542d', '#c8dc4b', '#8ecbf5'], root = document.querySelector('.u-trade-off'), svg = root.querySelector('svg'), ring = svg.querySelector('circle'); let mix = [.44, .1, .46];
 // How much of each corner is in a point. The three always add up to one.
 const weigh = (x, y) => { const [[ax, ay], [bx, by], [cx, cy]] = ends, all = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy), a = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / all, b = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / all, kept = [a, b, 1 - a - b].map(n => Math.max(0, n)), sum = kept[0] + kept[1] + kept[2]; return kept.map(n => n / sum); }, spot = () => [0, 1].map(k => ends.reduce((s, e, i) => s + e[k] * mix[i], 0));
 const show = () => { const [x, y] = spot(), order = [0, 1, 2].sort((a, b) => mix[b] - mix[a]), [q, , k] = mix, cap = t => t[0].toUpperCase() + t.slice(1); svg.querySelector('g').innerHTML = ends.map(([ex, ey], i) => `<path d="M${x} ${y}L${ex} ${ey}" stroke="#17191c" stroke-width="${5 + mix[i] * 34}" stroke-linecap="round"/><path d="M${x} ${y}L${ex} ${ey}" stroke="${colours[i]}" stroke-width="${1 + mix[i] * 34}" stroke-linecap="round"/>`).join(''); ring.setAttribute('cx', x); ring.setAttribute('cy', y); const text = mix[order[0]] > .62 ? `As ${names[order[0]]} as it gets` : mix[order[2]] < .2 ? `${cap(names[order[0]])} and ${names[order[1]]}, but not ${names[order[2]]}` : 'A bit of everything'; root.querySelector('h3').textContent = text; ring.ariaValueText = text; ring.ariaValueNow = Math.round(q * 100); root.querySelector('ul').innerHTML = [`£${Math.round((280 + 620 * q + 440 * k) / 10) * 10}`, `${['Two', 'Three', 'Four', 'Five'][Math.round(q * 3)]} people. ${q > .6 ? 'Done by lunch.' : q > .3 ? 'Done by teatime.' : 'It takes two days.'}`, k > .6 ? 'Every cup gets its own paper.' : k > .3 ? 'We wrap the cups. You do the books.' : 'You do the packing.'].map(t => `<li>${t}</li>`).join(''); };

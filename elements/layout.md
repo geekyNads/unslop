@@ -133,18 +133,18 @@ Also: splitter, resizable panels, resize handle
 Stage: half 380
 ```html
 <style>
-.u-split { --at: 50; display: grid; grid-template: 300px / calc(var(--at) * 1%) 25px 1fr; box-sizing: border-box; width: min(35rem, 100%); overflow: hidden; font: 1.125rem/1.55 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-split > div { min-width: 0; min-height: 0; box-sizing: border-box; padding: 18px 20px; overflow: auto; }
-.u-split p { margin: 0 0 .6em; }
-.u-split h3 { margin: 0 0 12px; font-size: 1rem; line-height: 1.3; font-weight: 700; }
-.u-split > i { display: grid; place-items: center; background: var(--u-mark); border: solid var(--u-ink); border-width: 0 1px; cursor: col-resize; touch-action: none; outline-offset: -5px; }
-.u-split > i::before { content: ""; width: 3px; height: 30px; background: currentColor; box-shadow: 6px 0, -6px 0; }
-@media (max-width: 520px) { .u-split { grid-template: calc(var(--at) * 1%) 25px 1fr / 100%; height: 380px; } .u-split > i { border-width: 1px 0; cursor: row-resize; } .u-split > i::before { width: 30px; height: 3px; box-shadow: 0 6px, 0 -6px; } }
+.u-panes { --at: 50; display: grid; grid-template: 300px / calc(var(--at) * 1%) 25px 1fr; box-sizing: border-box; width: min(35rem, 100%); overflow: hidden; font: 1.125rem/1.55 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-panes > div { min-width: 0; min-height: 0; box-sizing: border-box; padding: 18px 20px; overflow: auto; }
+.u-panes p { margin: 0 0 .6em; }
+.u-panes h3 { margin: 0 0 12px; font-size: 1rem; line-height: 1.3; font-weight: 700; }
+.u-panes > i { display: grid; place-items: center; background: var(--u-mark); border: solid var(--u-ink); border-width: 0 1px; cursor: col-resize; touch-action: none; outline-offset: -5px; }
+.u-panes > i::before { content: ""; width: 3px; height: 30px; background: currentColor; box-shadow: 6px 0, -6px 0; }
+@media (max-width: 520px) { .u-panes { grid-template: calc(var(--at) * 1%) 25px 1fr / 100%; height: 380px; } .u-panes > i { border-width: 1px 0; cursor: row-resize; } .u-panes > i::before { width: 30px; height: 3px; box-shadow: 0 6px, 0 -6px; } }
 </style>
-<div class="u-split"><div tabindex="0" role="region" aria-label="French" lang="fr"><h3>Le portail</h3><p>Le portail a une bonne charnière. Au vent, il chante la seule note qu’il connaît.</p><p>On pourrait l’huiler. On ne l’a pas huilé.</p></div><i tabindex="0" role="separator" aria-label="Width of the French side" aria-valuemin="20" aria-valuemax="75"></i><div tabindex="0" role="region" aria-label="English"><h3>The gate</h3><p>The gate has one good hinge. In wind it sings the only note it knows.</p><p>We could oil it. We have not oiled it.</p></div></div>
+<div class="u-panes"><div tabindex="0" role="region" aria-label="French" lang="fr"><h3>Le portail</h3><p>Le portail a une bonne charnière. Au vent, il chante la seule note qu’il connaît.</p><p>On pourrait l’huiler. On ne l’a pas huilé.</p></div><i tabindex="0" role="separator" aria-label="Width of the French side" aria-valuemin="20" aria-valuemax="75"></i><div tabindex="0" role="region" aria-label="English"><h3>The gate</h3><p>The gate has one good hinge. In wind it sings the only note it knows.</p><p>We could oil it. We have not oiled it.</p></div></div>
 <script>
 /*drag-js*/
-const root = document.querySelector('.u-split'), line = root.querySelector('i');
+const root = document.querySelector('.u-panes'), line = root.querySelector('i');
 const put = at => { at = Math.min(75, Math.max(20, at)); root.style.setProperty('--at', at); line.ariaValueNow = Math.round(at); try { sessionStorage.setItem('split', at); } catch {} };
 const flat = () => line.offsetWidth > line.offsetHeight;
 drag(line, event => { const box = root.getBoundingClientRect(); put(flat() ? (event.clientY - box.y - 12) / box.height * 100 : (event.clientX - box.x - 12) / box.width * 100); }, event => event.preventDefault());
@@ -169,27 +169,27 @@ Stage: wide 500
 ```html
 <style>
 /*btn*/
-.u-dock { position: relative; display: grid; grid-template: "left main right" 1fr "below below below" auto / auto 1fr auto; box-sizing: border-box; width: 100%; height: 430px; overflow: hidden; font: 1rem/1.35 var(--u-font); color: var(--u-ink); background: var(--u-panel); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-dock > div { display: flex; flex-direction: column; min-width: 0; background: var(--u-ground); }
-.u-dock .left { grid-area: left; } .u-dock .right { grid-area: right; } .u-dock .below { grid-area: below; flex-direction: row; }
-.u-dock :is(.left, .right) section { width: 188px; }
-.u-dock .left:not(:empty) { border-right: 1px solid; } .u-dock .right:not(:empty) { border-left: 1px solid; } .u-dock .below:not(:empty) { border-top: 1px solid; }
-.u-dock .below section { flex: 1; } .u-dock .below section + section { border-left: 1px solid; }
-.u-dock h3 { color: #17191c; margin: 0; padding: 11px 16px; font-size: 1rem; line-height: 1.3; background: var(--u-mark); border-bottom: 1px solid; cursor: grab; touch-action: none; user-select: none; outline-offset: -4px; }
-.u-dock section > :last-child { margin: 0; padding: 14px 16px; }
-.u-dock main { grid-area: main; display: grid; place-items: center; padding: 20px; min-width: 0; min-height: 0; }
-.u-dock main svg { max-width: 100%; max-height: 100%; min-height: 0; }
-.u-dock .aim { position: absolute; z-index: 2; background: var(--u-mark); opacity: .75; border: 3px solid var(--u-ink); box-sizing: border-box; pointer-events: none; }
-.u-dock .held { opacity: .5; }
-.u-dock ul { list-style: none; } .u-dock li { padding: 4px 0; }
-.u-dock .paints { display: flex; flex-wrap: wrap; gap: 6px; } .u-dock .paints i { width: 30px; height: 30px; border: 1px solid; border-radius: 4px; box-sizing: border-box; }
-@media (max-width: 640px) { .u-dock { height: 560px; grid-template: "main" 1fr "left" auto "right" auto "below" auto / 1fr; } .u-dock :is(.left, .right) section { width: auto; } .u-dock > :is(.left, .right, .below):not(:empty) { border: solid; border-width: 1px 0 0; } .u-dock > :is(.left, .right) section + section { border-top: 1px solid; } .u-dock section > :last-child { padding: 9px 16px; } .u-dock li { display: inline-block; margin-right: 14px; } }
+.u-dock-layout { position: relative; display: grid; grid-template: "left main right" 1fr "below below below" auto / auto 1fr auto; box-sizing: border-box; width: 100%; height: 430px; overflow: hidden; font: 1rem/1.35 var(--u-font); color: var(--u-ink); background: var(--u-panel); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-dock-layout > div { display: flex; flex-direction: column; min-width: 0; background: var(--u-ground); }
+.u-dock-layout .left { grid-area: left; } .u-dock-layout .right { grid-area: right; } .u-dock-layout .below { grid-area: below; flex-direction: row; }
+.u-dock-layout :is(.left, .right) section { width: 188px; }
+.u-dock-layout .left:not(:empty) { border-right: 1px solid; } .u-dock-layout .right:not(:empty) { border-left: 1px solid; } .u-dock-layout .below:not(:empty) { border-top: 1px solid; }
+.u-dock-layout .below section { flex: 1; } .u-dock-layout .below section + section { border-left: 1px solid; }
+.u-dock-layout h3 { color: #17191c; margin: 0; padding: 11px 16px; font-size: 1rem; line-height: 1.3; background: var(--u-mark); border-bottom: 1px solid; cursor: grab; touch-action: none; user-select: none; outline-offset: -4px; }
+.u-dock-layout section > :last-child { margin: 0; padding: 14px 16px; }
+.u-dock-layout main { grid-area: main; display: grid; place-items: center; padding: 20px; min-width: 0; min-height: 0; }
+.u-dock-layout main svg { max-width: 100%; max-height: 100%; min-height: 0; }
+.u-dock-layout .aim { position: absolute; z-index: 2; background: var(--u-mark); opacity: .75; border: 3px solid var(--u-ink); box-sizing: border-box; pointer-events: none; }
+.u-dock-layout .held { opacity: .5; }
+.u-dock-layout ul { list-style: none; } .u-dock-layout li { padding: 4px 0; }
+.u-dock-layout .paints { display: flex; flex-wrap: wrap; gap: 6px; } .u-dock-layout .paints i { width: 30px; height: 30px; border: 1px solid; border-radius: 4px; box-sizing: border-box; }
+@media (max-width: 640px) { .u-dock-layout { height: 560px; grid-template: "main" 1fr "left" auto "right" auto "below" auto / 1fr; } .u-dock-layout :is(.left, .right) section { width: auto; } .u-dock-layout > :is(.left, .right, .below):not(:empty) { border: solid; border-width: 1px 0 0; } .u-dock-layout > :is(.left, .right) section + section { border-top: 1px solid; } .u-dock-layout section > :last-child { padding: 9px 16px; } .u-dock-layout li { display: inline-block; margin-right: 14px; } }
 </style>
-<div class="u-dock"><div class="left"></div><main><svg viewBox="0 0 200 270" width="230" role="img" aria-label="A poster that says Jumble sale"><path fill="#f2542d" d="M0 0h200v270H0z"/><circle cx="142" cy="176" r="70" fill="#f8b62b"/><path fill="#17191c" d="m40 250 34-96 34 96z"/><path fill="#fff" d="M20 214h72v36H20z"/><text x="16" y="66" font-family="var(--u-font)" font-weight="850" font-size="50" letter-spacing="-3" fill="#fff">Jumble</text><text x="16" y="108" font-family="var(--u-font)" font-weight="850" font-size="50" letter-spacing="-3" fill="#17191c">sale</text></svg></main><div class="right"></div><div class="below"></div></div>
+<div class="u-dock-layout"><div class="left"></div><main><svg viewBox="0 0 200 270" width="230" role="img" aria-label="A poster that says Jumble sale"><path fill="#f2542d" d="M0 0h200v270H0z"/><circle cx="142" cy="176" r="70" fill="#f8b62b"/><path fill="#17191c" d="m40 250 34-96 34 96z"/><path fill="#fff" d="M20 214h72v36H20z"/><text x="16" y="66" font-family="var(--u-font)" font-weight="850" font-size="50" letter-spacing="-3" fill="#fff">Jumble</text><text x="16" y="108" font-family="var(--u-font)" font-weight="850" font-size="50" letter-spacing="-3" fill="#17191c">sale</text></svg></main><div class="right"></div><div class="below"></div></div>
 <button type="button" class="u-btn">Put the panels back</button>
 <script>
 /*drag-js*/
-const root = document.querySelector('.u-dock'), start = { Layers: 'left', Paint: 'right', Size: 'right' }, inside = { Layers: '<ul><li>Lettering</li><li>Triangle</li><li>Sun</li><li>Background</li></ul>', Paint: '<p class="paints"><i style="background:#f2542d"></i><i style="background:#f8b62b"></i><i style="background:#17191c"></i><i style="background:#fff"></i></p>', Size: '<p>A3, upright</p>' };
+const root = document.querySelector('.u-dock-layout'), start = { Layers: 'left', Paint: 'right', Size: 'right' }, inside = { Layers: '<ul><li>Lettering</li><li>Triangle</li><li>Sun</li><li>Background</li></ul>', Paint: '<p class="paints"><i style="background:#f2542d"></i><i style="background:#f8b62b"></i><i style="background:#17191c"></i><i style="background:#fff"></i></p>', Size: '<p>A3, upright</p>' };
 const panels = Object.fromEntries(Object.entries(inside).map(([name, html]) => { const el = document.createElement('section'); el.innerHTML = `<h3 tabindex="0" title="Drag, or use the arrow keys">${name}</h3>${html}`; return [name, el]; }));
 const put = (name, side) => { root.querySelector(`.${side}`).append(panels[name]); try { sessionStorage.setItem('dock', JSON.stringify(Object.fromEntries(Object.entries(panels).map(([key, el]) => [key, el.parentElement?.className ?? start[key]])))); } catch {} };
 const back = sides => { for (const name in start) put(name, sides[name] ?? start[name]); };
@@ -365,17 +365,17 @@ Also: pinterest grid, waterfall
 Stage: wide 520
 ```html
 <style>
-.u-wall { position: relative; width: 100%; margin: 0; padding: 0; list-style: none; font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
-.u-wall li { position: absolute; }
-.u-wall img { display: block; width: 100%; border-radius: 4px; }
-.u-wall a { display: block; color: inherit; text-decoration: none; }
-.u-wall span { display: block; padding: 6px 0 0; }
-.u-wall a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.u-masonry { position: relative; width: 100%; margin: 0; padding: 0; list-style: none; font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
+.u-masonry li { position: absolute; }
+.u-masonry img { display: block; width: 100%; border-radius: 4px; }
+.u-masonry a { display: block; color: inherit; text-decoration: none; }
+.u-masonry span { display: block; padding: 6px 0 0; }
+.u-masonry a:hover span { text-decoration: underline; text-underline-offset: 4px; }
 </style>
-<ul class="u-wall"></ul>
+<ul class="u-masonry"></ul>
 <script>
 /*art-js*/
-const drawings = [['Our street, by Noor', 3, .8], ['The sea was cross, by Finn', 15, 1.25], ['Hills, by Agnes', 26, 1.6], ['Mountain, by Dev', 1, .75], ['A boat for my gran, by Lola', 8, 1.3], ['Night houses, by Tomek', 22, 1], ['More hills, by Agnes', 0, 1.7], ['Red evening, by Suki', 31, 1.4]], wall = document.querySelector('.u-wall'), gap = 14;
+const drawings = [['Our street, by Noor', 3, .8], ['The sea was cross, by Finn', 15, 1.25], ['Hills, by Agnes', 26, 1.6], ['Mountain, by Dev', 1, .75], ['A boat for my gran, by Lola', 8, 1.3], ['Night houses, by Tomek', 22, 1], ['More hills, by Agnes', 0, 1.7], ['Red evening, by Suki', 31, 1.4]], wall = document.querySelector('.u-masonry'), gap = 14;
 wall.innerHTML = drawings.map(([name, n, shape], i) => `<li><a href="#drawing-${i + 1}"><img alt="" src="${art(n, 400, Math.round(400 / shape))}" style="aspect-ratio: ${shape}"><span>${name}</span></a></li>`).join('');
 const pack = () => {
   const width = wall.clientWidth, count = Math.max(2, Math.round(width / 260)), each = (width - gap * (count - 1)) / count, deep = Array(count).fill(0);
@@ -445,21 +445,21 @@ Stage: wide 300
 ```html
 <style>
 /*btn*/
-.u-strip { display: flex; align-items: center; width: 100%; overflow: hidden; color: var(--u-mark); background: #17191c; border-radius: var(--u-r-panel); }
-.u-strip > div { flex: 1; min-width: 0; overflow: hidden; }
-.u-strip ul { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; font: 850 clamp(2.25rem, 6vw, 3.75rem)/1 var(--u-font); letter-spacing: -.055em; word-spacing: .08em; white-space: nowrap; animation: u-pass var(--time, 30s) linear infinite; }
-.u-strip li { padding: 26px 26px 30px 0; }
-.u-strip li span { color: #fff; }
-.u-strip:is(:hover, .held) ul, .u-strip:focus-within ul { animation-play-state: paused; }
-.u-strip .u-btn { margin: 0 16px; outline-color: #fff; }
+.u-marquee { display: flex; align-items: center; width: 100%; overflow: hidden; color: var(--u-mark); background: #17191c; border-radius: var(--u-r-panel); }
+.u-marquee > div { flex: 1; min-width: 0; overflow: hidden; }
+.u-marquee ul { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; font: 850 clamp(2.25rem, 6vw, 3.75rem)/1 var(--u-font); letter-spacing: -.055em; word-spacing: .08em; white-space: nowrap; animation: u-pass var(--time, 30s) linear infinite; }
+.u-marquee li { padding: 26px 26px 30px 0; }
+.u-marquee li span { color: #fff; }
+.u-marquee:is(:hover, .held) ul, .u-marquee:focus-within ul { animation-play-state: paused; }
+.u-marquee .u-btn { margin: 0 16px; outline-color: #fff; }
 @keyframes u-pass { to { translate: -50% 0; } }
-@media (max-width: 560px) { .u-strip { display: block; padding-bottom: 16px; } .u-strip li { padding-block: 20px 22px; } }
-@media (prefers-reduced-motion: reduce) { .u-strip > div { overflow-x: auto; } .u-strip ul { animation: none; } .u-strip [aria-hidden], .u-strip .u-btn { display: none; } }
+@media (max-width: 560px) { .u-marquee { display: block; padding-bottom: 16px; } .u-marquee li { padding-block: 20px 22px; } }
+@media (prefers-reduced-motion: reduce) { .u-marquee > div { overflow-x: auto; } .u-marquee ul { animation: none; } .u-marquee [aria-hidden], .u-marquee .u-btn { display: none; } }
 </style>
-<section class="u-strip" aria-label="On tonight"><div><ul></ul></div><button type="button" class="u-btn">Pause</button></section>
+<section class="u-marquee" aria-label="On tonight"><div><ul></ul></div><button type="button" class="u-btn">Pause</button></section>
 <script>
 const films = [['18:15', 'The Lamplighter'], ['19:00', 'Eel Season'], ['20:30', 'My Other Uncle'], ['21:10', 'Night Ferry to Nowhere']];
-const root = document.querySelector('.u-strip'), list = root.querySelector('ul'), button = root.querySelector('button');
+const root = document.querySelector('.u-marquee'), list = root.querySelector('ul'), button = root.querySelector('button');
 const row = hidden => films.map(([time, name]) => `<li ${hidden ? 'aria-hidden="true"' : ''}><span>${time}</span> ${name}</li>`).join('');
 list.innerHTML = row() + row(true);
 new ResizeObserver(() => root.style.setProperty('--time', `${list.scrollWidth / 2 / 70}s`)).observe(list); // 70 pixels a second
@@ -625,20 +625,20 @@ Also: affix, sticky bar, hide on scroll
 Stage: 420
 ```html
 <style>
-.u-diary { width: 18rem; max-width: 100%; height: 330px; box-sizing: border-box; overflow-y: auto; scroll-padding-top: 52px; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); outline-offset: 3px; }
-.u-diary h3 { color: #17191c; position: sticky; top: 0; z-index: 1; margin: 0; padding: 10px 18px 11px; font-size: 1.375rem; line-height: 1.15; font-weight: 850; letter-spacing: -.04em; background: var(--u-mark); border-block: 1px solid var(--u-ink); }
-.u-diary section:first-child h3 { border-top: 0; }
-.u-diary ul { margin: 0; padding: 4px 18px 16px; list-style: none; }
-.u-diary li { display: grid; grid-template-columns: 4rem 1fr; padding: 11px 0; border-bottom: 1px solid var(--u-line); }
-.u-diary li:last-child { border: 0; }
-.u-diary time { font-weight: 700; }
+.u-sticky-head { width: 18rem; max-width: 100%; height: 330px; box-sizing: border-box; overflow-y: auto; scroll-padding-top: 52px; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); outline-offset: 3px; }
+.u-sticky-head h3 { color: #17191c; position: sticky; top: 0; z-index: 1; margin: 0; padding: 10px 18px 11px; font-size: 1.375rem; line-height: 1.15; font-weight: 850; letter-spacing: -.04em; background: var(--u-mark); border-block: 1px solid var(--u-ink); }
+.u-sticky-head section:first-child h3 { border-top: 0; }
+.u-sticky-head ul { margin: 0; padding: 4px 18px 16px; list-style: none; }
+.u-sticky-head li { display: grid; grid-template-columns: 4rem 1fr; padding: 11px 0; border-bottom: 1px solid var(--u-line); }
+.u-sticky-head li:last-child { border: 0; }
+.u-sticky-head time { font-weight: 700; }
 </style>
-<div class="u-diary" tabindex="0" role="region" aria-label="Diary">
+<div class="u-sticky-head" tabindex="0" role="region" aria-label="Diary">
   <section><h3>Tuesday</h3><ul><li><time>9:00</time>Dentist, with Ola</li><li><time>13:30</time>Pick up the frames</li><li><time>19:00</time>Choir</li></ul></section>
   <section><h3>Wednesday</h3><ul><li><time>8:15</time>School run, it’s our turn</li><li><time>11:00</time>Call the roofer again</li><li><time>16:00</time>Swimming</li></ul></section>
   <section><h3>Thursday</h3><ul><li><time>10:00</time>Roofer, if they come</li><li><time>12:45</time>Lunch with Priya</li><li><time>18:30</time>Parents’ evening</li></ul></section>
 </div>
-<script>document.querySelector('.u-diary').scrollTop = 118;</script>
+<script>document.querySelector('.u-sticky-head').scrollTop = 118;</script>
 ```
 
 ## Panel
@@ -748,13 +748,13 @@ Stage: wide 520
 ```html
 <style>
 /*kit*/
-.u-rooms { --w: 56rem; container-type: inline-size; display: flex; gap: 8px; height: 400px; } .u-rooms label { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; color: #17191c; background: var(--k); border: 2px solid #17191c; border-radius: 14px; cursor: pointer; transition: flex-grow .4s cubic-bezier(.3, 1, .4, 1); } .u-rooms label:has(:checked) { flex-grow: 6.5; } .u-rooms label:has(:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; } .u-rooms input { position: absolute; opacity: 0; } .u-rooms .name { position: absolute; left: 50%; bottom: 16px; font-size: 1.375rem; line-height: 1; font-weight: 850; letter-spacing: -.04em; white-space: nowrap; writing-mode: vertical-rl; rotate: 180deg; translate: -50% 0; transition: opacity .15s; } .u-rooms .in { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; width: calc((100cqi - 32px) * .62); opacity: 0; transition: opacity .2s; } .u-rooms .in img { flex: 1; display: block; width: 100%; height: 0; object-fit: cover; border-bottom: 2px solid #17191c; } .u-rooms .say { padding: 14px 18px 18px; } .u-rooms .in b { display: block; font-size: 1.875rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; } .u-rooms .in b { margin-bottom: 6px; } .u-rooms :checked ~ .in { opacity: 1; transition-delay: .1s; } .u-rooms :checked ~ .name { opacity: 0; } @media (max-width: 40rem) { .u-rooms { flex-direction: column; height: 560px; } .u-rooms .name { left: 16px; bottom: 50%; writing-mode: horizontal-tb; rotate: none; translate: 0 50%; } .u-rooms .in { width: 100%; } .u-rooms label:has(:checked) { flex-grow: 5.5; } } @media (prefers-reduced-motion: reduce) { .u-rooms * { transition: none !important; } }
+.u-expanding { --w: 56rem; container-type: inline-size; display: flex; gap: 8px; height: 400px; } .u-expanding label { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; color: #17191c; background: var(--k); border: 2px solid #17191c; border-radius: 14px; cursor: pointer; transition: flex-grow .4s cubic-bezier(.3, 1, .4, 1); } .u-expanding label:has(:checked) { flex-grow: 6.5; } .u-expanding label:has(:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; } .u-expanding input { position: absolute; opacity: 0; } .u-expanding .name { position: absolute; left: 50%; bottom: 16px; font-size: 1.375rem; line-height: 1; font-weight: 850; letter-spacing: -.04em; white-space: nowrap; writing-mode: vertical-rl; rotate: 180deg; translate: -50% 0; transition: opacity .15s; } .u-expanding .in { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; width: calc((100cqi - 32px) * .62); opacity: 0; transition: opacity .2s; } .u-expanding .in img { flex: 1; display: block; width: 100%; height: 0; object-fit: cover; border-bottom: 2px solid #17191c; } .u-expanding .say { padding: 14px 18px 18px; } .u-expanding .in b { display: block; font-size: 1.875rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; } .u-expanding .in b { margin-bottom: 6px; } .u-expanding :checked ~ .in { opacity: 1; transition-delay: .1s; } .u-expanding :checked ~ .name { opacity: 0; } @media (max-width: 40rem) { .u-expanding { flex-direction: column; height: 560px; } .u-expanding .name { left: 16px; bottom: 50%; writing-mode: horizontal-tb; rotate: none; translate: 0 50%; } .u-expanding .in { width: 100%; } .u-expanding label:has(:checked) { flex-grow: 5.5; } } @media (prefers-reduced-motion: reduce) { .u-expanding * { transition: none !important; } }
 </style>
-<div class="u-box u-rooms" role="radiogroup" aria-label="Which room"></div>
+<div class="u-box u-expanding" role="radiogroup" aria-label="Which room"></div>
 <script>
 /*art-js*/
 const rooms = [['The Blue Room', 'It’s got a bath in it. Not next to it. In it.', '£94', 6, '#8ecbf5'], ['The Attic', 'Mind your head on the way in, on the way out and at three in the morning.', '£62', 7, '#f8b62b'], ['The Harbour', 'You can see the boats. They can see you.', '£88', 2, '#f78fb3'], ['The Quiet One', 'It’s over the kitchen, so it’s quiet from ten till five.', '£70', 11, '#c8dc4b'], ['The Good One', 'It’s usually got the owner’s mother in it.', '£110', 3, '#fffaf0']];
-document.querySelector('.u-rooms').innerHTML = rooms.map(([name, text, price, n, k], i) => `<label style="--k: ${k}"><input type="radio" name="u-room" aria-label="${name}, ${price} a night" ${i ? '' : 'checked'}><span class="name" aria-hidden="true">${name}</span><span class="in"><img src="${art(n, 480, 260)}" alt=""><span class="say"><b>${name}, ${price}</b>${text}</span></span></label>`).join('');
+document.querySelector('.u-expanding').innerHTML = rooms.map(([name, text, price, n, k], i) => `<label style="--k: ${k}"><input type="radio" name="u-room" aria-label="${name}, ${price} a night" ${i ? '' : 'checked'}><span class="name" aria-hidden="true">${name}</span><span class="in"><img src="${art(n, 480, 260)}" alt=""><span class="say"><b>${name}, ${price}</b>${text}</span></span></label>`).join('');
 </script>
 ```
 
@@ -774,10 +774,10 @@ Stage: wide 520
 /*kit*/
 /*btn*/
 /*switch*/
-.u-level { --w: 58rem; } .u-level > label { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-weight: 700; } .u-level ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; column-gap: 14px; min-height: 312px; } .u-level li { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 12px; align-content: start; padding: 18px; color: #17191c; background: #fffaf0; border: 2px solid #17191c; border-radius: 12px; } .u-level li:nth-child(1) { background: #f8b62b; } .u-level li:nth-child(2) { background: #8ecbf5; } .u-level li:nth-child(3) { background: #f78fb3; } .u-level h3 { align-self: end; font-size: 1.5rem; } .u-level .price { padding-top: 10px; font-size: 2.25rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; border-top: 2px solid; } .u-level .price span { font-size: 1rem; font-weight: 600; letter-spacing: 0; } .u-level .ragged li { grid-template-rows: none; align-self: start; } @media (max-width: 46rem) { .u-level ul { grid-template-columns: 1fr; gap: 10px; } .u-level li { grid-template-rows: none; grid-row: auto; } .u-level > label { display: none; } }
+.u-aligned { --w: 58rem; } .u-aligned > label { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-weight: 700; } .u-aligned ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; column-gap: 14px; min-height: 312px; } .u-aligned li { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 12px; align-content: start; padding: 18px; color: #17191c; background: #fffaf0; border: 2px solid #17191c; border-radius: 12px; } .u-aligned li:nth-child(1) { background: #f8b62b; } .u-aligned li:nth-child(2) { background: #8ecbf5; } .u-aligned li:nth-child(3) { background: #f78fb3; } .u-aligned h3 { align-self: end; font-size: 1.5rem; } .u-aligned .price { padding-top: 10px; font-size: 2.25rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; border-top: 2px solid; } .u-aligned .price span { font-size: 1rem; font-weight: 600; letter-spacing: 0; } .u-aligned .ragged li { grid-template-rows: none; align-self: start; } @media (max-width: 46rem) { .u-aligned ul { grid-template-columns: 1fr; gap: 10px; } .u-aligned li { grid-template-rows: none; grid-row: auto; } .u-aligned > label { display: none; } }
 </style>
-<section class="u-box u-level"><label><input type="checkbox" role="switch" class="u-switch" checked>Line them up</label><ul><li><h3>Bread</h3><p>Six weeks, six loaves. You take them home, and your house smells like somebody else’s.</p><p class="price">£48 <span>for six</span></p><button type="button" class="u-btn main">Book Bread</button></li><li><h3>Mending things that you’d been about to throw away</h3><p>Bring one thing.</p><p class="price">£5 <span>a go</span></p><button type="button" class="u-btn main">Book Mending</button></li><li><h3>Clay, for beginners</h3><p>It’ll be a bowl. Whatever you’d planned, it’ll be a bowl, and you’ll keep your keys in it for years.</p><p class="price">£72 <span>for eight</span></p><button type="button" class="u-btn main">Book Clay</button></li></ul></section>
+<section class="u-box u-aligned"><label><input type="checkbox" role="switch" class="u-switch" checked>Line them up</label><ul><li><h3>Bread</h3><p>Six weeks, six loaves. You take them home, and your house smells like somebody else’s.</p><p class="price">£48 <span>for six</span></p><button type="button" class="u-btn main">Book Bread</button></li><li><h3>Mending things that you’d been about to throw away</h3><p>Bring one thing.</p><p class="price">£5 <span>a go</span></p><button type="button" class="u-btn main">Book Mending</button></li><li><h3>Clay, for beginners</h3><p>It’ll be a bowl. Whatever you’d planned, it’ll be a bowl, and you’ll keep your keys in it for years.</p><p class="price">£72 <span>for eight</span></p><button type="button" class="u-btn main">Book Clay</button></li></ul></section>
 <script>
-const root = document.querySelector('.u-level'); root.querySelector('input').addEventListener('change', event => root.querySelector('ul').classList.toggle('ragged', !event.target.checked)); root.querySelector('ul').addEventListener('click', event => { const b = event.target.closest('button'); if (b) b.textContent = b.textContent.startsWith('Book') ? 'You’re in' : `Book ${b.closest('li').querySelector('h3').textContent.split(/[ ,]/)[0]}`; });
+const root = document.querySelector('.u-aligned'); root.querySelector('input').addEventListener('change', event => root.querySelector('ul').classList.toggle('ragged', !event.target.checked)); root.querySelector('ul').addEventListener('click', event => { const b = event.target.closest('button'); if (b) b.textContent = b.textContent.startsWith('Book') ? 'You’re in' : `Book ${b.closest('li').querySelector('h3').textContent.split(/[ ,]/)[0]}`; });
 </script>
 ```

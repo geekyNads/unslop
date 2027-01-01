@@ -20,26 +20,26 @@ Also: editable table, excel, data editor
 Stage: half 440
 ```html
 <style>
-.u-calc { width: min(31rem, 100%); font: 1rem/1.2 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
-.u-calc header { display: grid; grid-template-columns: 4rem 1fr; border-bottom: 1px solid var(--u-ink); }
-.u-calc output { display: grid; place-items: center; font-weight: 750; color: var(--u-on-accent); background: var(--u-accent); }
-.u-calc input { min-width: 0; height: 46px; padding: 0 14px; font: inherit; color: inherit; background: none; border: 0; outline-offset: -4px; }
-.u-calc > div { overflow-x: auto; }
-.u-calc table { width: 100%; border-collapse: collapse; }
-.u-calc th { height: 32px; min-width: 32px; font-weight: 400; color: var(--u-muted); background: var(--u-panel); }
-.u-calc td { height: 40px; min-width: 60px; box-sizing: border-box; padding: 0 clamp(8px, 2vw, 12px); border: 1px solid var(--u-line); cursor: cell; }
-.u-calc td.n { text-align: right; }
-@media (max-width: 400px) { .u-calc th { min-width: 28px; } .u-calc td { min-width: 0; padding: 0 6px; } }
-.u-calc tr:nth-child(1) td { font-weight: 650; }
-.u-calc tr:last-child td { font-weight: 750; }
-.u-calc td:focus-visible { outline-color: transparent; }
-.u-calc td[aria-selected="true"] { box-shadow: inset 0 0 0 3px var(--u-accent); }
-.u-calc td.bad { color: var(--u-danger); }
+.u-spreadsheet { width: min(31rem, 100%); font: 1rem/1.2 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
+.u-spreadsheet header { display: grid; grid-template-columns: 4rem 1fr; border-bottom: 1px solid var(--u-ink); }
+.u-spreadsheet output { display: grid; place-items: center; font-weight: 750; color: var(--u-on-accent); background: var(--u-accent); }
+.u-spreadsheet input { min-width: 0; height: 46px; padding: 0 14px; font: inherit; color: inherit; background: none; border: 0; outline-offset: -4px; }
+.u-spreadsheet > div { overflow-x: auto; }
+.u-spreadsheet table { width: 100%; border-collapse: collapse; }
+.u-spreadsheet th { height: 32px; min-width: 32px; font-weight: 400; color: var(--u-muted); background: var(--u-panel); }
+.u-spreadsheet td { height: 40px; min-width: 60px; box-sizing: border-box; padding: 0 clamp(8px, 2vw, 12px); border: 1px solid var(--u-line); cursor: cell; }
+.u-spreadsheet td.n { text-align: right; }
+@media (max-width: 400px) { .u-spreadsheet th { min-width: 28px; } .u-spreadsheet td { min-width: 0; padding: 0 6px; } }
+.u-spreadsheet tr:nth-child(1) td { font-weight: 650; }
+.u-spreadsheet tr:last-child td { font-weight: 750; }
+.u-spreadsheet td:focus-visible { outline-color: transparent; }
+.u-spreadsheet td[aria-selected="true"] { box-shadow: inset 0 0 0 3px var(--u-accent); }
+.u-spreadsheet td.bad { color: var(--u-danger); }
 </style>
-<div class="u-calc"><header><output></output><input aria-label="What’s in the cell" spellcheck="false" autocomplete="off"></header><div><table role="grid" aria-label="Cake stall"></table></div></div>
+<div class="u-spreadsheet"><header><output></output><input aria-label="What’s in the cell" spellcheck="false" autocomplete="off"></header><div><table role="grid" aria-label="Cake stall"></table></div></div>
 <script>
 const cells = { A1: 'Cake', B1: 'Each', C1: 'Sold', D1: 'Takings', A2: 'Lemon', B2: '2.50', C2: '14', D2: '=B2*C2', A3: 'Carrot', B3: '2.80', C3: '9', D3: '=B3*C3', A4: 'Ginger', B4: '3', C4: '11', D4: '=B4*C4', A5: 'Stall', D5: '-12', A6: 'Left', D6: '=SUM(D2:D5)' };
-const root = document.querySelector('.u-calc'), table = root.querySelector('table'), input = root.querySelector('input'), where = root.querySelector('output');
+const root = document.querySelector('.u-spreadsheet'), table = root.querySelector('table'), input = root.querySelector('input'), where = root.querySelector('output');
 let at = [3, 5];
 const nameOf = ([c, r]) => 'ABCD'[c] + (r + 1);
 // Plain arithmetic with brackets. Nothing typed is ever run as code.
@@ -625,18 +625,18 @@ Done: the top two are obvious from across a desk.
 Also: ranking, leaderboard, top list
 ```html
 <style>
-.u-bars { width: min(20rem, 100%); margin: 0; padding: 0; list-style: none; font: 1rem/1.2 var(--u-font); color: var(--u-ink); }
-.u-bars button { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; height: 36px; margin-bottom: 4px; padding: 0 0 0 10px; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
-.u-bars button::before { content: ""; position: absolute; left: 0; top: 0; z-index: -1; width: calc(var(--w) * 82%); height: 100%; background: var(--u-mark); background: light-dark(var(--u-mark), color-mix(in srgb, var(--u-mark) 45%, var(--u-ground))); border-radius: 3px; }
-.u-bars li { position: relative; z-index: 0; }
-.u-bars button:hover::before { background: color-mix(in srgb, var(--u-mark), var(--u-ink) 14%); }
-.u-bars button[aria-pressed="true"] { font-weight: 700; color: var(--u-on-accent); }
-.u-bars button[aria-pressed="true"]::before { width: 100%; background: var(--u-accent); }
-.u-bars button b { padding: 0 8px; font-weight: 700; }
+.u-bar-list { width: min(20rem, 100%); margin: 0; padding: 0; list-style: none; font: 1rem/1.2 var(--u-font); color: var(--u-ink); }
+.u-bar-list button { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; height: 36px; margin-bottom: 4px; padding: 0 0 0 10px; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.u-bar-list button::before { content: ""; position: absolute; left: 0; top: 0; z-index: -1; width: calc(var(--w) * 82%); height: 100%; background: var(--u-mark); background: light-dark(var(--u-mark), color-mix(in srgb, var(--u-mark) 45%, var(--u-ground))); border-radius: 3px; }
+.u-bar-list li { position: relative; z-index: 0; }
+.u-bar-list button:hover::before { background: color-mix(in srgb, var(--u-mark), var(--u-ink) 14%); }
+.u-bar-list button[aria-pressed="true"] { font-weight: 700; color: var(--u-on-accent); }
+.u-bar-list button[aria-pressed="true"]::before { width: 100%; background: var(--u-accent); }
+.u-bar-list button b { padding: 0 8px; font-weight: 700; }
 </style>
-<ul class="u-bars" aria-label="How visitors heard about us"></ul>
+<ul class="u-bar-list" aria-label="How visitors heard about us"></ul>
 <script>
-const heard = [['A friend told them', 412], ['Walked past', 288], ['The poster at the station', 131], ['Local paper', 74], ['Everything else', 59]], list = document.querySelector('.u-bars');
+const heard = [['A friend told them', 412], ['Walked past', 288], ['The poster at the station', 131], ['Local paper', 74], ['Everything else', 59]], list = document.querySelector('.u-bar-list');
 list.innerHTML = heard.map(([name, n]) => `<li><button type="button" aria-pressed="false" style="--w: ${n / heard[0][1]}">${name}<b>${n}</b></button></li>`).join('');
 list.addEventListener('click', event => { const button = event.target.closest('button'); if (!button) return; const on = button.ariaPressed !== 'true'; for (const other of list.querySelectorAll('button')) other.ariaPressed = false; button.ariaPressed = on; });
 </script>
@@ -721,20 +721,20 @@ Stage: half 500
 <style>
 /*btn*/
 /*field*/
-.u-talk { width: min(27rem, 100%); font: 1rem/1.45 var(--u-font); color: var(--u-ink); }
-.u-talk article { display: grid; grid-template-columns: 40px 1fr; gap: 12px; }
-.u-talk article img { width: 40px; height: 40px; border-radius: var(--u-r-control); }
-.u-talk p { margin: 0 0 4px; font-size: 1.0625rem; }
-.u-talk header b { margin-right: 8px; }
-.u-talk .reply { margin: 14px 0 0 52px; }
-.u-talk form { margin: 14px 0 0 52px; }
-.u-talk form div { display: flex; gap: 8px; margin-top: 8px; }
-.u-talk textarea { padding-top: 10px; }
-.u-talk details { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--u-ink); }
-.u-talk summary { cursor: pointer; }
-.u-talk details article { margin-top: 12px; }
+.u-comments { width: min(27rem, 100%); font: 1rem/1.45 var(--u-font); color: var(--u-ink); }
+.u-comments article { display: grid; grid-template-columns: 40px 1fr; gap: 12px; }
+.u-comments article img { width: 40px; height: 40px; border-radius: var(--u-r-control); }
+.u-comments p { margin: 0 0 4px; font-size: 1.0625rem; }
+.u-comments header b { margin-right: 8px; }
+.u-comments .reply { margin: 14px 0 0 52px; }
+.u-comments form { margin: 14px 0 0 52px; }
+.u-comments form div { display: flex; gap: 8px; margin-top: 8px; }
+.u-comments textarea { padding-top: 10px; }
+.u-comments details { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--u-ink); }
+.u-comments summary { cursor: pointer; }
+.u-comments details article { margin-top: 12px; }
 </style>
-<section class="u-talk" aria-label="Comments">
+<section class="u-comments" aria-label="Comments">
   <details><summary>Settled: door width on the north side</summary><article><img alt="" data-face="6"><div><header><b>Ola</b>last week</header><p>900 mm. A wheelchair fits.</p></div></article></details>
   <article><img alt="" data-face="3"><div><header><b>Grete</b>yesterday</header><p>The stairs land right in front of the boiler. Can they turn the other way?</p></div></article>
   <article class="reply"><img alt="" data-face="6"><div><header><b>Ola</b>20 minutes ago</header><p>They can, but you lose the window seat.</p></div></article>
@@ -742,7 +742,7 @@ Stage: half 500
 </section>
 <script>
 /*face-js*/
-const root = document.querySelector('.u-talk'), form = root.querySelector('form');
+const root = document.querySelector('.u-comments'), form = root.querySelector('form');
 for (const img of root.querySelectorAll('[data-face]')) img.src = face(+img.dataset.face);
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -870,11 +870,11 @@ Stage: half 600
 <style>
 /*kit*/
 /*range*/
-.u-fold { --w: 32rem; min-height: 540px; } .u-fold h3 { font-size: 1.875rem; } .u-fold label { display: grid; margin: 6px 0 10px; font-weight: 650; } .u-fold .room { width: var(--room, 100%); container-type: inline-size; } .u-fold table { width: 100%; border-collapse: collapse; color: #17191c; background: #fffaf0; border: 2px solid #17191c; } .u-fold :is(th, td) { padding: 12px 14px; text-align: left; border-top: 1px solid #17191c; } .u-fold thead th { font-weight: 850; border: 0; } .u-fold tbody th { font-size: 1.125rem; font-weight: 850; letter-spacing: -.03em; } .u-fold .owes { font-weight: 850; background: #f8b62b; } @container (max-width: 26rem) { .u-fold thead { position: absolute; clip-path: inset(50%); } .u-fold table { background: none; border: 0; } .u-fold tr { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 8px; background: #fffaf0; border: 2px solid #17191c; } .u-fold :is(th, td) { padding: 6px 12px 10px; border: 0; } .u-fold tbody th { grid-column: 1 / -1; padding-bottom: 0; font-size: 1.375rem; } .u-fold td::before { content: attr(data-name); display: block; font-size: .9375rem; font-weight: 500; } } @media (max-width: 26rem) { .u-fold label { display: none; } .u-fold { min-height: 0; } .u-fold h3 { margin-bottom: 12px; } }
+.u-stacked-table { --w: 32rem; min-height: 540px; } .u-stacked-table h3 { font-size: 1.875rem; } .u-stacked-table label { display: grid; margin: 6px 0 10px; font-weight: 650; } .u-stacked-table .room { width: var(--room, 100%); container-type: inline-size; } .u-stacked-table table { width: 100%; border-collapse: collapse; color: #17191c; background: #fffaf0; border: 2px solid #17191c; } .u-stacked-table :is(th, td) { padding: 12px 14px; text-align: left; border-top: 1px solid #17191c; } .u-stacked-table thead th { font-weight: 850; border: 0; } .u-stacked-table tbody th { font-size: 1.125rem; font-weight: 850; letter-spacing: -.03em; } .u-stacked-table .owes { font-weight: 850; background: #f8b62b; } @container (max-width: 26rem) { .u-stacked-table thead { position: absolute; clip-path: inset(50%); } .u-stacked-table table { background: none; border: 0; } .u-stacked-table tr { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 8px; background: #fffaf0; border: 2px solid #17191c; } .u-stacked-table :is(th, td) { padding: 6px 12px 10px; border: 0; } .u-stacked-table tbody th { grid-column: 1 / -1; padding-bottom: 0; font-size: 1.375rem; } .u-stacked-table td::before { content: attr(data-name); display: block; font-size: .9375rem; font-weight: 500; } } @media (max-width: 26rem) { .u-stacked-table label { display: none; } .u-stacked-table { min-height: 0; } .u-stacked-table h3 { margin-bottom: 12px; } }
 </style>
-<section class="u-box u-fold"><h3>£54 still to come</h3><label>How much room it’s got<span class="u-range" style="--at: 1"><input type="range" min="300" max="512" value="512"></span></label><div class="room"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Who</th><th role="columnheader">Paid</th><th role="columnheader">Owes</th><th role="columnheader">Gets on at</th></tr></thead><tbody role="rowgroup"></tbody></table></div></section>
+<section class="u-box u-stacked-table"><h3>£54 still to come</h3><label>How much room it’s got<span class="u-range" style="--at: 1"><input type="range" min="300" max="512" value="512"></span></label><div class="room"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Who</th><th role="columnheader">Paid</th><th role="columnheader">Owes</th><th role="columnheader">Gets on at</th></tr></thead><tbody role="rowgroup"></tbody></table></div></section>
 <script>
-const names = ['Who', 'Paid', 'Owes', 'Gets on at'], people = [['Ruth', '£36', 'Nothing', 'The hall'], ['Bill', 'Nothing', '£36', 'The pub'], ['Ola', '£18', 'Nothing', 'The hall'], ['Marnie', '£36', '£18', 'Her gate']], root = document.querySelector('.u-fold'), slide = root.querySelector('input');
+const names = ['Who', 'Paid', 'Owes', 'Gets on at'], people = [['Ruth', '£36', 'Nothing', 'The hall'], ['Bill', 'Nothing', '£36', 'The pub'], ['Ola', '£18', 'Nothing', 'The hall'], ['Marnie', '£36', '£18', 'Her gate']], root = document.querySelector('.u-stacked-table'), slide = root.querySelector('input');
 root.querySelector('tbody').innerHTML = people.map(p => `<tr role="row">${p.map((t, i) => i ? `<td role="cell" data-name="${names[i]}" class="${i === 2 && t !== 'Nothing' ? 'owes' : ''}">${t}</td>` : `<th role="rowheader">${t}</th>`).join('')}</tr>`).join(''); slide.addEventListener('input', () => { slide.parentNode.style.setProperty('--at', (slide.value - 300) / 212); root.style.setProperty('--room', slide.value === slide.max ? '100%' : `${slide.value}px`); });
 </script>
 ```

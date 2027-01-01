@@ -512,20 +512,20 @@ Stage: 480
 ```html
 <style>
 /*btn*/
-.u-pile { width: min(19rem, 100%); font: 1rem/1.35 var(--u-font); color: var(--u-ink); }
-.u-pile svg.box { display: block; width: 100%; }
-.u-pile .box path.sheet { stroke-width: 4; }
-.u-pile h3 { margin: 12px 0 0; font-size: 1.75rem; line-height: 1.05; font-weight: 850; letter-spacing: -.055em; }
-.u-pile p { margin: 4px 0 10px; }
-.u-pile ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid; }
-.u-pile li { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 10px; min-height: 48px; border-bottom: 1px solid; }
-.u-pile li i { height: 16px; background: var(--k); border: 1px solid; border-radius: 3px; }
-.u-pile li .u-btn { --pad: 10px; min-height: 36px; }
+.u-context-meter { width: min(19rem, 100%); font: 1rem/1.35 var(--u-font); color: var(--u-ink); }
+.u-context-meter svg.box { display: block; width: 100%; }
+.u-context-meter .box path.sheet { stroke-width: 4; }
+.u-context-meter h3 { margin: 12px 0 0; font-size: 1.75rem; line-height: 1.05; font-weight: 850; letter-spacing: -.055em; }
+.u-context-meter p { margin: 4px 0 10px; }
+.u-context-meter ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid; }
+.u-context-meter li { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 10px; min-height: 48px; border-bottom: 1px solid; }
+.u-context-meter li i { height: 16px; background: var(--k); border: 1px solid; border-radius: 3px; }
+.u-context-meter li .u-btn { --pad: 10px; min-height: 36px; }
 </style>
-<section class="u-pile"><svg class="box" viewBox="0 0 304 172" aria-hidden="true"></svg><h3 role="status"></h3><p></p><ul></ul></section>
+<section class="u-context-meter"><svg class="box" viewBox="0 0 304 172" aria-hidden="true"></svg><h3 role="status"></h3><p></p><ul></ul></section>
 <script>
 const holds = 500, things = [['The lease', 210, '#2745bd'], ['Old contract', 96, '#f2542d'], ['This conversation', 104, '#f8b62b', true]];
-const root = document.querySelector('.u-pile'), box = root.querySelector('svg'), list = root.querySelector('ul');
+const root = document.querySelector('.u-context-meter'), box = root.querySelector('svg'), list = root.querySelector('ul');
 const show = () => {
   const used = things.reduce((sum, [, n]) => sum + n, 0), sheets = things.flatMap(([, n, k]) => Array(Math.round(n / 20)).fill(k));
   box.innerHTML = `${sheets.map((k, i) => `<path class="sheet" stroke="${k}" d="M${18 + i * 37 % 7} ${160 - i * 6}h${262 + i * 23 % 9}"/>`).join('')}<path d="M4 2v166h296V2" fill="none" stroke="#17191c" stroke-width="4"/>`;
@@ -552,22 +552,22 @@ Stage: wide 600
 <style>
 /*btn*/
 /*talk*/
-.u-made { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: clamp(20px, 5vw, 64px); align-items: center; width: 100%; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-made .u-talk button:not(.u-btn) { justify-self: start; padding: 0 0 3px; font: 750 1.375rem/1.2 var(--u-font); letter-spacing: -.035em; color: inherit; text-align: left; background: none; border: 0; border-bottom: 2px solid; cursor: pointer; }
-.u-made .u-talk button[aria-pressed="true"] { border-bottom-width: 6px; padding-bottom: 0; }
-.u-made aside > svg { display: block; width: 100%; border: 1px solid; box-sizing: border-box; }
-.u-made footer { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
-.u-made footer .u-btn { --pad: 14px; }
-.u-made footer [aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-ink); box-shadow: none; }
-.u-made footer .u-btn:last-child { margin-left: auto; }
-@media (max-width: 760px) { .u-made { grid-template-columns: 100%; } .u-made aside { order: -1; } }
-@media print { .u-made .u-talk, .u-made footer { display: none; } }
+.u-artifact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: clamp(20px, 5vw, 64px); align-items: center; width: 100%; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-artifact .u-talk button:not(.u-btn) { justify-self: start; padding: 0 0 3px; font: 750 1.375rem/1.2 var(--u-font); letter-spacing: -.035em; color: inherit; text-align: left; background: none; border: 0; border-bottom: 2px solid; cursor: pointer; }
+.u-artifact .u-talk button[aria-pressed="true"] { border-bottom-width: 6px; padding-bottom: 0; }
+.u-artifact aside > svg { display: block; width: 100%; border: 1px solid; box-sizing: border-box; }
+.u-artifact footer { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.u-artifact footer .u-btn { --pad: 14px; }
+.u-artifact footer [aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-ink); box-shadow: none; }
+.u-artifact footer .u-btn:last-child { margin-left: auto; }
+@media (max-width: 760px) { .u-artifact { grid-template-columns: 100%; } .u-artifact aside { order: -1; } }
+@media print { .u-artifact .u-talk, .u-artifact footer { display: none; } }
 </style>
-<section class="u-made"><div class="u-talk"></div><aside aria-label="The poster"></aside></section>
+<section class="u-artifact"><div class="u-talk"></div><aside aria-label="The poster"></aside></section>
 <script>
 const looks = [{ asked: 'Make a poster for the jumble sale', said: 'Here’s the first one', back: '#f8b62b', pot: '#7b1832', size: .74 }, { asked: 'Bigger teapot', said: 'It’s 60% bigger', back: '#f8b62b', pot: '#7b1832', size: 1.18 }, { asked: 'Less mustard', said: 'Now it’s pink', back: '#f78fb3', pot: '#2745bd', size: 1.18 }];
 const poster = ({ back, pot, size }) => `<svg viewBox="0 0 300 400" role="img" aria-label="Poster: Jumble sale, Saturday 9 January, 10 until 2, St Olave’s hall"><path fill="${back}" d="M0 0h300v400H0z"/><g font-family="var(--u-font)" fill="#17191c"><text x="16" y="66" font-size="62" font-weight="850" letter-spacing="-4.5">Jumble</text><text x="16" y="116" font-size="62" font-weight="850" letter-spacing="-4.5">sale</text><text x="18" y="364" font-size="19" font-weight="750" letter-spacing="-.5">Saturday 9 January, 10 until 2</text><text x="18" y="386" font-size="16" font-weight="500">St Olave’s hall. Tea is 50p</text></g><g transform="translate(150 236) scale(${size})"><path d="M52-22q44-14 40 18-6 26-44 24" stroke="${pot}" stroke-width="13" fill="none"/><path fill="${pot}" d="M-48-18q-34 0-40-36l-18 4q6 56 58 74z"/><path fill="${pot}" d="M-60-10q8-40 60-40t60 40q8 62-34 74h-52q-42-12-34-74z"/><path fill="#fff" d="M-60-2q60 22 120 0l1 16q-60 22-122 0z"/><path fill="${pot}" d="M-34-50q34-18 68 0zM-8-62a8 8 0 1 1 16 0 8 8 0 0 1-16 0z"/></g></svg>`;
-const root = document.querySelector('.u-made'), talk = root.querySelector('.u-talk'), aside = root.querySelector('aside');
+const root = document.querySelector('.u-artifact'), talk = root.querySelector('.u-talk'), aside = root.querySelector('aside');
 talk.innerHTML = looks.map(({ asked, said }, i) => `<p class="me">${asked}</p><button type="button" data-i="${i}">${said}</button>`).join('');
 aside.innerHTML = `<div></div><footer>${looks.map((_, i) => `<button type="button" class="u-btn" data-i="${i}" aria-label="Version ${i + 1}">${i + 1}</button>`).join('')}<button type="button" class="u-btn">Print it</button></footer>`.replace('<div></div>', '<svg></svg>');
 const show = at => { aside.firstChild.outerHTML = poster(looks[at]); for (const button of root.querySelectorAll('[data-i]')) button.ariaPressed = +button.dataset.i === at; };
@@ -591,20 +591,20 @@ Stage: half 400
 <style>
 /*btn*/
 /*talk*/
-.u-word .said { padding: 14px 18px 16px; font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -.035em; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
-.u-word .said b { display: block; margin-bottom: 6px; font-size: 1.0625rem; letter-spacing: 0; }
-.u-word div { display: flex; flex-wrap: wrap; gap: 6px; }
-.u-word .u-btn { gap: 7px; --pad: 12px; }
-.u-word .u-btn img { width: 26px; margin-right: -13px; border: 1px solid var(--u-ink); border-radius: 5px; }
-.u-word .u-btn img:last-of-type { margin-right: 0; }
-.u-word .u-btn[aria-pressed="true"] { color: #17191c; background: var(--u-mark); }
-.u-word .none { background: none; border-style: dashed; border-color: var(--u-ink); box-shadow: none; }
+.u-reactions .said { padding: 14px 18px 16px; font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -.035em; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
+.u-reactions .said b { display: block; margin-bottom: 6px; font-size: 1.0625rem; letter-spacing: 0; }
+.u-reactions div { display: flex; flex-wrap: wrap; gap: 6px; }
+.u-reactions .u-btn { gap: 7px; --pad: 12px; }
+.u-reactions .u-btn img { width: 26px; margin-right: -13px; border: 1px solid var(--u-ink); border-radius: 5px; }
+.u-reactions .u-btn img:last-of-type { margin-right: 0; }
+.u-reactions .u-btn[aria-pressed="true"] { color: #17191c; background: var(--u-mark); }
+.u-reactions .none { background: none; border-style: dashed; border-color: var(--u-ink); box-shadow: none; }
 </style>
-<section class="u-word u-talk"><p class="said"><b>Bea</b>I’ve put the chairs out, all 140 of them. Now I need people to sit on them.</p><div role="group" aria-label="Short answers"></div><p role="status"></p></section>
+<section class="u-reactions u-talk"><p class="said"><b>Bea</b>I’ve put the chairs out, all 140 of them. Now I need people to sit on them.</p><div role="group" aria-label="Short answers"></div><p role="status"></p></section>
 <script>
 /*face-js*/
 const faces = { Idris: 16, Nadia: 12, Tom: 20, Femi: 2, You: 8 }, words = { 'On my way': ['Idris', 'Nadia', 'Femi'], 'Thank you': ['Tom'], 'Ha': ['Idris', 'Tom'], 'Yes': [], 'No': [], 'Sorry': [] };
-const root = document.querySelector('.u-word'), row = root.querySelector('div'), say = root.querySelector('[role=status]'), names = list => list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : list[0];
+const root = document.querySelector('.u-reactions'), row = root.querySelector('div'), say = root.querySelector('[role=status]'), names = list => list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : list[0];
 const order = Object.keys(words).sort((a, b) => words[b].length - words[a].length);
 const show = () => { row.innerHTML = order.map(word => `<button type="button" class="u-btn ${words[word].length ? '' : 'none'}" aria-pressed="${words[word].includes('You')}" aria-label="${word}${words[word].length ? `, said by ${names(words[word])}` : ''}">${word}${words[word].map(name => `<img alt="" src="${face(faces[name])}">`).join('')}</button>`).join(''); };
 const tell = word => { say.textContent = words[word].length ? `“${word}” from ${names(words[word])}` : `Nobody has said “${word}”`; };
@@ -667,16 +667,16 @@ Stage: half 420
 <style>
 /*btn*/
 /*talk*/
-.u-names { text-align: left; }
-.u-names .name { min-height: 1.75em; padding: 4px 0 6px; font-size: clamp(3rem, 12vw, 5.25rem); line-height: .86; font-weight: 850; letter-spacing: -.07em; word-spacing: .08em; text-wrap: balance; overflow-wrap: anywhere; }
-.u-names footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.u-names footer span { min-width: 5.5rem; font-weight: 600; text-align: center; }
-.u-names footer .u-btn:nth-child(-n + 3) { --pad: 11px; }
-.u-names footer .main { margin-left: auto; }
+.u-branches { text-align: left; }
+.u-branches .name { min-height: 1.75em; padding: 4px 0 6px; font-size: clamp(3rem, 12vw, 5.25rem); line-height: .86; font-weight: 850; letter-spacing: -.07em; word-spacing: .08em; text-wrap: balance; overflow-wrap: anywhere; }
+.u-branches footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.u-branches footer span { min-width: 5.5rem; font-weight: 600; text-align: center; }
+.u-branches footer .u-btn:nth-child(-n + 3) { --pad: 11px; }
+.u-branches footer .main { margin-left: auto; }
 </style>
-<section class="u-names u-talk" aria-label="Names for a boat"><p class="me">What should we call the boat? It leaks a bit</p><p class="name" aria-live="polite"></p><footer><button type="button" class="u-btn" aria-label="The one before"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span></span><button type="button" class="u-btn" aria-label="The next one"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="u-btn main">Another one</button></footer></section>
+<section class="u-branches u-talk" aria-label="Names for a boat"><p class="me">What should we call the boat? It leaks a bit</p><p class="name" aria-live="polite"></p><footer><button type="button" class="u-btn" aria-label="The one before"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span></span><button type="button" class="u-btn" aria-label="The next one"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="u-btn main">Another one</button></footer></section>
 <script>
-const ideas = ['Mostly Harbour', 'Second Bucket', 'Damp Hope', 'Bail Money', 'Still Here', 'Wet Weather Friend', 'Not Today, Sea'], root = document.querySelector('.u-names'), [back, next, more] = root.querySelectorAll('footer button');
+const ideas = ['Mostly Harbour', 'Second Bucket', 'Damp Hope', 'Bail Money', 'Still Here', 'Wet Weather Friend', 'Not Today, Sea'], root = document.querySelector('.u-branches'), [back, next, more] = root.querySelectorAll('footer button');
 let count = 3, at = 1;
 const show = () => { root.querySelector('.name').textContent = ideas[at]; root.querySelector('footer span').textContent = `${at + 1} of ${count}`; back.disabled = at === 0; next.disabled = at === count - 1; more.disabled = count === ideas.length; };
 const go = by => { at = Math.max(0, Math.min(count - 1, at + by)); show(); };
@@ -702,29 +702,29 @@ Stage: 560
 <style>
 /*btn*/
 /*field*/
-.u-past { width: min(20rem, 100%); overflow: hidden; font: 1rem/1.35 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
-.u-past header { padding: 12px; border-bottom: 1px solid; }
-.u-past > div { height: 24.5rem; overflow: auto; }
-.u-past h3 { margin: 0; padding: 14px 16px 4px; font-size: 1rem; }
-.u-past ul { margin: 0; padding: 0; list-style: none; }
-.u-past li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
-.u-past .open { flex: 0 0 100%; min-width: 0; padding: 8px 16px 10px; font: inherit; color: inherit; text-align: left; background: none; border: 0; outline-offset: -4px; cursor: pointer; }
-.u-past .open :is(b, span) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.u-past .open b { font-size: 1.125rem; letter-spacing: -.02em; }
-.u-past li:hover { background: var(--u-panel); }
-.u-past li:has([aria-current]) { color: #17191c; background: var(--u-mark); }
-.u-past li > .u-btn { --pad: 11px; min-height: 36px; margin-bottom: 12px; }
-.u-past .open + .u-btn { margin-left: 16px; }
-.u-past li:not(:has([aria-current]), .gone) > .u-btn { display: none; }
-.u-past li.gone { justify-content: space-between; padding: 8px 8px 8px 16px; }
-.u-past li.gone .u-btn { margin: 0; }
-.u-past li .u-input { width: calc(100% - 20px); margin: 8px 10px; }
-.u-past p { margin: 0; padding: 16px; }
+.u-chats { width: min(20rem, 100%); overflow: hidden; font: 1rem/1.35 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
+.u-chats header { padding: 12px; border-bottom: 1px solid; }
+.u-chats > div { height: 24.5rem; overflow: auto; }
+.u-chats h3 { margin: 0; padding: 14px 16px 4px; font-size: 1rem; }
+.u-chats ul { margin: 0; padding: 0; list-style: none; }
+.u-chats li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
+.u-chats .open { flex: 0 0 100%; min-width: 0; padding: 8px 16px 10px; font: inherit; color: inherit; text-align: left; background: none; border: 0; outline-offset: -4px; cursor: pointer; }
+.u-chats .open :is(b, span) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u-chats .open b { font-size: 1.125rem; letter-spacing: -.02em; }
+.u-chats li:hover { background: var(--u-panel); }
+.u-chats li:has([aria-current]) { color: #17191c; background: var(--u-mark); }
+.u-chats li > .u-btn { --pad: 11px; min-height: 36px; margin-bottom: 12px; }
+.u-chats .open + .u-btn { margin-left: 16px; }
+.u-chats li:not(:has([aria-current]), .gone) > .u-btn { display: none; }
+.u-chats li.gone { justify-content: space-between; padding: 8px 8px 8px 16px; }
+.u-chats li.gone .u-btn { margin: 0; }
+.u-chats li .u-input { width: calc(100% - 20px); margin: 8px 10px; }
+.u-chats p { margin: 0; padding: 16px; }
 </style>
-<nav class="u-past" aria-label="Conversations"><header><input class="u-input" type="search" placeholder="Search" aria-label="Search conversations"></header><div></div></nav>
+<nav class="u-chats" aria-label="Conversations"><header><input class="u-input" type="search" placeholder="Search" aria-label="Search conversations"></header><div></div></nav>
 <script>
 const all = [{ when: 'Today', name: 'Mrs Pike’s van', last: 'So it’s the clutch after all.' }, { when: 'Today', name: 'Parts for the 2009 Fiesta', last: 'The left one is £14 cheaper.' }, { when: 'Last week', name: 'Letter about the unpaid bill', last: 'Make it sound less angry.' }, { when: 'Last week', name: 'Christmas opening hours', last: 'Shut from the 24th to the 3rd.' }, { when: 'November', name: 'What’s that smell', last: 'It was the heater. Mice.' }, { when: 'November', name: 'Names for the new dog', last: 'Gasket it is.' }];
-const root = document.querySelector('.u-past'), list = root.querySelector('div'), search = root.querySelector('input'); let now = all[0], naming;
+const root = document.querySelector('.u-chats'), list = root.querySelector('div'), search = root.querySelector('input'); let now = all[0], naming;
 const show = () => {
   const find = search.value.trim().toLowerCase(), some = all.filter(({ name, last }) => `${name} ${last}`.toLowerCase().includes(find)); list.replaceChildren(); let when, group;
   for (const one of some) {
@@ -805,11 +805,11 @@ Stage: half 600
 /*kit*/
 /*btn*/
 /*switch*/
-.u-knows { --w: 33rem; } .u-knows h3 { font-size: 2.125rem; } .u-knows ul { margin-top: 12px; border-bottom: 1px solid; } .u-knows li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; min-height: 76px; padding: 10px 0; border-top: 1px solid; } .u-knows li b { font-size: 1.125rem; line-height: 1.25; font-weight: 750; letter-spacing: -.02em; } .u-knows li span { display: block; } .u-knows mark { padding: 1px 6px 2px; font-weight: 700; color: #17191c; background: #f8b62b; border-radius: 4px; } .u-knows .gone b { text-decoration: line-through 2px; opacity: .6; } .u-knows .do { display: flex; gap: 6px; } .u-knows label { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-weight: 650; } @media (max-width: 26rem) { .u-knows h3 { font-size: 1.75rem; min-height: 2.2em; } .u-knows .guess { grid-template-columns: 1fr; } .u-knows .guess .u-btn { flex: 1; } }
+.u-memory { --w: 33rem; } .u-memory h3 { font-size: 2.125rem; } .u-memory ul { margin-top: 12px; border-bottom: 1px solid; } .u-memory li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; min-height: 76px; padding: 10px 0; border-top: 1px solid; } .u-memory li b { font-size: 1.125rem; line-height: 1.25; font-weight: 750; letter-spacing: -.02em; } .u-memory li span { display: block; } .u-memory mark { padding: 1px 6px 2px; font-weight: 700; color: #17191c; background: #f8b62b; border-radius: 4px; } .u-memory .gone b { text-decoration: line-through 2px; opacity: .6; } .u-memory .do { display: flex; gap: 6px; } .u-memory label { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-weight: 650; } @media (max-width: 26rem) { .u-memory h3 { font-size: 1.75rem; min-height: 2.2em; } .u-memory .guess { grid-template-columns: 1fr; } .u-memory .guess .u-btn { flex: 1; } }
 </style>
-<section class="u-box u-knows"><h3 role="status"></h3><ul></ul><label><input type="checkbox" role="switch" class="u-switch" checked><span></span></label></section>
+<section class="u-box u-memory"><h3 role="status"></h3><ul></ul><label><input type="checkbox" role="switch" class="u-switch" checked><span></span></label></section>
 <script>
-const facts = [{ text: 'You don’t eat fish', from: 'You said so on 4 March' }, { text: 'There are five of you on Sundays', from: 'You said so in June' }, { text: 'You can’t get coriander in Dent', from: 'You’ve said so twice' }, { text: 'You don’t like onions', from: 'because you left them out of the soup', guess: true }], root = document.querySelector('.u-knows'), list = root.querySelector('ul'), learn = root.querySelector('input'), number = ['nothing', 'one thing', 'two things', 'three things', 'four things'];
+const facts = [{ text: 'You don’t eat fish', from: 'You said so on 4 March' }, { text: 'There are five of you on Sundays', from: 'You said so in June' }, { text: 'You can’t get coriander in Dent', from: 'You’ve said so twice' }, { text: 'You don’t like onions', from: 'because you left them out of the soup', guess: true }], root = document.querySelector('.u-memory'), list = root.querySelector('ul'), learn = root.querySelector('input'), number = ['nothing', 'one thing', 'two things', 'three things', 'four things'];
 const show = (i = -1) => { root.querySelector('h3').textContent = `It knows ${number[facts.filter(f => !f.gone).length]} about you`; list.innerHTML = facts.map((f, n) => `<li class="${f.gone ? 'gone' : f.guess ? 'guess' : ''}"><div><b>${f.text}</b><span>${f.gone ? 'Forgotten.' : f.guess ? `<mark>A guess</mark> ${f.from}` : f.from}</span></div><div class="do">${(f.gone ? ['Put it back'] : f.guess ? ['It’s true', 'It isn’t'] : ['Forget it']).map(t => `<button type="button" class="u-btn" data-n="${n}">${t}</button>`).join('')}</div></li>`).join(''); learn.nextElementSibling.textContent = learn.checked ? 'Remember new things' : 'It won’t pick up anything new'; list.children[i]?.querySelector('button').focus(); };
 list.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; const f = facts[b.dataset.n]; if (b.textContent === 'It’s true') { f.guess = false; f.from = 'You said it was true just now'; } else f.gone = !f.gone; show(+b.dataset.n); }); learn.addEventListener('change', () => show()); show();
 </script>
@@ -831,12 +831,12 @@ Stage: 660
 /*kit*/
 /*btn*/
 /*field*/
-.u-over h3 { font-size: 2rem; } .u-over .soon { min-height: 1.4em; } .u-over .line { display: flex; align-items: end; gap: 6px; height: 84px; margin: 12px 0 14px; border-bottom: 3px solid; } .u-over .line img { display: block; width: 52px; height: 52px; border: 2px solid #17191c; border-radius: 50%; transition: opacity .3s, width .3s; } .u-over .line .her { width: 78px; height: 78px; margin-right: auto; border-radius: 12px 12px 0 0; border-bottom: 0; } .u-over .line .went { width: 0; opacity: 0; border-width: 0; } .u-over .line img:last-child { margin: 0 4px 4px 0; box-shadow: 0 0 0 4px #f8b62b; } .u-over .notes { padding: 12px; color: #17191c; background: #fffaf0; border: 2px solid; border-radius: 10px; } .u-over .notes > b { display: block; margin-bottom: 6px; } .u-over .notes input { min-height: 40px; margin-top: 5px; } .u-over .notes p { font-size: 1.125rem; font-weight: 600; } .u-over > .u-btn { width: 100%; margin-top: 12px; } @media (prefers-reduced-motion: reduce) { .u-over img { transition: none; } }
+.u-human h3 { font-size: 2rem; } .u-human .soon { min-height: 1.4em; } .u-human .line { display: flex; align-items: end; gap: 6px; height: 84px; margin: 12px 0 14px; border-bottom: 3px solid; } .u-human .line img { display: block; width: 52px; height: 52px; border: 2px solid #17191c; border-radius: 50%; transition: opacity .3s, width .3s; } .u-human .line .her { width: 78px; height: 78px; margin-right: auto; border-radius: 12px 12px 0 0; border-bottom: 0; } .u-human .line .went { width: 0; opacity: 0; border-width: 0; } .u-human .line img:last-child { margin: 0 4px 4px 0; box-shadow: 0 0 0 4px #f8b62b; } .u-human .notes { padding: 12px; color: #17191c; background: #fffaf0; border: 2px solid; border-radius: 10px; } .u-human .notes > b { display: block; margin-bottom: 6px; } .u-human .notes input { min-height: 40px; margin-top: 5px; } .u-human .notes p { font-size: 1.125rem; font-weight: 600; } .u-human > .u-btn { width: 100%; margin-top: 12px; } @media (prefers-reduced-motion: reduce) { .u-human img { transition: none; } }
 </style>
-<section class="u-box u-over"><h3 role="status"></h3><p class="soon"></p><div class="line"><img class="her" alt="Priya" width="78" height="78"><img alt="Somebody waiting" width="52" height="52"><img alt="Somebody waiting" width="52" height="52"><img alt="You" width="52" height="52"></div><div class="notes"></div><button type="button" class="u-btn"></button></section>
+<section class="u-box u-human"><h3 role="status"></h3><p class="soon"></p><div class="line"><img class="her" alt="Priya" width="78" height="78"><img alt="Somebody waiting" width="52" height="52"><img alt="Somebody waiting" width="52" height="52"><img alt="You" width="52" height="52"></div><div class="notes"></div><button type="button" class="u-btn"></button></section>
 <script>
 /*face-js*/
-const root = document.querySelector('.u-over'), [her, first, second, me] = root.querySelectorAll('img'), notes = root.querySelector('.notes'), button = root.querySelector('button'); let ahead = 2, ring = false;
+const root = document.querySelector('.u-human'), [her, first, second, me] = root.querySelectorAll('img'), notes = root.querySelector('.notes'), button = root.querySelector('button'); let ahead = 2, ring = false;
 her.src = face(7); first.src = face(3); second.src = face(6); me.src = face(4); const ask = () => { notes.innerHTML = `<b>She’ll have this in front of her</b>${['It’s the WM200', 'It leaks from the front', 'I’ve cleaned the filter'].map((t, i) => `<input class="u-input" value="${t}" aria-label="Thing ${i + 1} you’ve told us">`).join('')}`; };
 const show = () => { const here = ahead < 0; root.querySelector('h3').textContent = here ? 'Priya’s here' : ring ? 'She’ll ring you' : ['You’re next', 'One in front of you', 'Two in front of you'][ahead]; root.querySelector('.soon').textContent = here ? 'She’s read what you said.' : ring ? '07700 900142, in about four minutes. You can shut this.' : ['Priya, any second now.', 'Priya, in about two minutes.', 'Priya, in about four minutes.'][ahead]; first.classList.toggle('went', ahead < 2); second.classList.toggle('went', ahead < 1); button.textContent = here ? 'Start again' : ring ? 'I’ll wait instead' : 'Ring me instead'; };
 const next = () => { if (!ring) ahead--; if (ahead < 0) { const model = notes.querySelector('input').value; notes.innerHTML = '<b>Priya</b><p></p>'; notes.lastChild.textContent = `Hello. ${model.replace(/\.$/, '')}, and it’s leaking. Is there water in the soap drawer?`; } else setTimeout(next, 4e3); show(); };
@@ -859,12 +859,12 @@ Stage: half 560
 <style>
 /*kit*/
 /*btn*/
-.u-again { --w: 32rem; } .u-again h3 { font-size: 2rem; } .u-again .text { min-height: 196px; margin: 12px 0; padding: 16px 18px; font-size: 1.1875rem; line-height: 1.5; color: #17191c; background: #fffaf0; border: 2px solid; border-radius: 10px; text-wrap: wrap; } .u-again del { opacity: .55; } .u-again ins { padding: 1px 3px 2px; font-weight: 700; text-decoration: none; background: #f8b62b; border-radius: 3px; } .u-again div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .u-again div + div { grid-template-columns: 1fr 1fr; margin-top: 14px; } .u-again .u-btn { --pad: 6px; } @media (max-width: 26rem) { .u-again .text { min-height: 300px; } }
+.u-rewrite { --w: 32rem; } .u-rewrite h3 { font-size: 2rem; } .u-rewrite .text { min-height: 196px; margin: 12px 0; padding: 16px 18px; font-size: 1.1875rem; line-height: 1.5; color: #17191c; background: #fffaf0; border: 2px solid; border-radius: 10px; text-wrap: wrap; } .u-rewrite del { opacity: .55; } .u-rewrite ins { padding: 1px 3px 2px; font-weight: 700; text-decoration: none; background: #f8b62b; border-radius: 3px; } .u-rewrite div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .u-rewrite div + div { grid-template-columns: 1fr 1fr; margin-top: 14px; } .u-rewrite .u-btn { --pad: 6px; } @media (max-width: 26rem) { .u-rewrite .text { min-height: 300px; } }
 </style>
-<section class="u-box u-again"><h3 role="status"></h3><p class="text"></p><div role="group" aria-label="Put it another way"></div><div><button type="button" class="u-btn main">Keep this one</button><button type="button" class="u-btn">Put mine back</button></div></section>
+<section class="u-box u-rewrite"><h3 role="status"></h3><p class="text"></p><div role="group" aria-label="Put it another way"></div><div><button type="button" class="u-btn main">Keep this one</button><button type="button" class="u-btn">Put mine back</button></div></section>
 <script>
 const mine = 'I am writing to ask whether it might at some point be possible for you to return the ladder that you borrowed from me in the spring.', ways = { Shorter: 'Can I have the ladder that you borrowed in the spring?', Plainer: 'Please could you return the ladder that you borrowed from me in the spring.', Kinder: 'I am writing to ask whether it might at some point be possible for you to return the ladder that you borrowed from me in the spring. There’s no rush. I hope the roof’s all right.' }; // A real one would ask the model for these.
-const root = document.querySelector('.u-again'), box = root.querySelector('.text'), [pick, end] = root.querySelectorAll('div'), [keep, back] = end.children, count = t => t.split(' ').length; let now = mine, way = 'Shorter'; pick.innerHTML = Object.keys(ways).map(w => `<button type="button" class="u-btn">${w}</button>`).join('');
+const root = document.querySelector('.u-rewrite'), box = root.querySelector('.text'), [pick, end] = root.querySelectorAll('div'), [keep, back] = end.children, count = t => t.split(' ').length; let now = mine, way = 'Shorter'; pick.innerHTML = Object.keys(ways).map(w => `<button type="button" class="u-btn">${w}</button>`).join('');
 // The longest run of words the two have in common stays. Everything else is crossed out or marked.
 const compare = (a, b) => { const t = [...Array(a.length + 1)].map(() => Array(b.length + 1).fill(0)), out = []; for (let i = a.length; i--;) for (let j = b.length; j--;) t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]); let i = 0, j = 0; const add = (tag, word) => out.at(-1)?.tag === tag ? out.at(-1).words.push(word) : out.push({ tag, words: [word] }); while (i < a.length || j < b.length) if (a[i] === b[j]) { add('', a[i++]); j++; } else if (j >= b.length || (i < a.length && t[i + 1][j] >= t[i][j + 1])) add('del', a[i++]); else add('ins', b[j++]); return out; };
 const show = () => { const next = way && ways[way]; box.replaceChildren(...compare(now.split(' '), (next || now).split(' ')).flatMap(({ tag, words }) => { const e = tag ? document.createElement(tag) : document.createTextNode(''); e.textContent = words.join(' '); return [e, ' ']; })); root.querySelector('h3').textContent = next ? `${count(next)} words, not ${count(now)}` : now === mine ? 'What you wrote' : 'What you’ll send'; [...pick.children].forEach(b => { b.ariaPressed = b.textContent === way; }); keep.disabled = !next; back.disabled = !next && now === mine; };

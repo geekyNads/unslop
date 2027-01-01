@@ -20,31 +20,31 @@ Also: windows 95, old mac window, desktop window
 Stage: wide 500
 ```html
 <style>
-.u-desk { position: relative; isolation: isolate; width: 100%; height: 440px; overflow: hidden; font: 1rem/1.35 var(--u-font); color: #17191c; background: #0e9b91; border-radius: var(--u-r-panel); }
-.u-desk :is(article, footer), .u-desk .old { background: #dfe1e4; border: 1px solid #17191c; box-shadow: inset 2px 2px #fff, inset -2px -2px #8b9098; }
-.u-desk [hidden] { display: none; }
-.u-desk article { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; box-sizing: border-box; width: var(--w); max-width: calc(100% - 14px); padding: 5px; }
-.u-desk article.full { width: 100%; max-width: none; height: calc(100% - 46px); translate: none !important; }
-.u-desk header { display: flex; align-items: center; gap: 3px; height: 34px; padding: 0 4px 0 10px; font-weight: 750; letter-spacing: -.02em; color: #fff; background: #5d636c; outline-color: #fff; outline-offset: -5px; touch-action: none; user-select: none; cursor: grab; }
-.u-desk .front header { background: #b0300c; }
-.u-desk header i { flex: 1; height: 10px; margin: 0 8px; border-block: 2px solid; border-image: none; opacity: .55; }
-.u-desk header i::before { content: ""; display: block; margin-top: 2px; border-top: 2px solid; }
-.u-desk .old { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 14px 2px; font: 650 1rem/1 var(--u-font); color: #17191c; white-space: nowrap; border-radius: 0; cursor: pointer; }
-.u-desk .old:active, .u-desk .old[aria-pressed="true"] { padding: 2px 13px 0 15px; box-shadow: inset 2px 2px #8b9098, inset -2px -2px #fff; }
-.u-desk header .old { width: 28px; min-height: 26px; padding: 0; }
-.u-desk header svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; }
-.u-desk .tank { display: block; flex: 1; width: 100%; min-height: 0; margin-top: 5px; border: 1px solid; }
-.u-desk .full .tank { height: 0; }
-.u-desk .row { display: flex; align-items: center; gap: 12px; padding: 7px 5px 3px; }
-.u-desk .note { margin: 5px 0 0; padding: 12px 14px 16px; background: #fff; border: 1px solid; }
-.u-desk .note b { display: block; font-size: 1.75rem; line-height: 1.1; font-weight: 850; letter-spacing: -.055em; }
-.u-desk footer { position: absolute; z-index: 9; inset: auto 0 0; display: flex; align-items: center; gap: 5px; height: 46px; padding: 0 12px 0 6px; box-sizing: border-box; }
-.u-desk footer time { margin-left: auto; font-weight: 650; }
+.u-retro { position: relative; isolation: isolate; width: 100%; height: 440px; overflow: hidden; font: 1rem/1.35 var(--u-font); color: #17191c; background: #0e9b91; border-radius: var(--u-r-panel); }
+.u-retro :is(article, footer), .u-retro .old { background: #dfe1e4; border: 1px solid #17191c; box-shadow: inset 2px 2px #fff, inset -2px -2px #8b9098; }
+.u-retro [hidden] { display: none; }
+.u-retro article { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; box-sizing: border-box; width: var(--w); max-width: calc(100% - 14px); padding: 5px; }
+.u-retro article.full { width: 100%; max-width: none; height: calc(100% - 46px); translate: none !important; }
+.u-retro header { display: flex; align-items: center; gap: 3px; height: 34px; padding: 0 4px 0 10px; font-weight: 750; letter-spacing: -.02em; color: #fff; background: #5d636c; outline-color: #fff; outline-offset: -5px; touch-action: none; user-select: none; cursor: grab; }
+.u-retro .front header { background: #b0300c; }
+.u-retro header i { flex: 1; height: 10px; margin: 0 8px; border-block: 2px solid; border-image: none; opacity: .55; }
+.u-retro header i::before { content: ""; display: block; margin-top: 2px; border-top: 2px solid; }
+.u-retro .old { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 14px 2px; font: 650 1rem/1 var(--u-font); color: #17191c; white-space: nowrap; border-radius: 0; cursor: pointer; }
+.u-retro .old:active, .u-retro .old[aria-pressed="true"] { padding: 2px 13px 0 15px; box-shadow: inset 2px 2px #8b9098, inset -2px -2px #fff; }
+.u-retro header .old { width: 28px; min-height: 26px; padding: 0; }
+.u-retro header svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.u-retro .tank { display: block; flex: 1; width: 100%; min-height: 0; margin-top: 5px; border: 1px solid; }
+.u-retro .full .tank { height: 0; }
+.u-retro .row { display: flex; align-items: center; gap: 12px; padding: 7px 5px 3px; }
+.u-retro .note { margin: 5px 0 0; padding: 12px 14px 16px; background: #fff; border: 1px solid; }
+.u-retro .note b { display: block; font-size: 1.75rem; line-height: 1.1; font-weight: 850; letter-spacing: -.055em; }
+.u-retro footer { position: absolute; z-index: 9; inset: auto 0 0; display: flex; align-items: center; gap: 5px; height: 46px; padding: 0 12px 0 6px; box-sizing: border-box; }
+.u-retro footer time { margin-left: auto; font-weight: 650; }
 </style>
-<section class="u-desk" aria-label="Desktop"><article data-name="Kevin.txt" data-x=".62" data-y=".1" data-small=".58" style="--w: 16rem" aria-label="Kevin.txt"><header tabindex="0"><span>Kevin.txt</span><i></i></header><p class="note"><b>Kevin</b>The black one. He’s four. He likes peas and the left side of the tank.</p></article><article data-name="Fish" data-x=".1" data-y=".12" data-small=".03" style="--w: 30rem" aria-label="Fish"><header tabindex="0"><span>Fish</span><i></i></header><svg class="tank" viewBox="0 0 420 210" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Three fish in a tank"><path fill="#8ecbf5" d="M0-300h420v510H0z"/><path fill="#5aa5d8" d="M0 0h420v5H0z"/><path fill="#f8b62b" d="M0 184q60-14 130-4t150-6 140 4v32H0z"/><path fill="none" stroke="#16794a" stroke-width="7" stroke-linecap="round" d="M52 186q-14-30 2-56t-4-52m18 108q12-26 0-46t8-40M368 184q12-34-4-62t6-50"/><path fill="#7b1832" d="M286 180v-34h12v-12h12v12h14v-12h12v12h12v34z"/><path fill="#17191c" d="M311 180v-14a7 7 0 0 1 14 0v14z"/><g class="food"></g><g class="fish" fill="#f2542d"><path d="M26 0C18-15-4-19-20-3L-38-15q5 15 0 30L-20 3C-4 19 18 15 26 0z"/><circle cx="13" cy="-4" r="2.6" fill="#17191c"/></g><g class="fish" fill="#17191c"><path d="M30 0C20-20-6-22-22-4l-22-14q6 18 0 36L-22 4C-6 22 20 20 30 0z"/><circle cx="15" cy="-5" r="4" fill="#fff"/></g><g class="fish" fill="#fff"><path d="M20 0C14-11-3-14-14-2l-14-9q4 11 0 22L-14 2C-3 14 14 11 20 0z"/><circle cx="10" cy="-3" r="2.2" fill="#17191c"/></g></svg><div class="row"><button type="button" class="old feed">Feed them</button><span role="status">Three fish, all hungry</span></div></article><footer><time></time></footer></section>
+<section class="u-retro" aria-label="Desktop"><article data-name="Kevin.txt" data-x=".62" data-y=".1" data-small=".58" style="--w: 16rem" aria-label="Kevin.txt"><header tabindex="0"><span>Kevin.txt</span><i></i></header><p class="note"><b>Kevin</b>The black one. He’s four. He likes peas and the left side of the tank.</p></article><article data-name="Fish" data-x=".1" data-y=".12" data-small=".03" style="--w: 30rem" aria-label="Fish"><header tabindex="0"><span>Fish</span><i></i></header><svg class="tank" viewBox="0 0 420 210" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Three fish in a tank"><path fill="#8ecbf5" d="M0-300h420v510H0z"/><path fill="#5aa5d8" d="M0 0h420v5H0z"/><path fill="#f8b62b" d="M0 184q60-14 130-4t150-6 140 4v32H0z"/><path fill="none" stroke="#16794a" stroke-width="7" stroke-linecap="round" d="M52 186q-14-30 2-56t-4-52m18 108q12-26 0-46t8-40M368 184q12-34-4-62t6-50"/><path fill="#7b1832" d="M286 180v-34h12v-12h12v12h14v-12h12v12h12v34z"/><path fill="#17191c" d="M311 180v-14a7 7 0 0 1 14 0v14z"/><g class="food"></g><g class="fish" fill="#f2542d"><path d="M26 0C18-15-4-19-20-3L-38-15q5 15 0 30L-20 3C-4 19 18 15 26 0z"/><circle cx="13" cy="-4" r="2.6" fill="#17191c"/></g><g class="fish" fill="#17191c"><path d="M30 0C20-20-6-22-22-4l-22-14q6 18 0 36L-22 4C-6 22 20 20 30 0z"/><circle cx="15" cy="-5" r="4" fill="#fff"/></g><g class="fish" fill="#fff"><path d="M20 0C14-11-3-14-14-2l-14-9q4 11 0 22L-14 2C-3 14 14 11 20 0z"/><circle cx="10" cy="-3" r="2.2" fill="#17191c"/></g></svg><div class="row"><button type="button" class="old feed">Feed them</button><span role="status">Three fish, all hungry</span></div></article><footer><time></time></footer></section>
 <script>
 /*drag-js*/
-const desk = document.querySelector('.u-desk'), bar = desk.querySelector('footer'), tank = desk.querySelector('.tank'), say = desk.querySelector('[role=status]'); let order = [...desk.querySelectorAll('article')];
+const desk = document.querySelector('.u-retro'), bar = desk.querySelector('footer'), tank = desk.querySelector('.tank'), say = desk.querySelector('[role=status]'); let order = [...desk.querySelectorAll('article')];
 const front = el => { order = [...order.filter(one => one !== el), el]; order.forEach((one, i) => { one.style.zIndex = i; const on = one === el && !el.hidden; one.classList.toggle('front', on); one.tab.ariaPressed = on; }); };
 for (const el of order) {
   const { name, x, y, small } = el.dataset, head = el.querySelector('header'), at = [x * desk.clientWidth, (desk.clientWidth < 600 ? small : y) * desk.clientHeight]; let start;
@@ -130,20 +130,20 @@ Also: item slots, backpack
 Stage: half 580
 ```html
 <style>
-.u-bag { width: min(29rem, 100%); font: 1rem/1.35 var(--u-font); color: var(--u-ink); }
-.u-bag .leather { position: relative; padding: 26px 18px 18px; background: #8a5a35; border: 1px solid #17191c; border-radius: 26px 26px 14px 14px; }
-.u-bag .leather::before { content: ""; position: absolute; inset: 8px; border: 2px dashed #e3b880; border-radius: 19px 19px 8px 8px; pointer-events: none; }
-.u-bag .leather::after { content: ""; position: absolute; left: 50%; bottom: calc(100% - 2px); width: 120px; height: 26px; border: 1px solid #17191c; border-width: 12px 12px 0; border-color: #6b4325; border-radius: 26px 26px 0 0; translate: -50%; }
-.u-bag .slots { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-.u-bag button { position: relative; aspect-ratio: 1; padding: 0; background: #6b4325; border: 0; border-radius: 8px; box-shadow: inset 0 5px #533219; outline-color: #17191c; cursor: pointer; touch-action: none; }
-.u-bag button[aria-pressed="true"] { background: #f8b62b; box-shadow: none; }
-.u-bag button svg { position: absolute; inset: 11%; width: 78%; overflow: visible; stroke: #17191c; stroke-width: 2.5; stroke-linejoin: round; pointer-events: none; translate: var(--x, 0) var(--y, 0); }
-.u-bag .held { z-index: 1; } .u-bag .held svg { scale: 1.15; }
-.u-bag button b { position: absolute; right: 5px; bottom: 4px; min-width: 1.3em; padding: 0 3px 1px; font: 750 .9375rem/1.3 var(--u-font); color: #17191c; background: #fff; border-radius: 4px; pointer-events: none; }
-.u-bag h3 { margin: 16px 0 2px; font-size: 1.875rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; }
-.u-bag p { min-height: 2.7em; margin: 0; }
+.u-inventory { width: min(29rem, 100%); font: 1rem/1.35 var(--u-font); color: var(--u-ink); }
+.u-inventory .leather { position: relative; padding: 26px 18px 18px; background: #8a5a35; border: 1px solid #17191c; border-radius: 26px 26px 14px 14px; }
+.u-inventory .leather::before { content: ""; position: absolute; inset: 8px; border: 2px dashed #e3b880; border-radius: 19px 19px 8px 8px; pointer-events: none; }
+.u-inventory .leather::after { content: ""; position: absolute; left: 50%; bottom: calc(100% - 2px); width: 120px; height: 26px; border: 1px solid #17191c; border-width: 12px 12px 0; border-color: #6b4325; border-radius: 26px 26px 0 0; translate: -50%; }
+.u-inventory .slots { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.u-inventory button { position: relative; aspect-ratio: 1; padding: 0; background: #6b4325; border: 0; border-radius: 8px; box-shadow: inset 0 5px #533219; outline-color: #17191c; cursor: pointer; touch-action: none; }
+.u-inventory button[aria-pressed="true"] { background: #f8b62b; box-shadow: none; }
+.u-inventory button svg { position: absolute; inset: 11%; width: 78%; overflow: visible; stroke: #17191c; stroke-width: 2.5; stroke-linejoin: round; pointer-events: none; translate: var(--x, 0) var(--y, 0); }
+.u-inventory .held { z-index: 1; } .u-inventory .held svg { scale: 1.15; }
+.u-inventory button b { position: absolute; right: 5px; bottom: 4px; min-width: 1.3em; padding: 0 3px 1px; font: 750 .9375rem/1.3 var(--u-font); color: #17191c; background: #fff; border-radius: 4px; pointer-events: none; }
+.u-inventory h3 { margin: 16px 0 2px; font-size: 1.875rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; }
+.u-inventory p { min-height: 2.7em; margin: 0; }
 </style>
-<section class="u-bag" style="padding-top: 24px"><div class="leather"><div class="slots" role="group" aria-label="The bag"></div></div><h3></h3><p role="status"></p></section>
+<section class="u-inventory" style="padding-top: 24px"><div class="leather"><div class="slots" role="group" aria-label="The bag"></div></div><h3></h3><p role="status"></p></section>
 <script>
 /*drag-js*/
 const beam = '<path fill="#ffe7a1" stroke="none" d="M16-2 48-2 62-30 2-30z"/>', torch = on => `<g transform="rotate(38 32 32)">${on ? beam : ''}<path fill="#2745bd" d="M25 26h14v34H25z"/><path fill="#dfe1e4" d="M17 6h30l-8 20H25z"/><path fill="${on ? '#f8b62b' : '#8b9098'}" d="M15-1h34v8H15z"/><path d="M32 36v8" stroke="#fff" stroke-width="5"/></g>`;
@@ -157,7 +157,7 @@ const things = {
   map: ['Map', 'You are here. Probably.', '<path fill="#fbe3c0" d="m4 14 18-6 20 6 18-6v42l-18 6-20-6-18 6z"/><path d="M22 8v42m20-36v42" fill="none"/><path d="M12 40q8-18 18-10t14-4" fill="none" stroke-dasharray="4 5"/><path d="m46 20 8 8m0-8-8 8" stroke="#b0300c" stroke-width="4"/>'],
 };
 let bag = ['torch', , 'rope', 'stone', 'map', 'sandwich', , , , 'key', , 'batteries'], chosen = 0, held;
-const root = document.querySelector('.u-bag'), slots = root.querySelector('.slots'), title = root.querySelector('h3'), say = root.querySelector('p'); bag = Array.from({ length: 12 }, (_, i) => bag[i]);
+const root = document.querySelector('.u-inventory'), slots = root.querySelector('.slots'), title = root.querySelector('h3'), say = root.querySelector('p'); bag = Array.from({ length: 12 }, (_, i) => bag[i]);
 slots.innerHTML = bag.map((_, i) => `<button type="button" data-i="${i}"></button>`).join('');
 const show = focus => { bag.forEach((id, i) => { const button = slots.children[i], [name, , art, count] = things[id] ?? ['Empty']; button.innerHTML = art ? `<svg viewBox="0 0 64 64" aria-hidden="true">${art}</svg>${count ? `<b>${count}</b>` : ''}` : ''; button.ariaLabel = `${name}${count ? `, ${count}` : ''}`; button.ariaPressed = i === chosen && !!id; button.tabIndex = i === chosen ? 0 : -1; button.classList.toggle('held', i === held); }); const thing = things[bag[chosen]]; title.textContent = thing?.[0] ?? 'Nothing here'; say.textContent = held !== undefined ? 'Carrying it. Enter puts it down.' : thing?.[1] ?? 'Room for one more thing.'; if (focus) slots.children[chosen].focus(); };
 const put = (from, to) => { const pair = [bag[from], bag[to]]; if (from !== to && pair.includes('torch') && pair.includes('batteries')) { bag[from] = undefined; bag[to] = 'lit'; } else [bag[from], bag[to]] = [bag[to], bag[from]]; chosen = to; held = undefined; };

@@ -1,14 +1,14 @@
 <style>
 /*btn*/
-.u-save { display: flex; flex-wrap: wrap; gap: 8px; }
-.u-save .main { display: inline-grid; }
-.u-save .main span { grid-area: 1 / 1; visibility: hidden; }
-.u-save .main span.on { visibility: visible; }
-.u-save .main[data-state="saving"] { background: var(--u-accent-press); cursor: progress; }
-.u-save .main[data-state="failed"] { background: var(--u-danger); border-color: var(--u-danger-press); box-shadow: inset 0 -3px var(--u-danger-press); }
-.u-save p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.u-save-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-save-buttons .main { display: inline-grid; }
+.u-save-buttons .main span { grid-area: 1 / 1; visibility: hidden; }
+.u-save-buttons .main span.on { visibility: visible; }
+.u-save-buttons .main[data-state="saving"] { background: var(--u-accent-press); cursor: progress; }
+.u-save-buttons .main[data-state="failed"] { background: var(--u-danger); border-color: var(--u-danger-press); box-shadow: inset 0 -3px var(--u-danger-press); }
+.u-save-buttons p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 </style>
-<div class="u-save">
+<div class="u-save-buttons">
   <button type="button" class="u-btn main" data-state="ready">
     <span data-for="ready" class="on">Save changes</span><span data-for="saving">Saving…</span><span data-for="saved">Saved</span><span data-for="failed">Try again</span>
   </button>
@@ -16,7 +16,7 @@
   <p role="status"></p>
 </div>
 <script>
-const save = document.querySelector('.u-save .main'), status = document.querySelector('.u-save p');
+const save = document.querySelector('.u-save-buttons .main'), status = document.querySelector('.u-save-buttons p');
 let tries = 0, timer;
 const show = state => {
   save.dataset.state = state;

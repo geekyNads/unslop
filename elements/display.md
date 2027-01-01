@@ -117,22 +117,22 @@ Show: #going
 <style>
 /*btn*/
 /*menu*/
-.u-group { display: grid; justify-items: center; gap: 14px; font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
-.u-group span { display: flex; padding-left: 18px; }
-.u-group span img { width: 76px; height: 76px; margin-left: -18px; border: 4px solid var(--u-tint); border-radius: 50%; }
+.u-avatars { display: grid; justify-items: center; gap: 14px; font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
+.u-avatars span { display: flex; padding-left: 18px; }
+.u-avatars span img { width: 76px; height: 76px; margin-left: -18px; border: 4px solid var(--u-tint); border-radius: 50%; }
 #going { position-area: bottom; justify-self: anchor-center; margin-top: 10px; padding: 6px 14px; }
 #going ul { margin: 0; padding: 0; list-style: none; }
 #going li { display: flex; align-items: center; gap: 12px; padding: 6px 0; }
 #going img { width: 34px; height: 34px; border-radius: 50%; }
 </style>
-<div class="u-group"><span></span><button type="button" class="u-btn" popovertarget="going"></button></div>
+<div class="u-avatars"><span></span><button type="button" class="u-btn" popovertarget="going"></button></div>
 <div class="u-menu" id="going" popover aria-label="Who’s coming"><ul></ul></div>
 <script>
 /*face-js*/
 const people = ['Ana', 'Marek', 'Yusuf', 'Bea', 'Old Mr Pike', 'Priya', 'The twins', 'Colm', 'Ingrid'], shown = 4;
 const picture = n => `<img alt="" src="${face(n + 2)}">`;
-document.querySelector('.u-group span').innerHTML = people.slice(0, shown).map((_, i) => picture(i)).join('');
-document.querySelector('.u-group button').textContent = `Ana and ${people.length - 1} others`;
+document.querySelector('.u-avatars span').innerHTML = people.slice(0, shown).map((_, i) => picture(i)).join('');
+document.querySelector('.u-avatars button').textContent = `Ana and ${people.length - 1} others`;
 document.querySelector('#going ul').innerHTML = people.map((name, i) => `<li>${picture(i)}${name}</li>`).join('');
 </script>
 ```
@@ -238,18 +238,18 @@ Stage: half 420
 <style>
 /*btn*/
 /*field*/
-.u-find { width: min(30rem, 100%); font: 1.0625rem/1.6 var(--u-font); color: var(--u-ink); }
-.u-find > div { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
-.u-find input { flex: 1; min-width: 0; }
-.u-find output { min-width: 4rem; text-align: center; }
-.u-find p { margin: 0 0 .7em; }
+.u-highlight { width: min(30rem, 100%); font: 1.0625rem/1.6 var(--u-font); color: var(--u-ink); }
+.u-highlight > div { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.u-highlight input { flex: 1; min-width: 0; }
+.u-highlight output { min-width: 4rem; text-align: center; }
+.u-highlight p { margin: 0 0 .7em; }
 ::highlight(found) { color: #17191c; background-color: var(--u-mark); }
 ::highlight(now) { color: #fff; background-color: var(--u-accent); }
 </style>
-<div class="u-find"><div><input class="u-input" type="search" value="bridge" aria-label="Find in this article"><output></output><button type="button" class="u-btn">Next</button></div>
+<div class="u-highlight"><div><input class="u-input" type="search" value="bridge" aria-label="Find in this article"><output></output><button type="button" class="u-btn">Next</button></div>
 <article><p>The first bridge was wood, and it lasted eleven winters. The second was built of stone from the abbey, which nobody had asked the abbey about.</p><p>By 1790 the bridge had nine houses on it, two of them public. A traveller wrote that he had crossed “a street that happened to be a bridge”. The flood of 1829 took the houses but left the arches.</p><p>Today’s bridge is the same arches with a wider road on top.</p></article></div>
 <script>
-const root = document.querySelector('.u-find'), input = root.querySelector('input'), said = root.querySelector('output'), article = root.querySelector('article');
+const root = document.querySelector('.u-highlight'), input = root.querySelector('input'), said = root.querySelector('output'), article = root.querySelector('article');
 let found = [], at = 0;
 const mark = () => {
   CSS.highlights.set('found', new Highlight(...found)); CSS.highlights.set('now', new Highlight(...found.slice(at, at + 1)));
@@ -565,16 +565,16 @@ Stage: 280
 <style>
 /*btn*/
 /*sr*/
-.u-roll { font: 1.0625rem/1.35 var(--u-font); color: var(--u-ink); }
-.u-roll > div { display: flex; gap: 3px; font-size: 3.75rem; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
-.u-roll div span { width: .78em; height: 1.24em; overflow: hidden; text-align: center; color: var(--u-ground); background: var(--u-ink); border-radius: 5px; }
-.u-roll div i { display: grid; grid-auto-rows: 1.24em; align-items: center; font-style: normal; translate: 0 calc(var(--turn) * -1.24em); transition: translate .5s cubic-bezier(.3, .9, .3, 1); }
-.u-roll div b { align-self: end; padding: 0 2px; }
-.u-roll p { margin: 10px 0 14px; }
+.u-odometer { font: 1.0625rem/1.35 var(--u-font); color: var(--u-ink); }
+.u-odometer > div { display: flex; gap: 3px; font-size: 3.75rem; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
+.u-odometer div span { width: .78em; height: 1.24em; overflow: hidden; text-align: center; color: var(--u-ground); background: var(--u-ink); border-radius: 5px; }
+.u-odometer div i { display: grid; grid-auto-rows: 1.24em; align-items: center; font-style: normal; translate: 0 calc(var(--turn) * -1.24em); transition: translate .5s cubic-bezier(.3, .9, .3, 1); }
+.u-odometer div b { align-self: end; padding: 0 2px; }
+.u-odometer p { margin: 10px 0 14px; }
 </style>
-<section class="u-roll"><div aria-hidden="true"></div><p><span class="u-sr" role="status"></span>bottles brought back this year</p><button type="button" class="u-btn">Bring one back</button> <button type="button" class="u-btn">A crate of 12</button></section>
+<section class="u-odometer"><div aria-hidden="true"></div><p><span class="u-sr" role="status"></span>bottles brought back this year</p><button type="button" class="u-btn">Bring one back</button> <button type="button" class="u-btn">A crate of 12</button></section>
 <script>
-const root = document.querySelector('.u-roll'), wheels = root.querySelector('div'), said = root.querySelector('[role=status]');
+const root = document.querySelector('.u-odometer'), wheels = root.querySelector('div'), said = root.querySelector('[role=status]');
 let total = 48219;
 const show = () => {
   const text = total.toLocaleString('en-GB');
@@ -884,11 +884,11 @@ Stage: 560
 /*kit*/
 /*btn*/
 /*field*/
-.u-badge { --w: 19rem; } .u-badge svg { display: block; margin-bottom: 14px; overflow: visible; } .u-badge text { font: 850 33px var(--u-font); fill: #17191c; white-space: pre; } .u-badge .how { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; } .u-badge .how .u-btn { --pad: 4px; }
+.u-curved-text { --w: 19rem; } .u-curved-text svg { display: block; margin-bottom: 14px; overflow: visible; } .u-curved-text text { font: 850 33px var(--u-font); fill: #17191c; white-space: pre; } .u-curved-text .how { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; } .u-curved-text .how .u-btn { --pad: 4px; }
 </style>
-<section class="u-box u-badge"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="147" fill="#f8b62b" stroke="#17191c" stroke-width="4"/><circle cx="150" cy="150" r="97" fill="#fffaf0" stroke="#17191c" stroke-width="4"/><g stroke="#17191c" stroke-width="4" stroke-linejoin="round"><path fill="#ffd97a" d="M88 158l108-46q20 12 20 40v14l-128 14z"/><path fill="#f8b62b" d="M88 158l128-14v36l-128 14z"/><circle cx="122" cy="174" r="7" fill="#fffaf0"/><circle cx="168" cy="164" r="9" fill="#fffaf0"/><circle cx="194" cy="172" r="4" fill="#fffaf0"/></g><path id="u-ring" fill="none"/><text><textPath href="#u-ring"></textPath></text></svg><input class="u-input" value="Dent Cheese Club, Tuesdays" maxlength="34" aria-label="What it says"><div class="how"><button type="button" class="u-btn">All the way</button><button type="button" class="u-btn">Over the top</button></div></section>
+<section class="u-box u-curved-text"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="147" fill="#f8b62b" stroke="#17191c" stroke-width="4"/><circle cx="150" cy="150" r="97" fill="#fffaf0" stroke="#17191c" stroke-width="4"/><g stroke="#17191c" stroke-width="4" stroke-linejoin="round"><path fill="#ffd97a" d="M88 158l108-46q20 12 20 40v14l-128 14z"/><path fill="#f8b62b" d="M88 158l128-14v36l-128 14z"/><circle cx="122" cy="174" r="7" fill="#fffaf0"/><circle cx="168" cy="164" r="9" fill="#fffaf0"/><circle cx="194" cy="172" r="4" fill="#fffaf0"/></g><path id="u-ring" fill="none"/><text><textPath href="#u-ring"></textPath></text></svg><input class="u-input" value="Dent Cheese Club, Tuesdays" maxlength="34" aria-label="What it says"><div class="how"><button type="button" class="u-btn">All the way</button><button type="button" class="u-btn">Over the top</button></div></section>
 <script>
-const root = document.querySelector('.u-badge'), text = root.querySelector('text'), inside = root.querySelector('textPath'), field = root.querySelector('input'), how = root.querySelector('.how'), ring = root.querySelector('#u-ring'), r = 110; let whole = true;
+const root = document.querySelector('.u-curved-text'), text = root.querySelector('text'), inside = root.querySelector('textPath'), field = root.querySelector('input'), how = root.querySelector('.how'), ring = root.querySelector('#u-ring'), r = 110; let whole = true;
 // Measure the words with no gaps, then share out whatever's left between the letters.
 const show = () => { let words = field.value.trim() || ' '; const full = 2 * Math.PI * r, room = whole ? full : full * .56, tilt = whole ? 0 : 100, measure = () => { inside.textContent = words; return text.getComputedTextLength(); }; text.style.letterSpacing = '0'; text.style.fontSize = '33px'; ring.setAttribute('d', whole ? `M150 ${150 + r}a${r} ${r} 0 1 1 .01 0` : (() => { const at = a => [150 + r * Math.sin(a * Math.PI / 180), 150 - r * Math.cos(a * Math.PI / 180)].map(n => n.toFixed(2)); return `M${at(-tilt)}A${r} ${r} 0 1 1 ${at(tilt)}`; })()); let long = measure(); if (whole) { words = ` ${words} `.repeat(Math.max(1, Math.floor(room / long / 1.15))); long = measure(); } if (long > room * .97) { text.style.fontSize = `${33 * room * .97 / long}px`; long = room * .97; } text.style.letterSpacing = `${((room - long) / (words.length - (whole ? 0 : 1) || 1)).toFixed(2)}px`; [...how.children].forEach((b, i) => { b.ariaPressed = whole === !i; }); };
 field.addEventListener('input', show); how.addEventListener('click', event => { const i = [...how.children].indexOf(event.target); if (i >= 0) { whole = !i; show(); } }); show(); document.fonts?.ready.then(show);

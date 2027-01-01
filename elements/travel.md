@@ -155,17 +155,17 @@ Stage: 520
 ```html
 <style>
 /*kit*/
-.u-day li { position: relative; padding: 0 0 0 5.25rem; }
-.u-day button { display: block; width: 100%; padding: 9px 0; font: inherit; text-align: left; color: inherit; background: none; border: 0; cursor: pointer; }
-.u-day time { position: absolute; left: 0; font-weight: 650; }
-.u-day li:not(.gap)::before { content: ""; position: absolute; left: 3.6rem; top: 14px; width: 13px; height: 13px; background: var(--u-ground); border: 2px solid; border-radius: 50%; } .u-day li::after { content: ""; position: absolute; z-index: -1; left: calc(3.6rem + 5.5px); top: 14px; bottom: -14px; width: 2px; background: var(--u-ink); } .u-day li:last-child::after { display: none; }
-.u-day ol { isolation: isolate; } .u-day .gap { padding-block: 8px; color: var(--u-muted); } .u-day .gap::after { background: none; border-left: 2px dashed; }
-.u-day .done { text-decoration: line-through; opacity: .7; } .u-day .now::before { background: var(--u-accent) !important; }
-.u-day strong { display: block; font-weight: 650; } .u-day .now strong { font-size: 2rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; } .u-day small { display: none; margin-top: 6px; font-size: 1rem; } .u-day .now small { display: block; }
+.u-itinerary li { position: relative; padding: 0 0 0 5.25rem; }
+.u-itinerary button { display: block; width: 100%; padding: 9px 0; font: inherit; text-align: left; color: inherit; background: none; border: 0; cursor: pointer; }
+.u-itinerary time { position: absolute; left: 0; font-weight: 650; }
+.u-itinerary li:not(.gap)::before { content: ""; position: absolute; left: 3.6rem; top: 14px; width: 13px; height: 13px; background: var(--u-ground); border: 2px solid; border-radius: 50%; } .u-itinerary li::after { content: ""; position: absolute; z-index: -1; left: calc(3.6rem + 5.5px); top: 14px; bottom: -14px; width: 2px; background: var(--u-ink); } .u-itinerary li:last-child::after { display: none; }
+.u-itinerary ol { isolation: isolate; } .u-itinerary .gap { padding-block: 8px; color: var(--u-muted); } .u-itinerary .gap::after { background: none; border-left: 2px dashed; }
+.u-itinerary .done { text-decoration: line-through; opacity: .7; } .u-itinerary .now::before { background: var(--u-accent) !important; }
+.u-itinerary strong { display: block; font-weight: 650; } .u-itinerary .now strong { font-size: 2rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; } .u-itinerary small { display: none; margin-top: 6px; font-size: 1rem; } .u-itinerary .now small { display: block; }
 </style>
-<section class="u-box u-day"><ol></ol></section>
+<section class="u-box u-itinerary"><ol></ol></section>
 <script>
-const day = [['09:00', 'Coach leaves the hotel', 'Bring your big bag down with you'], ['10:30', 'Oyster boats at Cambados', 'Closed shoes, and the blue ticket'], 'Two hours free for lunch', ['14:00', 'Cathedral roof walk', '94 steps. Leave bags on the coach'], 'Free until dinner', ['20:30', 'Dinner at Casa Otero', 'Tell Uxía if you don’t eat fish']], list = document.querySelector('.u-day ol'); let now = 1;
+const day = [['09:00', 'Coach leaves the hotel', 'Bring your big bag down with you'], ['10:30', 'Oyster boats at Cambados', 'Closed shoes, and the blue ticket'], 'Two hours free for lunch', ['14:00', 'Cathedral roof walk', '94 steps. Leave bags on the coach'], 'Free until dinner', ['20:30', 'Dinner at Casa Otero', 'Tell Uxía if you don’t eat fish']], list = document.querySelector('.u-itinerary ol'); let now = 1;
 const show = () => { list.innerHTML = day.map((item, i) => typeof item === 'string' ? `<li class="gap">${item}</li>` : `<li class="${i < now ? 'done' : i === now ? 'now' : ''}" ${i === now ? 'aria-current="step"' : ''}><button type="button" data-i="${i}"><time>${item[0]}</time><strong>${item[1]}</strong><small>${item[2]}</small></button></li>`).join(''); };
 list.addEventListener('click', event => { const i = event.target.closest('button')?.dataset.i; if (i) { now = +i; show(); list.querySelector(`[data-i="${i}"]`).focus(); } }); show();
 </script>
@@ -346,14 +346,14 @@ Stage: 520
 /*kit*/
 /*tick*/
 /*btn*/
-.u-pack header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; } .u-pack header div { display: flex; align-items: center; gap: 6px; } .u-pack header .u-btn { --pad: 15px; }
-.u-pack output { min-width: 5.2rem; text-align: center; font-weight: 700; }
-.u-pack label { display: flex; align-items: center; gap: 12px; width: 100%; cursor: pointer; } .u-pack label b { min-width: 1.6rem; font-size: 1.25rem; text-align: right; } .u-pack small { font-size: 1rem; color: var(--u-muted); }
-.u-pack :checked ~ span { text-decoration: line-through; opacity: .65; } .u-pack li { padding: 9px 0; }
+.u-packing-list header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; } .u-packing-list header div { display: flex; align-items: center; gap: 6px; } .u-packing-list header .u-btn { --pad: 15px; }
+.u-packing-list output { min-width: 5.2rem; text-align: center; font-weight: 700; }
+.u-packing-list label { display: flex; align-items: center; gap: 12px; width: 100%; cursor: pointer; } .u-packing-list label b { min-width: 1.6rem; font-size: 1.25rem; text-align: right; } .u-packing-list small { font-size: 1rem; color: var(--u-muted); }
+.u-packing-list :checked ~ span { text-decoration: line-through; opacity: .65; } .u-packing-list li { padding: 9px 0; }
 </style>
-<section class="u-box u-pack"><header><h3 role="status"></h3><div><button type="button" class="u-btn" aria-label="One night fewer">−</button><output></output><button type="button" class="u-btn" aria-label="One night more">+</button></div></header><ul class="u-rows"></ul></section>
+<section class="u-box u-packing-list"><header><h3 role="status"></h3><div><button type="button" class="u-btn" aria-label="One night fewer">−</button><output></output><button type="button" class="u-btn" aria-label="One night more">+</button></div></header><ul class="u-rows"></ul></section>
 <script>
-const things = [['Pairs of socks', n => n + 1], ['Tops', n => Math.ceil(n / 2) + 1], ['Waterproof trousers', () => 1, 'Rain on two of the days'], ['Charger', () => 1, 'The one everybody forgets'], ['Blister plasters', n => n * 2], ['Boots', () => 1]], packed = new Set([5]), root = document.querySelector('.u-pack'), list = root.querySelector('ul'); let nights = 4;
+const things = [['Pairs of socks', n => n + 1], ['Tops', n => Math.ceil(n / 2) + 1], ['Waterproof trousers', () => 1, 'Rain on two of the days'], ['Charger', () => 1, 'The one everybody forgets'], ['Blister plasters', n => n * 2], ['Boots', () => 1]], packed = new Set([5]), root = document.querySelector('.u-packing-list'), list = root.querySelector('ul'); let nights = 4;
 const show = focus => {
   root.querySelector('output').textContent = `${nights} ${nights > 1 ? 'nights' : 'night'}`; const left = things.length - packed.size; root.querySelector('h3').textContent = left ? `${left} to pack` : 'Zip it up';
   list.innerHTML = things.map((t, i) => [t, i]).sort((a, b) => packed.has(a[1]) - packed.has(b[1])).map(([[name, count, why], i]) => `<li><label><input class="u-tick" type="checkbox" data-i="${i}" ${packed.has(i) ? 'checked' : ''}><b>${count(nights)}</b><span>${name}${why ? `<br><small>${why}</small>` : ''}</span></label></li>`).join(''); if (focus) list.querySelector(`[data-i="${focus}"]`).focus();
@@ -598,11 +598,11 @@ Stage: half 560
 <style>
 /*kit*/
 /*btn*/
-.u-dock { --w: 33rem; } .u-dock .way { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 18px; } .u-dock h3 { font-size: 1.875rem; } .u-dock h3 + p { min-height: 2.8em; margin-top: 5px; } .u-dock .slots { display: grid; grid-template-columns: repeat(12, 1fr); margin: 10px 0 18px; } .u-dock .slots li { border-bottom: 5px solid #17191c; } .u-dock .slots li.dim svg { opacity: .3; } .u-dock fieldset { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; } .u-dock legend { margin-bottom: 8px; font-size: 1rem; font-weight: 650; letter-spacing: 0; } @media (max-width: 30rem) { .u-dock .slots { grid-template-columns: repeat(6, 1fr); row-gap: 8px; } }
+.u-bike-dock { --w: 33rem; } .u-bike-dock .way { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 18px; } .u-bike-dock h3 { font-size: 1.875rem; } .u-bike-dock h3 + p { min-height: 2.8em; margin-top: 5px; } .u-bike-dock .slots { display: grid; grid-template-columns: repeat(12, 1fr); margin: 10px 0 18px; } .u-bike-dock .slots li { border-bottom: 5px solid #17191c; } .u-bike-dock .slots li.dim svg { opacity: .3; } .u-bike-dock fieldset { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; } .u-bike-dock legend { margin-bottom: 8px; font-size: 1rem; font-weight: 650; letter-spacing: 0; } @media (max-width: 30rem) { .u-bike-dock .slots { grid-template-columns: repeat(6, 1fr); row-gap: 8px; } }
 </style>
-<section class="u-box u-dock"><div class="way"><button type="button" class="u-btn" data-way="take">I need a bike</button><button type="button" class="u-btn" data-way="leave">I’ve got one to leave</button></div><h3 role="status"></h3><p></p><ul class="slots" aria-hidden="true"></ul><fieldset><legend>How far away are you?</legend><button type="button" class="u-btn" data-off="0">I’m here</button><button type="button" class="u-btn" data-off="5">5 minutes</button><button type="button" class="u-btn" data-off="15">15 minutes</button></fieldset></section>
+<section class="u-box u-bike-dock"><div class="way"><button type="button" class="u-btn" data-way="take">I need a bike</button><button type="button" class="u-btn" data-way="leave">I’ve got one to leave</button></div><h3 role="status"></h3><p></p><ul class="slots" aria-hidden="true"></ul><fieldset><legend>How far away are you?</legend><button type="button" class="u-btn" data-off="0">I’m here</button><button type="button" class="u-btn" data-off="5">5 minutes</button><button type="button" class="u-btn" data-off="15">15 minutes</button></fieldset></section>
 <script>
-const root = document.querySelector('.u-dock'), slots = ['bike', 'bike', 'power', '', '', 'bike', 'broken', '', 'power', '', '', '']; let way = 'take', off = 0;
+const root = document.querySelector('.u-bike-dock'), slots = ['bike', 'bike', 'power', '', '', 'bike', 'broken', '', 'power', '', '', '']; let way = 'take', off = 0;
 const bike = kind => { const k = { bike: '#f2542d', power: '#2f55e0', broken: '#cfd4da' }[kind]; return `<g stroke="#17191c" stroke-linejoin="round" stroke-linecap="round"><path fill="none" stroke-width="3.5" d="M4 24q2-9 10-9h20q8 0 10 9"/><path stroke-width="6" d="M4 24v3M44 24v3"/><path stroke-width="5" d="M24 34v18"/><path fill="#17191c" stroke-width="2" d="M13 30q11-11 22 0l-3 5H16z"/><rect x="19" y="62" width="10" height="46" rx="5" fill="#17191c" stroke="none"/><path fill="${k}" stroke-width="2.5" d="M14 86V62q0-13 10-13t10 13v24h-5V67q0-4-5-4t-5 4v19z"/></g>${kind === 'power' ? '<path fill="#fff" stroke="#17191c" stroke-width="1.5" stroke-linejoin="round" d="m27 46-9 10h5l-3 8 10-10h-5z"/>' : kind === 'broken' ? '<path stroke="#b0300c" stroke-width="5" stroke-linecap="round" d="m13 50 22 26M35 50 13 76"/>' : '<circle cx="24" cy="55" r="3" fill="#fff"/>'}`; };
 const draw = kind => `<svg viewBox="0 0 48 110"><path fill="${kind ? '#8f9197' : '#fff'}" stroke="#17191c" stroke-width="2.5" ${kind ? '' : 'stroke-dasharray="5 4"'} stroke-linejoin="round" d="M6 112V82q0-6 6-6h24q6 0 6 6v30z"/>${kind ? bike(kind) : '<path fill="#17191c" d="M20 86h8v24h-8z"/>'}</svg>`;
 const few = (n, one, many) => `${n} ${n === 1 ? one : many}`, said = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'], count = kinds => slots.filter(s => kinds.includes(s)).length;

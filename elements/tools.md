@@ -139,21 +139,21 @@ Stage: half 500
 ```html
 <style>
 /*btn*/
-.u-pen { position: relative; box-sizing: border-box; width: min(34rem, 100%); padding: 26px clamp(18px, 5vw, 32px) 20px; font: 1.125rem/1.6 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; }
-.u-pen h3 { margin: 0 0 8px; font-size: 1.75rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; }
-.u-pen article p { margin: 0 0 .8em; }
-.u-pen ::highlight(kept) { background: #f8b62b; color: #17191c; }
-.u-pen ::highlight(asked) { background: #fdd3e1; color: #17191c; }
-.u-pen .bar { position: absolute; left: var(--x); top: var(--y); z-index: 1; display: flex; gap: 4px; padding: 5px; background: #17191c; border-radius: var(--u-r-panel); }
-.u-pen .bar[hidden] { display: none; }
-.u-pen .bar .u-btn { --pad: 12px; min-height: 38px; white-space: nowrap; }
-.u-pen ul { margin: 14px 0 0; padding: 12px 0 0; list-style: none; border-top: 1px solid; font-size: 1rem; line-height: 1.4; }
-.u-pen li + li { margin-top: 6px; }
-.u-pen li b { color: #17191c; background: #fdd3e1; }
+.u-selection { position: relative; box-sizing: border-box; width: min(34rem, 100%); padding: 26px clamp(18px, 5vw, 32px) 20px; font: 1.125rem/1.6 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; }
+.u-selection h3 { margin: 0 0 8px; font-size: 1.75rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; }
+.u-selection article p { margin: 0 0 .8em; }
+.u-selection ::highlight(kept) { background: #f8b62b; color: #17191c; }
+.u-selection ::highlight(asked) { background: #fdd3e1; color: #17191c; }
+.u-selection .bar { position: absolute; left: var(--x); top: var(--y); z-index: 1; display: flex; gap: 4px; padding: 5px; background: #17191c; border-radius: var(--u-r-panel); }
+.u-selection .bar[hidden] { display: none; }
+.u-selection .bar .u-btn { --pad: 12px; min-height: 38px; white-space: nowrap; }
+.u-selection ul { margin: 14px 0 0; padding: 12px 0 0; list-style: none; border-top: 1px solid; font-size: 1rem; line-height: 1.4; }
+.u-selection li + li { margin-top: 6px; }
+.u-selection li b { color: #17191c; background: #fdd3e1; }
 </style>
-<section class="u-pen"><article><h3>Your lease, page 3</h3><p>The tenant won’t keep a goat, a drum kit or more than two bicycles in the hall.</p><p>The landlord will mend the roof within ten days of being told about it in writing. Rain that comes in before then belongs to the tenant.</p></article><div class="bar" role="toolbar" aria-label="For the selected words" hidden><button type="button" class="u-btn">Mark</button><button type="button" class="u-btn">Ask about this</button><button type="button" class="u-btn">Copy</button></div><ul aria-label="Questions"></ul></section>
+<section class="u-selection"><article><h3>Your lease, page 3</h3><p>The tenant won’t keep a goat, a drum kit or more than two bicycles in the hall.</p><p>The landlord will mend the roof within ten days of being told about it in writing. Rain that comes in before then belongs to the tenant.</p></article><div class="bar" role="toolbar" aria-label="For the selected words" hidden><button type="button" class="u-btn">Mark</button><button type="button" class="u-btn">Ask about this</button><button type="button" class="u-btn">Copy</button></div><ul aria-label="Questions"></ul></section>
 <script>
-const root = document.querySelector('.u-pen'), text = root.querySelector('article'), bar = root.querySelector('.bar'), [mark, ask, copy] = bar.children, list = root.querySelector('ul'), kept = new Highlight(), asked = new Highlight(), touch = matchMedia('(pointer: coarse)').matches;
+const root = document.querySelector('.u-selection'), text = root.querySelector('article'), bar = root.querySelector('.bar'), [mark, ask, copy] = bar.children, list = root.querySelector('ul'), kept = new Highlight(), asked = new Highlight(), touch = matchMedia('(pointer: coarse)').matches;
 CSS.highlights.set('kept', kept); CSS.highlights.set('asked', asked);
 const rangeOf = words => { for (const { firstChild: node } of text.children) { const at = node.data.indexOf(words); if (at < 0) continue; const range = document.createRange(); range.setStart(node, at); range.setEnd(node, at + words.length); return range; } };
 const chosen = () => { const now = getSelection(); return now.rangeCount && !now.isCollapsed && text.contains(now.anchorNode) && text.contains(now.focusNode) ? now.getRangeAt(0) : null; };
@@ -185,18 +185,18 @@ Also: md editor, markdown preview
 Stage: wide 500
 ```html
 <style>
-.u-news { display: grid; grid-template-columns: 1fr 1fr; width: min(60rem, 100%); height: 27rem; overflow: hidden; font: 1rem/1.5 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
-.u-news textarea { box-sizing: border-box; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 24px 26px; font: 1rem/1.6 ui-monospace, Menlo, monospace; color: #fff; caret-color: #f8b62b; background: #17191c; border: 0; resize: none; outline-offset: -5px; outline-color: #f8b62b; }
-.u-news article { min-width: 0; padding: 24px 28px; overflow: auto; font-size: 1.0625rem; outline-offset: -5px; }
-.u-news article > * { margin: 0 0 14px; }
-.u-news h3 { font-size: 3rem; line-height: .92; font-weight: 850; letter-spacing: -.065em; }
-.u-news h4 { font-size: 1.5rem; line-height: 1.1; letter-spacing: -.04em; }
-.u-news ul { padding-left: 1.2em; }
-.u-news blockquote { padding: 12px 18px 14px; font-size: 1.25rem; line-height: 1.3; font-weight: 650; letter-spacing: -.02em; color: var(--u-on-accent); background: var(--u-accent); }
-.u-news a { color: inherit; }
-@media (max-width: 680px) { .u-news { grid-template: 15rem 19rem / 100%; height: auto; } .u-news :is(textarea, article) { padding: 16px 18px; } .u-news h3 { font-size: 2.25rem; } }
+.u-markdown { display: grid; grid-template-columns: 1fr 1fr; width: min(60rem, 100%); height: 27rem; overflow: hidden; font: 1rem/1.5 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
+.u-markdown textarea { box-sizing: border-box; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 24px 26px; font: 1rem/1.6 ui-monospace, Menlo, monospace; color: #fff; caret-color: #f8b62b; background: #17191c; border: 0; resize: none; outline-offset: -5px; outline-color: #f8b62b; }
+.u-markdown article { min-width: 0; padding: 24px 28px; overflow: auto; font-size: 1.0625rem; outline-offset: -5px; }
+.u-markdown article > * { margin: 0 0 14px; }
+.u-markdown h3 { font-size: 3rem; line-height: .92; font-weight: 850; letter-spacing: -.065em; }
+.u-markdown h4 { font-size: 1.5rem; line-height: 1.1; letter-spacing: -.04em; }
+.u-markdown ul { padding-left: 1.2em; }
+.u-markdown blockquote { padding: 12px 18px 14px; font-size: 1.25rem; line-height: 1.3; font-weight: 650; letter-spacing: -.02em; color: var(--u-on-accent); background: var(--u-accent); }
+.u-markdown a { color: inherit; }
+@media (max-width: 680px) { .u-markdown { grid-template: 15rem 19rem / 100%; height: auto; } .u-markdown :is(textarea, article) { padding: 16px 18px; } .u-markdown h3 { font-size: 2.25rem; } }
 </style>
-<section class="u-news"><textarea aria-label="The text" spellcheck="false">
+<section class="u-markdown"><textarea aria-label="The text" spellcheck="false">
 &#35; Allotment news
 
 The gate code changes on **1 January**. Ask Winnie for the new one.
@@ -210,7 +210,7 @@ The gate code changes on **1 January**. Ask Winnie for the new one.
 
 Next meeting: 14 January, in the shed.</textarea><article tabindex="0" aria-label="The page"></article></section>
 <script>
-const root = document.querySelector('.u-news'), field = root.querySelector('textarea'), page = root.querySelector('article');
+const root = document.querySelector('.u-markdown'), field = root.querySelector('textarea'), page = root.querySelector('article');
 const safe = text => text.replace(/[&<>"]/g, sign => `&#${sign.charCodeAt(0)};`);
 const inline = text => safe(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\[(.+?)\]\((https?:[^\s)]+)\)/g, '<a href="$2">$1</a>');
 // Headings, lists, quotes, bold, italic and links. Use a library if you need tables or footnotes.
@@ -343,25 +343,25 @@ Stage: wide 520
 <style>
 /*btn*/
 /*field*/
-.u-find { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 64px); width: 100%; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-find .fit { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em; }
-.u-find .fit select { width: auto; font-weight: 700; }
-.u-find ul { margin: 0 0 12px; padding: 0; list-style: none; border-top: 1px solid; }
-.u-find .rules li { display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; gap: 6px; padding: 9px 0; border-bottom: 1px solid; }
-.u-find .rules .u-btn { --pad: 11px; }
-.u-find h3 { margin: 0 0 14px; font-size: clamp(2.75rem, 6vw, 4.75rem); line-height: .86; font-weight: 850; letter-spacing: -.07em; }
-.u-find .names { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; border: 0; }
-.u-find .names li { padding: 3px 9px 5px; border: 1px solid transparent; border-radius: var(--u-r-control); }
-.u-find .names .on { font-weight: 650; color: var(--u-on-accent); background: var(--u-accent); }
-@media (max-width: 760px) { .u-find { grid-template-columns: 100%; } .u-find .rules li { grid-template-columns: 1fr 1fr; } }
+.u-query { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 64px); width: 100%; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-query .fit { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em; }
+.u-query .fit select { width: auto; font-weight: 700; }
+.u-query ul { margin: 0 0 12px; padding: 0; list-style: none; border-top: 1px solid; }
+.u-query .rules li { display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; gap: 6px; padding: 9px 0; border-bottom: 1px solid; }
+.u-query .rules .u-btn { --pad: 11px; }
+.u-query h3 { margin: 0 0 14px; font-size: clamp(2.75rem, 6vw, 4.75rem); line-height: .86; font-weight: 850; letter-spacing: -.07em; }
+.u-query .names { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; border: 0; }
+.u-query .names li { padding: 3px 9px 5px; border: 1px solid transparent; border-radius: var(--u-r-control); }
+.u-query .names .on { font-weight: 650; color: var(--u-on-accent); background: var(--u-accent); }
+@media (max-width: 760px) { .u-query { grid-template-columns: 100%; } .u-query .rules li { grid-template-columns: 1fr 1fr; } }
 </style>
-<section class="u-find"><div><p class="fit">Members who fit <select class="u-input" aria-label="How many rules must fit"><option value="every">all of these</option><option value="some">any of these</option></select></p><ul class="rules"></ul><button type="button" class="u-btn">Add a rule</button></div><div><h3 role="status"></h3><ul class="names" aria-label="Members"></ul></div></section>
+<section class="u-query"><div><p class="fit">Members who fit <select class="u-input" aria-label="How many rules must fit"><option value="every">all of these</option><option value="some">any of these</option></select></p><ul class="rules"></ul><button type="button" class="u-btn">Add a rule</button></div><div><h3 role="status"></h3><ul class="names" aria-label="Members"></ul></div></section>
 <script>
 const people = 'Ada Moss,2011,Orrin,yes;Colin Fry,2019,Pell,no;Winnie Achebe,2008,Orrin,yes;Tom Pike,2022,Whitgate,yes;Nadia Rahman,2014,Pell,no;Idris Bell,2009,Orrin,no;Bea Lund,2016,Whitgate,yes;Femi Ojo,2013,Orrin,yes;Ruth Penrose,1998,Pell,yes;Arthur Penrose,1998,Pell,no;Mags Doyle,2021,Orrin,yes;Stan Kowal,2012,Whitgate,no;Lotte Berg,2024,Orrin,no;Priya Raman,2010,Pell,yes;Owen Price,2006,Orrin,yes;Sunita Rao,2018,Whitgate,yes'.split(';').map(row => { const [name, joined, town, paid] = row.split(','); return { name, joined, town, paid }; });
 const kinds = { joined: { how: ['before', 'after'], start: '2015' }, town: { say: 'live', how: ['in', 'outside'], pick: ['Orrin', 'Pell', 'Whitgate'] }, paid: { say: 'have paid', how: ['this year:'], pick: ['yes', 'no'] } };
 const fits = (person, { kind, how, what }) => kind === 'joined' ? (how === 'before' ? +person.joined < +what : +person.joined > +what) : (person[kind] === what) !== (how === 'outside');
 const rules = [{ kind: 'joined', how: 'before', what: '2015' }, { kind: 'town', how: 'in', what: 'Orrin' }];
-const root = document.querySelector('.u-find'), list = root.querySelector('.rules'), mode = root.querySelector('.fit select'), names = root.querySelector('.names');
+const root = document.querySelector('.u-query'), list = root.querySelector('.rules'), mode = root.querySelector('.fit select'), names = root.querySelector('.names');
 const choice = (part, words, now, label) => `<select class="u-input" data-part="${part}" aria-label="${label}">${words.map(([value, text]) => `<option value="${value}" ${value === now ? 'selected' : ''}>${text}</option>`).join('')}</select>`;
 const draw = () => { list.innerHTML = rules.map(({ kind, how, what }, i) => { const { how: hows, pick } = kinds[kind]; return `<li data-i="${i}">${choice('kind', Object.keys(kinds).map(key => [key, kinds[key].say ?? key]), kind, 'What about them')}${choice('how', hows.map(word => [word, word]), how, 'How')}${pick ? choice('what', pick.map(word => [word, word]), what, 'Which') : `<input class="u-input" data-part="what" type="number" inputmode="numeric" value="${what}" aria-label="Year">`}<button type="button" class="u-btn" aria-label="Remove rule ${i + 1}">Remove</button></li>`; }).join(''); find(); };
 const find = () => { const found = people.filter(person => !rules.length || rules[mode.value](rule => fits(person, rule))); root.querySelector('h3').textContent = `${found.length} of ${people.length}`; names.innerHTML = people.map(person => `<li class="${found.includes(person) ? 'on' : ''}">${person.name}</li>`).join(''); };
@@ -570,27 +570,27 @@ Stage: wide 560
 <style>
 /*btn*/
 /*range*/
-.u-time { width: min(56rem, 100%); font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
-.u-time > svg { display: block; width: 100%; border-radius: var(--u-r-panel); }
-.u-time .rows { position: relative; margin: 6px 0 12px; }
-.u-time .row { display: grid; grid-template-columns: 5rem 1fr; align-items: center; height: 42px; font-weight: 650; }
-.u-time .track { position: relative; height: 28px; margin: 0 14px; background: var(--u-ground); border: 1px solid; border-radius: 4px; }
-.u-time .track::before { content: ""; position: absolute; left: calc(var(--from) * 100%); right: calc(100% - var(--to) * 100%); top: 8px; bottom: 8px; background: var(--u-tint, #f0d0d8); border: 1px solid var(--u-accent); }
-.u-time .u-range { grid-column: 2; margin: 0; }
-.u-time .key { position: absolute; left: calc(var(--at) * 100%); top: 50%; width: 34px; height: 40px; padding: 0; background: none; border: 0; border-radius: var(--u-r-control); translate: -50% -50%; cursor: ew-resize; touch-action: none; }
-.u-time .key::before { content: ""; position: absolute; left: 8px; top: 11px; width: 16px; height: 16px; background: var(--u-ground); border: 1.5px solid var(--u-ink); rotate: 45deg; }
-.u-time .key[aria-pressed="true"]::before { background: #f2542d; }
-.u-time .rows::after { content: ""; position: absolute; left: calc(5rem + 14px + var(--at) * (100% - 5rem - 28px)); top: 34px; bottom: 0; width: 2px; margin-left: -1px; background: var(--u-ink); pointer-events: none; }
-.u-time footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.u-time footer .main { min-width: 6rem; }
-.u-time footer label { display: flex; flex: 1 1 15rem; align-items: center; gap: 12px; font-weight: 600; white-space: nowrap; }
-.u-time footer .u-range { flex: 1; min-width: 5rem; }
+.u-keyframes { width: min(56rem, 100%); font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
+.u-keyframes > svg { display: block; width: 100%; border-radius: var(--u-r-panel); }
+.u-keyframes .rows { position: relative; margin: 6px 0 12px; }
+.u-keyframes .row { display: grid; grid-template-columns: 5rem 1fr; align-items: center; height: 42px; font-weight: 650; }
+.u-keyframes .track { position: relative; height: 28px; margin: 0 14px; background: var(--u-ground); border: 1px solid; border-radius: 4px; }
+.u-keyframes .track::before { content: ""; position: absolute; left: calc(var(--from) * 100%); right: calc(100% - var(--to) * 100%); top: 8px; bottom: 8px; background: var(--u-tint, #f0d0d8); border: 1px solid var(--u-accent); }
+.u-keyframes .u-range { grid-column: 2; margin: 0; }
+.u-keyframes .key { position: absolute; left: calc(var(--at) * 100%); top: 50%; width: 34px; height: 40px; padding: 0; background: none; border: 0; border-radius: var(--u-r-control); translate: -50% -50%; cursor: ew-resize; touch-action: none; }
+.u-keyframes .key::before { content: ""; position: absolute; left: 8px; top: 11px; width: 16px; height: 16px; background: var(--u-ground); border: 1.5px solid var(--u-ink); rotate: 45deg; }
+.u-keyframes .key[aria-pressed="true"]::before { background: #f2542d; }
+.u-keyframes .rows::after { content: ""; position: absolute; left: calc(5rem + 14px + var(--at) * (100% - 5rem - 28px)); top: 34px; bottom: 0; width: 2px; margin-left: -1px; background: var(--u-ink); pointer-events: none; }
+.u-keyframes footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.u-keyframes footer .main { min-width: 6rem; }
+.u-keyframes footer label { display: flex; flex: 1 1 15rem; align-items: center; gap: 12px; font-weight: 600; white-space: nowrap; }
+.u-keyframes footer .u-range { flex: 1; min-width: 5rem; }
 </style>
-<section class="u-time"><svg viewBox="0 0 800 260" role="img" aria-label="A whale jumping out of the sea"><path fill="#f7b3ca" d="M0 0h800v260H0z"/><circle cx="640" cy="80" r="44" fill="#f8b62b"/><path fill="#5f8fb5" d="M0 184h800v76H0z"/><g class="whale"><path fill="#122466" d="M-72 6c0-32 34-46 72-46 34 0 58 12 76 32 8-12 6-26 2-34 16 2 24 12 26 22 8-8 20-10 30-6-8 22-26 38-50 42-20 26-52 34-86 34-44 0-70-16-70-44z"/><path fill="#fff" d="M-70 16c20 14 56 18 100 14-20 16-46 20-32 20-40 0-64-12-68-34z"/><circle cx="-42" cy="-4" r="4.5" fill="#fff"/></g><path fill="#2c6f8f" d="M0 206q50-20 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0v54H0z"/></svg><div class="rows"><div class="row"><span>Time</span><div class="u-range"><input type="range" min="0" max="4" step="0.05" value="1.5" aria-label="Time"></div></div></div><footer><button type="button" class="u-btn main">Play</button><label><span></span><span class="u-range"><input type="range" aria-label="Value"></span></label></footer></section>
+<section class="u-keyframes"><svg viewBox="0 0 800 260" role="img" aria-label="A whale jumping out of the sea"><path fill="#f7b3ca" d="M0 0h800v260H0z"/><circle cx="640" cy="80" r="44" fill="#f8b62b"/><path fill="#5f8fb5" d="M0 184h800v76H0z"/><g class="whale"><path fill="#122466" d="M-72 6c0-32 34-46 72-46 34 0 58 12 76 32 8-12 6-26 2-34 16 2 24 12 26 22 8-8 20-10 30-6-8 22-26 38-50 42-20 26-52 34-86 34-44 0-70-16-70-44z"/><path fill="#fff" d="M-70 16c20 14 56 18 100 14-20 16-46 20-32 20-40 0-64-12-68-34z"/><circle cx="-42" cy="-4" r="4.5" fill="#fff"/></g><path fill="#2c6f8f" d="M0 206q50-20 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0v54H0z"/></svg><div class="rows"><div class="row"><span>Time</span><div class="u-range"><input type="range" min="0" max="4" step="0.05" value="1.5" aria-label="Time"></div></div></div><footer><button type="button" class="u-btn main">Play</button><label><span></span><span class="u-range"><input type="range" aria-label="Value"></span></label></footer></section>
 <script>
 /*drag-js*/
 const long = 4, tracks = { Across: { keys: [[0, 60], [4, 730]], min: 0, max: 800, unit: 'px' }, Height: { keys: [[.5, -60], [1.9, 130], [3.3, -60]], min: -80, max: 160, unit: 'px' }, Turn: { keys: [[.5, 34], [1.9, 0], [3.3, -40]], min: -90, max: 90, unit: '°' } };
-const root = document.querySelector('.u-time'), whale = root.querySelector('.whale'), rows = root.querySelector('.rows'), time = rows.querySelector('input'), play = root.querySelector('.main'), label = root.querySelector('footer label'), amount = label.querySelector('input'); let now = 1.5, chosen = tracks.Height.keys[1], owner = 'Height', playing = false, before;
+const root = document.querySelector('.u-keyframes'), whale = root.querySelector('.whale'), rows = root.querySelector('.rows'), time = rows.querySelector('input'), play = root.querySelector('.main'), label = root.querySelector('footer label'), amount = label.querySelector('input'); let now = 1.5, chosen = tracks.Height.keys[1], owner = 'Height', playing = false, before;
 const at = (keys, t) => { const next = keys.findIndex(key => key[0] >= t); if (next === 0) return keys[0][1]; if (next < 0) return keys.at(-1)[1]; const [a, from] = keys[next - 1], [b, to] = keys[next], k = (t - a) / (b - a); return from + (to - from) * (.5 - Math.cos(k * Math.PI) / 2); };
 const show = () => {
   const [x, y, turn] = Object.values(tracks).map(({ keys }) => at(keys, now)); whale.setAttribute('transform', `translate(${800 - x} ${200 - y}) rotate(${turn})`); time.value = now; time.setAttribute('aria-valuetext', `${now.toFixed(1)} seconds`); time.parentElement.style.setProperty('--at', now / long); rows.style.setProperty('--at', now / long); play.textContent = playing ? 'Stop' : 'Play';
@@ -726,23 +726,23 @@ Stage: wide 520
 ```html
 <style>
 /*btn*/
-.u-floor { position: relative; width: 100%; height: 440px; overflow: hidden; font: 1rem/1.3 var(--u-font); background: #17191c; border-radius: var(--u-r-panel); }
-.u-floor .plan { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -5px; outline-color: #f8b62b; }
-.u-floor .plan text { font-family: var(--u-font); font-weight: 800; letter-spacing: -.04em; fill: #17191c; }
-.u-floor .small { position: absolute; right: 12px; bottom: 64px; width: 150px; background: #17191c; border: 2px solid #fff; border-radius: var(--u-r-control); cursor: pointer; touch-action: none; }
-.u-floor .small rect.seen { fill: none; stroke: #fff; stroke-width: 16; }
-.u-floor div { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
-.u-floor .u-btn { --pad: 12px; outline-color: #f8b62b; }
-@media (max-width: 480px) { .u-floor .small { width: 104px; } }
+.u-pan-zoom { position: relative; width: 100%; height: 440px; overflow: hidden; font: 1rem/1.3 var(--u-font); background: #17191c; border-radius: var(--u-r-panel); }
+.u-pan-zoom .plan { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -5px; outline-color: #f8b62b; }
+.u-pan-zoom .plan text { font-family: var(--u-font); font-weight: 800; letter-spacing: -.04em; fill: #17191c; }
+.u-pan-zoom .small { position: absolute; right: 12px; bottom: 64px; width: 150px; background: #17191c; border: 2px solid #fff; border-radius: var(--u-r-control); cursor: pointer; touch-action: none; }
+.u-pan-zoom .small rect.seen { fill: none; stroke: #fff; stroke-width: 16; }
+.u-pan-zoom div { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
+.u-pan-zoom .u-btn { --pad: 12px; outline-color: #f8b62b; }
+@media (max-width: 480px) { .u-pan-zoom .small { width: 104px; } }
 </style>
-<section class="u-floor" aria-label="Floor plan"><svg class="plan" tabindex="0" role="application" aria-label="Plan of the ground floor. Arrow keys move it, plus and minus zoom"></svg><svg class="small" viewBox="-20 -20 1240 740" aria-hidden="true"></svg><div><button type="button" class="u-btn" aria-label="Closer"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" class="u-btn" aria-label="Further away"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button type="button" class="u-btn">All of it</button></div></section>
+<section class="u-pan-zoom" aria-label="Floor plan"><svg class="plan" tabindex="0" role="application" aria-label="Plan of the ground floor. Arrow keys move it, plus and minus zoom"></svg><svg class="small" viewBox="-20 -20 1240 740" aria-hidden="true"></svg><div><button type="button" class="u-btn" aria-label="Closer"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" class="u-btn" aria-label="Further away"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button type="button" class="u-btn">All of it</button></div></section>
 <script>
 /*drag-js*/
 const rooms = [['Whale', '#8ecbf5', 0, 0, 520, 400, 64], ['Birds', '#f8b62b', 520, 0, 300, 230, 46], ['Things in jars', '#c8dc4b', 820, 0, 380, 330, 40], ['Entrance', '#fff', 520, 230, 300, 470, 44], ['Rocks', '#f5a083', 0, 400, 300, 300, 46], ['Café', '#f78fb3', 300, 400, 220, 300, 46], ['Dinosaurs', '#9fd3b6', 820, 330, 380, 260, 44], ['Toilets', '#dfe1e4', 820, 590, 190, 110, 26], ['Shop', '#dfe1e4', 1010, 590, 190, 110, 26]];
 const doors = 'M500 180h40M640 210v40M800 440h40M360 380v40M280 540h40M500 560h40M900 310v40M800 640h40M980 640h60M640 680v40', whale = '<g transform="translate(270 262) scale(1.9)"><path fill="#122466" d="M-72 6c0-32 34-46 72-46 34 0 58 12 76 32 8-12 6-26 2-34 16 2 24 12 26 22 8-8 20-10 30-6-8 22-26 38-50 42-20 26-52 34-86 34-44 0-70-16-70-44z"/><circle cx="-42" cy="-4" r="4.5" fill="#fff"/></g>';
 const details = [[40, 660, 'Please don’t lick them'], [566, 200, 'Mostly stuffed'], [850, 300, 'Not for the squeamish'], [850, 560, 'Bones up to 6 m long'], [330, 660, 'Soup until 15:00'], [560, 660, 'Tickets, coats, maps']].map(([x, y, text]) => `<text x="${x}" y="${y}" font-size="15" style="font-weight: 600; letter-spacing: 0">${text}</text>`).join('');
 const art = `${rooms.map(([name, k, x, y, w, h, size]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${k}" stroke="#17191c" stroke-width="10"/><text x="${x + 26}" y="${y + 20 + size}" font-size="${size}">${name}</text>`).join('')}<path d="${doors}" stroke="#fff" stroke-width="13"/>${whale}`;
-const root = document.querySelector('.u-floor'), plan = root.querySelector('.plan'), small = root.querySelector('.small'), [closer, further, all] = root.querySelectorAll('button'), W = 1200, H = 700; plan.innerHTML = art + details; small.innerHTML = `${art}<rect class="seen"/>`;
+const root = document.querySelector('.u-pan-zoom'), plan = root.querySelector('.plan'), small = root.querySelector('.small'), [closer, further, all] = root.querySelectorAll('button'), W = 1200, H = 700; plan.innerHTML = art + details; small.innerHTML = `${art}<rect class="seen"/>`;
 let view, still = matchMedia('(prefers-reduced-motion: reduce)').matches, frame; const least = () => Math.min(plan.clientWidth / (W + 60), plan.clientHeight / (H + 60));
 const show = () => {
   view.zoom = Math.max(least(), Math.min(4, view.zoom)); const w = plan.clientWidth / view.zoom, h = plan.clientHeight / view.zoom, keep = (at, seen, size) => seen > size ? size / 2 : Math.max(seen / 2 - 30, Math.min(size - seen / 2 + 30, at)); view.x = keep(view.x, w, W); view.y = keep(view.y, h, H);
@@ -957,27 +957,27 @@ Stage: half 580
 /*btn*/
 /*field*/
 /*switch*/
-.u-share { width: min(33rem, 100%); overflow: hidden; font: 1rem/1.35 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
-.u-share h3 { margin: 0; padding: 18px 20px 12px; font-size: 1.875rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; }
-.u-share form { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 0 20px; }
-.u-share .u-hint { min-height: 1.35em; padding: 6px 20px 12px; }
-.u-share ul { max-height: 15.5rem; margin: 0; padding: 0; overflow: auto; list-style: none; border-block: 1px solid; }
-.u-share li { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 20px; }
-.u-share li + li { border-top: 1px solid var(--u-line); }
-.u-share li img, .u-share li i { display: grid; place-items: center; width: 42px; height: 42px; font-style: normal; font-weight: 800; background: var(--u-tint, #f0d0d8); border-radius: var(--u-r-control); }
-.u-share li b { display: block; overflow: hidden; text-overflow: ellipsis; }
-.u-share li select { width: auto; }
-.u-share li button { padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; min-height: 24px; cursor: pointer; }
-.u-share label.link { display: flex; align-items: center; gap: 14px; padding: 14px 20px 16px; }
-.u-share label.link span { flex: 1; }
-.u-share label.link b { display: block; }
-@media (max-width: 480px) { .u-share ul { max-height: none; } .u-share li { grid-template-columns: 42px minmax(0, 1fr); padding-inline: 14px; } .u-share li select { grid-column: 2; } .u-share :is(h3, form, .u-hint, label.link) { padding-inline: 14px; } }
+.u-sharing { width: min(33rem, 100%); overflow: hidden; font: 1rem/1.35 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
+.u-sharing h3 { margin: 0; padding: 18px 20px 12px; font-size: 1.875rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; }
+.u-sharing form { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 0 20px; }
+.u-sharing .u-hint { min-height: 1.35em; padding: 6px 20px 12px; }
+.u-sharing ul { max-height: 15.5rem; margin: 0; padding: 0; overflow: auto; list-style: none; border-block: 1px solid; }
+.u-sharing li { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 20px; }
+.u-sharing li + li { border-top: 1px solid var(--u-line); }
+.u-sharing li img, .u-sharing li i { display: grid; place-items: center; width: 42px; height: 42px; font-style: normal; font-weight: 800; background: var(--u-tint, #f0d0d8); border-radius: var(--u-r-control); }
+.u-sharing li b { display: block; overflow: hidden; text-overflow: ellipsis; }
+.u-sharing li select { width: auto; }
+.u-sharing li button { padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; min-height: 24px; cursor: pointer; }
+.u-sharing label.link { display: flex; align-items: center; gap: 14px; padding: 14px 20px 16px; }
+.u-sharing label.link span { flex: 1; }
+.u-sharing label.link b { display: block; }
+@media (max-width: 480px) { .u-sharing ul { max-height: none; } .u-sharing li { grid-template-columns: 42px minmax(0, 1fr); padding-inline: 14px; } .u-sharing li select { grid-column: 2; } .u-sharing :is(h3, form, .u-hint, label.link) { padding-inline: 14px; } }
 </style>
-<section class="u-share" aria-labelledby="share-name"><h3 id="share-name">Share the tea rota</h3><form novalidate><input class="u-input" type="text" inputmode="email" autocapitalize="off" aria-label="Email addresses" aria-describedby="share-say" placeholder="Email addresses" value="mags@example.com, stan@example"><button class="u-btn main">Invite</button></form><p class="u-hint" id="share-say" role="status">Paste as many as you like</p><ul aria-label="People"></ul><label class="link"><span><b>Share with a link</b><span></span></span><input type="checkbox" role="switch" class="u-switch"></label></section>
+<section class="u-sharing" aria-labelledby="share-name"><h3 id="share-name">Share the tea rota</h3><form novalidate><input class="u-input" type="text" inputmode="email" autocapitalize="off" aria-label="Email addresses" aria-describedby="share-say" placeholder="Email addresses" value="mags@example.com, stan@example"><button class="u-btn main">Invite</button></form><p class="u-hint" id="share-say" role="status">Paste as many as you like</p><ul aria-label="People"></ul><label class="link"><span><b>Share with a link</b><span></span></span><input type="checkbox" role="switch" class="u-switch"></label></section>
 <script>
 /*face-js*/
 const people = [{ name: 'You', note: 'Made it', face: 8, role: 'owner' }, { name: 'Winnie Achebe', note: 'Looked at it today', face: 12, role: 'change' }, { name: 'Tom Pike', note: 'Hasn’t opened it yet', face: 20, role: 'look', waiting: true }];
-const root = document.querySelector('.u-share'), form = root.querySelector('form'), field = form.querySelector('input'), say = root.querySelector('.u-hint'), list = root.querySelector('ul'), link = root.querySelector('.link input');
+const root = document.querySelector('.u-sharing'), form = root.querySelector('form'), field = form.querySelector('input'), say = root.querySelector('.u-hint'), list = root.querySelector('ul'), link = root.querySelector('.link input');
 const tell = (text, bad) => { say.textContent = text; say.classList.toggle('bad', !!bad); field.ariaInvalid = bad ? 'true' : null; };
 const show = () => list.replaceChildren(...people.map(person => {
   const item = document.createElement('li'); item.innerHTML = `${person.face ? `<img alt="" src="${face(person.face)}">` : `<i aria-hidden="true"></i>`}<span><b></b><span></span></span>${person.role === 'owner' ? '' : `<select class="u-input"><option value="look">Can look</option><option value="change">Can change it</option><option value="out">Remove</option></select>`}`;
@@ -1010,12 +1010,12 @@ Stage: half 640
 <style>
 /*kit*/
 /*field*/
-.u-pull { --w: 27rem; } .u-pull .paper { position: relative; height: 430px; overflow: hidden; color: #17191c; background: #fffaf0; border: 2px solid; touch-action: none; } .u-pull .paper b { position: absolute; inset: 12px 0 auto; font-size: 5.5rem; line-height: .9; font-weight: 850; letter-spacing: -.07em; text-align: center; } .u-pull .paper span { position: absolute; inset: auto 12px 16px; text-wrap: balance; font-size: 1.125rem; font-weight: 700; text-align: center; } .u-pull .pic { position: absolute; left: 0; top: 0; aspect-ratio: 4 / 3; translate: calc(var(--x) * 1px - 50%) calc(var(--y) * 1px - 50%); rotate: calc(var(--a) * 1deg); width: calc(var(--s) * 1px); background: #8ecbf5; outline: 2px solid #17191c; cursor: move; } .u-pull .pic:focus-visible { outline: 4px solid var(--u-accent); } .u-pull .pic > svg { width: 100%; height: 100%; } .u-pull i { position: absolute; width: 18px; height: 18px; margin: -9px; background: #f8b62b; border: 2px solid #17191c; } .u-pull i::before { content: ""; position: absolute; inset: -14px; } .u-pull .turn { left: 50%; top: -36px; border-radius: 50%; cursor: grab; } .u-pull .turn::after { content: ""; position: absolute; left: 6px; top: 16px; height: 18px; border-left: 2px solid #17191c; } .u-pull .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; } .u-pull label { font-weight: 650; } .u-pull input { padding-inline: 8px; } @media (max-width: 26rem) { .u-pull .paper { height: 380px; } }
+.u-transform { --w: 27rem; } .u-transform .paper { position: relative; height: 430px; overflow: hidden; color: #17191c; background: #fffaf0; border: 2px solid; touch-action: none; } .u-transform .paper b { position: absolute; inset: 12px 0 auto; font-size: 5.5rem; line-height: .9; font-weight: 850; letter-spacing: -.07em; text-align: center; } .u-transform .paper span { position: absolute; inset: auto 12px 16px; text-wrap: balance; font-size: 1.125rem; font-weight: 700; text-align: center; } .u-transform .pic { position: absolute; left: 0; top: 0; aspect-ratio: 4 / 3; translate: calc(var(--x) * 1px - 50%) calc(var(--y) * 1px - 50%); rotate: calc(var(--a) * 1deg); width: calc(var(--s) * 1px); background: #8ecbf5; outline: 2px solid #17191c; cursor: move; } .u-transform .pic:focus-visible { outline: 4px solid var(--u-accent); } .u-transform .pic > svg { width: 100%; height: 100%; } .u-transform i { position: absolute; width: 18px; height: 18px; margin: -9px; background: #f8b62b; border: 2px solid #17191c; } .u-transform i::before { content: ""; position: absolute; inset: -14px; } .u-transform .turn { left: 50%; top: -36px; border-radius: 50%; cursor: grab; } .u-transform .turn::after { content: ""; position: absolute; left: 6px; top: 16px; height: 18px; border-left: 2px solid #17191c; } .u-transform .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; } .u-transform label { font-weight: 650; } .u-transform input { padding-inline: 8px; } @media (max-width: 26rem) { .u-transform .paper { height: 380px; } }
 </style>
-<section class="u-box u-pull"><div class="paper"><b>LOST</b><span>Answers to Keith. He doesn’t, actually.</span><div class="pic" tabindex="0" role="group" aria-label="Picture of a goat. Arrow keys move it."><svg viewBox="0 0 160 120"><path fill="#16794a" d="M0 98h160v22H0z"/><g stroke="#17191c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#fff"><path fill="none" stroke-width="6" d="M46 78v28M58 78v28M94 78v28M106 78v28M120 24q-2-15-16-16M128 24q2-14-6-20M36 54l-12-9"/><path d="M42 48h58l16-24h22l12 14-7 11h-15l-14 20v13H36V60q0-12 6-12z"/><path fill="#f78fb3" d="M116 28l-15 3 10 9z"/><path d="M138 50l-2 13-7-12z"/></g><circle cx="133" cy="34" r="3" fill="#17191c"/></svg><i class="turn"></i><i style="left: 0; top: 0; cursor: nwse-resize"></i><i style="left: 100%; top: 0; cursor: nesw-resize"></i><i style="left: 0; top: 100%; cursor: nesw-resize"></i><i style="left: 100%; top: 100%; cursor: nwse-resize"></i></div></div><div class="nums"></div></section>
+<section class="u-box u-transform"><div class="paper"><b>LOST</b><span>Answers to Keith. He doesn’t, actually.</span><div class="pic" tabindex="0" role="group" aria-label="Picture of a goat. Arrow keys move it."><svg viewBox="0 0 160 120"><path fill="#16794a" d="M0 98h160v22H0z"/><g stroke="#17191c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#fff"><path fill="none" stroke-width="6" d="M46 78v28M58 78v28M94 78v28M106 78v28M120 24q-2-15-16-16M128 24q2-14-6-20M36 54l-12-9"/><path d="M42 48h58l16-24h22l12 14-7 11h-15l-14 20v13H36V60q0-12 6-12z"/><path fill="#f78fb3" d="M116 28l-15 3 10 9z"/><path d="M138 50l-2 13-7-12z"/></g><circle cx="133" cy="34" r="3" fill="#17191c"/></svg><i class="turn"></i><i style="left: 0; top: 0; cursor: nwse-resize"></i><i style="left: 100%; top: 0; cursor: nesw-resize"></i><i style="left: 0; top: 100%; cursor: nesw-resize"></i><i style="left: 100%; top: 100%; cursor: nwse-resize"></i></div></div><div class="nums"></div></section>
 <script>
 /*drag-js*/
-const root = document.querySelector('.u-pull'), paper = root.querySelector('.paper'), pic = root.querySelector('.pic'), nums = root.querySelector('.nums'), wide = paper.clientWidth, at = { x: Math.round(wide / 2), y: 216, s: Math.round(wide * .5), a: -7 }, names = { x: 'Across', y: 'Down', s: 'Wide', a: 'Turn' }, limit = { x: [0, wide], y: [0, 430], s: [60, 400], a: [-180, 180] }; let from, far, line, long;
+const root = document.querySelector('.u-transform'), paper = root.querySelector('.paper'), pic = root.querySelector('.pic'), nums = root.querySelector('.nums'), wide = paper.clientWidth, at = { x: Math.round(wide / 2), y: 216, s: Math.round(wide * .5), a: -7 }, names = { x: 'Across', y: 'Down', s: 'Wide', a: 'Turn' }, limit = { x: [0, wide], y: [0, 430], s: [60, 400], a: [-180, 180] }; let from, far, line, long;
 nums.innerHTML = Object.keys(names).map(k => `<label>${names[k]}<input class="u-input" type="number" data-k="${k}"></label>`).join('');
 const show = typing => { for (const k in at) { at[k] = Math.round(Math.min(limit[k][1], Math.max(limit[k][0], at[k]))); pic.style.setProperty(`--${k}`, at[k]); const field = nums.querySelector(`[data-k=${k}]`); if (field !== typing) field.value = at[k]; } }, middle = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 drag(pic, (event, down) => { at.x = from.x + event.clientX - down.clientX; at.y = from.y + event.clientY - down.clientY; show(); }, down => { if (down.target.matches('i')) return false; from = { ...at }; });

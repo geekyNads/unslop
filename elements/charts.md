@@ -58,20 +58,20 @@ Stage: half 380
 <style>
 /*chart*/
 .u-chart { --a: var(--u-accent); --b: #f2542d; --c: #0e9b91; }
-.u-stack { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; outline-offset: 8px; }
-.u-stack div { display: flex; gap: 2px; height: 40px; border-radius: 5px; overflow: hidden; }
-.u-stack div span { display: grid; align-items: center; flex: var(--n) 1 0; min-width: 0; padding-left: 10px; font-weight: 700; color: #17191c; background: var(--c); }
-.u-stack div span:nth-child(1) { color: var(--u-on-accent); background: var(--a); }
-.u-stack div span:nth-child(2) { background: var(--b); }
-.u-stack div .on { color: var(--u-ground) !important; background: var(--u-ink) !important; }
+.u-stacked-bar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; outline-offset: 8px; }
+.u-stacked-bar div { display: flex; gap: 2px; height: 40px; border-radius: 5px; overflow: hidden; }
+.u-stacked-bar div span { display: grid; align-items: center; flex: var(--n) 1 0; min-width: 0; padding-left: 10px; font-weight: 700; color: #17191c; background: var(--c); }
+.u-stacked-bar div span:nth-child(1) { color: var(--u-on-accent); background: var(--a); }
+.u-stacked-bar div span:nth-child(2) { background: var(--b); }
+.u-stacked-bar div .on { color: var(--u-ground) !important; background: var(--u-ink) !important; }
 .u-names { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 14px; padding: 0; list-style: none; font-weight: 600; }
 .u-names li { display: flex; align-items: center; gap: 8px; }
 .u-names li::before { content: ""; width: 16px; height: 16px; background: var(--k); border-radius: 3px; }
 </style>
-<figure class="u-chart"><figcaption>Leeds cycles, Derby drives<span>How people travel to each office, in hundredths</span></figcaption><ul class="u-names"><li style="--k: var(--a)">Bike or on foot</li><li style="--k: var(--b)">Car</li><li style="--k: var(--c)">Bus or train</li></ul><div class="u-stack"></div></figure>
+<figure class="u-chart"><figcaption>Leeds cycles, Derby drives<span>How people travel to each office, in hundredths</span></figcaption><ul class="u-names"><li style="--k: var(--a)">Bike or on foot</li><li style="--k: var(--b)">Car</li><li style="--k: var(--c)">Bus or train</li></ul><div class="u-stacked-bar"></div></figure>
 <script>
 /*tips-js*/
-const offices = { Leeds: [52, 17, 31], Hull: [38, 34, 28], York: [33, 21, 46], Derby: [9, 74, 17] }, parts = ['bike or on foot', 'car', 'bus or train'], plot = document.querySelector('.u-stack');
+const offices = { Leeds: [52, 17, 31], Hull: [38, 34, 28], York: [33, 21, 46], Derby: [9, 74, 17] }, parts = ['bike or on foot', 'car', 'bus or train'], plot = document.querySelector('.u-stacked-bar');
 plot.innerHTML = Object.entries(offices).map(([name, shares]) => `<b>${name}</b><div>${shares.map((n, i) => `<span style="--n: ${n}" data-tip="${name}, ${n}% by ${parts[i]}">${n > 12 ? n : ''}</span>`).join('')}</div>`).join('');
 tips(plot.closest('figure'), plot);
 </script>
@@ -278,11 +278,11 @@ Stage: half 480
 .u-heat i.on { outline: 3px solid var(--u-ink); }
 .u-heat span { padding-right: 8px; }
 .u-heat b { font-weight: 600; text-align: center; }
-.u-scale { display: flex; align-items: center; gap: 3px; margin: 14px 0 0; }
-.u-scale i { width: 26px; height: 14px; border-radius: 3px; background: color-mix(in srgb, var(--u-accent) calc(var(--n) * 1%), var(--u-ground)); }
-.u-scale span { margin: 0 8px; }
+.u-heat-scale { display: flex; align-items: center; gap: 3px; margin: 14px 0 0; }
+.u-heat-scale i { width: 26px; height: 14px; border-radius: 3px; background: color-mix(in srgb, var(--u-accent) calc(var(--n) * 1%), var(--u-ground)); }
+.u-heat-scale span { margin: 0 8px; }
 </style>
-<figure class="u-chart" style="--wide: 28rem"><figcaption>Tuesday at two is the quiet one<span>People in the gym in a usual week</span></figcaption><div class="u-heat"></div><p class="u-scale"><span style="margin-left: 0">Empty</span><i style="--n: 0"></i><i style="--n: 25"></i><i style="--n: 50"></i><i style="--n: 75"></i><i style="--n: 100"></i><span>Full</span></p></figure>
+<figure class="u-chart" style="--wide: 28rem"><figcaption>Tuesday at two is the quiet one<span>People in the gym in a usual week</span></figcaption><div class="u-heat"></div><p class="u-heat-scale"><span style="margin-left: 0">Empty</span><i style="--n: 0"></i><i style="--n: 25"></i><i style="--n: 50"></i><i style="--n: 75"></i><i style="--n: 100"></i><span>Full</span></p></figure>
 <script>
 /*tips-js*/
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], hours = [6, 8, 10, 12, 14, 16, 18, 20], plot = document.querySelector('.u-heat');
@@ -411,17 +411,17 @@ Stage: half 440
 ```html
 <style>
 /*chart*/
-.u-tree { position: relative; height: 300px; outline-offset: 6px; }
-.u-tree div { position: absolute; box-sizing: border-box; padding: 8px 10px; overflow: hidden; line-height: 1.2; white-space: nowrap; color: var(--u-on-accent); background: var(--u-accent); border-radius: 4px; }
-.u-tree div:first-child { color: #17191c; background: #f2542d; }
-.u-tree b { display: block; font-size: 1.0625rem; font-weight: 750; letter-spacing: -.02em; }
-@media (max-width: 480px) { .u-tree div { padding: 7px 8px; } .u-tree b { font-size: 1rem; } }
-.u-tree .on { color: var(--u-ground) !important; background: var(--u-ink) !important; }
+.u-treemap { position: relative; height: 300px; outline-offset: 6px; }
+.u-treemap div { position: absolute; box-sizing: border-box; padding: 8px 10px; overflow: hidden; line-height: 1.2; white-space: nowrap; color: var(--u-on-accent); background: var(--u-accent); border-radius: 4px; }
+.u-treemap div:first-child { color: #17191c; background: #f2542d; }
+.u-treemap b { display: block; font-size: 1.0625rem; font-weight: 750; letter-spacing: -.02em; }
+@media (max-width: 480px) { .u-treemap div { padding: 7px 8px; } .u-treemap b { font-size: 1rem; } }
+.u-treemap .on { color: var(--u-ground) !important; background: var(--u-ink) !important; }
 </style>
-<figure class="u-chart"><figcaption>Heating costs more than the roof<span>Spending at the hall in 2026, £11,900 in all</span></figcaption><div class="u-tree"></div></figure>
+<figure class="u-chart"><figcaption>Heating costs more than the roof<span>Spending at the hall in 2026, £11,900 in all</span></figcaption><div class="u-treemap"></div></figure>
 <script>
 /*tips-js*/
-const costs = [['Heating', 4100], ['Roof', 3200], ['Cleaning', 1900], ['Insurance', 1500], ['Piano', 600], ['Tea', 420], ['Bulbs', 180]], plot = document.querySelector('.u-tree');
+const costs = [['Heating', 4100], ['Roof', 3200], ['Cleaning', 1900], ['Insurance', 1500], ['Piano', 600], ['Tea', 420], ['Bulbs', 180]], plot = document.querySelector('.u-treemap');
 // Fills the short side with blocks as long as that keeps them close to square.
 const cut = (items, x, y, w, h) => {
   if (!items.length) return [];
@@ -539,16 +539,16 @@ Stage: half 460
 .u-chart .bar.on { fill: var(--u-ink); }
 .u-chart .half { stroke: #f2542d; stroke-width: 2.5; stroke-dasharray: 6 4; }
 .u-chart .half-text { font-weight: 800; }
-.u-pick { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
-.u-pick [aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: inset 0 3px var(--u-accent-press); }
-.u-pick .u-btn { --pad: 13px; }
+.u-bin-size { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.u-bin-size [aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: inset 0 3px var(--u-accent-press); }
+.u-bin-size .u-btn { --pad: 13px; }
 </style>
-<figure class="u-chart"><figcaption>Half were seen within 17 minutes<span>But one in ten waited over 40</span></figcaption><svg></svg><div class="u-pick" role="group" aria-label="Minutes in each bar"><button type="button" class="u-btn">2</button><button type="button" class="u-btn">5</button><button type="button" class="u-btn">10</button><span>minutes a bar</span></div></figure>
+<figure class="u-chart"><figcaption>Half were seen within 17 minutes<span>But one in ten waited over 40</span></figcaption><svg></svg><div class="u-bin-size" role="group" aria-label="Minutes in each bar"><button type="button" class="u-btn">2</button><button type="button" class="u-btn">5</button><button type="button" class="u-btn">10</button><span>minutes a bar</span></div></figure>
 <script>
 /*tips-js*/
 /*chart-js*/
 // 240 made-up waits: most are short, and a few are very long.
-const waits = Array.from({ length: 240 }, (_, i) => { const share = .015 + .953 * (i + .5) / 240; return 17 * (share / (1 - share)) ** .44; }), half = waits[120], pick = document.querySelector('.u-pick');
+const waits = Array.from({ length: 240 }, (_, i) => { const share = .015 + .953 * (i + .5) / 240; return 17 * (share / (1 - share)) ** .44; }), half = waits[120], pick = document.querySelector('.u-bin-size');
 let size = 5;
 const draw = chart(document.querySelector('.u-chart'), 220, w => {
   const bars = Array.from({ length: Math.ceil(75 / size) }, (_, i) => waits.filter(wait => wait >= i * size && wait < (i + 1) * size).length), most = Math.max(...bars), low = 190, x = n => n / 75 * w, y = n => low - n / most * 168;
@@ -718,16 +718,16 @@ Stage: half 300
 ```html
 <style>
 /*chart*/
-.u-days { display: flex; align-items: flex-end; gap: 2px; height: 64px; outline-offset: 8px; }
-.u-days i { flex: 1; height: calc(100% - var(--off, 0) * 1%); background: var(--u-accent); border-radius: 2px; }
-.u-days i.bad { background: #f2542d; }
-.u-days i.on { background: var(--u-ink); }
-.u-ends { display: flex; justify-content: space-between; margin: 8px 0 0; }
+.u-uptime { display: flex; align-items: flex-end; gap: 2px; height: 64px; outline-offset: 8px; }
+.u-uptime i { flex: 1; height: calc(100% - var(--off, 0) * 1%); background: var(--u-accent); border-radius: 2px; }
+.u-uptime i.bad { background: #f2542d; }
+.u-uptime i.on { background: var(--u-ink); }
+.u-uptime-ends { display: flex; justify-content: space-between; margin: 8px 0 0; }
 </style>
-<figure class="u-chart"><figcaption>Down for 47 minutes in 45 days<span>All of it was on two evenings in November</span></figcaption><div class="u-days"></div><p class="u-ends"><span>9 November</span><span>Today</span></p></figure>
+<figure class="u-chart"><figcaption>Down for 47 minutes in 45 days<span>All of it was on two evenings in November</span></figcaption><div class="u-uptime"></div><p class="u-uptime-ends"><span>9 November</span><span>Today</span></p></figure>
 <script>
 /*tips-js*/
-const plot = document.querySelector('.u-days'), trouble = { 11: ['38 minutes, the database was full', 68], 12: ['9 minutes, putting that right', 40] }, end = new Date(2026, 11, 23);
+const plot = document.querySelector('.u-uptime'), trouble = { 11: ['38 minutes, the database was full', 68], 12: ['9 minutes, putting that right', 40] }, end = new Date(2026, 11, 23);
 plot.innerHTML = Array.from({ length: 45 }, (_, i) => { const day = new Date(end.getFullYear(), end.getMonth(), end.getDate() - 44 + i).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }), [why, off] = trouble[i] ?? []; return `<i class="${why ? 'bad' : ''}" style="--off: ${off ?? 0}" data-tip="${day}: ${why ? `down for ${why}` : 'fine all day'}"></i>`; }).join('');
 tips(plot.closest('figure'), plot);
 </script>

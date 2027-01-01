@@ -166,17 +166,17 @@ Stage: half 440
 ```html
 <style>
 /*kit*/
-.u-split { --w: 32rem; }
-.u-split .u-rows span { display: flex; gap: 6px; }
-.u-split .none { color: var(--u-danger); }
-.u-split button { width: 38px; height: 38px; padding: 0; font: 750 1rem/1 var(--u-font); color: inherit; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: 50%; cursor: pointer; }
-.u-split button[aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent); }
-.u-split dl { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 8px; padding-top: 16px; border-top: 1px solid; }
-.u-split dd { font-size: clamp(1.375rem, 7vw, 2rem); line-height: 1.1; font-weight: 850; letter-spacing: -.05em; }
+.u-bill-split { --w: 32rem; }
+.u-bill-split .u-rows span { display: flex; gap: 6px; }
+.u-bill-split .none { color: var(--u-danger); }
+.u-bill-split button { width: 38px; height: 38px; padding: 0; font: 750 1rem/1 var(--u-font); color: inherit; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: 50%; cursor: pointer; }
+.u-bill-split button[aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent); }
+.u-bill-split dl { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 8px; padding-top: 16px; border-top: 1px solid; }
+.u-bill-split dd { font-size: clamp(1.375rem, 7vw, 2rem); line-height: 1.1; font-weight: 850; letter-spacing: -.05em; }
 </style>
-<section class="u-box u-split"><ul class="u-rows"></ul><dl></dl></section>
+<section class="u-box u-bill-split"><ul class="u-rows"></ul><dl></dl></section>
 <script>
-const people = ['Ana', 'Ben', 'Cleo'], dishes = [['Garlic bread', 5.5, [0, 1, 2]], ['Lentil soup', 7, [0]], ['Sea bass', 18.5, [2]], ['Bottle of red', 24, [1, 2]]], list = document.querySelector('.u-split ul'), shares = document.querySelector('.u-split dl');
+const people = ['Ana', 'Ben', 'Cleo'], dishes = [['Garlic bread', 5.5, [0, 1, 2]], ['Lentil soup', 7, [0]], ['Sea bass', 18.5, [2]], ['Bottle of red', 24, [1, 2]]], list = document.querySelector('.u-bill-split ul'), shares = document.querySelector('.u-bill-split dl');
 list.innerHTML = dishes.map(([dish, price], d) => `<li><div>${dish}<br><b></b></div><span role="group" aria-label="Who had the ${dish.toLowerCase()}">${people.map((name, p) => `<button type="button" data-d="${d}" data-p="${p}" aria-label="${name}">${name[0]}</button>`).join('')}</span></li>`).join('');
 const show = () => {
   const owed = people.map((_, p) => dishes.reduce((sum, [, price, who]) => sum + (who.includes(p) ? price / who.length : 0), 0) * 1.125);
@@ -427,16 +427,16 @@ Stage: half 440
 ```html
 <style>
 /*kit*/
-.u-pay { --w: 34rem; }
-.u-pay .bar { display: flex; gap: 3px; height: 74px; margin: 16px 0 8px; } .u-pay .bar i { flex: var(--n) 0 0; background: var(--k); } .u-pay .bar i:first-child { border-radius: 6px 0 0 6px; } .u-pay .bar i:last-child { border-radius: 0 6px 6px 0; }
-.u-pay li::before { content: ""; flex: none; align-self: flex-start; width: 18px; height: 18px; margin-top: 3px; background: var(--k); border-radius: 3px; }
-.u-pay li:first-child { border: 0; } .u-pay small { display: block; font-size: 1rem; color: var(--u-muted); }
+.u-payslip { --w: 34rem; }
+.u-payslip .bar { display: flex; gap: 3px; height: 74px; margin: 16px 0 8px; } .u-payslip .bar i { flex: var(--n) 0 0; background: var(--k); } .u-payslip .bar i:first-child { border-radius: 6px 0 0 6px; } .u-payslip .bar i:last-child { border-radius: 0 6px 6px 0; }
+.u-payslip li::before { content: ""; flex: none; align-self: flex-start; width: 18px; height: 18px; margin-top: 3px; background: var(--k); border-radius: 3px; }
+.u-payslip li:first-child { border: 0; } .u-payslip small { display: block; font-size: 1rem; color: var(--u-muted); }
 </style>
-<section class="u-box u-pay"><p>In your bank on 28 January</p><p class="u-big">£1,652</p><div class="bar" aria-hidden="true"></div><ul class="u-rows"></ul></section>
+<section class="u-box u-payslip"><p>In your bank on 28 January</p><p class="u-big">£1,652</p><div class="bar" aria-hidden="true"></div><ul class="u-rows"></ul></section>
 <script>
 const parts = [['Yours', 1652, 'Of the £1,993 you earned', '#125f3a'], ['Income tax', 189, 'Schools, roads and hospitals', '#f2542d'], ['National Insurance', 76, 'Counts towards your state pension', '#f8b62b'], ['Workplace pension', 76, 'Yours too, later. £12 more than last month', '#f78fb3']];
-document.querySelector('.u-pay .bar').innerHTML = parts.map(([, n, , k]) => `<i style="--n: ${n}; --k: ${k}"></i>`).join('');
-document.querySelector('.u-pay ul').innerHTML = parts.map(([name, n, why, k]) => `<li style="--k: ${k}"><span>${name}<small>${why}</small></span><b>£${n.toLocaleString('en-GB')}</b></li>`).join('');
+document.querySelector('.u-payslip .bar').innerHTML = parts.map(([, n, , k]) => `<i style="--n: ${n}; --k: ${k}"></i>`).join('');
+document.querySelector('.u-payslip ul').innerHTML = parts.map(([name, n, why, k]) => `<li style="--k: ${k}"><span>${name}<small>${why}</small></span><b>£${n.toLocaleString('en-GB')}</b></li>`).join('');
 </script>
 ```
 
@@ -489,19 +489,19 @@ Stage: half 440
 ```html
 <style>
 /*kit*/
-.u-book { --w: 34rem; }
-.u-book .gap { margin-bottom: 14px; }
-.u-book .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; }
-.u-book h4 { padding-bottom: 6px; font-weight: 650; } .u-book .sell h4 { text-align: left; } .u-book .buy h4 { text-align: right; }
-.u-book ul { display: grid; gap: 4px; }
-.u-book button { position: relative; display: flex; justify-content: space-between; width: 100%; padding: 9px 12px; font: 1rem/1.3 var(--u-font); color: inherit; background: none; border: 1px solid transparent; cursor: pointer; } .u-book .buy button { flex-direction: row-reverse; }
-.u-book button::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; width: calc(var(--n) * 100%); background: #f7a58e; background: light-dark(#f7a58e, #8f4a38); } .u-book .buy button::before { inset: 0 0 0 auto; background: #8fcaa9; background: light-dark(#8fcaa9, #2f6b4c); }
-.u-book .sides { isolation: isolate; } .u-book button:hover { border-color: var(--u-ink); } .u-book button b { font-size: 1.125rem; }
-.u-book > p:last-child { margin-top: 16px; padding-top: 12px; font-size: 1.125rem; font-weight: 650; border-top: 1px solid; }
+.u-order-book { --w: 34rem; }
+.u-order-book .gap { margin-bottom: 14px; }
+.u-order-book .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; }
+.u-order-book h4 { padding-bottom: 6px; font-weight: 650; } .u-order-book .sell h4 { text-align: left; } .u-order-book .buy h4 { text-align: right; }
+.u-order-book ul { display: grid; gap: 4px; }
+.u-order-book button { position: relative; display: flex; justify-content: space-between; width: 100%; padding: 9px 12px; font: 1rem/1.3 var(--u-font); color: inherit; background: none; border: 1px solid transparent; cursor: pointer; } .u-order-book .buy button { flex-direction: row-reverse; }
+.u-order-book button::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; width: calc(var(--n) * 100%); background: #f7a58e; background: light-dark(#f7a58e, #8f4a38); } .u-order-book .buy button::before { inset: 0 0 0 auto; background: #8fcaa9; background: light-dark(#8fcaa9, #2f6b4c); }
+.u-order-book .sides { isolation: isolate; } .u-order-book button:hover { border-color: var(--u-ink); } .u-order-book button b { font-size: 1.125rem; }
+.u-order-book > p:last-child { margin-top: 16px; padding-top: 12px; font-size: 1.125rem; font-weight: 650; border-top: 1px solid; }
 </style>
-<section class="u-box u-book"><h3 class="gap">£7 between buyers and sellers</h3><div class="sides"><div class="buy"><h4>Will pay</h4><ul></ul></div><div class="sell"><h4>Will take</h4><ul></ul></div></div><p role="status">Press a price to use it</p></section>
+<section class="u-box u-order-book"><h3 class="gap">£7 between buyers and sellers</h3><div class="sides"><div class="buy"><h4>Will pay</h4><ul></ul></div><div class="sell"><h4>Will take</h4><ul></ul></div></div><p role="status">Press a price to use it</p></section>
 <script>
-const bids = [[188, 2], [185, 5], [180, 14], [175, 8], [170, 4]], asks = [[195, 3], [199, 6], [205, 4], [210, 9], [225, 11]], root = document.querySelector('.u-book'), rows = (list, verb) => list.map(([price, n]) => `<li><button type="button" data-say="${verb} at £${price}. ${n} ${verb === 'Sell' ? 'buyers' : 'sellers'} at that price" style="--n: ${n / 14}"><b>£${price}</b>${n}</button></li>`).join('');
+const bids = [[188, 2], [185, 5], [180, 14], [175, 8], [170, 4]], asks = [[195, 3], [199, 6], [205, 4], [210, 9], [225, 11]], root = document.querySelector('.u-order-book'), rows = (list, verb) => list.map(([price, n]) => `<li><button type="button" data-say="${verb} at £${price}. ${n} ${verb === 'Sell' ? 'buyers' : 'sellers'} at that price" style="--n: ${n / 14}"><b>£${price}</b>${n}</button></li>`).join('');
 root.querySelector('.buy ul').innerHTML = rows(bids, 'Sell'); root.querySelector('.sell ul').innerHTML = rows(asks, 'Buy');
 root.addEventListener('click', event => { const button = event.target.closest('button'); if (button) root.querySelector('[role=status]').textContent = button.dataset.say; });
 </script>
@@ -555,14 +555,14 @@ Stage: 540
 <style>
 /*kit*/
 /*field*/
-.u-till li { display: grid; grid-template-columns: 4.25rem 5rem 1fr; align-items: center; gap: 12px; padding: 4px 0; }
-.u-till li label { justify-self: start; min-width: 3.6rem; padding: 5px 8px; font-weight: 750; text-align: center; color: #17191c; background: var(--k); border: 1px solid #17191c; } .u-till .coin label { min-width: 44px; height: 44px; padding: 10px 0; border-radius: 50%; }
-.u-till .u-input { min-height: 42px; text-align: center; } .u-till output { text-align: right; }
-.u-till > p { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid; } .u-till > p b { font-size: 2.25rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; } .u-till > p span { text-align: right; }
+.u-cash-count li { display: grid; grid-template-columns: 4.25rem 5rem 1fr; align-items: center; gap: 12px; padding: 4px 0; }
+.u-cash-count li label { justify-self: start; min-width: 3.6rem; padding: 5px 8px; font-weight: 750; text-align: center; color: #17191c; background: var(--k); border: 1px solid #17191c; } .u-cash-count .coin label { min-width: 44px; height: 44px; padding: 10px 0; border-radius: 50%; }
+.u-cash-count .u-input { min-height: 42px; text-align: center; } .u-cash-count output { text-align: right; }
+.u-cash-count > p { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid; } .u-cash-count > p b { font-size: 2.25rem; line-height: 1; font-weight: 850; letter-spacing: -.05em; } .u-cash-count > p span { text-align: right; }
 </style>
-<section class="u-box u-till"><ul></ul><p role="status"></p></section>
+<section class="u-box u-cash-count"><ul></ul><p role="status"></p></section>
 <script>
-const kinds = [[20, '£20', 7, '#d9c6ea'], [10, '£10', 11, '#f7c7a3'], [5, '£5', 6, '#b9d8f2'], [2, '£2', 9, '#f3dc9a'], [1, '£1', 23, '#f3dc9a'], [.5, '50p', 14, '#dfe1e4'], [.2, '20p', 31, '#dfe1e4']], expected = 333, till = document.querySelector('.u-till');
+const kinds = [[20, '£20', 7, '#d9c6ea'], [10, '£10', 11, '#f7c7a3'], [5, '£5', 6, '#b9d8f2'], [2, '£2', 9, '#f3dc9a'], [1, '£1', 23, '#f3dc9a'], [.5, '50p', 14, '#dfe1e4'], [.2, '20p', 31, '#dfe1e4']], expected = 333, till = document.querySelector('.u-cash-count');
 till.firstChild.innerHTML = kinds.map(([n, name, count, k], i) => `<li class="${n < 5 ? 'coin' : ''}" style="--k: ${k}"><label for="k${i}">${name}</label><input class="u-input" id="k${i}" inputmode="numeric" value="${count}"><output></output></li>`).join('');
 const fields = [...till.querySelectorAll('input')];
 const show = () => { let sum = 0; fields.forEach((f, i) => { const worth = (parseInt(f.value) || 0) * kinds[i][0]; sum += worth; f.nextSibling.textContent = `£${worth.toFixed(2)}`; }); const off = sum - expected; till.lastChild.innerHTML = `<b>£${sum.toFixed(2)}</b><span>${Math.abs(off) < .01 ? 'Exactly right' : `£${Math.abs(off).toFixed(2)} ${off > 0 ? 'over' : 'short'}${Math.abs(off) < 2 ? ', which is fine' : '. Count again'}`}</span>`; };

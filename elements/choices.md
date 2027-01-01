@@ -183,16 +183,16 @@ Also: segmented button, segments
 .u-seg:has(:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; }
 .u-seg:has(label:nth-of-type(2) :checked) { --at: 1; }
 .u-seg:has(label:nth-of-type(3) :checked) { --at: 2; }
-.u-times { margin: 0; font: 1.25rem/1.6 var(--u-font); color: var(--u-ink); }
+.u-departures { margin: 0; font: 1.25rem/1.6 var(--u-font); color: var(--u-ink); }
 </style>
 <div class="u-seg" role="radiogroup" aria-label="Day">
   <label><input type="radio" name="d" value="7:12  7:32  7:52  8:12" checked>Weekdays</label>
   <label><input type="radio" name="d" value="8:04  8:34  9:04  9:34">Saturday</label>
   <label><input type="radio" name="d" value="9:20  10:20  11:20">Sunday</label>
 </div>
-<p class="u-times" role="status">7:12 &nbsp;7:32 &nbsp;7:52 &nbsp;8:12</p>
+<p class="u-departures" role="status">7:12 &nbsp;7:32 &nbsp;7:52 &nbsp;8:12</p>
 <script>
-document.querySelector('.u-seg').addEventListener('change', event => { document.querySelector('.u-times').textContent = event.target.value.replaceAll('  ', ' \u00a0'); });
+document.querySelector('.u-seg').addEventListener('change', event => { document.querySelector('.u-departures').textContent = event.target.value.replaceAll('  ', ' \u00a0'); });
 </script>
 ```
 
@@ -467,20 +467,20 @@ Stage: 420
 ```html
 <style>
 /*tick*/
-.u-tree { width: min(18rem, 100%); font: 1rem/1.35 var(--u-font); color: var(--u-ink); }
-.u-tree > div { position: relative; border-top: 1px solid var(--u-ink); }
-.u-tree summary { min-height: 46px; list-style: none; cursor: pointer; }
-.u-tree summary::before { content: ""; position: absolute; right: 8px; top: 16px; width: 8px; height: 8px; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
-.u-tree details[open] > summary::before { rotate: -135deg; top: 20px; }
-.u-tree label { display: flex; align-items: center; gap: 12px; min-height: 42px; cursor: pointer; }
-.u-tree > div > label { position: absolute; top: 2px; font-weight: 650; }
-.u-tree details label { margin-left: 36px; }
-.u-tree summary span { position: absolute; clip-path: inset(50%); }
-.u-tree p { margin: 0; padding: 12px 0 0; font-weight: 650; border-top: 1px solid var(--u-ink); }
+.u-tree-select { width: min(18rem, 100%); font: 1rem/1.35 var(--u-font); color: var(--u-ink); }
+.u-tree-select > div { position: relative; border-top: 1px solid var(--u-ink); }
+.u-tree-select summary { min-height: 46px; list-style: none; cursor: pointer; }
+.u-tree-select summary::before { content: ""; position: absolute; right: 8px; top: 16px; width: 8px; height: 8px; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
+.u-tree-select details[open] > summary::before { rotate: -135deg; top: 20px; }
+.u-tree-select label { display: flex; align-items: center; gap: 12px; min-height: 42px; cursor: pointer; }
+.u-tree-select > div > label { position: absolute; top: 2px; font-weight: 650; }
+.u-tree-select details label { margin-left: 36px; }
+.u-tree-select summary span { position: absolute; clip-path: inset(50%); }
+.u-tree-select p { margin: 0; padding: 12px 0 0; font-weight: 650; border-top: 1px solid var(--u-ink); }
 </style>
-<div class="u-tree"></div>
+<div class="u-tree-select"></div>
 <script>
-const school = { 'Year 1': ['1A', '1B', '1C'], 'Year 2': ['2A', '2B'], 'Year 3': ['3A', '3B', '3C'] }, root = document.querySelector('.u-tree');
+const school = { 'Year 1': ['1A', '1B', '1C'], 'Year 2': ['2A', '2B'], 'Year 3': ['3A', '3B', '3C'] }, root = document.querySelector('.u-tree-select');
 root.innerHTML = `${Object.entries(school).map(([year, classes], i) => `<div><label><input class="u-tick" type="checkbox">${year}</label><details ${i ? '' : 'open'}><summary><span>${year} classes</span></summary>${classes.map(name => `<label><input class="u-tick" type="checkbox" value="${name}">${name}</label>`).join('')}</details></div>`).join('')}<p role="status"></p>`;
 const update = () => {
   const parts = [...root.querySelectorAll('div')].flatMap(branch => {
@@ -648,14 +648,14 @@ Stage: half 340
 .u-scale div:first-of-type label:has(:checked) { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: inset 0 3px var(--u-accent-press); }
 .u-scale div:first-of-type label:has(:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; }
 .u-scale label input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.u-more { display: grid; gap: 6px; font-weight: 600; }
+.u-scale-why { display: grid; gap: 6px; font-weight: 600; }
 .u-scale > p { display: flex; justify-content: space-between; margin: 0; color: var(--u-muted); }
 @media (max-width: 480px) { .u-scale > div:first-of-type { grid-template-columns: repeat(6, 1fr); } }
 </style>
 <fieldset class="u-scale">
   <legend>How likely are you to tell a friend about us?</legend>
   <div></div><p><span>0, not at all</span><span>10, already have</span></p>
-  <div class="u-more" hidden><label for="why"></label><input class="u-input" id="why"></div>
+  <div class="u-scale-why" hidden><label for="why"></label><input class="u-input" id="why"></div>
 </fieldset>
 <script>
 const [scale, more] = document.querySelectorAll('.u-scale > div');
@@ -777,11 +777,11 @@ Stage: 520
 ```html
 <style>
 /*kit*/
-.u-soon h3 { font-size: 1.875rem; } .u-soon .steps { display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; gap: 5px; height: 190px; margin: 16px 0 8px; } .u-soon label { position: relative; display: block; height: calc(25% + var(--i) * 25%); cursor: pointer; } .u-soon input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: #fff; border: 2px solid #17191c; border-radius: 8px; cursor: pointer; } .u-soon label:has(~ label :checked) input, .u-soon input:checked { background: var(--k); } .u-soon input:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; } .u-soon .ends { display: flex; justify-content: space-between; font-weight: 650; } .u-soon .say { min-height: 6.6em; margin-top: 14px; padding-top: 12px; border-top: 1px solid; } .u-soon .say b { display: block; margin-bottom: 4px; font-size: 1.5rem; line-height: 1.1; font-weight: 850; letter-spacing: -.04em; }
+.u-priority h3 { font-size: 1.875rem; } .u-priority .steps { display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; gap: 5px; height: 190px; margin: 16px 0 8px; } .u-priority label { position: relative; display: block; height: calc(25% + var(--i) * 25%); cursor: pointer; } .u-priority input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: #fff; border: 2px solid #17191c; border-radius: 8px; cursor: pointer; } .u-priority label:has(~ label :checked) input, .u-priority input:checked { background: var(--k); } .u-priority input:focus-visible { outline: 3px solid var(--u-accent); outline-offset: 2px; } .u-priority .ends { display: flex; justify-content: space-between; font-weight: 650; } .u-priority .say { min-height: 6.6em; margin-top: 14px; padding-top: 12px; border-top: 1px solid; } .u-priority .say b { display: block; margin-bottom: 4px; font-size: 1.5rem; line-height: 1.1; font-weight: 850; letter-spacing: -.04em; }
 </style>
-<section class="u-box u-soon"><h3 id="u-soon">How soon does it need doing?</h3><div class="steps" role="radiogroup" aria-labelledby="u-soon"></div><div class="ends"><span>It can wait</span><span>It can’t</span></div><p class="say" role="status"></p></section>
+<section class="u-box u-priority"><h3 id="u-priority">How soon does it need doing?</h3><div class="steps" role="radiogroup" aria-labelledby="u-priority"></div><div class="ends"><span>It can wait</span><span>It can’t</span></div><p class="say" role="status"></p></section>
 <script>
-const levels = [['Whenever', 'It goes on the list. Bill does the list on Fridays.'], ['This week', 'Bill gets told today, and it’s done by Sunday.'], ['Today', 'Bill gets a phone call, and he won’t enjoy it.'], ['Right now', 'Don’t send this. Ring 01632 960 411 and somebody’ll come.']], root = document.querySelector('.u-soon'), steps = root.querySelector('.steps');
-const show = i => { steps.style.setProperty('--k', ['#c8dc4b', '#f8b62b', '#f39a2e', '#f2542d'][i]); root.querySelector('.say').innerHTML = `<b>${levels[i][0]}</b>${levels[i][1]}`; }; steps.innerHTML = levels.map(([name], i) => `<label style="--i: ${i}"><input type="radio" name="u-soon" value="${i}" aria-label="${name}" ${i === 1 ? 'checked' : ''}></label>`).join(''); steps.addEventListener('change', event => show(+event.target.value)); show(1);
+const levels = [['Whenever', 'It goes on the list. Bill does the list on Fridays.'], ['This week', 'Bill gets told today, and it’s done by Sunday.'], ['Today', 'Bill gets a phone call, and he won’t enjoy it.'], ['Right now', 'Don’t send this. Ring 01632 960 411 and somebody’ll come.']], root = document.querySelector('.u-priority'), steps = root.querySelector('.steps');
+const show = i => { steps.style.setProperty('--k', ['#c8dc4b', '#f8b62b', '#f39a2e', '#f2542d'][i]); root.querySelector('.say').innerHTML = `<b>${levels[i][0]}</b>${levels[i][1]}`; }; steps.innerHTML = levels.map(([name], i) => `<label style="--i: ${i}"><input type="radio" name="u-priority" value="${i}" aria-label="${name}" ${i === 1 ? 'checked' : ''}></label>`).join(''); steps.addEventListener('change', event => show(+event.target.value)); show(1);
 </script>
 ```

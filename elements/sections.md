@@ -20,18 +20,18 @@ Also: feature grid, benefits, services
 Stage: wide 500
 ```html
 <style>
-.u-parts { display: grid; grid-template: "head head head" auto "a pic c" auto "b pic d" auto / 1fr minmax(0, 25rem) 1fr; align-items: center; gap: 8px 28px; width: 100%; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-parts h2 { grid-area: head; margin: 0 0 12px; font-size: clamp(2.25rem, 5.4vw, 4.25rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; text-align: center; text-wrap: balance; }
-.u-parts svg { grid-area: pic; display: block; width: 100%; }
-.u-parts svg g { transition: opacity .15s; }
-.u-parts:has(button:is(:hover, [aria-pressed="true"])) svg g { opacity: .22; }
-.u-parts:not(:has(button:hover)):has([data-p="1"][aria-pressed="true"]) .p1, .u-parts:has([data-p="1"]:hover) .p1, .u-parts:not(:has(button:hover)):has([data-p="2"][aria-pressed="true"]) .p2, .u-parts:has([data-p="2"]:hover) .p2, .u-parts:not(:has(button:hover)):has([data-p="3"][aria-pressed="true"]) .p3, .u-parts:has([data-p="3"]:hover) .p3, .u-parts:not(:has(button:hover)):has([data-p="4"][aria-pressed="true"]) .p4, .u-parts:has([data-p="4"]:hover) .p4 { opacity: 1 !important; }
-.u-parts button { padding: 16px 18px; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: var(--u-r-panel); cursor: pointer; }
-.u-parts button:is(:hover, [aria-pressed="true"]) { background: var(--u-ground); }
-.u-parts button b { display: block; margin-bottom: 4px; font-size: 1.5rem; line-height: 1.1; letter-spacing: -.04em; }
-@media (max-width: 760px) { .u-parts { grid-template: "head" "pic" "a" "b" "c" "d" / 100%; gap: 2px; } .u-parts svg { position: sticky; top: 0; max-width: 15rem; margin: 0 auto; } .u-parts button { padding: 10px 12px; } }
+.u-features { display: grid; grid-template: "head head head" auto "a pic c" auto "b pic d" auto / 1fr minmax(0, 25rem) 1fr; align-items: center; gap: 8px 28px; width: 100%; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-features h2 { grid-area: head; margin: 0 0 12px; font-size: clamp(2.25rem, 5.4vw, 4.25rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; text-align: center; text-wrap: balance; }
+.u-features svg { grid-area: pic; display: block; width: 100%; }
+.u-features svg g { transition: opacity .15s; }
+.u-features:has(button:is(:hover, [aria-pressed="true"])) svg g { opacity: .22; }
+.u-features:not(:has(button:hover)):has([data-p="1"][aria-pressed="true"]) .p1, .u-features:has([data-p="1"]:hover) .p1, .u-features:not(:has(button:hover)):has([data-p="2"][aria-pressed="true"]) .p2, .u-features:has([data-p="2"]:hover) .p2, .u-features:not(:has(button:hover)):has([data-p="3"][aria-pressed="true"]) .p3, .u-features:has([data-p="3"]:hover) .p3, .u-features:not(:has(button:hover)):has([data-p="4"][aria-pressed="true"]) .p4, .u-features:has([data-p="4"]:hover) .p4 { opacity: 1 !important; }
+.u-features button { padding: 16px 18px; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: var(--u-r-panel); cursor: pointer; }
+.u-features button:is(:hover, [aria-pressed="true"]) { background: var(--u-ground); }
+.u-features button b { display: block; margin-bottom: 4px; font-size: 1.5rem; line-height: 1.1; letter-spacing: -.04em; }
+@media (max-width: 760px) { .u-features { grid-template: "head" "pic" "a" "b" "c" "d" / 100%; gap: 2px; } .u-features svg { position: sticky; top: 0; max-width: 15rem; margin: 0 auto; } .u-features button { padding: 10px 12px; } }
 </style>
-<section class="u-parts">
+<section class="u-features">
   <h2>A kettle for people who walk away</h2>
   <button type="button" data-p="1" style="grid-area: a" aria-pressed="false"><b>One low note</b>It hums when it’s ready. It doesn’t scream.</button>
   <button type="button" data-p="2" style="grid-area: c" aria-pressed="false"><b>A cork handle</b>You can pick it up without a cloth.</button>
@@ -46,7 +46,7 @@ Stage: wide 500
   </svg>
 </section>
 <script>
-const points = document.querySelectorAll('.u-parts button');
+const points = document.querySelectorAll('.u-features button');
 for (const point of points) point.addEventListener('click', () => { const on = point.ariaPressed !== 'true'; for (const other of points) other.ariaPressed = other === point && on; });
 </script>
 ```
@@ -205,22 +205,22 @@ Stage: wide 440
 <style>
 /*btn*/
 /*field*/
-.u-letter { display: grid; grid-template-columns: 1fr minmax(0, 25rem); align-items: end; gap: 28px clamp(28px, 5vw, 64px); width: 100%; font: 1.0625rem/1.5 var(--u-font); color: var(--u-ink); }
-.u-letter h2 { margin: 0 0 24px; text-wrap: balance; font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: .9; font-weight: 850; letter-spacing: -.06em; }
-.u-letter form div { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
-.u-letter .u-input { flex: 1 1 14rem; width: auto; }
-.u-letter p { margin: 0; }
-.u-letter article { padding: 24px 28px 26px; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
-.u-letter article h3 { margin: 4px 0 12px; font-size: 1.875rem; line-height: 1; letter-spacing: -.05em; }
-.u-letter article p + p { margin-top: .8em; }
-@media (max-width: 760px) { .u-letter { grid-template-columns: 100%; } .u-letter article { padding: 18px 20px 20px; } }
+.u-newsletter { display: grid; grid-template-columns: 1fr minmax(0, 25rem); align-items: end; gap: 28px clamp(28px, 5vw, 64px); width: 100%; font: 1.0625rem/1.5 var(--u-font); color: var(--u-ink); }
+.u-newsletter h2 { margin: 0 0 24px; text-wrap: balance; font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: .9; font-weight: 850; letter-spacing: -.06em; }
+.u-newsletter form div { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.u-newsletter .u-input { flex: 1 1 14rem; width: auto; }
+.u-newsletter p { margin: 0; }
+.u-newsletter article { padding: 24px 28px 26px; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
+.u-newsletter article h3 { margin: 4px 0 12px; font-size: 1.875rem; line-height: 1; letter-spacing: -.05em; }
+.u-newsletter article p + p { margin-top: .8em; }
+@media (max-width: 760px) { .u-newsletter { grid-template-columns: 100%; } .u-newsletter article { padding: 18px 20px 20px; } }
 </style>
-<section class="u-letter">
+<section class="u-newsletter">
   <div><h2>One cheese, once a month</h2><form><label class="u-label" for="mail">Your email</label><div><input class="u-input" id="mail" type="email" autocomplete="email" required placeholder="you@example.com"><button class="u-btn main">Send me the next one</button></div><p>The next letter goes out on Monday 4 January. Each one has a link to stop.</p></form></div>
   <article aria-label="The last letter"><time datetime="2026-12-07">7 December</time><h3>The one that smells of socks</h3><p>I kept it in the car overnight, which my family has asked me to mention.</p><p>It comes from a farm with eleven goats and no sign on the gate. You drive past it twice. The rind looks like the moon and tastes like a mushroom that went to a good school.</p><p>Eat it warm, on something plain, near a window.</p></article>
 </section>
 <script>
-const form = document.querySelector('.u-letter form');
+const form = document.querySelector('.u-newsletter form');
 form.addEventListener('submit', event => {
   event.preventDefault();
   const done = document.createElement('p'); done.tabIndex = -1; done.style.fontSize = '1.375rem';
@@ -245,29 +245,29 @@ Stage: wide 480
 <style>
 /*btn*/
 /*field*/
-.u-write { display: grid; grid-template-columns: minmax(0, 17rem) 1fr; box-sizing: border-box; width: min(56rem, 100%); overflow: hidden; font: 1.0625rem/1.45 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
-.u-write aside { display: flex; flex-direction: column; color: var(--u-on-accent); background: var(--u-accent); }
-.u-write aside img { width: 100%; aspect-ratio: 1; }
-.u-write aside p { margin: 0; padding: 18px 20px 20px; }
-.u-write aside b { display: block; font-size: 1.625rem; line-height: 1.1; letter-spacing: -.04em; }
-.u-write form { display: grid; align-content: center; gap: 18px; padding: clamp(18px, 3vw, 30px); }
-.u-write fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
-.u-write legend { padding: 0 0 8px; font-weight: 600; }
-.u-write .u-btn input { position: absolute; opacity: 0; }
-.u-write .u-btn:has(:checked) { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: none; }
-.u-write .u-btn:has(:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; }
-.u-write textarea { min-height: 104px; padding-top: 11px; resize: vertical; }
-.u-write .u-field { width: 100%; }
-.u-write form > .u-btn { justify-self: start; }
-@media (max-width: 700px) { .u-write { grid-template-columns: 100%; } .u-write aside { flex-direction: row; } .u-write aside img { width: 104px; height: 100%; aspect-ratio: auto; object-fit: cover; } .u-write aside p { align-self: center; padding: 10px 16px; } }
+.u-contact-form { display: grid; grid-template-columns: minmax(0, 17rem) 1fr; box-sizing: border-box; width: min(56rem, 100%); overflow: hidden; font: 1.0625rem/1.45 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
+.u-contact-form aside { display: flex; flex-direction: column; color: var(--u-on-accent); background: var(--u-accent); }
+.u-contact-form aside img { width: 100%; aspect-ratio: 1; }
+.u-contact-form aside p { margin: 0; padding: 18px 20px 20px; }
+.u-contact-form aside b { display: block; font-size: 1.625rem; line-height: 1.1; letter-spacing: -.04em; }
+.u-contact-form form { display: grid; align-content: center; gap: 18px; padding: clamp(18px, 3vw, 30px); }
+.u-contact-form fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+.u-contact-form legend { padding: 0 0 8px; font-weight: 600; }
+.u-contact-form .u-btn input { position: absolute; opacity: 0; }
+.u-contact-form .u-btn:has(:checked) { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: none; }
+.u-contact-form .u-btn:has(:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; }
+.u-contact-form textarea { min-height: 104px; padding-top: 11px; resize: vertical; }
+.u-contact-form .u-field { width: 100%; }
+.u-contact-form form > .u-btn { justify-self: start; }
+@media (max-width: 700px) { .u-contact-form { grid-template-columns: 100%; } .u-contact-form aside { flex-direction: row; } .u-contact-form aside img { width: 104px; height: 100%; aspect-ratio: auto; object-fit: cover; } .u-contact-form aside p { align-self: center; padding: 10px 16px; } }
 </style>
-<div class="u-write"><aside><img alt=""><p aria-live="polite"><b></b><span></span></p></aside>
+<div class="u-contact-form"><aside><img alt=""><p aria-live="polite"><b></b><span></span></p></aside>
   <form><fieldset><legend>What’s it about?</legend><label class="u-btn"><input type="radio" name="about" value="0" checked>Bringing a class</label><label class="u-btn"><input type="radio" name="about" value="1">Something I found</label><label class="u-btn"><input type="radio" name="about" value="2">The building</label></fieldset>
   <div class="u-field"><label for="words"></label><textarea class="u-input" id="words" required></textarea></div><div class="u-field"><label for="reply">Where should we reply?</label><input class="u-input" id="reply" type="email" autocomplete="email" required></div><button class="u-btn main"></button></form></div>
 <script>
 /*face-js*/
 const readers = [['Hanne', 'Runs the school visits. Usually answers within a day.', 'How many children are coming, and how old are they?', 3], ['Dr Okafor', 'Reads about every find on Fridays, and always writes back.', 'What is it, and where was it?', 14], ['Rhys', 'Has all the keys. Answers the same day.', 'What’s wrong, and which room?', 10]];
-const root = document.querySelector('.u-write'), form = root.querySelector('form'), send = form.querySelector('.main');
+const root = document.querySelector('.u-contact-form'), form = root.querySelector('form'), send = form.querySelector('.main');
 const show = i => { const [name, does, ask, n] = readers[i]; root.querySelector('img').src = face(n); root.querySelector('b').textContent = name; root.querySelector('aside span').textContent = does; form.querySelector('[for=words]').textContent = ask; send.textContent = `Send it to ${name}`; };
 form.addEventListener('change', event => { if (event.target.name === 'about') show(event.target.value); });
 form.addEventListener('submit', event => { event.preventDefault(); send.textContent = `Sent to ${readers[form.about.value][0]}`; send.disabled = true; });
@@ -321,27 +321,27 @@ Stage: wide 500
 ```html
 <style>
 /*btn*/
-.u-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(24px, 4vw, 48px); width: 100%; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-notes a { color: inherit; text-decoration: none; }
-.u-notes img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--u-r-panel); }
-.u-notes h2 { margin: 16px 0 8px; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: .94; font-weight: 850; letter-spacing: -.055em; text-wrap: balance; }
-.u-notes a:hover :is(h2, b) { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .14em; }
-.u-notes ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid; }
-.u-notes li { border-bottom: 1px solid; }
-.u-notes li a { display: grid; grid-template-columns: 4.25rem 1fr auto; align-items: baseline; gap: 4px 14px; padding: 17px 0; }
-.u-notes li b { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
-.u-notes li span { white-space: nowrap; }
-.u-notes .u-btn { margin-top: 20px; }
-@media (max-width: 760px) { .u-notes { grid-template-columns: 100%; } .u-notes li a { grid-template-columns: 1fr auto; padding: 13px 0; } .u-notes li b { grid-row: 1; grid-column: 1 / -1; } }
+.u-blog { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(24px, 4vw, 48px); width: 100%; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-blog a { color: inherit; text-decoration: none; }
+.u-blog img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--u-r-panel); }
+.u-blog h2 { margin: 16px 0 8px; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: .94; font-weight: 850; letter-spacing: -.055em; text-wrap: balance; }
+.u-blog a:hover :is(h2, b) { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .14em; }
+.u-blog ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid; }
+.u-blog li { border-bottom: 1px solid; }
+.u-blog li a { display: grid; grid-template-columns: 4.25rem 1fr auto; align-items: baseline; gap: 4px 14px; padding: 17px 0; }
+.u-blog li b { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+.u-blog li span { white-space: nowrap; }
+.u-blog .u-btn { margin-top: 20px; }
+@media (max-width: 760px) { .u-blog { grid-template-columns: 100%; } .u-blog li a { grid-template-columns: 1fr auto; padding: 13px 0; } .u-blog li b { grid-row: 1; grid-column: 1 / -1; } }
 </style>
-<section class="u-notes"><a href="/notes/flat-in-november"><img alt="Hills in autumn"><h2>Why your piano goes flat in November</h2>2 December, 6 minutes</a><div><ul>
+<section class="u-blog"><a href="/notes/flat-in-november"><img alt="Hills in autumn"><h2>Why your piano goes flat in November</h2>2 December, 6 minutes</a><div><ul>
   <li><a href="/notes/moving"><time datetime="2026-11-18">18 Nov</time><b>How to move one up a flight of stairs</b><span>9 min</span></a></li>
   <li><a href="/notes/mice"><time datetime="2026-10-30">30 Oct</time><b>Mice like felt</b><span>3 min</span></a></li>
   <li><a href="/notes/free"><time datetime="2026-10-04">4 Oct</time><b>Should you take the free one?</b><span>5 min</span></a></li>
   <li><a href="/notes/middle-c"><time datetime="2026-09-21">21 Sep</time><b>The key that sticks, and what’s usually under it</b><span>4 min</span></a></li></ul><a class="u-btn" href="/notes">All 61 notes</a></div></section>
 <script>
 /*art-js*/
-document.querySelector('.u-notes img').src = art(7, 800, 500);
+document.querySelector('.u-blog img').src = art(7, 800, 500);
 </script>
 ```
 
@@ -359,27 +359,27 @@ Stage: wide 480
 ```html
 <style>
 /*btn*/
-.u-news { width: min(52rem, 100%); font: 1.0625rem/1.5 var(--u-font); color: var(--u-ink); }
-.u-news header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; padding-bottom: 20px; }
-.u-news h2 { margin: 0; font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: .9; font-weight: 850; letter-spacing: -.06em; }
-.u-news [role="group"] { display: flex; gap: 6px; }
-.u-news .u-btn { --pad: 13px; }
-.u-news [aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); box-shadow: none; }
-.u-news section { display: grid; grid-template-columns: 9.5rem 1fr; border-top: 1px solid; }
-.u-news section[hidden], .u-news li[hidden] { display: none; }
-.u-news h3 { position: sticky; top: 0; align-self: start; margin: 0; padding: 18px 0; font-size: 1.375rem; line-height: 1.15; letter-spacing: -.04em; }
-.u-news ul { margin: 0; padding: 0; list-style: none; }
-.u-news li { display: grid; grid-template-columns: 4.5rem 1fr; padding: 17px 0; }
-.u-news li + li { border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
-.u-news li > span { font-weight: 700; color: var(--u-accent); }
-.u-news li p { margin: 4px 0 0; }
-@media (max-width: 620px) { .u-news section { grid-template-columns: 100%; } .u-news h3 { padding: 14px 0 2px; background: var(--u-tint); } .u-news li { padding: 11px 0; } }
+.u-changelog { width: min(52rem, 100%); font: 1.0625rem/1.5 var(--u-font); color: var(--u-ink); }
+.u-changelog header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; padding-bottom: 20px; }
+.u-changelog h2 { margin: 0; font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: .9; font-weight: 850; letter-spacing: -.06em; }
+.u-changelog [role="group"] { display: flex; gap: 6px; }
+.u-changelog .u-btn { --pad: 13px; }
+.u-changelog [aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); box-shadow: none; }
+.u-changelog section { display: grid; grid-template-columns: 9.5rem 1fr; border-top: 1px solid; }
+.u-changelog section[hidden], .u-changelog li[hidden] { display: none; }
+.u-changelog h3 { position: sticky; top: 0; align-self: start; margin: 0; padding: 18px 0; font-size: 1.375rem; line-height: 1.15; letter-spacing: -.04em; }
+.u-changelog ul { margin: 0; padding: 0; list-style: none; }
+.u-changelog li { display: grid; grid-template-columns: 4.5rem 1fr; padding: 17px 0; }
+.u-changelog li + li { border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.u-changelog li > span { font-weight: 700; color: var(--u-accent); }
+.u-changelog li p { margin: 4px 0 0; }
+@media (max-width: 620px) { .u-changelog section { grid-template-columns: 100%; } .u-changelog h3 { padding: 14px 0 2px; background: var(--u-tint); } .u-changelog li { padding: 11px 0; } }
 </style>
-<div class="u-news"><header><h2>What’s new</h2><div role="group" aria-label="Show"><button type="button" class="u-btn" aria-pressed="true">All</button><button type="button" class="u-btn" aria-pressed="false">New</button><button type="button" class="u-btn" aria-pressed="false">Better</button><button type="button" class="u-btn" aria-pressed="false">Fixed</button></div></header>
+<div class="u-changelog"><header><h2>What’s new</h2><div role="group" aria-label="Show"><button type="button" class="u-btn" aria-pressed="true">All</button><button type="button" class="u-btn" aria-pressed="false">New</button><button type="button" class="u-btn" aria-pressed="false">Better</button><button type="button" class="u-btn" aria-pressed="false">Fixed</button></div></header>
   <section><h3>17 December</h3><ul><li><span>New</span><div><b>Swap a shift without asking the manager</b><p>Two people who can do the same job agree it between them, and the rota changes. You get one message at the end of the day with every swap.</p></div></li><li><span>Fixed</span><div>Night shifts no longer end the day before they start.</div></li></ul></section>
   <section><h3>26 November</h3><ul><li><span>Better</span><div>Printing the week fits on one sheet, even with 40 names.</div></li><li><span>Fixed</span><div>Two people called Sam are now two people.</div></li></ul></section></div>
 <script>
-const root = document.querySelector('.u-news'), kinds = root.querySelectorAll('button');
+const root = document.querySelector('.u-changelog'), kinds = root.querySelectorAll('button');
 root.querySelector('[role=group]').addEventListener('click', ({ target }) => {
   if (!target.matches('button')) return;
   for (const kind of kinds) kind.ariaPressed = kind === target;
@@ -403,24 +403,24 @@ Stage: wide 460
 ```html
 <style>
 /*btn*/
-.u-plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-plan section { padding: 18px 20px 20px; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
-.u-plan section:first-child { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); }
-.u-plan section:last-child { background: none; }
-.u-plan h3 { margin: 0 0 12px; font-size: 2.5rem; line-height: .95; font-weight: 850; letter-spacing: -.06em; }
-.u-plan ul { margin: 0; padding: 0; list-style: none; }
-.u-plan li { padding: 14px 0; border-top: 1px solid; }
-.u-plan p { margin: 0; }
-.u-plan b { display: block; font-size: 1.1875rem; line-height: 1.25; letter-spacing: -.02em; }
-.u-plan .u-btn { margin-top: 12px; min-height: 40px; }
-.u-plan .u-btn[aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: inset 0 3px var(--u-accent-press); }
-.u-plan section:first-child .u-btn[aria-pressed="true"] { border-color: #fff; }
-@media (max-width: 760px) { .u-plan { grid-template-columns: 100%; } }
+.u-roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-roadmap section { padding: 18px 20px 20px; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
+.u-roadmap section:first-child { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); }
+.u-roadmap section:last-child { background: none; }
+.u-roadmap h3 { margin: 0 0 12px; font-size: 2.5rem; line-height: .95; font-weight: 850; letter-spacing: -.06em; }
+.u-roadmap ul { margin: 0; padding: 0; list-style: none; }
+.u-roadmap li { padding: 14px 0; border-top: 1px solid; }
+.u-roadmap p { margin: 0; }
+.u-roadmap b { display: block; font-size: 1.1875rem; line-height: 1.25; letter-spacing: -.02em; }
+.u-roadmap .u-btn { margin-top: 12px; min-height: 40px; }
+.u-roadmap .u-btn[aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); border-color: var(--u-accent-press); box-shadow: inset 0 3px var(--u-accent-press); }
+.u-roadmap section:first-child .u-btn[aria-pressed="true"] { border-color: #fff; }
+@media (max-width: 760px) { .u-roadmap { grid-template-columns: 100%; } }
 </style>
-<div class="u-plan"></div>
+<div class="u-roadmap"></div>
 <script>
 const plan = { Now: [['Say which days you can’t work, from your phone', 212], ['See who’s owed a weekend off', 148]], Next: [['Borrow someone from your other shop', 97], ['Hear about tomorrow’s shift by text', 64]], 'Not doing': [['Payroll', 'Others do it well. We’ll send them your hours.'], ['Tracking where staff are', 'You asked. We’d rather not.']] };
-const root = document.querySelector('.u-plan');
+const root = document.querySelector('.u-roadmap');
 root.innerHTML = Object.entries(plan).map(([name, items]) => `<section><h3>${name}</h3><ul>${items.map(([title, more]) => `<li><b>${title}</b>${typeof more === 'number' ? `<button type="button" class="u-btn" aria-pressed="false" data-n="${more}">I’d use this, ${more}</button>` : `<p>${more}</p>`}</li>`).join('')}</ul></section>`).join('');
 root.addEventListener('click', ({ target }) => { if (!target.dataset.n) return; const on = target.ariaPressed !== 'true'; target.ariaPressed = on; target.textContent = `${on ? 'You’d use this' : 'I’d use this'}, ${+target.dataset.n + on}`; });
 </script>
@@ -495,26 +495,26 @@ Stage: wide 520
 /*btn*/
 /*field*/
 /*switch*/
-.u-set { width: min(46rem, 100%); font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-set h2 { margin: 0 0 18px; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; }
-.u-set section { margin-bottom: 12px; padding: 0 20px; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
-.u-set section > div { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 20px; padding: 14px 0; }
-.u-set section > div + div { border-top: 1px solid var(--u-line); }
-.u-set label, .u-set section b { font-size: 1.125rem; font-weight: 700; }
-.u-set p { grid-column: 1; margin: 0; color: var(--u-muted); }
-.u-set :is(input, select, .u-btn) { grid-column: 2; grid-row: 1 / span 2; }
-.u-set .u-input { width: 9.5rem; }
-.u-set .saved { position: absolute; right: 0; bottom: -2px; padding: 0 4px; font-size: .9375rem; font-weight: 700; color: var(--u-good); background: var(--u-ground); }
-.u-set .danger { border-color: var(--u-danger); }
-.u-set .danger .u-btn { color: var(--u-danger); }
-.u-set .danger .sure { color: var(--u-ground); background: var(--u-danger); border-color: var(--u-danger-press); box-shadow: inset 0 -3px var(--u-danger-press); }
-@media (max-width: 520px) { .u-set section { padding: 0 14px; } .u-set .u-input { width: 8.5rem; } .u-set section > div { gap: 2px 12px; } }
+.u-settings-page { width: min(46rem, 100%); font: 1.0625rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-settings-page h2 { margin: 0 0 18px; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; }
+.u-settings-page section { margin-bottom: 12px; padding: 0 20px; background: var(--u-ground); border: 1px solid; border-radius: var(--u-r-panel); }
+.u-settings-page section > div { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 20px; padding: 14px 0; }
+.u-settings-page section > div + div { border-top: 1px solid var(--u-line); }
+.u-settings-page label, .u-settings-page section b { font-size: 1.125rem; font-weight: 700; }
+.u-settings-page p { grid-column: 1; margin: 0; color: var(--u-muted); }
+.u-settings-page :is(input, select, .u-btn) { grid-column: 2; grid-row: 1 / span 2; }
+.u-settings-page .u-input { width: 9.5rem; }
+.u-settings-page .saved { position: absolute; right: 0; bottom: -2px; padding: 0 4px; font-size: .9375rem; font-weight: 700; color: var(--u-good); background: var(--u-ground); }
+.u-settings-page .danger { border-color: var(--u-danger); }
+.u-settings-page .danger .u-btn { color: var(--u-danger); }
+.u-settings-page .danger .sure { color: var(--u-ground); background: var(--u-danger); border-color: var(--u-danger-press); box-shadow: inset 0 -3px var(--u-danger-press); }
+@media (max-width: 520px) { .u-settings-page section { padding: 0 14px; } .u-settings-page .u-input { width: 8.5rem; } .u-settings-page section > div { gap: 2px 12px; } }
 </style>
-<div class="u-set"><h2>Hall heating</h2>
+<div class="u-settings-page"><h2>Hall heating</h2>
   <section aria-label="Warmth"><div><label for="warm">Warm by</label><p>It starts early enough to be ready.</p><input class="u-input" id="warm" type="time" value="08:30"></div><div><label for="heat">When people are in</label><p>16° is enough for dancing.</p><select class="u-input" id="heat"><option>16°</option><option selected>19°</option><option>21°</option></select></div><div><label for="frost">Keep the pipes from freezing</label><p>Comes on by itself below 4°.</p><input class="u-switch" id="frost" type="checkbox" role="switch" checked></div></section>
   <section class="danger" aria-label="Remove"><div><b>Remove this hall</b><p>Deletes the times and three years of bills.</p><button type="button" class="u-btn">Remove</button></div></section></div>
 <script>
-const root = document.querySelector('.u-set'), remove = root.querySelector('.danger button');
+const root = document.querySelector('.u-settings-page'), remove = root.querySelector('.danger button');
 root.addEventListener('change', event => {
   const row = event.target.parentElement; row.querySelector('.saved')?.remove();
   const note = Object.assign(document.createElement('span'), { className: 'saved', role: 'status', textContent: 'Saved' }); row.append(note); setTimeout(() => note.remove(), 2500);
@@ -577,24 +577,24 @@ Stage: wide 460
 <style>
 /*btn*/
 /*field*/
-.u-join { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 26rem); justify-content: center; align-items: center; gap: 28px clamp(28px, 6vw, 72px); width: 100%; font: 1rem/1.45 var(--u-font); color: var(--u-ink); }
-.u-join form { display: grid; gap: 16px; }
-.u-join h2 { margin: 0 0 4px; font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; }
-.u-join .u-hint { color: inherit; }
-.u-join .u-hint.ok { font-weight: 700; color: var(--u-good); }
-.u-join .card { position: relative; aspect-ratio: 1.6; box-sizing: border-box; padding: 24px 26px; overflow: hidden; color: #fff; background: #2745bd; border-radius: 16px; }
-.u-join .card svg { position: absolute; inset: auto 0 0; width: 100%; }
-.u-join .card > :not(svg) { position: relative; }
-.u-join .card p { margin: 0; font-weight: 600; }
-.u-join .card b { display: block; margin: 14px 0 0; font-size: clamp(2rem, 6vw, 3.25rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; word-spacing: .08em; overflow-wrap: anywhere; }
-@media (max-width: 760px) { .u-join { grid-template-columns: 100%; } .u-join .card { order: -1; padding: 18px 20px; } }
+.u-sign-up { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 26rem); justify-content: center; align-items: center; gap: 28px clamp(28px, 6vw, 72px); width: 100%; font: 1rem/1.45 var(--u-font); color: var(--u-ink); }
+.u-sign-up form { display: grid; gap: 16px; }
+.u-sign-up h2 { margin: 0 0 4px; font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; }
+.u-sign-up .u-hint { color: inherit; }
+.u-sign-up .u-hint.ok { font-weight: 700; color: var(--u-good); }
+.u-sign-up .card { position: relative; aspect-ratio: 1.6; box-sizing: border-box; padding: 24px 26px; overflow: hidden; color: #fff; background: #2745bd; border-radius: 16px; }
+.u-sign-up .card svg { position: absolute; inset: auto 0 0; width: 100%; }
+.u-sign-up .card > :not(svg) { position: relative; }
+.u-sign-up .card p { margin: 0; font-weight: 600; }
+.u-sign-up .card b { display: block; margin: 14px 0 0; font-size: clamp(2rem, 6vw, 3.25rem); line-height: .92; font-weight: 850; letter-spacing: -.06em; word-spacing: .08em; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .u-sign-up { grid-template-columns: 100%; } .u-sign-up .card { order: -1; padding: 18px 20px; } }
 </style>
-<section class="u-join">
+<section class="u-sign-up">
   <form><h2>Come on in</h2><div class="u-field"><label for="name">Your name</label><input class="u-input" id="name" autocomplete="name" value="Bea Lindqvist" maxlength="28" required></div><div class="u-field"><label for="mail">Email</label><input class="u-input" id="mail" type="email" autocomplete="email" required></div><div class="u-field"><label for="pass">Password</label><input class="u-input" id="pass" type="password" autocomplete="new-password" minlength="12" required aria-describedby="rule"><p class="u-hint" id="rule">12 characters or more. A short sentence works.</p></div><button class="u-btn main">Get my card</button></form>
   <div class="card" aria-hidden="true"><svg viewBox="0 0 400 130"><path fill="#8ecbf5" d="M0 50q50-34 100 0t100 0 100 0 100 0v80H0z"/><path fill="#cde9fc" d="M0 88q50-26 100 0t100 0 100 0 100 0v42H0z"/><circle cx="306" cy="30" r="15" fill="#f2542d"/><path d="M276 54q14-16 34-8" stroke="#f2542d" stroke-width="9" stroke-linecap="round" fill="none"/></svg><p>Tarn Swimming Club</p><b></b><p style="margin-top: 8px">Member 418</p></div>
 </section>
 <script>
-const root = document.querySelector('.u-join'), [name, mail, pass] = root.querySelectorAll('input'), rule = root.querySelector('.u-hint');
+const root = document.querySelector('.u-sign-up'), [name, mail, pass] = root.querySelectorAll('input'), rule = root.querySelector('.u-hint');
 const show = () => { root.querySelector('.card b').textContent = name.value.trim() || 'Your name'; };
 name.addEventListener('input', show); show();
 pass.addEventListener('input', () => { const left = 12 - pass.value.length; rule.classList.toggle('ok', left <= 0); rule.textContent = left <= 0 ? 'Long enough' : left === 12 ? '12 characters or more. A short sentence works.' : `${left} more to go`; });
@@ -662,23 +662,23 @@ Stage: wide 520
 ```html
 <style>
 /*btn*/
-.u-who { display: grid; grid-template-columns: minmax(0, 19rem) 1fr; gap: 24px clamp(24px, 4vw, 48px); width: 100%; font: 1.0625rem/1.45 var(--u-font); color: var(--u-ink); }
-.u-who > img { width: 100%; aspect-ratio: 1; border-radius: var(--u-r-panel); }
-.u-who h2 { margin: 0 0 12px; font-size: clamp(2.75rem, 7.2vw, 5.5rem); line-height: .86; font-weight: 850; letter-spacing: -.065em; }
-.u-who p { max-width: 32rem; margin: 0; }
-.u-who dl { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 18px 0 20px; }
-.u-who dd { margin: 0; font-size: 1.1875rem; font-weight: 700; letter-spacing: -.02em; }
-.u-who .act { display: flex; flex-wrap: wrap; gap: 8px; }
-.u-who ul { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.u-who li svg { display: block; width: 100%; margin-bottom: 6px; border-radius: var(--u-r-control); }
-.u-who [aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); box-shadow: inset 0 3px var(--u-accent-press); }
-@media (max-width: 700px) { .u-who { grid-template-columns: 100%; } .u-who > img { width: 55%; } .u-who ul { grid-template-columns: 100%; } }
+.u-profile { display: grid; grid-template-columns: minmax(0, 19rem) 1fr; gap: 24px clamp(24px, 4vw, 48px); width: 100%; font: 1.0625rem/1.45 var(--u-font); color: var(--u-ink); }
+.u-profile > img { width: 100%; aspect-ratio: 1; border-radius: var(--u-r-panel); }
+.u-profile h2 { margin: 0 0 12px; font-size: clamp(2.75rem, 7.2vw, 5.5rem); line-height: .86; font-weight: 850; letter-spacing: -.065em; }
+.u-profile p { max-width: 32rem; margin: 0; }
+.u-profile dl { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 18px 0 20px; }
+.u-profile dd { margin: 0; font-size: 1.1875rem; font-weight: 700; letter-spacing: -.02em; }
+.u-profile .act { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-profile ul { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.u-profile li svg { display: block; width: 100%; margin-bottom: 6px; border-radius: var(--u-r-control); }
+.u-profile [aria-pressed="true"] { color: var(--u-on-accent); background: var(--u-accent); box-shadow: inset 0 3px var(--u-accent-press); }
+@media (max-width: 700px) { .u-profile { grid-template-columns: 100%; } .u-profile > img { width: 55%; } .u-profile ul { grid-template-columns: 100%; } }
 </style>
-<article class="u-who"><img alt="Ottoline Reeve"><div><h2>Ottoline Reeve</h2><p>I mend accordions, and concertinas if they’re polite. My gran’s was the first one. I made it worse, so I learned.</p><dl><div><dt>Works in</dt><dd>Todmorden</dd></div><div><dt>Wait</dt><dd>About 5 weeks</dd></div><div><dt>Most repairs</dt><dd>£80 to £220</dd></div></dl><div class="act"><button type="button" class="u-btn main">Write to Ottoline</button><button type="button" class="u-btn" aria-pressed="false">Keep for later</button></div></div>
+<article class="u-profile"><img alt="Ottoline Reeve"><div><h2>Ottoline Reeve</h2><p>I mend accordions, and concertinas if they’re polite. My gran’s was the first one. I made it worse, so I learned.</p><dl><div><dt>Works in</dt><dd>Todmorden</dd></div><div><dt>Wait</dt><dd>About 5 weeks</dd></div><div><dt>Most repairs</dt><dd>£80 to £220</dd></div></dl><div class="act"><button type="button" class="u-btn main">Write to Ottoline</button><button type="button" class="u-btn" aria-pressed="false">Keep for later</button></div></div>
   <ul><li>A Hohner that had been in a flood</li><li>Forty new reeds for a ceilidh band</li><li>Bellows, after the mice</li></ul></article>
 <script>
 /*face-js*/
-const root = document.querySelector('.u-who'), keep = root.querySelector('[aria-pressed]');
+const root = document.querySelector('.u-profile'), keep = root.querySelector('[aria-pressed]');
 root.querySelector('img').src = face(12);
 // Stand-ins for photos of the work: an accordion in three colours, opened three widths.
 const accordion = (wall, body, fold, folds) => {
@@ -889,11 +889,11 @@ Stage: half 560
 /*kit*/
 /*btn*/
 /*range*/
-.u-worth { --w: 33rem; } .u-worth h3 { font-size: 3.25rem; line-height: 1; letter-spacing: -.055em; } .u-worth .say { min-height: 4.2em; margin-top: 4px; text-wrap: pretty; } .u-worth .bar { position: relative; height: 52px; margin: 10px 0 4px; overflow: hidden; color: #17191c; background: #f8b62b; border: 2px solid; border-radius: 8px; } .u-worth .bar span { position: absolute; inset: 0 auto 0 0; width: var(--off); background: #fff; border-right: 2px solid; transition: width .25s; } .u-worth .bar svg { position: absolute; inset: 0; height: 100%; stroke: #17191c; stroke-width: 1; } .u-worth .ends { display: flex; justify-content: space-between; font-weight: 650; } .u-worth .ask { display: block; margin-top: 16px; font-weight: 700; } .u-worth .ask b { float: right; } .u-worth .u-range { display: block; clear: both; } .u-worth .old { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; } .u-worth .old .u-btn { --pad: 4px; } @media (max-width: 26rem) { .u-worth h3 { font-size: 2.75rem; } .u-worth .say { min-height: 5.6em; } } @media (prefers-reduced-motion: reduce) { .u-worth .bar span { transition: none; } }
+.u-savings { --w: 33rem; } .u-savings h3 { font-size: 3.25rem; line-height: 1; letter-spacing: -.055em; } .u-savings .say { min-height: 4.2em; margin-top: 4px; text-wrap: pretty; } .u-savings .bar { position: relative; height: 52px; margin: 10px 0 4px; overflow: hidden; color: #17191c; background: #f8b62b; border: 2px solid; border-radius: 8px; } .u-savings .bar span { position: absolute; inset: 0 auto 0 0; width: var(--off); background: #fff; border-right: 2px solid; transition: width .25s; } .u-savings .bar svg { position: absolute; inset: 0; height: 100%; stroke: #17191c; stroke-width: 1; } .u-savings .ends { display: flex; justify-content: space-between; font-weight: 650; } .u-savings .ask { display: block; margin-top: 16px; font-weight: 700; } .u-savings .ask b { float: right; } .u-savings .u-range { display: block; clear: both; } .u-savings .old { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; } .u-savings .old .u-btn { --pad: 4px; } @media (max-width: 26rem) { .u-savings h3 { font-size: 2.75rem; } .u-savings .say { min-height: 5.6em; } } @media (prefers-reduced-motion: reduce) { .u-savings .bar span { transition: none; } }
 </style>
-<section class="u-box u-worth"><h3 role="status"></h3><p class="say"></p><div class="bar"><span></span><svg viewBox="0 0 10 1" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M1 .8V1M2 .8V1M3 .8V1M4 .8V1M5 .8V1M6 .8V1M7 .8V1M8 .8V1M9 .8V1"/></svg></div><div class="ends"><span>Now</span><span>Ten years</span></div><label class="ask">A year’s heating <b></b><span class="u-range"><input type="range" min="400" max="3000" step="50" value="1200"></span></label><div role="group" aria-labelledby="u-old"><span class="ask" id="u-old">How old’s the house?</span><div class="old"><button type="button" class="u-btn">Before 1930</button><button type="button" class="u-btn">In between</button><button type="button" class="u-btn">After 1990</button></div></div></section>
+<section class="u-box u-savings"><h3 role="status"></h3><p class="say"></p><div class="bar"><span></span><svg viewBox="0 0 10 1" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M1 .8V1M2 .8V1M3 .8V1M4 .8V1M5 .8V1M6 .8V1M7 .8V1M8 .8V1M9 .8V1"/></svg></div><div class="ends"><span>Now</span><span>Ten years</span></div><label class="ask">A year’s heating <b></b><span class="u-range"><input type="range" min="400" max="3000" step="50" value="1200"></span></label><div role="group" aria-labelledby="u-old"><span class="ask" id="u-old">How old’s the house?</span><div class="old"><button type="button" class="u-btn">Before 1930</button><button type="button" class="u-btn">In between</button><button type="button" class="u-btn">After 1990</button></div></div></section>
 <script>
-const root = document.querySelector('.u-worth'), pay = root.querySelector('input'), ages = [...root.querySelectorAll('button')], cost = 640, saves = [.22, .14, .05], pounds = n => `£${Math.round(n).toLocaleString('en-GB')}`, some = (n, word) => n ? `${n}\u00a0${word}${n === 1 ? '' : 's'}` : ''; let age = 0;
+const root = document.querySelector('.u-savings'), pay = root.querySelector('input'), ages = [...root.querySelectorAll('button')], cost = 640, saves = [.22, .14, .05], pounds = n => `£${Math.round(n).toLocaleString('en-GB')}`, some = (n, word) => n ? `${n}\u00a0${word}${n === 1 ? '' : 's'}` : ''; let age = 0;
 const show = () => { const bill = +pay.value, a = bill * saves[age], months = Math.ceil(cost / a * 12), time = [some(Math.floor(months / 12), 'year'), some(months % 12, 'month')].filter(Boolean).join(' and '), worth = months < 120; pay.parentNode.style.setProperty('--at', (bill - 400) / 2600); pay.closest('label').querySelector('b').textContent = pounds(bill); ages.forEach((b, i) => { b.ariaPressed = i === age; });
   root.querySelector('h3').textContent = worth ? `${pounds(a)} a year` : 'Don’t bother'; root.querySelector('.say').textContent = worth ? `That’s ${saves[age] * 100}% of ${pounds(bill)}. It costs ${pounds(cost)}, so it’s paid for itself in ${time}. After ten years you’re ${pounds(a * 10 - cost)} up.` : `You’d save ${pounds(a)} a year, and it costs ${pounds(cost)}. That’d take ${time}. Buy a jumper.`; root.querySelector('.bar').style.setProperty('--off', `${Math.min(100, months / 1.2)}%`); };
 pay.addEventListener('input', show); root.addEventListener('click', event => { const i = ages.indexOf(event.target); if (i >= 0) { age = i; show(); } }); show();

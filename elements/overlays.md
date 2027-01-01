@@ -23,9 +23,9 @@ Show: #lend
 <style>
 /*btn*/
 /*field*/
-.u-book { display: grid; justify-items: start; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-book h3 { margin: 0; font-size: 1.625rem; line-height: 1.15; letter-spacing: -.035em; }
-.u-book p { margin: 2px 0 14px; }
+.u-lend-book { display: grid; justify-items: start; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-lend-book h3 { margin: 0; font-size: 1.625rem; line-height: 1.15; letter-spacing: -.035em; }
+.u-lend-book p { margin: 2px 0 14px; }
 .u-lend { box-sizing: border-box; width: min(33rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto; font: 1rem/1.45 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
 .u-lend[open] { display: grid; grid-template-columns: 11rem minmax(0, 1fr); }
 .u-lend::backdrop { background: #17191c99; }
@@ -36,7 +36,7 @@ Show: #lend
 .u-lend footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 @media (max-width: 520px) { .u-lend { margin-top: 16px; } .u-lend[open] { grid-template-columns: 100%; } .u-lend > svg { height: 96px; } .u-lend footer .u-btn { flex: 1; } }
 </style>
-<div class="u-book"><h3>The Kelp Road</h3><p role="status">On your shelf since 2019</p><button type="button" class="u-btn" id="open-lend">Lend it</button></div>
+<div class="u-lend-book"><h3>The Kelp Road</h3><p role="status">On your shelf since 2019</p><button type="button" class="u-btn" id="open-lend">Lend it</button></div>
 <dialog class="u-lend" id="lend" aria-labelledby="lend-title">
   <svg viewBox="0 0 176 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="var(--u-tint)" stroke-width="12" stroke-linecap="round"><path d="M22 300c-16-20 16-40 0-60s16-40 0-60"/><path d="M55 300c16-20-16-40 0-60s-16-40 0-60 16-30 4-52"/><path d="M88 300c-16-20 16-40 0-60s16-40 0-60"/><path d="M121 300c16-20-16-40 0-60s-16-40 0-60 16-40 0-58"/><path d="M154 300c-16-20 16-40 0-60s16-40 0-60-12-30-4-44"/></g><g fill="var(--u-on-accent)" font-family="inherit" font-size="37" font-weight="850" letter-spacing="-2"><text x="14" y="42">The Kelp</text><text x="14" y="75">Road</text></g></svg>
   <form method="dialog">
@@ -55,7 +55,7 @@ form.querySelector('[type=button]').addEventListener('click', () => box.close())
 // The form fills the box, so a press that lands on the dialog itself was outside it.
 box.addEventListener('pointerdown', event => { if (event.target === box) box.close(); });
 form.addEventListener('submit', () => {
-  document.querySelector('.u-book p').textContent = `With ${form.who.value.trim()} until ${form.back.valueAsDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}`;
+  document.querySelector('.u-lend-book p').textContent = `With ${form.who.value.trim()} until ${form.back.valueAsDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}`;
   opener.textContent = 'Change who has it';
 });
 </script>
@@ -77,10 +77,10 @@ Show: #booking
 <style>
 /*btn*/
 /*field*/
-.u-plan { width: 100%; align-self: start; margin: 0; padding: 0; list-style: none; font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
-.u-plan button { display: grid; grid-template-columns: 3.5rem 1fr; width: 100%; padding: 13px 10px; font: inherit; text-align: left; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--u-edge); cursor: pointer; }
-.u-plan b { font-weight: 750; }
-.u-plan [aria-current] { background: var(--u-ground); }
+.u-bookings { width: 100%; align-self: start; margin: 0; padding: 0; list-style: none; font: 1rem/1.3 var(--u-font); color: var(--u-ink); }
+.u-bookings button { display: grid; grid-template-columns: 3.5rem 1fr; width: 100%; padding: 13px 10px; font: inherit; text-align: left; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--u-edge); cursor: pointer; }
+.u-bookings b { font-weight: 750; }
+.u-bookings [aria-current] { background: var(--u-ground); }
 #booking { position: fixed; inset: 0 0 0 auto; box-sizing: border-box; display: none; grid-template-rows: 1fr auto; width: min(19.5rem, 100vw); height: 100%; max-height: none; margin: 0; padding: 0; color: var(--u-ink); background: var(--u-ground); border: 0; border-left: 1px solid var(--u-ink); }
 #booking[open] { display: grid; transition: translate .25s ease-out; @starting-style { translate: 100%; } }
 #booking::backdrop { background: #17191c80; }
@@ -91,13 +91,13 @@ Show: #booking
 #booking footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--u-ink); }
 @media (prefers-reduced-motion: reduce) { #booking[open] { transition: none; } }
 </style>
-<ul class="u-plan"><li><button type="button"><b>18:30</b>Adeyemi, 4</button></li><li><button type="button" aria-current="true"><b>19:00</b>Lindqvist, 2</button></li><li><button type="button"><b>19:15</b>Moretti, 6</button></li><li><button type="button"><b>20:00</b>Walk-ins, 8</button></li><li><button type="button"><b>20:30</b>Sato, 3</button></li></ul>
+<ul class="u-bookings"><li><button type="button"><b>18:30</b>Adeyemi, 4</button></li><li><button type="button" aria-current="true"><b>19:00</b>Lindqvist, 2</button></li><li><button type="button"><b>19:15</b>Moretti, 6</button></li><li><button type="button"><b>20:00</b>Walk-ins, 8</button></li><li><button type="button"><b>20:30</b>Sato, 3</button></li></ul>
 <dialog id="booking" aria-labelledby="who">
   <div><form method="dialog" id="edit" class="u-field"><h3 id="who">Lindqvist</h3><label>Time<input class="u-input" name="time" type="time" value="19:00"></label><label>People<input class="u-input" name="people" inputmode="numeric" value="2"></label><label>Note<textarea class="u-input" name="note" rows="3" style="padding-top: 10px">Birthday. Window table if there is one.</textarea></label></form></div>
   <footer><button type="button" class="u-btn">Close</button><button class="u-btn main" form="edit">Save</button></footer>
 </dialog>
 <script>
-const drawer = document.getElementById('booking'), form = document.getElementById('edit'), rows = [...document.querySelectorAll('.u-plan button')];
+const drawer = document.getElementById('booking'), form = document.getElementById('edit'), rows = [...document.querySelectorAll('.u-bookings button')];
 let before = JSON.stringify([...new FormData(form)]), row = rows[1];
 rows.forEach(button => button.addEventListener('click', () => {
   row = button; rows.forEach(other => { other.ariaCurrent = other === row ? 'true' : null; });
@@ -211,16 +211,16 @@ Show: #tip
 ```html
 <style>
 /*btn*/
-.u-icons { display: flex; margin-top: 40px; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-control); }
-.u-icons button { display: grid; place-items: center; width: 56px; height: 52px; padding: 0; color: var(--u-ink); background: none; border: 0; cursor: pointer; }
-.u-icons button + button { border-left: 1px solid var(--u-line); }
-.u-icons button:hover { background: var(--u-tint); }
-.u-icons svg { width: 24px; height: 24px; }
+.u-photo-tools { display: flex; margin-top: 40px; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-control); }
+.u-photo-tools button { display: grid; place-items: center; width: 56px; height: 52px; padding: 0; color: var(--u-ink); background: none; border: 0; cursor: pointer; }
+.u-photo-tools button + button { border-left: 1px solid var(--u-line); }
+.u-photo-tools button:hover { background: var(--u-tint); }
+.u-photo-tools svg { width: 24px; height: 24px; }
 #tip { position-area: top; margin: 0 0 10px; padding: 8px 12px; overflow: visible; font: 600 1rem/1.2 var(--u-font); color: var(--u-ground); background: var(--u-ink); border: 0; border-radius: 4px; pointer-events: none; }
 #tip::after { content: ""; position: absolute; left: calc(50% - 6px); bottom: -5px; width: 12px; height: 12px; background: var(--u-ink); rotate: 45deg; }
 #tip kbd { margin-left: 8px; font: inherit; font-weight: 400; opacity: .8; }
 </style>
-<div class="u-icons" role="toolbar" aria-label="Photo">
+<div class="u-photo-tools" role="toolbar" aria-label="Photo">
   <button type="button" aria-label="Crop" data-key="C"><svg class="u-icon" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></svg></button>
   <button type="button" aria-label="Turn left" data-key="L" popovertarget="tip" popovertargetaction="show"><svg class="u-icon" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1-.5 5"/></svg></button>
   <button type="button" aria-label="Brighter" data-key="B"><svg class="u-icon" viewBox="0 0 24 24"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
@@ -228,7 +228,7 @@ Show: #tip
 </div>
 <div id="tip" popover="manual" role="presentation">Turn left<kbd>L</kbd></div>
 <script>
-const bar = document.querySelector('.u-icons'), tip = document.getElementById('tip');
+const bar = document.querySelector('.u-photo-tools'), tip = document.getElementById('tip');
 let wait, warm = 0;
 const show = button => { clearTimeout(wait); tip.innerHTML = `${button.ariaLabel}<kbd>${button.dataset.key}</kbd>`; if (tip.matches(':popover-open')) tip.hidePopover(); tip.showPopover({ source: button }); };
 const hide = () => { clearTimeout(wait); if (tip.matches(':popover-open')) { tip.hidePopover(); warm = Date.now(); } };
@@ -256,8 +256,8 @@ Show: #card
 ```html
 <style>
 /*btn*/
-.u-text { margin: 0; width: min(18rem, 100%); font: 1.125rem/1.6 var(--u-font); color: var(--u-ink); }
-.u-text a { white-space: nowrap; font-weight: 650; color: var(--u-accent); text-underline-offset: 4px; anchor-name: --who; }
+.u-hover-card { margin: 0; width: min(18rem, 100%); font: 1.125rem/1.6 var(--u-font); color: var(--u-ink); }
+.u-hover-card a { white-space: nowrap; font-weight: 650; color: var(--u-accent); text-underline-offset: 4px; anchor-name: --who; }
 #card { position-anchor: --who; position-area: bottom; position-try-fallbacks: flip-block; box-sizing: border-box; width: 17.5rem; margin: 10px 16px; padding: 0; overflow: hidden; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
 #card:popover-open { display: grid; grid-template-columns: 92px 1fr; }
 #card img { width: 92px; height: 100%; object-fit: cover; }
@@ -266,11 +266,11 @@ Show: #card
 #card p { margin: 0; }
 #card a { grid-column: 1 / -1; padding: 12px 16px; font-weight: 600; color: var(--u-accent); border-top: 1px solid var(--u-ink); }
 </style>
-<p class="u-text">The drain in the yard is still blocked. The council will hear about it from <a href="/people/tomasz">Tomasz Wrona</a>.</p>
+<p class="u-hover-card">The drain in the yard is still blocked. The council will hear about it from <a href="/people/tomasz">Tomasz Wrona</a>.</p>
 <div id="card" popover="manual"><img alt=""><div><b>Tomasz Wrona</b><p>Looks after the building. In on Mondays and Thursdays.</p></div><a href="tel:+441632960118">Call 01632 960118</a></div>
 <script>
 /*face-js*/
-const link = document.querySelector('.u-text a'), card = document.getElementById('card');
+const link = document.querySelector('.u-hover-card a'), card = document.getElementById('card');
 card.querySelector('img').src = face(5);
 let wait;
 const show = () => { if (!card.matches(':popover-open')) card.showPopover(); }, hide = () => { if (card.matches(':popover-open')) card.hidePopover(); };
@@ -401,18 +401,18 @@ Show: #sure
 ```html
 <style>
 /*btn*/
-.u-rota { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(18rem, 100%); font: 1.0625rem/1.3 var(--u-font); color: var(--u-ink); }
-.u-rota b { display: block; }
+.u-shift { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(18rem, 100%); font: 1.0625rem/1.3 var(--u-font); color: var(--u-ink); }
+.u-shift b { display: block; }
 #sure { position-area: bottom span-left; position-try-fallbacks: flip-block; box-sizing: border-box; width: 17rem; margin: 12px 0; padding: 16px; overflow: visible; font: 1rem/1.4 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
 #sure::before { content: ""; position: absolute; right: 34px; top: -9px; width: 16px; height: 16px; background: var(--u-ground); border: solid var(--u-ink); border-width: 1px 0 0 1px; rotate: 45deg; }
 #sure p { margin: 0 0 14px; }
 #sure div { display: flex; gap: 8px; }
 #sure .u-btn { flex: 1; --pad: 7px; white-space: nowrap; }
 </style>
-<div class="u-rota"><span><b>Ravi Menon</b>Friday, 16:00 to 22:00</span><button type="button" class="u-btn" popovertarget="sure">Remove</button></div>
+<div class="u-shift"><span><b>Ravi Menon</b>Friday, 16:00 to 22:00</span><button type="button" class="u-btn" popovertarget="sure">Remove</button></div>
 <div id="sure" popover role="alertdialog" aria-label="Remove Ravi?" aria-describedby="sure-text"><p id="sure-text">Nobody else is on that night. Take Ravi off anyway?</p><div><button type="button" class="u-btn" autofocus popovertarget="sure" popovertargetaction="hide">Keep Ravi on</button><button type="button" class="u-btn main">Remove Ravi</button></div></div>
 <script>
-const sure = document.getElementById('sure'), row = document.querySelector('.u-rota');
+const sure = document.getElementById('sure'), row = document.querySelector('.u-shift');
 sure.querySelector('.main').addEventListener('click', () => { sure.hidePopover(); row.innerHTML = '<span><b>Nobody yet</b>Friday, 16:00 to 22:00</span><button type="button" class="u-btn">Find someone</button>'; row.querySelector('button').focus(); });
 </script>
 ```
@@ -544,12 +544,12 @@ Stage: 620
 <style>
 /*kit*/
 /*btn*/
-.u-pile { --w: 20rem; position: relative; height: 520px; overflow: hidden; color: #17191c; background: #8ecbf5; border: 3px solid #17191c; border-radius: 26px; } .u-pile > img { display: block; width: 100%; height: 236px; object-fit: cover; } .u-pile > .u-btn { position: absolute; left: 16px; right: 16px; bottom: 16px; min-height: 52px; } .u-pile .sheet { position: absolute; left: 0; right: 0; bottom: 0; top: calc(188px + var(--i) * 58px); background: var(--k); border: 3px solid #17191c; border-width: 3px 0 0; border-radius: 22px 22px 0 0; translate: 0 104%; visibility: hidden; transition: translate .35s cubic-bezier(.2, .9, .3, 1), visibility 0s .35s; } .u-pile .sheet.up { translate: 0 0; visibility: visible; transition-delay: 0s; } .u-pile .edge { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 58px; padding: 0 18px; font: 850 1.375rem/1 var(--u-font); letter-spacing: -.04em; text-align: left; color: inherit; background: none; border: 0; border-radius: 22px 22px 0 0; cursor: pointer; } .u-pile .edge span { font-size: 1rem; font-weight: 650; letter-spacing: 0; text-decoration: underline; text-underline-offset: 3px; } .u-pile .edge:focus-visible { outline: 3px solid #17191c; outline-offset: -7px; } .u-pile .in { padding: 4px 16px 16px; } .u-pile .in .u-btn { width: 100%; } .u-pile .many { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; margin-bottom: 14px; text-align: center; } .u-pile .times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .u-pile .times .u-btn { min-height: 60px; } .u-pile .in p { margin-bottom: 14px; } @media (prefers-reduced-motion: reduce) { .u-pile .sheet { transition: none; } }
+.u-sheet-stack { --w: 20rem; position: relative; height: 520px; overflow: hidden; color: #17191c; background: #8ecbf5; border: 3px solid #17191c; border-radius: 26px; } .u-sheet-stack > img { display: block; width: 100%; height: 236px; object-fit: cover; } .u-sheet-stack > .u-btn { position: absolute; left: 16px; right: 16px; bottom: 16px; min-height: 52px; } .u-sheet-stack .sheet { position: absolute; left: 0; right: 0; bottom: 0; top: calc(188px + var(--i) * 58px); background: var(--k); border: 3px solid #17191c; border-width: 3px 0 0; border-radius: 22px 22px 0 0; translate: 0 104%; visibility: hidden; transition: translate .35s cubic-bezier(.2, .9, .3, 1), visibility 0s .35s; } .u-sheet-stack .sheet.up { translate: 0 0; visibility: visible; transition-delay: 0s; } .u-sheet-stack .edge { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 58px; padding: 0 18px; font: 850 1.375rem/1 var(--u-font); letter-spacing: -.04em; text-align: left; color: inherit; background: none; border: 0; border-radius: 22px 22px 0 0; cursor: pointer; } .u-sheet-stack .edge span { font-size: 1rem; font-weight: 650; letter-spacing: 0; text-decoration: underline; text-underline-offset: 3px; } .u-sheet-stack .edge:focus-visible { outline: 3px solid #17191c; outline-offset: -7px; } .u-sheet-stack .in { padding: 4px 16px 16px; } .u-sheet-stack .in .u-btn { width: 100%; } .u-sheet-stack .many { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; margin-bottom: 14px; text-align: center; } .u-sheet-stack .times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .u-sheet-stack .times .u-btn { min-height: 60px; } .u-sheet-stack .in p { margin-bottom: 14px; } @media (prefers-reduced-motion: reduce) { .u-sheet-stack .sheet { transition: none; } }
 </style>
-<section class="u-box u-pile"><img alt="The harbour"><button type="button" class="u-btn main">Go round the harbour</button><div class="sheet" style="--i: 0; --k: #f8b62b"><button type="button" class="edge"></button><div class="in"><div class="many"><button type="button" class="u-btn" value="-1" aria-label="One fewer">−</button><output class="u-big"></output><button type="button" class="u-btn" value="1" aria-label="One more">+</button></div><button type="button" class="u-btn main next">Which boat?</button></div></div><div class="sheet" style="--i: 1; --k: #fffaf0"><button type="button" class="edge"></button><div class="in"><div class="times"></div></div></div><div class="sheet" style="--i: 2; --k: #c8dc4b"><button type="button" class="edge"></button><div class="in"><p></p><button type="button" class="u-btn main book">Book it</button></div></div></section>
+<section class="u-box u-sheet-stack"><img alt="The harbour"><button type="button" class="u-btn main">Go round the harbour</button><div class="sheet" style="--i: 0; --k: #f8b62b"><button type="button" class="edge"></button><div class="in"><div class="many"><button type="button" class="u-btn" value="-1" aria-label="One fewer">−</button><output class="u-big"></output><button type="button" class="u-btn" value="1" aria-label="One more">+</button></div><button type="button" class="u-btn main next">Which boat?</button></div></div><div class="sheet" style="--i: 1; --k: #fffaf0"><button type="button" class="edge"></button><div class="in"><div class="times"></div></div></div><div class="sheet" style="--i: 2; --k: #c8dc4b"><button type="button" class="edge"></button><div class="in"><p></p><button type="button" class="u-btn main book">Book it</button></div></div></section>
 <script>
 /*art-js*/
-const root = document.querySelector('.u-pile'), sheets = [...root.querySelectorAll('.sheet')], start = root.querySelector(':scope > .u-btn'), times = ['eleven o’clock', 'half past twelve', 'two o’clock', 'four o’clock'], words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'], cap = t => t[0].toUpperCase() + t.slice(1); let deep = 2, many = 4, time = -1;
+const root = document.querySelector('.u-sheet-stack'), sheets = [...root.querySelectorAll('.sheet')], start = root.querySelector(':scope > .u-btn'), times = ['eleven o’clock', 'half past twelve', 'two o’clock', 'four o’clock'], words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'], cap = t => t[0].toUpperCase() + t.slice(1); let deep = 2, many = 4, time = -1;
 root.querySelector('img').src = art(18, 320, 236); root.querySelector('.times').innerHTML = times.map((t, i) => `<button type="button" class="u-btn" value="${i}">${cap(t)}</button>`).join('');
 const show = () => { const edge = [['How many of you?', `${words[many]} of you`], ['Which boat?', time < 0 ? '' : `The ${times[time]}`], ['That’s everything', '']]; sheets.forEach((s, i) => { const top = i === deep - 1; s.classList.toggle('up', i < deep); s.querySelector('.in').inert = !top; const b = s.querySelector('.edge'); b.innerHTML = top ? edge[i][0] : `${edge[i][1]}<span>Change</span>`; b.disabled = top; }); root.querySelector('output').textContent = many; root.querySelectorAll('.times button').forEach((b, i) => { b.ariaPressed = i === time; }); root.querySelectorAll('.many button').forEach(b => { b.disabled = many + +b.value < 1 || many + +b.value > 8; }); root.querySelector('.in p').textContent = `£${many * 12}. It takes an hour, and there’s a seal if you’re lucky.`; start.inert = deep > 0; };
 root.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; if (b === start) { deep = 1; start.textContent = 'Go round the harbour'; } else if (b.className === 'edge') deep = sheets.indexOf(b.parentNode) + 1; else if (b.classList.contains('next')) deep = 2; else if (b.closest('.many')) many += +b.value; else if (b.closest('.times')) { time = +b.value; deep = 3; } else { deep = 0; start.textContent = 'Booked. Bring a coat'; } show(); }); root.addEventListener('keydown', event => { if (event.key === 'Escape' && deep) { deep--; show(); (deep ? sheets[deep - 1].querySelector('.in button') : start).focus({ preventScroll: true }); } }); show();

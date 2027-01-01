@@ -21,9 +21,9 @@ Stage: 340
 ```html
 <style>
 /*field*/
-.u-area textarea { min-height: 104px; max-height: 260px; padding: 12px; line-height: 1.45; resize: none; field-sizing: content; }
+.u-text-area textarea { min-height: 104px; max-height: 260px; padding: 12px; line-height: 1.45; resize: none; field-sizing: content; }
 </style>
-<div class="u-field u-area">
+<div class="u-field u-text-area">
   <label for="about">Message to Ines</label>
   <p class="u-hint" id="about-hint">Say who’s coming and roughly when you’ll arrive.</p>
   <textarea class="u-input" id="about" aria-describedby="about-hint about-count">Hi Ines, there are two of us plus a very calm greyhound. Our train gets in at 16:20, so we should be with you before five. </textarea>
@@ -111,21 +111,21 @@ Also: password input, password strength, show password
 ```html
 <style>
 /*field*/
-.u-pass { position: relative; }
-.u-pass .u-input { padding-right: 76px; }
-.u-pass button { position: absolute; right: 5px; bottom: 5px; min-height: 36px; padding: 0 12px; font: 600 1rem/1 var(--u-font); color: var(--u-accent); background: none; border: 0; border-radius: 4px; cursor: pointer; }
-.u-pass button:hover { background: var(--u-tint); }
+.u-password-field { position: relative; }
+.u-password-field .u-input { padding-right: 76px; }
+.u-password-field button { position: absolute; right: 5px; bottom: 5px; min-height: 36px; padding: 0 12px; font: 600 1rem/1 var(--u-font); color: var(--u-accent); background: none; border: 0; border-radius: 4px; cursor: pointer; }
+.u-password-field button:hover { background: var(--u-tint); }
 </style>
 <form class="u-field">
   <label for="pass">Choose a password</label>
-  <div class="u-pass">
+  <div class="u-password-field">
     <input class="u-input" id="pass" type="password" autocomplete="new-password" aria-describedby="pass-hint">
     <button type="button" aria-pressed="false">Show</button>
   </div>
   <p class="u-hint" id="pass-hint">At least 12 characters. Four random words work well.</p>
 </form>
 <script>
-const pass = document.getElementById('pass'), hint = document.getElementById('pass-hint'), show = document.querySelector('.u-pass button');
+const pass = document.getElementById('pass'), hint = document.getElementById('pass-hint'), show = document.querySelector('.u-password-field button');
 pass.addEventListener('input', () => {
   const left = 12 - pass.value.length;
   hint.textContent = !pass.value ? 'At least 12 characters. Four random words work well.' : left > 0 ? `${left} more character${left === 1 ? '' : 's'}` : 'Long enough';
@@ -247,22 +247,22 @@ Stage: 300
 ```html
 <style>
 /*field*/
-.u-code { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-width: 20rem; }
-.u-code span { display: grid; place-items: center; height: 60px; padding-top: 3px; box-sizing: border-box; font-size: 1.75rem; font-weight: 700; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: var(--u-r-control); box-shadow: inset 0 3px var(--u-panel); }
-.u-code input { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; margin: 0; opacity: 0; font-size: 1rem; cursor: text; }
-.u-code:focus-within span.at { outline: 3px solid var(--u-accent); outline-offset: 1px; }
-.u-code.bad span { border-color: var(--u-danger); }
+.u-otp { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-width: 20rem; }
+.u-otp span { display: grid; place-items: center; height: 60px; padding-top: 3px; box-sizing: border-box; font-size: 1.75rem; font-weight: 700; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: var(--u-r-control); box-shadow: inset 0 3px var(--u-panel); }
+.u-otp input { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; margin: 0; opacity: 0; font-size: 1rem; cursor: text; }
+.u-otp:focus-within span.at { outline: 3px solid var(--u-accent); outline-offset: 1px; }
+.u-otp.bad span { border-color: var(--u-danger); }
 .u-again { justify-self: start; padding: 6px 0; font: inherit; color: var(--u-accent); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
 .u-again[aria-disabled="true"] { color: var(--u-muted); text-decoration: none; cursor: default; }
 </style>
 <div class="u-field" style="width: auto">
   <label for="code">Enter the code we sent to 07700&nbsp;900&nbsp;431</label>
-  <div class="u-code"><span></span><span></span><span></span><span></span><span></span><span></span><input id="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="code-note"></div>
+  <div class="u-otp"><span></span><span></span><span></span><span></span><span></span><span></span><input id="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="code-note"></div>
   <p class="u-hint" id="code-note" role="status">It arrives within a minute</p>
   <button type="button" class="u-again" aria-disabled="true"></button>
 </div>
 <script>
-const code = document.getElementById('code'), wrap = document.querySelector('.u-code'), cells = wrap.querySelectorAll('span'), note = document.getElementById('code-note'), again = document.querySelector('.u-again');
+const code = document.getElementById('code'), wrap = document.querySelector('.u-otp'), cells = wrap.querySelectorAll('span'), note = document.getElementById('code-note'), again = document.querySelector('.u-again');
 code.addEventListener('input', () => {
   code.value = code.value.replace(/\D/g, '').slice(0, 6);
   cells.forEach((cell, i) => { cell.textContent = code.value[i] ?? ''; cell.classList.toggle('at', i === Math.min(code.value.length, 5)); });
@@ -298,17 +298,17 @@ Also: phone input, phone number, country code
 ```html
 <style>
 /*field*/
-.u-phone { display: flex; }
+.u-phone-field { display: flex; }
 .u-code-of { position: relative; flex: none; width: 84px; padding-top: 12px; border-radius: var(--u-r-control) 0 0 var(--u-r-control); }
 .u-code-of:has(:focus-visible) { z-index: 1; outline: 3px solid var(--u-accent); outline-offset: 2px; }
 .u-code-of svg { position: absolute; right: 8px; top: 15px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 .u-code-of select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 1rem; cursor: pointer; }
-.u-phone input { margin-left: -1px; border-radius: 0 var(--u-r-control) var(--u-r-control) 0; }
-.u-phone :focus-visible { position: relative; }
+.u-phone-field input { margin-left: -1px; border-radius: 0 var(--u-r-control) var(--u-r-control) 0; }
+.u-phone-field :focus-visible { position: relative; }
 </style>
 <div class="u-field">
   <label for="phone">Mobile number</label>
-  <div class="u-phone">
+  <div class="u-phone-field">
     <div class="u-input u-code-of"><b aria-hidden="true">+44</b><svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></svg><select aria-label="Country">
       <option value="44" data-cut="4 3 3">+44 United Kingdom</option>
       <option value="353" data-cut="2 3 4">+353 Ireland</option>
@@ -321,7 +321,7 @@ Also: phone input, phone number, country code
   <p class="u-hint" id="phone-hint">Only used if the driver can’t find you</p>
 </div>
 <script>
-const phone = document.getElementById('phone'), country = document.querySelector('.u-phone select');
+const phone = document.getElementById('phone'), country = document.querySelector('.u-phone-field select');
 const group = () => {
   let digits = phone.value.replace(/[^\d+]/g, '').replace(/^00/, '+');
   if (digits[0] === '+') {
@@ -387,20 +387,20 @@ Also: chip input, token input, tag field
 ```html
 <style>
 /*field*/
-.u-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; cursor: text; }
-.u-tags:has(input:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; }
-.u-tags input { flex: 1; min-width: 7rem; height: 32px; padding: 0 4px; font: inherit; color: inherit; background: none; border: 0; outline-color: transparent; }
-.u-tags span { display: inline-flex; align-items: center; height: 32px; padding-left: 10px; font-weight: 600; color: var(--u-accent); background: var(--u-tint); border-radius: 4px; }
-.u-tags span.seen { color: var(--u-on-accent); background: var(--u-accent); }
-.u-tags button { width: 30px; height: 32px; padding: 0; font: 400 1.25rem/1 var(--u-font); color: inherit; background: none; border: 0; border-radius: 4px; cursor: pointer; }
+.u-tags-input { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; cursor: text; }
+.u-tags-input:has(input:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; }
+.u-tags-input input { flex: 1; min-width: 7rem; height: 32px; padding: 0 4px; font: inherit; color: inherit; background: none; border: 0; outline-color: transparent; }
+.u-tags-input span { display: inline-flex; align-items: center; height: 32px; padding-left: 10px; font-weight: 600; color: var(--u-accent); background: var(--u-tint); border-radius: 4px; }
+.u-tags-input span.seen { color: var(--u-on-accent); background: var(--u-accent); }
+.u-tags-input button { width: 30px; height: 32px; padding: 0; font: 400 1.25rem/1 var(--u-font); color: inherit; background: none; border: 0; border-radius: 4px; cursor: pointer; }
 </style>
 <div class="u-field">
   <label for="have">What have you got?</label>
-  <div class="u-input u-tags"><input id="have" autocomplete="off" aria-describedby="have-hint"></div>
+  <div class="u-input u-tags-input"><input id="have" autocomplete="off" aria-describedby="have-hint"></div>
   <p class="u-hint" id="have-hint" role="status">Press Enter after each one</p>
 </div>
 <script>
-const wrap = document.querySelector('.u-tags'), have = document.getElementById('have');
+const wrap = document.querySelector('.u-tags-input'), have = document.getElementById('have');
 const tags = () => [...wrap.querySelectorAll('span')];
 const add = text => {
   const name = text.trim().toLowerCase();
@@ -547,11 +547,11 @@ Stage: 380
 <style>
 /*field*/
 /*menu*/
-.u-say { position: relative; min-height: 300px; align-content: start; }
-.u-say textarea { min-height: 96px; padding: 12px; line-height: 1.45; resize: none; }
-.u-say .u-menu { position: absolute; top: 132px; left: 0; width: 100%; }
+.u-mentions { position: relative; min-height: 300px; align-content: start; }
+.u-mentions textarea { min-height: 96px; padding: 12px; line-height: 1.45; resize: none; }
+.u-mentions .u-menu { position: absolute; top: 132px; left: 0; width: 100%; }
 </style>
-<div class="u-field u-say">
+<div class="u-field u-mentions">
   <label for="say">Add a comment</label>
   <textarea class="u-input" id="say" aria-autocomplete="list" aria-controls="people">Could you check the railings? @</textarea>
   <div class="u-menu" id="people" role="listbox" aria-label="People"></div>
@@ -664,14 +664,14 @@ Stage: half 360
 <style>
 /*btn*/
 /*field*/
-.u-sign { width: min(28rem, 100%); }
+.u-signature { width: min(28rem, 100%); }
 .u-pad { position: relative; height: 170px; background: var(--u-ground); border: 1px solid var(--u-edge); border-radius: var(--u-r-panel); box-shadow: inset 0 3px var(--u-panel); overflow: hidden; }
 .u-pad canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
 .u-pad::after { content: ""; position: absolute; left: 24px; right: 24px; bottom: 40px; border-top: 2px solid var(--u-line); pointer-events: none; }
 .u-pad input { position: absolute; inset: auto 20px 34px; width: calc(100% - 40px); padding: 0; font: italic 600 2.25rem/1.2 var(--u-font); letter-spacing: -.04em; color: var(--u-accent); background: none; border: 0; }
-.u-sign footer { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-signature footer { display: flex; flex-wrap: wrap; gap: 8px; }
 </style>
-<div class="u-field u-sign">
+<div class="u-field u-signature">
   <span class="u-label" id="sign-label">Sign here, Leila Osei</span>
   <div class="u-pad"><canvas aria-labelledby="sign-label" role="img"></canvas><input aria-label="Type your full name" autocomplete="name" hidden></div>
   <footer><button type="button" class="u-btn" data-do="clear">Clear</button><button type="button" class="u-btn" data-do="type">Type it instead</button></footer>
@@ -694,7 +694,7 @@ const line = (x, y, speed) => {
   last = { x, y, mx: mid.x, my: mid.y, t: performance.now() };
 };
 drag(canvas, event => line(event.offsetX, event.offsetY, Math.hypot(event.offsetX - last.x, event.offsetY - last.y) / Math.max(1, performance.now() - last.t)), event => { last = { x: event.offsetX, y: event.offsetY, mx: event.offsetX, my: event.offsetY, t: performance.now() }; thick = 3; line(event.offsetX + .1, event.offsetY, 0); });
-document.querySelector('.u-sign footer').addEventListener('click', event => {
+document.querySelector('.u-signature footer').addEventListener('click', event => {
   const action = event.target.dataset.do;
   if (!action) return;
   pen.clearRect(0, 0, canvas.width, canvas.height); typed.value = '';
@@ -725,20 +725,20 @@ Stage: half 420
 .u-drop.over { background: var(--u-tint); border: 2px solid var(--u-accent); }
 .u-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .u-drop label:has(:focus-visible) { outline: 3px solid var(--u-accent); outline-offset: 2px; }
-.u-files { margin: 0; padding: 0; list-style: none; }
-.u-files li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 10px 0 12px; border-bottom: 1px solid var(--u-line); overflow-wrap: anywhere; }
-.u-files li::after { content: ""; position: absolute; left: 0; bottom: -1px; width: calc(var(--at) * 100%); height: 3px; background: var(--u-accent); }
-.u-files li.done::after, .u-files li.bad::after { display: none; }
-.u-files span { grid-column: 1; color: var(--u-muted); }
-.u-files .bad span { color: var(--u-danger); }
-.u-files button { grid-area: 1 / 2 / 3; align-self: center; min-height: 36px; padding: 0 8px; font: inherit; color: var(--u-accent); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
+.u-chosen-files { margin: 0; padding: 0; list-style: none; }
+.u-chosen-files li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 10px 0 12px; border-bottom: 1px solid var(--u-line); overflow-wrap: anywhere; }
+.u-chosen-files li::after { content: ""; position: absolute; left: 0; bottom: -1px; width: calc(var(--at) * 100%); height: 3px; background: var(--u-accent); }
+.u-chosen-files li.done::after, .u-chosen-files li.bad::after { display: none; }
+.u-chosen-files span { grid-column: 1; color: var(--u-muted); }
+.u-chosen-files .bad span { color: var(--u-danger); }
+.u-chosen-files button { grid-area: 1 / 2 / 3; align-self: center; min-height: 36px; padding: 0 8px; font: inherit; color: var(--u-accent); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
 </style>
 <div class="u-field" style="width: min(28rem, 100%)">
   <div class="u-drop"><label class="u-btn">Choose files<input type="file" multiple accept="image/*,.pdf"></label><span>or drop them here. Photos and PDFs, up to 10 MB each</span></div>
-  <ul class="u-files"></ul>
+  <ul class="u-chosen-files"></ul>
 </div>
 <script>
-const zone = document.querySelector('.u-drop'), rows = document.querySelector('.u-files');
+const zone = document.querySelector('.u-drop'), rows = document.querySelector('.u-chosen-files');
 const size = bytes => bytes > 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.ceil(bytes / 1e3)} KB`;
 const add = ({ name, size: bytes, type }) => {
   const row = document.createElement('li'), note = document.createElement('span'), remove = document.createElement('button');
@@ -881,20 +881,20 @@ Stage: half 300
 <style>
 /*btn*/
 /*field*/
-.u-key { width: min(32rem, 100%); }
-.u-key div { display: flex; flex-wrap: wrap; gap: 8px; }
-.u-key code { flex: 1 1 14rem; min-width: 0; padding: 14px 12px 8px; overflow: hidden; font: 500 1rem/1.4 ui-monospace, Menlo, Consolas, monospace; text-overflow: ellipsis; white-space: nowrap; }
-.u-key .u-btn { min-width: 5.5rem; }
-.u-key .u-new { justify-self: start; min-width: 0; padding: 4px 0; font: inherit; color: var(--u-danger); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
+.u-api-key { width: min(32rem, 100%); }
+.u-api-key div { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-api-key code { flex: 1 1 14rem; min-width: 0; padding: 14px 12px 8px; overflow: hidden; font: 500 1rem/1.4 ui-monospace, Menlo, Consolas, monospace; text-overflow: ellipsis; white-space: nowrap; }
+.u-api-key .u-btn { min-width: 5.5rem; }
+.u-api-key .u-new { justify-self: start; min-width: 0; padding: 4px 0; font: inherit; color: var(--u-danger); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
 </style>
-<div class="u-field u-key">
+<div class="u-field u-api-key">
   <span class="u-label" id="key-label">Live key</span>
   <div><code class="u-input" aria-labelledby="key-label"></code><button type="button" class="u-btn" data-do="show">Show</button><button type="button" class="u-btn" data-do="copy">Copy</button></div>
   <p class="u-hint" role="status">Last used 4 minutes ago from Frankfurt</p>
   <button type="button" class="u-new">Replace this key</button>
 </div>
 <script>
-const row = document.querySelector('.u-key'), code = row.querySelector('code'), note = row.querySelector('p'), [show, copy] = row.querySelectorAll('.u-btn'), swap = row.querySelector('.u-new');
+const row = document.querySelector('.u-api-key'), code = row.querySelector('code'), note = row.querySelector('p'), [show, copy] = row.querySelectorAll('.u-btn'), swap = row.querySelector('.u-new');
 const make = () => `live_${[...crypto.getRandomValues(new Uint8Array(14))].map(byte => byte.toString(16).padStart(2, '0')).join('')}`;
 let key = make(), timer, sure = false;
 const hide = () => { clearTimeout(timer); code.textContent = `live_${'•'.repeat(16)}${key.slice(-4)}`; show.textContent = 'Show'; };
@@ -1032,14 +1032,14 @@ Stage: half 560
 <style>
 /*btn*/
 /*field*/
-.u-book { gap: 18px; }
-.u-book > div { display: grid; gap: 6px; }
-.u-book .pair { display: flex; flex-wrap: wrap; gap: 12px; }
-.u-book .pair > div { display: grid; gap: 6px; }
-.u-book em { font-weight: 400; font-style: normal; color: var(--u-muted); }
-.u-book .u-btn { min-height: 52px; }
+.u-reserve { gap: 18px; }
+.u-reserve > div { display: grid; gap: 6px; }
+.u-reserve .pair { display: flex; flex-wrap: wrap; gap: 12px; }
+.u-reserve .pair > div { display: grid; gap: 6px; }
+.u-reserve em { font-weight: 400; font-style: normal; color: var(--u-muted); }
+.u-reserve .u-btn { min-height: 52px; }
 </style>
-<form class="u-field u-book" novalidate>
+<form class="u-field u-reserve" novalidate>
   <div class="pair">
     <div><label for="day">Day</label><input class="u-input" id="day" type="date" value="2027-02-13" style="width: 11rem"></div>
     <div><label for="time">Time</label><select class="u-input" id="time" style="width: 6.5rem"><option>18:00</option><option>18:30</option><option selected>19:15</option><option>20:00</option><option>21:00</option></select></div>
@@ -1050,7 +1050,7 @@ Stage: half 560
   <button class="u-btn main"></button>
 </form>
 <script>
-const form = document.querySelector('.u-book'), go = form.querySelector('button'), { day, time, mail } = form.elements, slip = document.getElementById('mail-e');
+const form = document.querySelector('.u-reserve'), go = form.querySelector('button'), { day, time, mail } = form.elements, slip = document.getElementById('mail-e');
 const name = () => { go.textContent = `Book ${new Date(`${day.value}T12:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} at ${time.value}`; };
 const check = () => { const ok = /^\S+@\S+\.\S+$/.test(mail.value); slip.textContent = ok ? '' : 'We need an email to send the confirmation to'; mail.ariaInvalid = !ok; return ok; };
 form.addEventListener('input', event => { if (event.target === day || event.target === time) name(); if (event.target === mail && slip.textContent) check(); });
@@ -1075,11 +1075,11 @@ Stage: 380
 <style>
 /*btn*/
 /*field*/
-.u-mail { min-height: 200px; align-content: start; } .u-mail .u-input { font-size: 1.125rem; font-weight: 600; } .u-mail p { margin: 0; min-height: 1.45em; } .u-mail p b { font-weight: 800; } .u-mail div { display: flex; flex-wrap: wrap; gap: 6px; } .u-mail .u-btn { --pad: 12px; }
+.u-email-field { min-height: 200px; align-content: start; } .u-email-field .u-input { font-size: 1.125rem; font-weight: 600; } .u-email-field p { margin: 0; min-height: 1.45em; } .u-email-field p b { font-weight: 800; } .u-email-field div { display: flex; flex-wrap: wrap; gap: 6px; } .u-email-field .u-btn { --pad: 12px; }
 </style>
-<form class="u-field u-mail" novalidate><label for="u-mail">Your email</label><input class="u-input" id="u-mail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="marnie@gmial.com" aria-describedby="u-mail-say"><p id="u-mail-say" role="status"></p><div></div></form>
+<form class="u-field u-email-field" novalidate><label for="u-email-field">Your email</label><input class="u-input" id="u-email-field" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="marnie@gmial.com" aria-describedby="u-email-field-say"><p id="u-email-field-say" role="status"></p><div></div></form>
 <script>
-const ends = ['gmail.com', 'outlook.com', 'hotmail.co.uk', 'icloud.com', 'yahoo.co.uk', 'btinternet.com'], root = document.querySelector('.u-mail'), field = root.querySelector('input'), say = root.querySelector('p'), offer = root.querySelector('div');
+const ends = ['gmail.com', 'outlook.com', 'hotmail.co.uk', 'icloud.com', 'yahoo.co.uk', 'btinternet.com'], root = document.querySelector('.u-email-field'), field = root.querySelector('input'), say = root.querySelector('p'), offer = root.querySelector('div');
 // How many letters you'd have to change to get from one to the other.
 const far = (a, b) => { let row = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = next; } return row.at(-1); };
 const show = left => { const [name, end] = field.value.trim().split('@'), near = end && !ends.includes(end) && ends.find(e => far(end, e) < 3), some = end !== undefined && !near ? ends.filter(e => e.startsWith(end) && e !== end).slice(0, 3) : []; say.className = ''; offer.innerHTML = near ? `<button type="button" class="u-btn main" value="${near}">Yes, fix it</button>` : some.map(e => `<button type="button" class="u-btn" value="${e}">@${e}</button>`).join(''); say.innerHTML = near ? `Did you mean <b>${near}</b>?` : some.length ? 'Is it one of these?' : name && /.\../.test(end ?? '') ? 'We’ll write to you there.' : left && field.value ? end === undefined ? 'It needs an @ in the middle.' : 'It’s missing the end, like .com or .org.uk.' : 'It’s only for the choir. We won’t pass it on.'; };
@@ -1102,11 +1102,11 @@ Stage: 400
 <style>
 /*btn*/
 /*field*/
-.u-long .in { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; } .u-long .u-input { font-size: 1.125rem; font-weight: 600; } .u-long .u-btn { --pad: 12px; min-height: 46px; } .u-long h3 { margin: 14px 0 0; font-size: 1.75rem; line-height: 1.02; font-weight: 850; letter-spacing: -.05em; } .u-long p { margin: 0; min-height: 1.45em; }
+.u-duration .in { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; } .u-duration .u-input { font-size: 1.125rem; font-weight: 600; } .u-duration .u-btn { --pad: 12px; min-height: 46px; } .u-duration h3 { margin: 14px 0 0; font-size: 1.75rem; line-height: 1.02; font-weight: 850; letter-spacing: -.05em; } .u-duration p { margin: 0; min-height: 1.45em; }
 </style>
-<div class="u-field u-long"><label for="u-long">How long do the pies take?</label><div class="in"><input class="u-input" id="u-long" value="1h 20" autocomplete="off"><button type="button" class="u-btn" value="-5" aria-label="Five minutes less">− 5</button><button type="button" class="u-btn" value="5" aria-label="Five minutes more">+ 5</button></div><h3 role="status"></h3><p></p></div>
+<div class="u-field u-duration"><label for="u-duration">How long do the pies take?</label><div class="in"><input class="u-input" id="u-duration" value="1h 20" autocomplete="off"><button type="button" class="u-btn" value="-5" aria-label="Five minutes less">− 5</button><button type="button" class="u-btn" value="5" aria-label="Five minutes more">+ 5</button></div><h3 role="status"></h3><p></p></div>
 <script>
-const root = document.querySelector('.u-long'), field = root.querySelector('input'), start = 17 * 60 + 20, words = ['nought', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']; let mins;
+const root = document.querySelector('.u-duration'), field = root.querySelector('input'), start = 17 * 60 + 20, words = ['nought', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']; let mins;
 const read = text => { let t = text.toLowerCase().trim().replace(',', '.'); const clock = t.match(/^(\d+):(\d\d?)$/); if (clock) return clock[1] * 60 + +clock[2]; t = t.replace(/three[- ]quarters of an hour/, '45m').replace(/quarter of an hour/, '15m').replace(/half an hour/, '30m').replace(/ and a half/, '.5').replace(/\ban?\b/g, '1').replace(/hour(?=\.5)/, 'one.5hour').replace(/1 one\.5/, '1.5 ').replace(/\b[a-z]+\b/g, w => words.includes(w) ? words.indexOf(w) : w); const h = t.match(/(\d+(?:\.\d+)?)\s*h/), m = t.match(/(\d+)\s*m/) ?? (h && t.match(/h[a-z]*\s*(?:and\s*)?(\d+)/)); if (h || m) return Math.round((h ? h[1] * 60 : 0) + (m ? +m[1] : 0)); return /^\d+(\.\d+)?$/.test(t) ? Math.round(t < 10 ? t * 60 : +t) : NaN; };
 const say = n => { const h = Math.floor(n / 60), m = n % 60; return [h && `${h} hour${h > 1 ? 's' : ''}`, m && `${m} minute${m > 1 ? 's' : ''}`].filter(Boolean).join(' '); }, show = () => { mins = read(field.value); const ok = mins > 0 && mins < 1440, end = start + mins; root.querySelector('h3').textContent = ok ? say(mins) : field.value ? 'Not sure what that is' : 'How long?'; root.querySelector('p').textContent = ok ? `In now, at 5:20. Out at ${(Math.floor(end / 60) + 11) % 12 + 1}:${String(end % 60).padStart(2, '0')}.` : 'Try 80, or 1h 20.'; };
 field.addEventListener('input', show); root.querySelector('.in').addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; const n = Math.max(5, (mins || 0) + +b.value); field.value = n < 60 ? `${n} min` : `${Math.floor(n / 60)}h${n % 60 ? ` ${n % 60}` : ''}`; show(); }); show();
@@ -1129,13 +1129,13 @@ Stage: half 560
 /*kit*/
 /*btn*/
 /*field*/
-.u-many { --w: 32rem; } .u-many h3 { min-height: 2.2em; font-size: 1.75rem; } .u-many textarea { height: 128px; margin: 12px 0 10px; padding-top: 10px; line-height: 1.45; resize: none; } .u-many ul { height: 196px; overflow-y: auto; } .u-many ul:focus-visible { outline: 3px solid var(--u-accent); } .u-many li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 8px; border-top: 1px solid; } .u-many li b { font-weight: 750; } .u-many li.bad { color: #17191c; background: #f8b62b; } @media (max-width: 26rem) { .u-many li { display: block; padding: 7px 8px; } .u-many li b { display: block; } }
+.u-paste-list { --w: 32rem; } .u-paste-list h3 { min-height: 2.2em; font-size: 1.75rem; } .u-paste-list textarea { height: 128px; margin: 12px 0 10px; padding-top: 10px; line-height: 1.45; resize: none; } .u-paste-list ul { height: 196px; overflow-y: auto; } .u-paste-list ul:focus-visible { outline: 3px solid var(--u-accent); } .u-paste-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 8px; border-top: 1px solid; } .u-paste-list li b { font-weight: 750; } .u-paste-list li.bad { color: #17191c; background: #f8b62b; } @media (max-width: 26rem) { .u-paste-list li { display: block; padding: 7px 8px; } .u-paste-list li b { display: block; } }
 </style>
-<section class="u-box u-many"><h3 role="status"></h3><textarea class="u-input" aria-label="Names and addresses">Ola Brandt <ola@dent.example>, bill@dent.example
+<section class="u-box u-paste-list"><h3 role="status"></h3><textarea class="u-input" aria-label="Names and addresses">Ola Brandt <ola@dent.example>, bill@dent.example
 Ruth <ruth@dent.example>; ola@dent.example
 Tom at the garage</textarea><ul tabindex="0" aria-label="Who it found"></ul></section>
 <script>
-const root = document.querySelector('.u-many'), field = root.querySelector('textarea'), list = root.querySelector('ul'), safe = t => t.replace(/[&<>]/g, c => `&#${c.charCodeAt()};`), words = ['Nobody', 'One person', 'Two people', 'Three people', 'Four people', 'Five people'];
+const root = document.querySelector('.u-paste-list'), field = root.querySelector('textarea'), list = root.querySelector('ul'), safe = t => t.replace(/[&<>]/g, c => `&#${c.charCodeAt()};`), words = ['Nobody', 'One person', 'Two people', 'Three people', 'Four people', 'Five people'];
 const show = () => { const seen = new Map(), bad = []; let twice = 0; for (const bit of field.value.split(/[\n,;]+/).map(t => t.trim()).filter(Boolean)) { const at = bit.match(/[^\s<>]+@[^\s<>]+\.[^\s<>]+/)?.[0].toLowerCase(), name = bit.replace(/<.*>/, '').trim(); if (!at) bad.push(bit); else if (seen.has(at)) twice++; else seen.set(at, name.includes('@') || !name ? at.split('@')[0].replace(/^./, c => c.toUpperCase()) : name); } const n = seen.size; root.querySelector('h3').textContent = `${words[n] ?? `${n} people`}${twice ? `, and ${twice > 1 ? twice : 'one'} in there twice` : bad.length ? ' so far' : n ? ', all fine' : ' yet'}`; list.innerHTML = bad.map(b => `<li class="bad"><b>${safe(b)}</b><span>Hasn’t got an address</span></li>`).join('') + [...seen].map(([at, name]) => `<li><b>${safe(name)}</b><span>${safe(at)}</span></li>`).join(''); };
 field.addEventListener('input', show); show();
 </script>

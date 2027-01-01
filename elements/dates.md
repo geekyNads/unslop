@@ -154,21 +154,21 @@ Stage: 280
 ```html
 <style>
 /*field*/
-.u-born { margin: 0; padding: 0; border: 0; }
-.u-born legend { margin-bottom: 2px; padding: 0; font-size: 1.1875rem; font-weight: 650; }
-.u-born div { display: flex; gap: 12px; }
-.u-born label { display: grid; gap: 5px; font-weight: 400; }
-.u-born .u-input { width: 3.75rem; }
-.u-born label:last-child .u-input { width: 5.5rem; }
+.u-date-field { margin: 0; padding: 0; border: 0; }
+.u-date-field legend { margin-bottom: 2px; padding: 0; font-size: 1.1875rem; font-weight: 650; }
+.u-date-field div { display: flex; gap: 12px; }
+.u-date-field label { display: grid; gap: 5px; font-weight: 400; }
+.u-date-field .u-input { width: 3.75rem; }
+.u-date-field label:last-child .u-input { width: 5.5rem; }
 </style>
-<fieldset class="u-field u-born">
+<fieldset class="u-field u-date-field">
   <legend>Date of birth</legend>
   <p class="u-hint">For example, 27 3 1984</p>
   <div><label>Day<input class="u-input" inputmode="numeric" autocomplete="bday-day"></label><label>Month<input class="u-input" autocomplete="bday-month"></label><label>Year<input class="u-input" inputmode="numeric" autocomplete="bday-year"></label></div>
   <p class="u-hint" role="status" style="min-height: 1.45em"></p>
 </fieldset>
 <script>
-const [d, m, y] = document.querySelectorAll('.u-born input'), note = document.querySelector('.u-born [role=status]'), all = [d, m, y];
+const [d, m, y] = document.querySelectorAll('.u-date-field input'), note = document.querySelector('.u-date-field [role=status]'), all = [d, m, y];
 const names = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const monthOf = text => +text || names.indexOf(text.trim().slice(0, 3).toLowerCase()) + 1;
 all.forEach((box, i) => {
@@ -249,22 +249,22 @@ Stage: half 400
 /*btn*/
 /*field*/
 /*tick*/
-.u-later { width: min(24rem, 100%); gap: 14px; }
-.u-later fieldset { display: grid; gap: 0; margin: 0; padding: 0; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
-.u-later fieldset label { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; font-weight: 600; cursor: pointer; }
-.u-later fieldset label + label { border-top: 1px solid var(--u-line); }
-.u-later fieldset label:has(:checked) { background: var(--u-tint); }
-.u-later small { margin-left: auto; white-space: nowrap; font-size: 1rem; font-weight: 400; color: var(--u-muted); }
-.u-later > div { display: grid; grid-template-columns: 1fr 8rem; gap: 10px; }
-.u-later [hidden] { display: none; }
+.u-date-time { width: min(24rem, 100%); gap: 14px; }
+.u-date-time fieldset { display: grid; gap: 0; margin: 0; padding: 0; background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); overflow: hidden; }
+.u-date-time fieldset label { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; font-weight: 600; cursor: pointer; }
+.u-date-time fieldset label + label { border-top: 1px solid var(--u-line); }
+.u-date-time fieldset label:has(:checked) { background: var(--u-tint); }
+.u-date-time small { margin-left: auto; white-space: nowrap; font-size: 1rem; font-weight: 400; color: var(--u-muted); }
+.u-date-time > div { display: grid; grid-template-columns: 1fr 8rem; gap: 10px; }
+.u-date-time [hidden] { display: none; }
 </style>
-<form class="u-field u-later">
+<form class="u-field u-date-time">
   <fieldset aria-label="Send later"></fieldset>
   <div hidden><input class="u-input" type="date" aria-label="Day"><input class="u-input" type="time" aria-label="Time" value="10:30"></div>
   <button class="u-btn main"></button>
 </form>
 <script>
-const form = document.querySelector('.u-later'), set = form.querySelector('fieldset'), own = form.querySelector('div'), [day, time] = own.children, go = form.querySelector('button');
+const form = document.querySelector('.u-date-time'), set = form.querySelector('fieldset'), own = form.querySelector('div'), [day, time] = own.children, go = form.querySelector('button');
 const at = (days, hour) => { const date = new Date(); date.setDate(date.getDate() + days); date.setHours(hour, 0, 0, 0); return date; };
 const monday = (8 - new Date().getDay()) % 7 || 7, options = [['This evening', at(0, 18)], ['Tomorrow morning', at(1, 9)], ['Monday morning', at(monday, 9)]].filter(([, date]) => date > new Date());
 const text = (date, style) => `${date.toLocaleDateString('en-GB', { weekday: style, day: 'numeric', month: style === 'long' ? style : undefined })}${style === 'long' ? ' at' : ','} ${date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
@@ -473,20 +473,20 @@ Also: project timeline, project plan
 Stage: wide 420
 ```html
 <style>
-.u-plan { width: 100%; overflow-x: auto; font: 1rem/1.3 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
-.u-plan > div { position: relative; display: grid; grid-template-columns: 9rem repeat(6, minmax(7.5rem, 1fr)); min-width: max-content; }
-.u-plan b { padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--u-ink); border-left: 1px solid var(--u-line); }
-.u-plan .name { position: sticky; left: 0; z-index: 2; grid-column: 1; display: flex; align-items: center; height: 48px; padding: 0 12px; font-weight: 400; background: var(--u-ground); border-right: 1px solid var(--u-ink); border-bottom: 1px solid var(--u-line); border-left: 0; }
-.u-plan .lane { position: relative; grid-column: 2 / -1; border-bottom: 1px solid var(--u-line); }
-.u-plan .lane button { position: absolute; top: 7px; bottom: 7px; left: calc(var(--from) / 42 * 100%); width: calc(var(--days) / 42 * 100%); padding: 0 8px; overflow: visible; font: 600 .9375rem/1 var(--u-font); text-align: left; white-space: nowrap; color: var(--u-on-accent); background: var(--u-accent); border: 0; border-radius: 4px; box-shadow: inset 0 -3px var(--u-accent-press); cursor: grab; touch-action: pan-y; }
-.u-plan .lane button.done { color: var(--u-ink); background: var(--u-tint); box-shadow: inset 0 0 0 1px var(--u-accent); }
-.u-plan .today { position: absolute; top: 0; bottom: 0; left: calc(var(--now) / 42 * 100%); border-left: 2px solid var(--u-ink); pointer-events: none; }
-.u-plan p { position: sticky; left: 0; margin: 0; padding: 12px; }
+.u-gantt { width: 100%; overflow-x: auto; font: 1rem/1.3 var(--u-font); color: var(--u-ink); background: var(--u-ground); border: 1px solid var(--u-ink); border-radius: var(--u-r-panel); }
+.u-gantt > div { position: relative; display: grid; grid-template-columns: 9rem repeat(6, minmax(7.5rem, 1fr)); min-width: max-content; }
+.u-gantt b { padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--u-ink); border-left: 1px solid var(--u-line); }
+.u-gantt .name { position: sticky; left: 0; z-index: 2; grid-column: 1; display: flex; align-items: center; height: 48px; padding: 0 12px; font-weight: 400; background: var(--u-ground); border-right: 1px solid var(--u-ink); border-bottom: 1px solid var(--u-line); border-left: 0; }
+.u-gantt .lane { position: relative; grid-column: 2 / -1; border-bottom: 1px solid var(--u-line); }
+.u-gantt .lane button { position: absolute; top: 7px; bottom: 7px; left: calc(var(--from) / 42 * 100%); width: calc(var(--days) / 42 * 100%); padding: 0 8px; overflow: visible; font: 600 .9375rem/1 var(--u-font); text-align: left; white-space: nowrap; color: var(--u-on-accent); background: var(--u-accent); border: 0; border-radius: 4px; box-shadow: inset 0 -3px var(--u-accent-press); cursor: grab; touch-action: pan-y; }
+.u-gantt .lane button.done { color: var(--u-ink); background: var(--u-tint); box-shadow: inset 0 0 0 1px var(--u-accent); }
+.u-gantt .today { position: absolute; top: 0; bottom: 0; left: calc(var(--now) / 42 * 100%); border-left: 2px solid var(--u-ink); pointer-events: none; }
+.u-gantt p { position: sticky; left: 0; margin: 0; padding: 12px; }
 </style>
-<div class="u-plan"><div></div><p role="status">The line is today. Drag a bar, or focus it and use the arrow keys.</p></div>
+<div class="u-gantt"><div></div><p role="status">The line is today. Drag a bar, or focus it and use the arrow keys.</p></div>
 <script>
 /*drag-js*/
-const root = document.querySelector('.u-plan > div'), note = document.querySelector('.u-plan p'), tasks = [['Strip out', 0, 5], ['Plumbing', 5, 8, 0], ['Electrics', 7, 7, 0], ['Floor', 14, 6, 1], ['Counter', 20, 8, 3], ['Paint', 28, 5, 4], ['Open day', 35, 2, 5]], now = 11;
+const root = document.querySelector('.u-gantt > div'), note = document.querySelector('.u-gantt p'), tasks = [['Strip out', 0, 5], ['Plumbing', 5, 8, 0], ['Electrics', 7, 7, 0], ['Floor', 14, 6, 1], ['Counter', 20, 8, 3], ['Paint', 28, 5, 4], ['Open day', 35, 2, 5]], now = 11;
 const start = new Date(2027, 0, 4), date = days => new Date(2027, 0, 4 + days).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 root.innerHTML = '<b class="name" style="font-weight: 600">Café refit</b>' + [0, 1, 2, 3, 4, 5].map(week => `<b>${date(week * 7)}</b>`).join('') + tasks.map(([name]) => `<span class="name">${name}</span><div class="lane"><i class="today" style="--now:${now}"></i><button type="button"></button></div>`).join('');
 const bars = [...root.querySelectorAll('button')];
@@ -558,19 +558,19 @@ Stage: 360
 ```html
 <style>
 /*btn*/
-.u-watch { display: grid; gap: 14px; width: 17rem; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
-.u-watch output { display: flex; justify-content: center; font-size: 3.25rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
-.u-watch output i { width: .64em; font-style: normal; text-align: center; }
-.u-watch output i.dot { width: .3em; }
-.u-watch div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.u-watch .u-btn { min-height: 56px; }
-.u-watch ol { height: 118px; margin: 0; padding: 0; overflow: auto; list-style: none; border-top: 1px solid var(--u-ink); }
-.u-watch li { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 7px 0; border-bottom: 1px solid var(--u-line); }
-.u-watch li b { text-align: right; }
+.u-stopwatch { display: grid; gap: 14px; width: 17rem; font: 1rem/1.4 var(--u-font); color: var(--u-ink); }
+.u-stopwatch output { display: flex; justify-content: center; font-size: 3.25rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.u-stopwatch output i { width: .64em; font-style: normal; text-align: center; }
+.u-stopwatch output i.dot { width: .3em; }
+.u-stopwatch div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.u-stopwatch .u-btn { min-height: 56px; }
+.u-stopwatch ol { height: 118px; margin: 0; padding: 0; overflow: auto; list-style: none; border-top: 1px solid var(--u-ink); }
+.u-stopwatch li { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 7px 0; border-bottom: 1px solid var(--u-line); }
+.u-stopwatch li b { text-align: right; }
 </style>
-<div class="u-watch"><output></output><div><button type="button" class="u-btn">Lap</button><button type="button" class="u-btn main">Start</button></div><ol aria-label="Laps" tabindex="0"></ol></div>
+<div class="u-stopwatch"><output></output><div><button type="button" class="u-btn">Lap</button><button type="button" class="u-btn main">Start</button></div><ol aria-label="Laps" tabindex="0"></ol></div>
 <script>
-const root = document.querySelector('.u-watch'), face = root.querySelector('output'), [lap, go] = root.querySelectorAll('button'), list = root.querySelector('ol');
+const root = document.querySelector('.u-stopwatch'), face = root.querySelector('output'), [lap, go] = root.querySelectorAll('button'), list = root.querySelector('ol');
 let since = 0, kept = 0, running = false, laps = [31.42, 33.08, 30.97];
 const text = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(2).padStart(5, '0')}`, now = () => kept + (running ? (performance.now() - since) / 1000 : 0);
 const show = () => { face.innerHTML = [...text(now())].map(mark => `<i class="${/\d/.test(mark) ? '' : 'dot'}">${mark}</i>`).join(''); if (running) requestAnimationFrame(show); };
@@ -594,17 +594,17 @@ Done: leaving the page open for an hour doesn't leave it saying "just now".
 Also: time ago, timeago
 ```html
 <style>
-.u-log { width: min(19rem, 100%); margin: 0; padding: 0; list-style: none; font: 1rem/1.4 var(--u-font); color: var(--u-ink); border-top: 1px solid var(--u-ink); }
-.u-log li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--u-line); }
-.u-log button { padding: 2px 0; font: inherit; color: var(--u-muted); text-align: right; text-decoration: underline dotted; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; }
+.u-ago { width: min(19rem, 100%); margin: 0; padding: 0; list-style: none; font: 1rem/1.4 var(--u-font); color: var(--u-ink); border-top: 1px solid var(--u-ink); }
+.u-ago li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--u-line); }
+.u-ago button { padding: 2px 0; font: inherit; color: var(--u-muted); text-align: right; text-decoration: underline dotted; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; }
 </style>
-<ul class="u-log"></ul>
+<ul class="u-ago"></ul>
 <script>
 const changes = [['Ravi changed the title', 40e3], ['Ellen added a table', 14 * 6e4], ['Ravi fixed a typo', 5 * 36e5], ['Jo shared it', 27 * 36e5], ['Ellen started it', 12 * 864e5]].map(([what, ago]) => [what, new Date(Date.now() - ago)]);
 const words = new Intl.RelativeTimeFormat('en-GB', { numeric: 'auto' });
 const near = date => { const s = (Date.now() - date) / 1000; return s < 60 ? 'just now' : s < 3600 ? words.format(-Math.floor(s / 60), 'minute') : s < 86400 ? words.format(-Math.floor(s / 3600), 'hour') : s < 604800 ? words.format(-Math.floor(s / 86400), 'day') : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }); };
 const exact = date => date.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-document.querySelector('.u-log').append(...changes.map(([what, date]) => {
+document.querySelector('.u-ago').append(...changes.map(([what, date]) => {
   const row = document.createElement('li'), button = document.createElement('button'), time = document.createElement('time');
   let open = false;
   time.dateTime = date.toISOString(); button.type = 'button'; button.append(time); row.append(what, button);
