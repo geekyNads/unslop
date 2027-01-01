@@ -67,3 +67,5 @@ Each prompt has an `avoid` list because telling a model to "avoid a generic AI l
 ## Publishing
 
 `npm run deploy` builds the site and puts it on Cloudflare Pages at [unslop-ui.pages.dev](https://unslop-ui.pages.dev). It needs access to that project.
+
+The view counter lives in `app/views.jsx` and `functions/api/views.js`, and `npm test` checks that it adds up. To try it on your own machine, run `npm run build` and then `npx wrangler pages dev`. `npm run dev` doesn't run the function, so nothing shows there.

@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { grouped, loadPages } from '../scripts/lib.mjs';
 import Search from './search';
 import Sections from './sections';
+import Star from './star';
+import Views from './views';
 import '../tokens.css';
 import './globals.css';
 
@@ -18,6 +20,7 @@ export default function RootLayout({ children }) {
       <body>
         <header className="bar">
           <Link href="/" className="mark">unslop.</Link>
+          <Views />
           <nav aria-label="Site">
             <button type="button" className="u-btn" popoverTarget="sections">Sections</button>
             <Search>Search</Search>
@@ -29,6 +32,7 @@ export default function RootLayout({ children }) {
           <p>Free to use under the MIT licence.</p>
           <nav aria-label="More"><Link href="/libraries">The libraries we studied</Link><Link href="/tokens">Colour tokens</Link></nav>
         </footer>
+        <Star />
       </body>
     </html>
   );

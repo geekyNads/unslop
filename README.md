@@ -156,6 +156,8 @@ npm run dev
 
 Open the address it prints and press `/` to search. Other names work too, so "snackbar" finds the toast. `npm run build` writes the site to `out/` as plain files that any static host can serve.
 
+The view counter in the top left corner needs Cloudflare Pages, where `functions/api/views.js` keeps its two numbers in a small database. On any other host it stays out of sight. It sets no cookies and keeps nothing about who visited.
+
 ## Add an element
 
 Each page of the site is one Markdown file, and one short brief becomes all five prompts. [CONTRIBUTING.md](CONTRIBUTING.md) explains the format.

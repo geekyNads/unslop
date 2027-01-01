@@ -1,0 +1,11 @@
+# Cloudflare Pages reads this when the site is published.
+name = "unslop-ui"
+compatibility_date = "2026-12-23"
+pages_build_output_dir = "out"
+
+# Where functions/api/views.js keeps the view counter. A copy of this site needs its own:
+# run "npx wrangler d1 create unslop-views" and put the id it prints here.
+[[d1_databases]]
+binding = "DB"
+database_name = "unslop-views"
+database_id = "56ba5715-228d-49a7-93fd-4b071f15ebc6"

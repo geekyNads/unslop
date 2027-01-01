@@ -2,17 +2,15 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { agents, promptFor } from '../scripts/agents.mjs';
-
-// The agent someone picked last. With cookies blocked, storage throws and the choice just isn't remembered.
-const remember = id => { try { if (id) localStorage.setItem('agent', id); return localStorage.getItem('agent'); } catch {} };
+import { remember } from './remember';
 
 /** The prompt for each agent and the code, for one element. */
 export function Handoff({ entry, rules, start, children }) {
   const text = useRef(null), [tab, setTab] = useState(start ?? agents[0].id), [message, setMessage] = useState('');
   const isCode = tab === 'code', body = isCode ? entry.code : promptFor(tab, entry, rules);
 
-  useEffect(() => { const saved = remember(); if (!start && agents.some(({ id }) => id === saved)) setTab(saved); }, [start]);
-  const choose = id => { setTab(id); setMessage(''); if (id !== 'code') remember(id); };
+  useEffect(() => { const saved = remember('agent'); if (!start && agents.some(({ id }) => id === saved)) setTab(saved); }, [start]);
+  const choose = id => { setTab(id); setMessage(''); if (id !== 'code') remember('agent', id); };
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(body);
