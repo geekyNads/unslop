@@ -447,3 +447,40 @@ const show = focus => { const here = lives.filter(([, b, d]) => b <= year && yea
 plot.addEventListener('click', event => { const i = event.target.closest('button')?.dataset.i; if (i === undefined) return; const n = +i; picked = picked.includes(n) ? picked.filter(p => p !== n) : [...picked.slice(-1), n]; show(n); }); slide.addEventListener('input', () => { year = +slide.value; if (picked.length > 1) picked = []; show(); }); show();
 </script>
 ```
+
+## Train graph
+Time goes across, the line goes down, and every train is a slope.
+> Build the timetable planner for a single-track railway, where trains can only pass each other at a station.
+- Steep lines are fast trains. Flat bits are trains standing at a station.
+- If two lines cross between stations, two trains are nose to nose. It marks the spot and says when.
+- Slide a train earlier or later, or use the arrow keys, and the crossings move as you do.
+- It says in words who meets whom, so nobody has to read the graph to know there's a problem.
+Avoid: a table of departure times, a crossing you have to spot for yourself, colour as the only way to tell the directions apart.
+Done: someone who's never seen one gets everybody home.
+Also: stringline, time-distance diagram, Marey chart, railway timetable, space-time chart
+Stage: half 560
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-trains { --w: 34rem; } .u-trains h3 { min-height: 2.2em; } .u-trains p { margin: 6px 0 14px; } .u-trains svg { height: 330px; margin-bottom: 14px; overflow: visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .u-trains text { font: 600 .9375rem var(--u-font); fill: var(--u-ink); } .u-trains .way { stroke: var(--u-ink); stroke-opacity: .28; stroke-width: 2; } .u-trains .hour { stroke: var(--u-ink); stroke-opacity: .14; } .u-trains g[role] { outline-color: transparent; cursor: ew-resize; } .u-trains g[role] path { fill: none; stroke-linejoin: round; stroke-linecap: round; } .u-trains .grab { stroke: transparent; stroke-width: 26; } .u-trains .run { stroke: var(--u-ink); stroke-width: 5; } .u-trains .back .run { stroke: #f2542d; } .u-trains .slow .run { stroke-width: 9; } .u-trains g[role]:hover .run { stroke-width: 9; } .u-trains g[role]:focus-visible .grab { stroke: var(--u-mark); } .u-trains .cab rect { fill: var(--u-ink); } .u-trains .back .cab rect { fill: #f2542d; } .u-trains g[role] .cab path { fill: #fff; } .u-trains .bang circle { fill: #b0300c; stroke: #fff; stroke-width: 3; } .u-trains .bang path { stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+</style>
+<section class="u-box u-trains"><h3 role="status"></h3><p>There’s one track, so they can only pass at a station. Slide a train to change when it leaves.</p><svg></svg><button type="button" class="u-btn">Put them back</button></section>
+<script>
+/*drag-js*/
+const root = document.querySelector('.u-trains'), svg = root.querySelector('svg'), say = root.querySelector('h3'), stops = [['Harbour', 0], ['Saltby', 9], ['Fell End', 21], ['Topley', 34], ['Kirk', 46]], left = 82, y = km => 34 + km * 6.1, clock = m => `${8 + Math.floor(Math.round(m) / 60)}:${String(Math.round(m) % 60).padStart(2, '0')}`;
+const trains = [{ leave: 5, pace: 1.1 }, { leave: 15, pace: 1.1, back: true }, { leave: 60, pace: 1.7, slow: true }, { leave: 80, pace: 1.1, back: true }].map(t => ({ ...t, first: t.leave, most: Math.floor((162 - 46 * t.pace) / 5) * 5 }));
+const route = t => { const list = t.back ? [...stops].reverse() : stops, out = []; let at = t.leave; list.forEach(([, km], i) => { if (i) at += Math.abs(km - list[i - 1][1]) * t.pace; out.push([at, km]); if (i && i < 4) out.push([at += 6, km]); }); return out; };
+const on = ([a, b], t) => a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]), legs = r => r.slice(1).map((b, i) => [r[i], b]);
+const meet = (p, q) => { for (const a of legs(p)) for (const b of legs(q)) { const t0 = Math.max(a[0][0], b[0][0]), t1 = Math.min(a[1][0], b[1][0]); if (t1 < t0) continue; const d0 = on(a, t0) - on(b, t0), d1 = on(a, t1) - on(b, t1); if (d0 * d1 > 0 || d0 === d1) continue; const t = t0 + (t1 - t0) * d0 / (d0 - d1), km = on(a, t); if (!stops.some(s => Math.abs(s[1] - km) < .05)) return [t, km]; } };
+let wide = 400;
+svg.innerHTML = `<g class="back-drop"></g>${trains.map((t, i) => `<g role="slider" tabindex="0" data-i="${i}" class="${t.back ? 'back' : ''} ${t.slow ? 'slow' : ''}" aria-label="${t.slow ? 'Goods train' : 'Train'} from ${t.back ? 'Kirk to Harbour' : 'Harbour to Kirk'}" aria-valuemin="0" aria-valuemax="${t.most}"><path class="grab"/><path class="run"/><g class="cab"><rect x="-13" y="-9" width="26" height="18" rx="5"/><path d="${t.back ? 'M-8-5h8v7h-8z' : 'M0-5h8v7H0z'}"/></g></g>`).join('')}<g class="bang"></g>`; const groups = [...svg.querySelectorAll('[role=slider]')];
+const x = m => left + m * (wide - left - 8) / 180, line = r => 'M' + r.map(([m, km]) => `${x(m).toFixed(1)} ${y(km).toFixed(1)}`).join('L');
+const show = () => { const runs = trains.map(route), bangs = []; runs.forEach((r, i) => { const g = groups[i], d = line(r); g.children[0].setAttribute('d', d); g.children[1].setAttribute('d', d); g.children[2].setAttribute('transform', `translate(${x(r[0][0])} ${y(r[0][1])})`); g.ariaValueNow = trains[i].leave; g.ariaValueText = `Leaves at ${clock(trains[i].leave)}`; for (let j = 0; j < i; j++) { const m = meet(runs[j], r); if (m) bangs.push([...m, j, i]); } });
+  svg.querySelector('.bang').innerHTML = bangs.map(([m, km]) => `<g transform="translate(${x(m)} ${y(km)})"><circle r="13"/><path d="m-5-5 10 10M5-5-5 5"/></g>`).join(''); const [b] = bangs.sort((p, q) => p[0] - q[0]); if (b) { const k = stops.findIndex(s => s[1] > b[1]), [p, q] = [b[2], b[3]].map(i => clock(trains[i].leave)); say.textContent = `${p === q ? `The two ${p}s` : `The ${p} and the ${q}`} meet at ${clock(b[0])}, between ${stops[k - 1][0]} and ${stops[k][0]}`; } else say.textContent = 'Everyone gets there, and nobody meets on the way'; };
+const move = (i, to) => { trains[i].leave = Math.max(0, Math.min(trains[i].most, to)); show(); };
+groups.forEach((g, i) => { let was; drag(g, (now, down) => move(i, was + Math.round((now.clientX - down.clientX) / (wide - left - 8) * 36) * 5), () => { was = trains[i].leave; }); g.addEventListener('keydown', event => { const by = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[event.key]; if (by) { event.preventDefault(); move(i, trains[i].leave + by); } }); });
+root.querySelector('button').addEventListener('click', () => { for (const t of trains) t.leave = t.first; show(); });
+new ResizeObserver(() => { wide = svg.clientWidth; svg.setAttribute('viewBox', `0 0 ${wide} 330`); svg.firstChild.innerHTML = [0, 60, 120, 180].map((m, i) => `<path class="hour" d="M${x(m)} 22V318"/><text x="${x(m)}" y="14" text-anchor="${i === 3 ? 'end' : 'middle'}">${clock(m)}</text>`).join('') + stops.map(([n, km]) => `<path class="way" d="M${left} ${y(km)}H${wide}"/><text x="0" y="${y(km) + 5}">${n}</text>`).join(''); show(); }).observe(svg);
+</script>
+```

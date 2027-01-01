@@ -615,3 +615,35 @@ field.addEventListener('input', () => { const line = lines[at], typed = field.va
 root.querySelector('.u-btn').addEventListener('click', () => { at = (at + 1) % lines.length; fresh(); field.focus({ preventScroll: true }); }); fresh();
 </script>
 ```
+
+## Two-knob drawing
+One knob goes across, the other goes up and down, and circles are nearly impossible.
+> Build the drawing toy for the waiting room at a children's hospital.
+- Turn the left knob and the line goes sideways. Turn the right one and it goes up or down.
+- Both at once draws a slope, with two fingers or two arrow keys.
+- It never lifts off the page, so you have to think where to go next.
+- Somebody's started a house. Finish it, or shake the lot away.
+Avoid: a palette, an undo button, a pen you can pick up.
+Done: somebody spends ten minutes on a staircase and doesn't mind.
+Also: line drawing toy, knob drawing, sketch pad, doodle, retro toy
+Stage: 560
+```html
+<style>
+/*kit*/
+/*btn*/
+/*sr*/
+.u-knobs { --w: 21rem; } .u-knobs .toy { margin: 14px 0; padding: 22px 22px 14px; background: #2f55e0; border: 3px solid #17191c; border-radius: 26px; box-shadow: inset 0 -8px #1f3aa3; touch-action: none; } .u-knobs .toy.shake { animation: u-knobs-shake .5s; } .u-knobs .screen { height: auto; background: #cfd3cf; border: 3px solid #17191c; border-radius: 12px; } .u-knobs .screen path { fill: none; stroke: #33383f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .u-knobs .screen circle { fill: #b0300c; } .u-knobs .turn { display: flex; justify-content: space-between; margin-top: 14px; } .u-knobs .knob { width: 86px; height: 86px; background: #f8b62b; border: 3px solid #17191c; border-radius: 50%; box-shadow: inset 0 0 0 9px #f8b62b, inset 0 0 0 11px #17191c59; cursor: grab; rotate: calc(var(--at, 0) * 1deg); touch-action: none; } .u-knobs .knob::before { content: ""; display: block; width: 7px; height: 22px; margin: 6px auto; background: #17191c; border-radius: 4px; } .u-knobs .knob:active { cursor: grabbing; } .u-knobs .knob:focus-visible { outline: 4px solid #fff; outline-offset: 3px; } @keyframes u-knobs-shake { 20%, 60% { transform: translate(-9px, 4px) rotate(-3deg); } 40%, 80% { transform: translate(9px, -4px) rotate(3deg); } }
+</style>
+<section class="u-box u-knobs"><h3>Somebody’s started a house</h3><p style="margin-top: 6px">Turn the knobs, or use the arrow keys.</p><div class="toy"><svg class="screen" viewBox="0 0 280 176" role="img" aria-label="A grey screen with one long line on it"><path/><circle r="2.6"/></svg><div class="turn"><div class="knob" role="slider" tabindex="0" aria-label="Left knob, draws across" aria-valuemin="0" aria-valuemax="280"></div><div class="knob" role="slider" tabindex="0" aria-label="Right knob, draws up and down" aria-valuemin="0" aria-valuemax="176"></div></div></div><button type="button" class="u-btn">Shake it</button></section>
+<script>
+/*drag-js*/
+const root = document.querySelector('.u-knobs'), head = root.querySelector('h3'), toy = root.querySelector('.toy'), line = root.querySelector('.screen path'), pen = root.querySelector('.screen circle'), knobs = root.querySelectorAll('.knob'), shake = root.querySelector('button'), size = [280, 176], at = [150, 142], turned = [0, 0], held = new Set(); let path = 'M34 142H92V96L63 70 34 96V142H56V116H70V142H150', loop;
+const show = () => { line.setAttribute('d', path); pen.setAttribute('cx', at[0]); pen.setAttribute('cy', at[1]); knobs.forEach((k, i) => { k.style.setProperty('--at', turned[i]); k.ariaValueNow = Math.round(at[i]); }); };
+const go = by => { const was = [...at]; by.forEach((d, i) => { at[i] = Math.max(6, Math.min(size[i] - 6, at[i] + d)); turned[i] += (i ? -d : d) * 3; }); if (was[0] === at[0] && was[1] === at[1]) return show(); path += `L${at.map(n => n.toFixed(1)).join(' ')}`; if (path.length > 40000) path = `M${path.slice(path.indexOf('L', 8000) + 1)}`; show(); };
+const face = (k, event) => { const r = k.getBoundingClientRect(); return Math.atan2(event.clientY - r.y - r.height / 2, event.clientX - r.x - r.width / 2) * 180 / Math.PI; };
+knobs.forEach((k, i) => { let last; drag(k, event => { const now = face(k, event), by = (now - last + 540) % 360 - 180; last = now; go(i ? [0, -by / 3] : [by / 3, 0]); }, event => { last = face(k, event); k.focus({ preventScroll: true }); }); });
+const keys = { ArrowLeft: [-1.4, 0], ArrowRight: [1.4, 0], ArrowUp: [0, -1.4], ArrowDown: [0, 1.4] }, run = () => { if (!held.size) { loop = 0; return; } go([...held].reduce(([x, y], k) => [x + keys[k][0], y + keys[k][1]], [0, 0])); loop = requestAnimationFrame(run); };
+toy.addEventListener('keydown', event => { if (!keys[event.key]) return; event.preventDefault(); held.add(event.key); if (!loop) run(); }); toy.addEventListener('keyup', event => held.delete(event.key)); toy.addEventListener('focusout', () => held.clear());
+shake.addEventListener('click', () => { toy.classList.remove('shake'); toy.offsetWidth; toy.classList.add('shake'); setTimeout(() => { path = `M${at.map(n => n.toFixed(1)).join(' ')}`; head.textContent = 'All gone. Your turn'; show(); }, 260); }); toy.addEventListener('animationend', () => toy.classList.remove('shake')); show();
+</script>
+```

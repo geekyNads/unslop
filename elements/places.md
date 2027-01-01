@@ -554,3 +554,34 @@ view.addEventListener('click', event => { const i = event.target.closest('.bit')
 root.querySelector('.acts').addEventListener('click', event => { const { by, do: what } = event.target.dataset; if (by) plan[picked][1] += +by; else if (what === 'out') { plan.splice(picked, 1); picked = Math.max(0, picked - 1); } else if (what === 'add') { const spare = 13 - sum(plan); plan.splice(picked + 1, 0, ['tables', Math.min(1.5, spare)]); picked = Math.min(picked + 1, plan.length - 1); } else if (what === 'now') now = !now; else return; show(); }); show();
 </script>
 ```
+
+## Where I parked
+Level 3, the green one, and it's next to a van with a dog in it.
+> Build the page for remembering where you left the car in a multi-storey.
+- It's the car park with the front taken off. Press the space you're in, and that's it saved.
+- Each level has its own colour, because that's what people remember.
+- It tells you how to get back from the lift, in turns and spaces.
+- There's room for the one thing you noticed on the way out.
+- Found it? It wishes you a safe journey and forgets.
+Avoid: a pin on a street map, "Zone C", asking for a photo and then losing it.
+Done: nobody walks round level 4 pressing the key.
+Also: find my car, parking spot, multi-storey, car park, parked car, remember
+Stage: 680
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-spot { --w: 22rem; } .u-spot p { margin-top: 6px; min-height: 2.8em; } .u-spot svg { margin: 10px 0 14px; } .u-spot g[role] { cursor: pointer; outline-color: transparent; } .u-spot g[role] .bay { fill: transparent; } .u-spot g[role]:hover .bay { fill: #17191c; fill-opacity: .12; } .u-spot g[role]:focus-visible .bay { stroke: #2f55e0; stroke-width: 4; } .u-spot text { font: 850 30px var(--u-font); letter-spacing: -.05em; fill: #17191c; } .u-spot .mine { transition: translate .3s; } .u-spot .lift { transition: translate .4s; } .u-spot .u-field { width: auto; margin-bottom: 12px; }
+</style>
+<section class="u-box u-spot"><h3 role="status"></h3><p></p><svg viewBox="0 0 352 330" role="group" aria-label="The car park, five levels with six spaces on each. Arrow keys move between spaces."></svg><div class="u-field"><label for="u-spot-note">Anything you noticed</label><input class="u-input" id="u-spot-note" autocomplete="off" value="Next to a van with a dog in it"></div><button type="button" class="u-btn main"></button></section>
+<script>
+const root = document.querySelector('.u-spot'), svg = root.querySelector('svg'), head = root.querySelector('h3'), how = root.querySelector('p'), note = root.querySelector('input'), found = root.querySelector('button'), levels = [['orange', '#f2542d'], ['yellow', '#f8b62b'], ['green', '#6fbf8f'], ['blue', '#8ecbf5'], ['pink', '#f78fb3']], x = b => 43 + b * 41, y = l => 262 - l * 62;
+const car = fill => `<path d="M3 34q0-9 8-10l4-9q2-4 7-4h9q5 0 7 4l3 9q5 1 5 7v5q0 2-2 2H5q-2 0-2-2z" fill="${fill}" stroke="#17191c" stroke-width="2.5" stroke-linejoin="round"/><path d="m15 24 3-7q1-2 3-2h3v9zM27 24v-9h4q2 0 3 2l2 7z" fill="#fff"/><circle cx="12" cy="38" r="4.5" fill="#17191c"/><circle cx="35" cy="38" r="4.5" fill="#17191c"/>`, others = [[0, 1, 2, 4, 5], [0, 2, 3, 5], [0, 1, 4], [1, 2], [3]]; let level = 2, bay = 2, saved = true;
+svg.innerHTML = `<path d="M6 8h340v316H6z" fill="#fffaf0" stroke="#17191c" stroke-width="4"/>${levels.map(([, c], l) => `<path d="M8 ${y(l) - 10}h286v60H8z" fill="${c}"/><path d="M6 ${y(l) + 51}h288" stroke="#17191c" stroke-width="7"/><text x="25" y="${y(l) + 32}" text-anchor="middle">${l + 1}</text><path d="${[1, 2, 3, 4, 5].map(b => `M${x(b) - 1} ${y(l) + 34}v13`).join('')}" stroke="#17191c" stroke-width="2"/>${others[l].map(b => `<g transform="translate(${x(b) - 3} ${y(l) + 4})" opacity=".55">${car('#fff')}</g>`).join('')}`).join('')}<path d="M294 8v316" stroke="#17191c" stroke-width="4"/><svg x="296" y="10" width="48" height="312" viewBox="296 10 48 312"><g class="lift"><path d="M320 -320V4" stroke="#17191c" stroke-width="2"/><rect x="302" y="4" width="36" height="42" fill="#17191c"/><path d="M320 6v38M311 22v7M329 22v7" stroke="#fffaf0" stroke-width="2.5"/></g></svg>${levels.map(([n], l) => Array.from({ length: 6 }, (_, b) => `<g role="button" tabindex="-1" data-l="${l}" data-b="${b}" aria-label="Level ${l + 1}, ${n}, space ${b + 1}"><rect class="bay" x="${x(b)}" y="${y(l) - 8}" width="40" height="54" rx="4"/></g>`).join('')).join('')}<g class="mine" style="pointer-events: none"><g transform="scale(1.08)">${car('#b0300c')}<path d="M20 4h14v5H20z" fill="#17191c"/></g></g>`;
+const bays = [...svg.querySelectorAll('g[role]')], nth = ['right next to the lift', 'second along', 'third along', 'fourth along', 'fifth along', 'right at the end'];
+const show = focus => { const [colour] = levels[level]; head.textContent = saved ? `Level ${level + 1}, the ${colour} one` : 'Safe journey'; how.textContent = saved ? `Out of the lift, turn left. It’s ${nth[5 - bay]}, space ${bay + 1}.` : 'That’s forgotten. Press a space next time you park.'; svg.querySelector('.mine').style.translate = `${x(bay) - 4}px ${y(level)}px`; svg.querySelector('.mine').style.opacity = saved ? 1 : 0; svg.querySelector('.lift').style.translate = `0 ${y(level)}px`; bays.forEach((g, i) => { const on = i === level * 6 + bay; g.setAttribute('tabindex', on ? 0 : -1); g.ariaPressed = saved && on; }); found.textContent = saved ? 'Found it' : 'Put it back'; note.parentElement.hidden = !saved; if (focus) bays[level * 6 + bay].focus({ preventScroll: true }); };
+svg.addEventListener('click', event => { const g = event.target.closest('g[role]'); if (g) { level = +g.dataset.l; bay = +g.dataset.b; saved = true; show(true); } }); svg.addEventListener('keydown', event => { const [db, dl] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key] ?? []; if (db === undefined) return; event.preventDefault(); bay = Math.max(0, Math.min(5, bay + db)); level = Math.max(0, Math.min(4, level + dl)); saved = true; show(true); });
+found.addEventListener('click', () => { saved = !saved; show(); }); show();
+</script>
+```

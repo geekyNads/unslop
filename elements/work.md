@@ -438,3 +438,36 @@ acts.addEventListener('click', event => { const what = event.target.dataset.do; 
 acts.addEventListener('submit', event => { event.preventDefault(); const why = acts.querySelector('input').value.trim(); if (!why) return; worries.You = why; answer(writing); acts.querySelector('button')?.focus(); }); show();
 </script>
 ```
+
+## Expense claim
+The receipts are the form.
+> Build the page for claiming back what you spent on a work trip.
+- Every receipt is on the page as itself. Press one to say what it was for.
+- One's lost, so there's a gap where it should be, and it asks what happened instead.
+- The total is what you'll get, and it moves when you take something off.
+- Send it with something missing, and it takes you to that receipt and says what's wrong.
+- Once it's sent, it tells you which day the money turns up.
+Avoid: a table with a row of dropdowns, category codes, a red star, making people add it up.
+Done: it's finished on the train home.
+Also: expenses, receipts, reimbursement, claim form, mileage, petty cash
+Stage: half 680
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+.u-claim { --w: 33rem; } .u-claim .slips { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; gap: 10px; margin: 16px 0 6px; } .u-claim .slip { position: relative; display: grid; align-content: start; gap: 8px; min-height: 176px; padding: 12px 10px 22px; font: inherit; line-height: 1.25; color: #17191c; text-align: left; background: #fff; border: 0; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 94% 100%, 87% calc(100% - 8px), 80% 100%, 73% calc(100% - 8px), 66% 100%, 59% calc(100% - 8px), 52% 100%, 45% calc(100% - 8px), 38% 100%, 31% calc(100% - 8px), 24% 100%, 17% calc(100% - 8px), 10% 100%, 3% calc(100% - 8px), 0 100%); transition: translate .15s; } .u-claim .slip:nth-child(odd) { rotate: -1.5deg; } .u-claim .slip:nth-child(even) { rotate: 1.2deg; } .u-claim .slip b { font-weight: 800; letter-spacing: -.02em; } .u-claim .slip i { display: grid; gap: 6px; padding: 4px 0; } .u-claim .slip i::before, .u-claim .slip i::after { content: ""; height: 5px; background: #c9cdd3; } .u-claim .slip i::after { width: 60%; } .u-claim .slip strong { font-size: 1.25rem; font-weight: 850; letter-spacing: -.04em; } .u-claim .slip.lost { background: none; color: var(--u-ink); clip-path: none; border: 3px dashed; border-radius: 4px; } .u-claim .slip.lost i { display: none; } .u-claim .slip[aria-pressed="true"] { translate: 0 10px; } .u-claim .slip[aria-pressed="true"]:not(.lost) { background: #f8b62b; } .u-claim .slip[aria-pressed="true"]:not(.lost) i::before, .u-claim .slip[aria-pressed="true"]:not(.lost) i::after { background: #17191c; opacity: .35; } .u-claim .slip:focus-visible { outline-color: transparent; box-shadow: inset 0 0 0 4px #17191c; } .u-claim .about { margin-top: 18px; padding: 16px; color: #17191c; background: #fff; border-radius: 10px; } .u-claim .about .u-field { width: auto; color: inherit; } .u-claim .about .u-input { color: #17191c; background: #fff; box-shadow: inset 0 3px #f0f1f3; } .u-claim .about .u-hint { color: #54595f; } .u-claim .about .u-hint.bad { color: #a8231b; } .u-claim .about button { margin-top: 12px; padding: 4px 0; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; } .u-claim footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 18px; } .u-claim footer strong { font-size: 2.5rem; line-height: 1; font-weight: 850; letter-spacing: -.055em; } @media (max-width: 440px) { .u-claim .slips { grid-template-columns: 1fr 1fr; } .u-claim .slip { min-height: 128px; } }
+</style>
+<section class="u-box u-claim"><h3></h3><div class="slips"></div><div class="about"><div class="u-field"><label for="u-claim-why"></label><input class="u-input" id="u-claim-why" autocomplete="off" aria-describedby="u-claim-hint"><p class="u-hint" id="u-claim-hint" role="status"></p></div><button type="button">Take it off</button></div><footer><strong></strong><button type="button" class="u-btn main"></button></footer></section>
+<script>
+const root = document.querySelector('.u-claim'), slips = root.querySelector('.slips'), about = root.querySelector('.about'), ask = root.querySelector('label'), why = root.querySelector('input'), hint = root.querySelector('.u-hint'), head = root.querySelector('h3'), [total, send] = root.querySelector('footer').children, money = n => `£${n.toFixed(2)}`, day = (n, o = { weekday: 'long' }) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-GB', o); };
+let list = [{ who: 'York return', cost: 24.9, why: 'Site visit at the mill' }, { who: 'Copper Kettle', cost: 11.4, why: 'Lunch with Adwoa from the mill' }, { who: 'Station taxi', cost: 18.5, why: '', it: 'the taxi' }, { who: 'Car park', cost: 6, why: '', it: 'the car park', lost: true }], at = 2, tried = false, sent = false;
+const back = (new Date().getDay() + 6) % 7 + 6, friday = ((5 - new Date().getDay() + 7) % 7 || 7) + 7;
+const show = () => { const it = list[at]; slips.innerHTML = list.map((r, i) => `<button type="button" class="slip${r.lost ? ' lost' : ''}" aria-pressed="${!sent && i === at}"${sent ? ' disabled' : ''}><b>${r.who}</b><i></i><span>${r.lost ? 'No receipt' : day(-back, { weekday: 'short', day: 'numeric', month: 'short' })}</span><strong>${money(r.cost)}</strong></button>`).join(''); const left = list.filter(r => !r.why.trim()).length;
+  head.textContent = sent ? `Sent. The money’s in your account on ${day(friday, { weekday: 'long', day: 'numeric', month: 'long' })}` : !list.length ? 'Nothing left to claim' : left ? `York, last ${day(-back)}. ${left === 1 ? 'One needs' : 'Two need'} a word from you` : `York, last ${day(-back)}. Ready to go`; about.hidden = sent || !it; if (it) { ask.textContent = it.lost ? 'What happened to the receipt?' : 'What was it for?'; if (why.value !== it.why) why.value = it.why; const bad = tried && !it.why.trim(); hint.textContent = bad ? `Marta will ask about ${it.it}. A few words will do.` : it.lost ? 'Under £10 is fine without one, once you’ve said why.' : 'Marta reads these, so say it the way you’d tell her.'; hint.classList.toggle('bad', bad); why.setAttribute('aria-invalid', bad); }
+  total.textContent = money(list.reduce((n, r) => n + r.cost, 0)); send.textContent = sent ? 'Get it back' : 'Send it to Marta'; send.disabled = !list.length; };
+slips.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; at = [...slips.children].indexOf(b); show(); slips.children[at].focus({ preventScroll: true }); });
+why.addEventListener('input', () => { list[at].why = why.value; show(); }); about.querySelector('button').addEventListener('click', () => { list.splice(at, 1); at = Math.max(0, at - 1); show(); (slips.children[at] ?? send).focus({ preventScroll: true }); });
+send.addEventListener('click', () => { if (sent) { sent = false; return show(); } const gap = list.findIndex(r => !r.why.trim()); if (gap >= 0) { at = gap; tried = true; show(); why.focus({ preventScroll: true }); return; } sent = true; show(); }); show();
+</script>
+```

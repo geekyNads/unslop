@@ -514,3 +514,31 @@ const show = () => {
 slider.addEventListener('input', show); show();
 </script>
 ```
+
+## Avalanche rose
+Which slopes to stay off, by the way they face and how high they are.
+> Build the daily snow report for people skiing away from the pistes.
+- Think of it as the mountain from above. The middle's the top, the edge is down in the trees.
+- The line at the top says where not to go, before anybody's learned to read the picture.
+- Press the slope you've got in mind and it says how bad it is, why, and what to do about it.
+- Every colour has its number on it, using the scale you'd find on a mountain in Europe.
+Avoid: one number for the whole mountain, colour on its own, "exercise caution".
+Done: they choose the other valley.
+Also: avalanche danger, snow report, backcountry, ski touring, aspect and elevation
+Stage: half 640
+```html
+<style>
+/*kit*/
+.u-slab { --w: 34rem; } .u-slab p { margin-top: 6px; } .u-slab .pair { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 20px 24px; align-items: center; margin-top: 14px; } .u-slab .rose { overflow: visible; } .u-slab .rose g { cursor: pointer; outline-color: transparent; } .u-slab .rose g path { stroke: #17191c; stroke-width: 2.5; stroke-linejoin: round; } .u-slab .rose text { font: 800 19px var(--u-font); text-anchor: middle; } .u-slab .rose .compass { font-size: 20px; fill: var(--u-ink); } .u-slab .rose .ring { fill: none; stroke: #17191c; stroke-width: 8; stroke-linejoin: round; pointer-events: none; } .u-slab .rose .ring.in { stroke: #fff; stroke-width: 3; } .u-slab .rose:focus-within .ring.in { stroke: #8ecbf5; stroke-width: 5; } .u-slab .hill { max-width: 9rem; } .u-slab .hill path { stroke: #17191c; stroke-width: 3; stroke-linejoin: round; } .u-slab b { display: block; margin: 10px 0 4px; font-size: 1.25rem; line-height: 1.15; font-weight: 850; letter-spacing: -.03em; } .u-slab .say { min-height: 10.5rem; } @media (max-width: 500px) { .u-slab .pair { grid-template-columns: minmax(0, 1fr); } .u-slab .hill { display: none; } .u-slab .say { min-height: 6rem; } }
+</style>
+<section class="u-box u-slab"><h3>Stay off slopes facing north and north&#8209;east, above the trees</h3><p>The middle is the top of the mountain. The edge is down in the trees.</p><div class="pair"><svg class="rose" viewBox="-210 -210 420 420" role="group" aria-label="Danger by slope. Left and right go round, up and down climb."></svg><div><svg class="hill" viewBox="0 0 150 96" aria-hidden="true"></svg><div class="say" role="status"></div></div></div></section>
+<script>
+const root = document.querySelector('.u-slab'), rose = root.querySelector('.rose'), hill = root.querySelector('.hill'), say = root.querySelector('.say'), ways = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'], heights = ['up high', 'at the tree line', 'in the trees'], fills = ['', '#8fc98b', '#f8d13c', '#f28a2d', '#d1391b', '#17191c'], words = ['', 'low', 'moderate', 'considerable', 'high', 'very high'];
+const danger = [[4, 4, 3, 2, 2, 2, 3, 3], [3, 4, 3, 2, 1, 1, 2, 3], [2, 2, 2, 1, 1, 1, 1, 2]], why = { 4: ['Wind’s blown the new snow over the ridge, and it hasn’t stuck to what’s underneath.', 'Don’t go. Don’t stand below it either.'], 3: ['There’s a weak layer about 40 cm down.', 'One skier could set it off. Keep to slopes under 30 degrees.'], 2: ['Mostly settled, apart from the steep bits near the ridge.', 'Go one at a time, and watch each other.'], 1: ['Frozen hard overnight, and not much new snow.', 'Go early. It softens by noon.'] };
+const spot = (r, a) => [r * Math.sin(a * Math.PI / 180), -r * Math.cos(a * Math.PI / 180)].map(n => n.toFixed(1)).join(' '), wedge = (h, w) => { const [i, o] = [[0, 70], [70, 128], [128, 180]][h], a = w * 45 - 22.5, b = a + 45; return `M${spot(o, a)}A${o} ${o} 0 0 1 ${spot(o, b)}L${spot(i, b)}${i ? `A${i} ${i} 0 0 0 ${spot(i, a)}` : ''}z`; };
+rose.innerHTML = danger.map((row, h) => row.map((d, w) => { const [x, y] = spot([48, 100, 154][h], w * 45).split(' '); return `<g role="button" tabindex="-1" data-h="${h}" data-w="${w}" aria-label="${ways[w]}, ${heights[h]}: ${d}, ${words[d]}"><path d="${wedge(h, w)}" fill="${fills[d]}"/><text x="${x}" y="${+y + 7}" fill="${d > 3 ? '#fff' : '#17191c'}">${d}</text></g>`; }).join('')).join('') + ['N', 'E', 'S', 'W'].map((c, i) => { const [x, y] = spot(196, i * 90).split(' '); return `<text class="compass" x="${x}" y="${+y + 7}">${c}</text>`; }).join('') + '<path class="ring"/><path class="ring in"/>';
+const slopes = [...rose.querySelectorAll('g')]; let h = 0, w = 1; const show = focus => { const d = danger[h][w]; for (const r of rose.querySelectorAll('.ring')) r.setAttribute('d', wedge(h, w)); slopes.forEach((g, i) => { const on = i === h * 8 + w; g.setAttribute('tabindex', on ? 0 : -1); g.ariaPressed = on; }); if (focus) slopes[h * 8 + w].focus({ preventScroll: true });
+  say.innerHTML = `<b>${ways[w]}, ${heights[h]}</b>It’s a ${d}, which is ${words[d]}. ${why[d][0]} ${why[d][1]}`; hill.innerHTML = ['M75 6 103 36H47z', 'M47 36h56l25 28H22z', 'M22 64h106l20 28H2z'].map((p, i) => `<path d="${p}" fill="${i === h ? '#f8b62b' : i === 2 ? '#8fc98b' : '#fff'}"/>`).join(''); };
+rose.addEventListener('click', event => { const g = event.target.closest('g'); if (g) { h = +g.dataset.h; w = +g.dataset.w; show(true); } }); rose.addEventListener('keydown', event => { const [dw, dh] = { ArrowRight: [1, 0], ArrowLeft: [7, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key] ?? []; if (dw === undefined) return; event.preventDefault(); w = (w + dw) % 8; h = Math.max(0, Math.min(2, h + dh)); show(true); }); show();
+</script>
+```

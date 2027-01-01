@@ -489,3 +489,37 @@ const show = () => { const [big, small, art] = steps[at]; card.innerHTML = `<svg
 card.addEventListener('click', () => { at = (at + 1) % steps.length; show(); }); back.addEventListener('click', () => { at--; show(); }); show();
 </script>
 ```
+
+## Contraction timer
+One big button, for somebody whose hands are being squeezed.
+> Build the timer a couple uses at home in early labour.
+- Press when it starts, press when it stops. That's all it asks.
+- It works out how far apart they are and how long they last, and says so in a sentence.
+- It says when it's time to ring, and before that it says what to wait for. Being worried is enough.
+- The numbers are the NHS's, for the UK. Have a midwife check them before anybody relies on it.
+- A press by mistake comes off again.
+- What can't wait is on the screen the whole time.
+Avoid: a table to fill in, two small buttons side by side, cheerfulness.
+Done: whoever's holding the phone never has to work anything out.
+Also: labour timer, birth app, contractions apart, pregnancy, interval log
+Stage: 700
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-labour { --w: 22rem; } .u-labour h3 { font-size: 2rem; } .u-labour .trace { height: 84px; margin: 12px 0 4px; overflow: visible; } .u-labour .trace path { fill: #7b1832; } .u-labour .trace path.now { fill: #f2542d; } .u-labour .trace line { stroke: var(--u-ink); stroke-width: 3; } .u-labour .ends { display: flex; justify-content: space-between; margin-bottom: 14px; color: var(--u-muted); } .u-labour .press { display: grid; place-content: center; gap: 4px; width: 100%; height: 168px; padding: 0 14px; font: inherit; color: #fff; text-align: center; background: #7b1832; border: 0; border-radius: 18px; box-shadow: inset 0 -8px #4d0c1d; cursor: pointer; } .u-labour .press:active { padding-top: 8px; box-shadow: inset 0 8px #4d0c1d; } .u-labour .press:focus-visible { outline: 4px solid var(--u-ink); outline-offset: 3px; } .u-labour .press b { font-size: 2.125rem; line-height: 1; font-weight: 850; letter-spacing: -.045em; font-variant-numeric: tabular-nums; } .u-labour .press.on { color: #17191c; background: #f2542d; box-shadow: inset 0 -8px #b0300c; } .u-labour .press.on b { font-size: 4.25rem; } .u-labour .press span { font-weight: 600; } .u-labour .tell { margin: 14px 0; padding: 14px; color: #17191c; background: #fff; border-radius: 10px; } .u-labour .tell.ring { background: #f8b62b; } .u-labour .tell b { display: block; font-size: 1.125rem; } .u-labour .do { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .u-labour .do .u-btn { --pad: 8px; } .u-labour .now-if { margin-top: 14px; font-weight: 600; }
+</style>
+<section class="u-box u-labour"><h3></h3><p></p><svg class="trace" aria-hidden="true"></svg><div class="ends"><span>30 minutes ago</span><span>Now</span></div><button type="button" class="press"><b></b><span></span></button><div class="tell" role="status"></div><div class="do"><a class="u-btn main" href="tel:01632960142">Ring the ward</a><button type="button" class="u-btn">Take one off</button></div><p class="now-if">Ring straight away if the waters break, there’s bleeding, the baby’s moving less, or it’s before 37 weeks. If you need to push, ring 999.</p></section>
+<script>
+const root = document.querySelector('.u-labour'), [head, sub] = [root.querySelector('h3'), root.querySelector('p')], trace = root.querySelector('svg'), press = root.querySelector('.press'), tell = root.querySelector('.tell'), off = root.querySelector('.do button'), min = 60000;
+let list = [[29, 38], [22, 42], [14.6, 40], [7.4, 47]].map(([ago, s]) => [Date.now() - ago * min, Date.now() - ago * min + s * 1000]), from = 0;
+const avg = a => a.reduce((x, y) => x + y, 0) / a.length, few = n => ({ 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine' })[n] ?? n;
+const show = () => { const now = Date.now(), last = list.filter(c => now - c[0] < 60 * min).slice(-5), gaps = last.slice(1).map((c, i) => c[0] - last[i][0]), gap = gaps.length ? Math.round(avg(gaps) / min) : 0, long = last.length ? Math.round(avg(last.map(c => c[1] - c[0])) / 5000) * 5 : 0, ten = list.filter(c => now - c[0] < 10 * min).length + (from ? 1 : 0), over = (from ? now - from : last.length ? last.at(-1)[1] - last.at(-1)[0] : 0) > 2 * min, soon = over || ten >= 6, ring = soon || (gaps.length >= 2 && avg(gaps) <= 5.5 * min);
+  head.textContent = gap ? `About ${gap} minute${gap === 1 ? '' : 's'} apart` : gaps.length ? 'Less than a minute apart' : last.length ? 'That’s the first one' : 'Nothing timed yet'; sub.textContent = last.length < 2 ? `Press the button when ${last.length ? 'the next one' : 'one'} starts.` : long ? `They last about ${long} seconds.` : 'They only last a few seconds.';
+  press.classList.toggle('on', !!from); press.firstChild.textContent = from ? `0:${String(Math.min(599, Math.floor((now - from) / 1000)) % 60).padStart(2, '0')}`.replace(/^0/, Math.floor((now - from) / min)) : 'It’s starting'; press.lastChild.textContent = from ? 'Press when it stops' : 'Press when you feel it begin'; off.disabled = !from && !list.length; off.textContent = from ? 'Not a real one' : 'Take one off';
+  const say = soon ? `<b>Ring now</b>${over ? 'That one’s gone on for more than two minutes.' : `That’s ${few(ten)} in ten minutes.`} Don’t wait for the next.` : ring ? '<b>Time to ring</b>They’re regular, and five minutes apart or closer.' : '<b>Ring when they’re five minutes apart</b>Ring before that if you’re worried, or just not sure.'; if (tell.innerHTML !== say) { tell.innerHTML = say; tell.classList.toggle('ring', ring); }
+  const w = trace.clientWidth || 336, x = t => w - (now - t) / (30 * min) * w; trace.setAttribute('viewBox', `0 0 ${w} 84`); trace.innerHTML = [...list, ...from ? [[from, now]] : []].filter(c => now - c[1] < 30 * min).map(([a, b], i, all) => { const l = x(a), d = Math.max(5, x(b) - l), h = 26 + Math.min(52, (b - a) / 1000); return `<path class="${from && i === all.length - 1 ? 'now' : ''}" d="M${l - d * .5} 82C${l + d * .1} 82 ${l + d * .1} ${82 - h} ${l + d / 2} ${82 - h}S${l + d * .9} 82 ${l + d * 1.5} 82z"/>`; }).join('') + `<line x1="0" x2="${w}" y1="82" y2="82"/>`; };
+press.addEventListener('click', () => { if (from) { list.push([from, Date.now()]); from = 0; } else from = Date.now(); show(); }); off.addEventListener('click', () => { if (from) from = 0; else list.pop(); show(); }); root.querySelector('a').addEventListener('click', event => event.preventDefault());
+show(); setInterval(show, 1000);
+</script>
+```

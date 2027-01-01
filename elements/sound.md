@@ -609,3 +609,40 @@ const sing = only => { stop(); live = new AudioContext(); live.resume().catch(()
 play.addEventListener('click', () => live ? stop() : sing()); plot.addEventListener('click', event => { const i = event.target.closest('button')?.dataset.i; if (i) sing(+i); });
 </script>
 ```
+
+## Two decks
+Get the second record in step with the first, then slide across.
+> Build the beat-matching lesson for a youth club that's been given a pair of turntables.
+- Two rows of beats run past a line. When the marks meet, the records are in step.
+- Slide the speed until they stop drifting apart, then nudge the record until they line up.
+- It says what's wrong in words: slower, faster, behind, ahead.
+- You hear both while you're lining them up, the way you would in headphones.
+- Slide across once they're locked, and only you know there were two.
+Avoid: a sync button, forty knobs, a wall of flashing lights.
+Done: they turn the screen round and do it by ear.
+Also: DJ, turntable, mixer, crossfader, beat matching, vinyl, tempo
+Stage: half 700
+```html
+<style>
+/*kit*/
+/*btn*/
+/*range*/
+.u-decks { --w: 34rem; } .u-decks h3 { min-height: 2.2em; } .u-decks .discs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; } .u-decks .disc { display: grid; justify-items: center; gap: 6px; font-weight: 600; } .u-decks .disc svg { max-width: 170px; } .u-decks .beats { height: 92px; background: #17191c; border-radius: 8px; } .u-decks .beats .a { stroke: #f2542d; } .u-decks .beats .b { stroke: #8ecbf5; } .u-decks .beats path { stroke-width: 7; stroke-linecap: round; } .u-decks .beats .mark { stroke: #fff; stroke-width: 3; } .u-decks .set { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; align-items: end; margin: 12px 0; } .u-decks .set > div:first-child { grid-column: 1 / -1; } .u-decks label { display: flex; justify-content: space-between; font-weight: 600; } .u-decks .do { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .u-decks .do .u-btn { --pad: 6px; } .u-decks .do .main { grid-column: span 1; } @media (max-width: 420px) { .u-decks .do { grid-template-columns: 1fr 1fr; } .u-decks .do .main { grid-column: 1 / -1; order: -1; } }
+</style>
+<section class="u-box u-decks"><h3 role="status"></h3><div class="discs"><div class="disc"><svg viewBox="-60 -60 120 120" aria-hidden="true"></svg><span>Playing now</span></div><div class="disc"><svg viewBox="-60 -60 120 120" aria-hidden="true"></svg><span>Coming next</span></div></div><svg class="beats" viewBox="0 0 480 92" preserveAspectRatio="none" aria-hidden="true"></svg><div class="set"><div><label for="u-decks-speed"><span>Speed</span><span></span></label><div class="u-range"><input id="u-decks-speed" aria-label="Speed of the second record" type="range" min="100" max="130" step="0.5" value="112"></div></div><div style="grid-column: 1 / -1"><label for="u-decks-fade"><span>Playing now</span><span>Coming next</span></label><div class="u-range"><input id="u-decks-fade" type="range" min="0" max="100" value="0" aria-label="Slide from one record to the other"></div></div></div><div class="do"><button type="button" class="u-btn">Hold it back</button><button type="button" class="u-btn main">Play both</button><button type="button" class="u-btn">Push it on</button></div></section>
+<script>
+/*note-js*/
+const root = document.querySelector('.u-decks'), say = root.querySelector('h3'), discs = root.querySelectorAll('.disc svg'), beats = root.querySelector('.beats'), [speed, fade] = root.querySelectorAll('input'), [slow, play, push] = root.querySelectorAll('.do button'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const decks = [{ bpm: 120, from: 0, since: 0, next: 0 }, { bpm: 112, from: .36, since: 0, next: 0 }], secs = () => performance.now() / 1000, pos = (d, t = secs()) => on ? d.from + (t - d.since) * d.bpm / 60 : d.from; let on = false, timer, mixed = false;
+discs.forEach((svg, i) => { const c = ['#f2542d', '#8ecbf5'][i]; svg.innerHTML = `<circle r="58" fill="#17191c"/><circle r="47" fill="none" stroke="#5d636c"/><circle r="39" fill="none" stroke="#5d636c"/><circle r="31" fill="none" stroke="#5d636c"/><g><circle r="22" fill="${c}"/><path d="M0-22V-9" stroke="#17191c" stroke-width="5"/><path d="M-12 8H12M-8 14H8" stroke="#17191c" stroke-width="2.5"/><path d="M0-55v10" stroke="${c}" stroke-width="4" stroke-linecap="round"/></g><circle r="3" fill="#fff"/>`; });
+beats.innerHTML = `${['a', 'b'].map(c => `<g class="${c}">${'<path/>'.repeat(8)}</g>`).join('')}<path class="mark" d="M240 4V88" vector-effect="non-scaling-stroke"/>`; const rows = beats.querySelectorAll('g');
+const gap = () => { const d = pos(decks[1]) - pos(decks[0]); return d - Math.round(d); }, level = i => { const x = fade.value / 100 * Math.PI / 2; return i ? Math.max(.45, Math.sin(x)) : Math.cos(x); };
+const paint = () => { decks.forEach((d, i) => { const p = pos(d), whole = Math.floor(p); if (!still) discs[i].querySelector('g').setAttribute('transform', `rotate(${p * 45 % 360})`); [...rows[i].children].forEach((m, k) => { const beat = whole - 3 + k, x = 240 + (beat - p) * 78, tall = beat % 4 === 0 ? 34 : 20; m.setAttribute('d', x > 4 && x < 476 ? i ? `M${x} 50v${tall}` : `M${x} 42v${-tall}` : ''); }); }); };
+const tell = () => { const off = decks[1].bpm - decks[0].bpm, g = gap(), x = +fade.value, good = !off && Math.abs(g) < .05; let text; if (!on) text = mixed ? 'Mixed. Nobody noticed a thing' : 'Two records at two speeds. Play both and listen'; else if (x > 97 && good) { mixed = true; text = 'Mixed. Nobody noticed a thing'; } else if (x > 8 && x < 97 && !good) text = 'That sounds like two horses on a staircase'; else if (off) text = `The second one’s ${Math.abs(off) < 2 ? 'a touch ' : ''}${off < 0 ? 'slower. It keeps falling behind' : 'faster. It keeps running ahead'}`; else if (!good) text = `Same speed, but it’s ${g < 0 ? 'behind. Push it on' : 'ahead. Hold it back'}`; else text = x > 8 ? 'Keep going, nice and steady' : 'Locked. Now slide it across'; if (say.textContent !== text) say.textContent = text; root.querySelector('label span + span').textContent = `${decks[1].bpm} beats a minute`; for (const r of [speed, fade]) r.parentElement.style.setProperty('--at', (r.value - r.min) / (r.max - r.min)); play.textContent = on ? 'Stop' : 'Play both'; slow.disabled = push.disabled = !on; };
+const sound = () => { const t = secs(), lag = audio.currentTime - t; decks.forEach((d, i) => { for (;;) { const when = d.since + (d.next / 2 - d.from) * 60 / d.bpm; if (when > t + .14) break; if (when > t - .02) { const at = Math.max(audio.currentTime, when + lag), v = level(i), beat = d.next / 2; if (Number.isInteger(beat)) note(i ? 62 : 54, { length: .17, loud: .5 * v + .001, kind: 'sine', at }); else if (i) note(1568, { length: .05, loud: .05 * v + .001, kind: 'square', at }); else note([110, 110, 131, 98][Math.floor(beat) & 3], { length: .16, loud: .13 * v + .001, kind: 'sawtooth', at }); if (i && beat % 4 === 0) for (const hz of [330, 392, 494]) note(hz, { length: .34, loud: .06 * v + .001, at }); } d.next++; } }); };
+const reset = d => { const t = secs(); d.from = pos(d, t); d.since = t; d.next = Math.ceil(d.from * 2); }, frame = () => { if (!on || !root.isConnected) return; paint(); requestAnimationFrame(frame); };
+const stop = () => { decks.forEach(d => { d.from = pos(d) % 32; }); on = false; clearInterval(timer); tell(); };
+play.addEventListener('click', () => { if (on) return stop(); mixed = false; note(40, { loud: .0002, length: .02 }); const t = secs(); decks.forEach(d => { d.since = t; d.next = Math.ceil(d.from * 2); }); on = true; timer = setInterval(() => { sound(); tell(); }, 60); tell(); frame(); });
+speed.addEventListener('input', () => { reset(decks[1]); decks[1].bpm = +speed.value; tell(); }); fade.addEventListener('input', tell); [[slow, -1], [push, 1]].forEach(([b, way]) => b.addEventListener('click', () => { reset(decks[1]); decks[1].from += way * .04; decks[1].next = Math.ceil(decks[1].from * 2); tell(); paint(); })); paint(); tell();
+</script>
+```

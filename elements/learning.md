@@ -573,3 +573,65 @@ svg.addEventListener('keydown', event => { const by = { ArrowRight: 1, ArrowUp: 
 root.querySelector('footer').addEventListener('click', event => { const { to } = event.target.dataset; if (to) { looks = to.split(',').map(Number); show(); } }); new ResizeObserver(() => show()).observe(svg); show();
 </script>
 ```
+
+## Braille writer
+Six keys, pressed together, the way the machine works.
+> Build the first lesson for people learning braille because someone in the family needs it.
+- There's a key for each dot. Press the ones you want, then write the letter.
+- On a keyboard, hold S, D, F and J, K, L together and let go, the way it's done on a real braille writer.
+- The dots come up on the paper as you press, big enough to learn from.
+- Get one wrong and it tells you which letter you wrote, and which dots you wanted.
+Avoid: a chart to memorise, a buzzer, dots so small you can't count them.
+Done: they can write a label for the jam.
+Also: perkins, brailler, raised dots, accessibility, blind, tactile, six-key
+Stage: half 600
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-braille { --w: 30rem; } .u-braille .paper { display: flex; gap: 8px; min-height: 172px; margin: 14px 0; padding: 14px; color: #17191c; background: #fffaf0; border: 3px solid #17191c; border-radius: 6px; } .u-braille .cell { display: grid; justify-items: center; gap: 6px; flex: 0 1 88px; min-width: 0; padding: 6px 0; border-radius: 6px; } .u-braille .cell.now { background: #f8d778; } .u-braille .cell svg { width: min(56px, 100%); } .u-braille .cell circle { fill: #17191c; fill-opacity: .13; transition: r .1s; } .u-braille .cell circle.up { fill-opacity: 1; } .u-braille .cell b { min-height: 1.2em; font-size: 1.5rem; line-height: 1.2; font-weight: 850; } .u-braille .keys { display: grid; grid-template-columns: repeat(3, 1fr) 1.7fr repeat(3, 1fr); gap: 6px; } .u-braille .keys button { display: grid; place-content: center; height: 92px; padding: 0 0 8px; font: inherit; color: #fff; text-align: center; background: #17191c; border: 0; border-radius: 8px 8px 16px 16px; box-shadow: inset 0 -8px #4b5058; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; } .u-braille .keys button[aria-pressed="true"], .u-braille .keys button:active { padding: 8px 0 0; background: #0d588e; box-shadow: inset 0 8px #083a5f; } .u-braille .keys b { font-size: 1.5rem; line-height: 1.1; font-weight: 850; } .u-braille .keys .write { color: #17191c; font-weight: 700; line-height: 1.15; background: #fff; border: 2px solid #17191c; box-shadow: inset 0 -8px #c9cdd3; } .u-braille .keys .write:active { background: #f0f1f3; box-shadow: inset 0 8px #c9cdd3; } .u-braille p { margin-top: 12px; min-height: 2.8em; } .u-braille .keys button:focus-visible { outline-color: var(--u-ink); } @media (hover: none) { .u-braille .keys button span { display: none; } }
+</style>
+<section class="u-box u-braille"><h3></h3><div class="paper"></div><div class="keys"></div><p role="status"></p></section>
+<script>
+const root = document.querySelector('.u-braille'), head = root.querySelector('h3'), paper = root.querySelector('.paper'), keys = root.querySelector('.keys'), say = root.querySelector('p');
+const dots = Object.fromEntries('a1 b12 c14 d145 e15 f124 g1245 h125 i24 j245 k13 l123 m134 n1345 o135 p1234 q12345 r1235 s234 t2345 u136 v1236 w2456 x1346 y13456 z1356'.split(' ').map(x => [x[0], x.slice(1)])), words = ['tea', 'jam', 'milk', 'toast'], hands = { s: 3, d: 2, f: 1, j: 4, k: 5, l: 6 }; let word = 0, done = '', down = new Set(), held = new Set();
+const cell = list => `<svg viewBox="0 0 56 84" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map(n => `<circle class="${list.includes(n) ? 'up' : ''}" cx="${n > 3 ? 42 : 14}" cy="${14 + (n - 1) % 3 * 28}" r="${list.includes(n) ? 11 : 6}"/>`).join('')}</svg>`, and = list => list.length < 2 ? `dot ${list[0]}` : `dots ${list.slice(0, -1).join(', ')} and ${list.at(-1)}`, an = c => `${'aefhilmnorsx'.includes(c) ? 'an' : 'a'} ${c}`;
+keys.innerHTML = ['s', 'd', 'f', '', 'j', 'k', 'l'].map(k => k ? `<button type="button" data-dot="${hands[k]}" aria-label="Dot ${hands[k]}" aria-pressed="false"><b>${hands[k]}</b><span>${k.toUpperCase()}</span></button>` : '<button type="button" class="write">Write</button>').join('');
+const show = text => { const now = words[word]; head.textContent = now ? `Write “${now}”` : 'That’s breakfast, written down'; paper.innerHTML = [...now ?? words.at(-1)].map((c, i) => `<div class="cell${now && i === done.length ? ' now' : ''}">${cell(!now || i < done.length ? [...dots[c]].map(Number) : i === done.length ? [...down] : [])}<b>${!now || i <= done.length ? c : ''}</b></div>`).join(''); for (const b of keys.children) if (b.dataset.dot) b.ariaPressed = down.has(+b.dataset.dot); keys.querySelector('.write').textContent = now ? 'Write' : 'Again'; if (text !== undefined) say.textContent = text; };
+const need = () => and([...dots[words[word][done.length]]]), write = () => { if (!words[word]) { word = 0; done = ''; return show(`The first one’s t. It’s ${need()}.`); } const want = words[word][done.length], made = [...down].sort().join(''); down = new Set(); if (!made) return show(`Press ${need()}, then write it.`); if (made === dots[want]) { done += want; if (done === words[word]) { const was = words[word++]; done = ''; return show(words[word] ? `That’s “${was}”. Next one.` : 'Now try it with your eyes shut.'); } return show(`That’s ${an(want)}. Now ${an(words[word][done.length])}.`); } const got = Object.keys(dots).find(c => dots[c] === made); show(`${got ? `That’s ${an(got)}.` : 'That isn’t a letter.'} ${an(want).replace(/^a/, 'A')} is ${need()}.`); };
+keys.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; if (b.className === 'write') return write(); const n = +b.dataset.dot; if (!words[word]) return; if (down.has(n)) down.delete(n); else down.add(n); show(); });
+root.addEventListener('keydown', event => { const n = hands[event.key.toLowerCase()]; if (!n || event.repeat || event.metaKey || event.ctrlKey || !words[word]) return; held.add(n); down.add(n); show(); }); root.addEventListener('keyup', event => { const n = hands[event.key.toLowerCase()]; if (!held.delete(n)) return; if (!held.size) write(); }); show(`The first one’s t. It’s ${need()}.`);
+</script>
+```
+
+## Dance steps
+Footprints on the floor, one step at a time.
+> Build the page people practise with in the kitchen, the night before a wedding.
+- It says which foot and where, and the foot goes there.
+- Go one step at a time, or let it count you through slowly.
+- Switch between leading and following, and every step turns round to suit.
+- The prints ahead are only outlines, so you can see what's coming.
+Avoid: a video you have to keep winding back, arrows with no feet, left and right told apart only by colour.
+Done: two people get round the kitchen without looking down.
+Also: waltz, cha-cha, footwork, dance lesson, choreography, first dance
+Stage: half 680
+```html
+<style>
+/*kit*/
+/*btn*/
+.u-dance { --w: 27rem; } .u-dance header { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; min-height: 64px; } .u-dance header b { min-width: .62em; font-size: 4rem; line-height: .8; font-weight: 850; letter-spacing: -.06em; } .u-dance .floor { margin: 12px 0; background: #e9b98a; border: 3px solid #17191c; border-radius: 10px; } .u-dance .floor .board { stroke: #17191c; stroke-opacity: .16; stroke-width: 1.5; } .u-dance .floor .next { fill: #fffaf0; fill-opacity: .55; stroke: #17191c; stroke-width: 2; stroke-dasharray: 5 4; } .u-dance .floor .foot { transition: translate .35s; } .u-dance .floor .foot path { stroke: #17191c; stroke-width: 3; stroke-linejoin: round; } .u-dance .floor text { font: 800 15px var(--u-font); text-anchor: middle; } .u-dance .floor .foot text { fill: #fff; } .u-dance .floor .foot.R text { fill: #17191c; } .u-dance .row + .row .u-btn[aria-pressed="true"] { color: var(--u-ground); background: var(--u-ink); border-color: var(--u-ink); box-shadow: none; } .u-dance .row { display: flex; flex-wrap: wrap; gap: 8px; } .u-dance .row + .row { margin-top: 10px; }
+</style>
+<section class="u-box u-dance"><header><b aria-hidden="true"></b><h3 role="status"></h3></header><svg class="floor" viewBox="0 0 340 290" role="img" aria-label="Footprints on a wooden floor"></svg><div class="row"><button type="button" class="u-btn main">Next step</button><button type="button" class="u-btn"></button></div><div class="row"><button type="button" class="u-btn" data-dance="Waltz">Waltz</button><button type="button" class="u-btn" data-dance="Cha-cha">Cha-cha</button><button type="button" class="u-btn" data-follow>I’m following</button></div></section>
+<script>
+const root = document.querySelector('.u-dance'), floor = root.querySelector('svg'), say = root.querySelector('h3'), big = root.querySelector('header b'), [step, play] = root.querySelectorAll('.row button');
+// Written for whoever's leading: foot, where it goes, how, and how many beats it lasts.
+const dances = { Waltz: { start: { L: [110, 190], R: [160, 190] }, beat: 760, part: 6, steps: [['L', 110, 100, 'forward', 1], ['R', 230, 100, 'to the side', 1], ['L', 180, 100, 'closes', 1], ['R', 230, 190, 'back', 1], ['L', 110, 190, 'to the side', 1], ['R', 160, 190, 'closes', 1]] }, 'Cha-cha': { start: { L: [170, 145], R: [220, 145] }, beat: 640, part: 5, steps: [['L', 170, 65, 'forward', 1], ['R', 220, 145, 'on the spot', 1], ['L', 120, 145, 'to the side', .5, 'Cha'], ['R', 170, 145, 'closes', .5, 'Cha'], ['L', 70, 145, 'to the side', 1, 'Cha'], ['R', 120, 225, 'back', 1], ['L', 70, 145, 'on the spot', 1], ['R', 170, 145, 'to the side', .5, 'Cha'], ['L', 120, 145, 'closes', .5, 'Cha'], ['R', 220, 145, 'to the side', 1, 'Cha']] } };
+let dance = 'Waltz', follow = false, at = -1, timer; const flip = { L: 'R', R: 'L', forward: 'back', back: 'forward' }, turn = ([foot, x, y, how, ...more]) => follow ? [flip[foot], 340 - x, 290 - y, flip[how] ?? how, ...more] : [foot, x, y, how, ...more], sole = 'M2-33c10 2 12 13 10 25-1 8-4 12-4 19h-17c0-7-4-13-5-21-2-14 4-25 16-23zM-9 16H8c1 11-1 18-8 18s-10-7-9-18z', shoe = foot => `<path d="${sole}"${foot === 'R' ? ' transform="scale(-1 1)"' : ''}/>`;
+floor.innerHTML = `<path class="board" d="${[58, 116, 174, 232].map(y => `M0 ${y}H340`).join('')}M90 0v58M250 58v58M130 116v58M290 174v58M60 232v58"/><g class="ahead"></g>${['L', 'R'].map(f => `<g class="foot ${f}"><g fill="${f === 'L' ? '#b0300c' : '#f8b62b'}">${shoe(f)}</g><text y="-6">${f}</text></g>`).join('')}`; const feet = { L: floor.querySelector('.foot.L'), R: floor.querySelector('.foot.R') };
+const show = () => { const { start, steps, part } = dances[dance], list = steps.map(turn), here = follow ? { L: [340 - start.R[0], 290 - start.R[1]], R: [340 - start.L[0], 290 - start.L[1]] } : { ...start }; list.slice(0, at + 1).forEach(([f, x, y]) => { here[f] = [x, y]; }); for (const f of 'LR') feet[f].style.translate = `${here[f][0]}px ${here[f][1]}px`;
+  const from = Math.floor((at + 1) / part) * part; floor.querySelector('.ahead').innerHTML = list.slice(from, from + part).map(([f, x, y], i) => from + i > at && !(here[f][0] === x && here[f][1] === y) ? `<g transform="translate(${x} ${y})"><g class="next">${shoe(f)}</g><text y="-6">${i + 1}</text></g>` : '').join(''); const now = list[at]; big.textContent = now ? now[5] ? '' : at % part % (dance === 'Waltz' ? 3 : 5) + 1 : ''; big.hidden = !big.textContent; say.textContent = now ? `${now[5] ? `${now[5]}. ` : ''}${now[0] === 'L' ? 'Left' : 'Right'} foot ${now[3]}` : 'Feet together. Here we go';
+  play.textContent = timer ? 'Stop' : 'Count me through'; for (const b of root.querySelectorAll('[data-dance]')) b.ariaPressed = b.dataset.dance === dance; root.querySelector('[data-follow]').ariaPressed = follow; };
+const go = () => { at = (at + 1) % dances[dance].steps.length; show(); }, run = () => { go(); timer = setTimeout(run, dances[dance].steps[at][4] * dances[dance].beat); }, halt = () => { clearTimeout(timer); timer = 0; };
+step.addEventListener('click', () => { halt(); go(); }); play.addEventListener('click', () => { if (timer) { halt(); show(); } else { run(); show(); } }); root.addEventListener('click', event => { const b = event.target; if (b.dataset.dance) { halt(); dance = b.dataset.dance; at = -1; show(); } else if ('follow' in b.dataset) { halt(); follow = !follow; at = -1; show(); } }); show();
+</script>
+```

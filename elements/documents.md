@@ -424,3 +424,37 @@ const set = text => { const t = text.match(/sqrt|pi|\d+(?:\.\d+)?|[a-z]|[-+±*/^
 field.addEventListener('input', () => set(field.value)); root.querySelector('.keys').addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; if (b.dataset.put) { field.setRangeText(b.dataset.put, field.selectionStart, field.selectionEnd, 'end'); field.focus(); } else field.value = more[next++ % more.length]; set(field.value); }); set(field.value);
 </script>
 ```
+
+## Reading age
+A letter from the council, and how old you'd have to be to follow it.
+> Build the check a clinic runs on its letters before they go out.
+- The age is the biggest thing on the page, and it drops as you write more plainly.
+- Hard words come with an easy one. Press it and it's swapped in the letter.
+- A sentence that goes on too long is counted, and pressing it takes you there.
+- It's a real text box. Type what you like and it keeps up.
+Avoid: a score out of 100 nobody can picture, red wavy lines, grammar lessons.
+Done: the letter gets read once, by the person it's for.
+Also: readability, plain English, Flesch-Kincaid, reading level, easy read, content design
+Stage: half 760
+```html
+<style>
+/*kit*/
+/*btn*/
+/*field*/
+/*sr*/
+.u-plain { --w: 33rem; } .u-plain .age { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin-bottom: 12px; } .u-plain .age > b { min-width: 1.2em; font-size: 6rem; line-height: .8; font-weight: 850; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .u-plain .rule { height: 40px; margin: 4px 0 16px; overflow: visible; } .u-plain .rule text { font: 600 .9375rem var(--u-font); fill: var(--u-ink); text-anchor: middle; } .u-plain textarea { display: block; min-height: 208px; padding: 12px 14px; line-height: 1.5; resize: vertical; } .u-plain ul { display: flex; flex-wrap: wrap; gap: 8px; min-height: 100px; align-content: start; margin-top: 12px; } .u-plain ul button { display: flex; gap: 8px; align-items: center; min-height: 40px; padding: 4px 12px; font: inherit; color: #17191c; text-align: left; background: #fff; border: 2px solid #17191c; border-radius: 8px; cursor: pointer; } .u-plain ul button:hover { background: #f8d778; } .u-plain ul button.long { background: #f8b62b; font-weight: 600; } .u-plain ul s { text-decoration-thickness: 2px; text-decoration-color: #b0300c; }
+</style>
+<section class="u-box u-plain"><div class="age"><b></b><h3 role="status"></h3></div><svg class="rule" aria-hidden="true"></svg><label class="u-sr" for="u-plain-text">The letter</label><textarea class="u-input" id="u-plain-text" spellcheck="false"></textarea><ul></ul></section>
+<script>
+const root = document.querySelector('.u-plain'), big = root.querySelector('.age b'), head = root.querySelector('h3'), rule = root.querySelector('.rule'), box = root.querySelector('textarea'), list = root.querySelector('ul');
+const easy = [['We are writing to inform you that, in the event that', 'If'], ['in the event that', 'if'], ['are required to', 'must'], ['prior to the commencement of the works', 'before you start'], ['prior to', 'before'], ['wish to', 'want to'], ['commence', 'start'], ['alterations', 'changes'], ['obtain', 'get'], ['authorisation', 'permission'], ['failure to do so may result in the council utilising its powers to request that the', 'if you don’t, we can ask you to take the'], ['utilise', 'use'], ['utilising', 'using'], ['be removed at your own expense', 'down, and you’d have to pay'], ['retain', 'keep'], ['regarding', 'about'], ['purchase', 'buy'], ['assistance', 'help'], ['additional', 'more'], ['approximately', 'about'], ['endeavour', 'try'], ['terminate', 'end'], ['sufficient', 'enough'], ['require', 'need'], ['property', 'home'], ['for your records', 'somewhere safe']];
+box.value = 'We are writing to inform you that, in the event that you wish to commence any alterations to your property, you are required to obtain written authorisation prior to the commencement of the works, and failure to do so may result in the council utilising its powers to request that the alterations be removed at your own expense. Please retain this letter for your records.';
+const beats = w => { const s = w.toLowerCase().replace(/[^a-z]/g, '').replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, m => m === 'ed' ? '' : m[0]).replace(/^y/, ''); return Math.max(1, (s.match(/[aeiouy]{1,2}/g) ?? []).length); }, sentences = t => [...t.matchAll(/[^.!?\n]+[.!?]*/g)].filter(m => /[a-z]/i.test(m[0])), words = t => t.match(/[\w’']+/g) ?? [];
+const measure = t => { const s = sentences(t), w = words(t); if (w.length < 5) return 0; return Math.max(5, Math.min(22, Math.round(.39 * w.length / s.length + 11.8 * w.reduce((n, x) => n + beats(x), 0) / w.length - 15.59 + 5))); };
+const show = () => { const t = box.value, age = measure(t), w = rule.clientWidth || 500, x = a => 10 + (Math.max(6, Math.min(20, a)) - 6) / 14 * (w - 20); big.textContent = age ? age > 21 ? '22' : age : '–'; head.textContent = !age ? 'Write a bit more and it’ll have a go' : age > 17 ? 'You’d want a degree to get through this' : age > 13 ? 'Hard going for most people' : age > 11 ? 'Getting there. Aim for eleven or under' : 'Nearly everybody can read this';
+  rule.setAttribute('viewBox', `0 0 ${w} 40`); rule.innerHTML = `<path d="M${x(6)} 8H${x(20)}" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M${x(7)} 8H${x(11)}" stroke="#16794a" stroke-width="14"/>${[7, 9, 11, 14, 17, 20].map(a => `<text x="${x(a)}" y="36">${a}</text>`).join('')}${age ? `<rect x="${x(age) - 7}" y="-4" width="14" height="24" rx="4" fill="#f2542d" stroke="#17191c" stroke-width="3"/>` : ''}`;
+  const low = t.toLowerCase(), taken = [], found = easy.filter(([hard]) => { const i = low.search(new RegExp(`\\b${hard.toLowerCase()}\\b`)); if (i < 0 || taken.some(([a, b]) => i < b && i + hard.length > a)) return false; taken.push([i, i + hard.length]); return true; }), long = sentences(t).filter(m => words(m[0]).length > 25); list.innerHTML = [...long.map(m => `<li><button type="button" class="long" data-at="${m.index}" data-to="${m.index + m[0].length}">${words(m[0]).length} words in one sentence. Break it up</button></li>`), ...found.map(([hard, soft]) => `<li><button type="button" data-hard="${hard}" aria-label="Change ${hard} to ${soft}"><s>${hard.length > 24 ? `${hard.slice(0, 20).trim()}…` : hard}</s><b>${soft}</b></button></li>`)].slice(0, 8).join('') || '<li>Nothing left to change. Read it out loud to be sure.</li>'; };
+box.addEventListener('input', show); list.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; if (b.dataset.at) { const from = +b.dataset.at + box.value.slice(b.dataset.at).search(/\S/); box.focus({ preventScroll: true }); box.setSelectionRange(from, +b.dataset.to); return; } const { hard } = b.dataset, [, soft] = easy.find(e => e[0] === hard), i = [...list.querySelectorAll('button')].indexOf(b); box.value = box.value.replace(new RegExp(`\\b${hard}\\b`, 'gi'), (m, at, all) => /(^|[.!?]\s+)$/.test(all.slice(0, at)) ? soft[0].toUpperCase() + soft.slice(1) : soft); show(); const left = [...list.querySelectorAll('button')]; (left[Math.min(i, left.length - 1)] ?? box).focus({ preventScroll: true }); });
+new ResizeObserver(() => requestAnimationFrame(show)).observe(rule); show();
+</script>
+```

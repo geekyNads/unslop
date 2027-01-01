@@ -645,3 +645,35 @@ bed.addEventListener('click', event => { const i = event.target.closest('button'
 bed.addEventListener('keydown', event => { const by = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 6, ArrowUp: -6 }[event.key], i = +event.target.dataset.i + by; if (by && plot[i] !== undefined) { event.preventDefault(); bed.querySelector(`[data-i="${i}"]`).focus(); } }); root.querySelector(':scope > .u-btn').addEventListener('click', () => { plot = plot.map(() => ''); show(); }); show();
 </script>
 ```
+
+## Picture hanging
+Where the nail goes, so there's only one hole.
+> Build the page for a framing shop's customers, standing at home with a hammer.
+- It's your wall, with the pictures on it, and a red dot for every nail.
+- Say how many, how big, and how far down the wire sits. The nails move and the measurements follow.
+- The middle of each picture ends up at eye level, which galleries take as 145 cm.
+- The answer's a sentence you can read out to whoever's holding the tape.
+Avoid: a table of sums, asking for the wall in inches, a frame with no wire.
+Done: it's up, it's level, and nobody's filling in the first hole.
+Also: hang a picture, nail height, gallery wall, frame spacing, wall layout, DIY
+Stage: half 760
+```html
+<style>
+/*kit*/
+/*btn*/
+/*range*/
+.u-nails { --w: 33rem; } .u-nails svg { margin: 14px 0; border: 3px solid #17191c; border-radius: 6px; } .u-nails svg text { font-family: var(--u-font); font-weight: 750; fill: #17191c; } .u-nails .set { display: grid; grid-template-columns: auto auto 1fr; gap: 14px 24px; align-items: end; } .u-nails legend, .u-nails label { display: block; margin-bottom: 6px; font-size: 1rem; line-height: 1.3; font-weight: 600; letter-spacing: 0; } .u-nails fieldset div { display: flex; gap: 6px; } .u-nails fieldset .u-btn { --pad: 13px; } .u-nails .frame { transition: translate .25s; } @media (max-width: 520px) { .u-nails .set { grid-template-columns: 1fr; } }
+</style>
+<section class="u-box u-nails"><h3 role="status"></h3><svg viewBox="0 0 300 210" role="img"></svg><div class="set"><fieldset><legend>Pictures</legend><div></div></fieldset><fieldset><legend>Size</legend><div></div></fieldset><div><label for="u-nails-drop"></label><div class="u-range"><input id="u-nails-drop" type="range" min="0" max="15" value="6"></div></div></div></section>
+<script>
+const root = document.querySelector('.u-nails'), svg = root.querySelector('svg'), head = root.querySelector('h3'), [many, big] = root.querySelectorAll('fieldset div'), drop = root.querySelector('input'), label = root.querySelector('label'), sizes = { Small: [30, 40], Medium: [50, 70], Large: [70, 100] }, eye = 145, wall = 300; let count = 1, size = 'Medium';
+const art = [['#8ecbf5', '<circle cx="34" cy="20" r="9" fill="#f8b62b"/><path d="M0 44q14-16 28-4t22-6v36H0z" fill="#16794a"/><path d="M0 56q20-12 50 2v12H0z" fill="#c8dc4b"/>'], ['#f78fb3', '<path d="M17 38h16l5 24q0 4-4 4H16q-4 0-4-4z" fill="#2f55e0"/><path d="M25 38V20M20 38l-6-14M30 38l7-12" stroke="#16794a" stroke-width="2.5"/><circle cx="25" cy="16" r="7" fill="#f2542d"/><circle cx="13" cy="21" r="6" fill="#f8b62b"/><circle cx="38" cy="23" r="6" fill="#fff"/>'], ['#fffaf0', '<path d="M8 36q16-18 30 0-14 18-30 0z" fill="#f2542d"/><path d="m36 36 9-9v18z" fill="#f2542d"/><circle cx="16" cy="33" r="2.5" fill="#17191c"/><path d="M4 58q5-5 10 0t10 0 10 0 10 0" fill="none" stroke="#2f55e0" stroke-width="3"/>']], words = ['', 'One nail', 'Two nails', 'Three nails'];
+many.innerHTML = [1, 2, 3].map(n => `<button type="button" class="u-btn">${n}</button>`).join(''); big.innerHTML = Object.keys(sizes).map(s => `<button type="button" class="u-btn">${s}</button>`).join('');
+const show = () => { const [w, h] = sizes[size], d = +drop.value, gap = count === 2 ? 20 : 15, first = (wall - count * w - (count - 1) * gap) / 2, nails = Array.from({ length: count }, (_, i) => first + i * (w + gap) + w / 2), up = eye + h / 2 - d, y = cm => 210 - cm, k = (svg.clientWidth || 500) / 300, f = 15 / k, r = n => +n.toFixed(1), left = nails[0], at = nails.map(n => r(n));
+  head.textContent = `${words[count]}, ${r(up)} cm up. ${count === 1 ? `It’s ${at[0]} cm from the corner` : `They’re ${at.slice(0, -1).join(', ')} and ${at.at(-1)} cm from the corner`}`; svg.ariaLabel = head.textContent; label.textContent = d ? `Wire sits ${d} cm below the top` : 'It hangs from the very top';
+  svg.innerHTML = `<path fill="#f8d778" d="M0 0h300v210H0z"/><path fill="#fff" d="M0 199h300v11H0z"/><path d="M0 199h300" stroke="#17191c" stroke-width="1"/><g stroke="#17191c" stroke-width="1.4" stroke-linejoin="round"><path d="M70 204v-9h8v9zM222 204v-9h8v9z" fill="#17191c"/><rect x="78" y="132" width="144" height="44" rx="9" fill="#16794a"/><rect x="60" y="150" width="28" height="48" rx="9" fill="#1c8d57"/><rect x="212" y="150" width="28" height="48" rx="9" fill="#1c8d57"/><rect x="87" y="164" width="63" height="20" rx="5" fill="#1c8d57"/><rect x="150" y="164" width="63" height="20" rx="5" fill="#1c8d57"/><path d="M168 164q-2-16 12-17l2-6 4 5h5l4-5 1 9q3 5-2 9l-2 5z" fill="#17191c"/></g><path d="M0 ${y(eye)}H300" stroke="#17191c" stroke-width=".9" stroke-dasharray="3 3" stroke-opacity=".6"/>
+  ${nails.map((n, i) => { const [c, p] = art[i], t = y(eye + h / 2); return `<g><path d="M${n - w * .32} ${t + Math.max(d, .5) + 3}L${n} ${t + d} ${n + w * .32} ${t + Math.max(d, .5) + 3}" fill="none" stroke="#17191c" stroke-width=".8" stroke-opacity=".5"/><rect x="${n - w / 2}" y="${t}" width="${w}" height="${h}" fill="#17191c"/><svg x="${n - w / 2 + 2.5}" y="${t + 2.5}" width="${w - 5}" height="${h - 5}" viewBox="0 0 50 70" preserveAspectRatio="none"><path fill="${c}" d="M0 0h50v70H0z"/>${p}</svg></g>`; }).join('')}
+  ${nails.map(n => `<circle cx="${n}" cy="${y(up)}" r="${5.5 / k}" fill="#d1391b" stroke="#fff" stroke-width="${2 / k}"/>`).join('')}<g stroke="#17191c" stroke-width="${2 / k}"><path d="M14 ${y(up)}V199M10 ${y(up)}h8M10 199h8"/></g><path d="M18 ${y(up)}H${left - w / 2}" stroke="#17191c" stroke-width="${1.5 / k}" stroke-dasharray="${5 / k} ${4 / k}"/><text x="${20}" y="${y(up / 2)}" font-size="${f}">${r(up)} cm</text>`; for (const b of many.children) b.ariaPressed = +b.textContent === count; for (const b of big.children) b.ariaPressed = b.textContent === size; drop.parentElement.style.setProperty('--at', d / 15); };
+many.addEventListener('click', event => { if (event.target.matches('button')) { count = +event.target.textContent; show(); } }); big.addEventListener('click', event => { if (event.target.matches('button')) { size = event.target.textContent; show(); } }); drop.addEventListener('input', show); new ResizeObserver(() => requestAnimationFrame(show)).observe(svg); show();
+</script>
+```
